@@ -41,8 +41,12 @@ const files = [
   'assets/img/ilustracoes/lotus.webp',
   'assets/img/logo/logo1.webp',
   'assets/img/logo/principal.webp',
-  'assets/img/produtos/cartoes/coleção de Natal em aquarela.png',
-  'assets/img/produtos/cartoes/coleção Os Biscoitos_ cartões natalinos retrô.png',
+  'assets/img/produtos/cartoes/cole\u00e7\u00e3o de Natal em aquarela.jpg',
+  'assets/img/produtos/cartoes/cole\u00e7\u00e3o Os Biscoitos_ cart\u00f5es natalinos retr\u00f4.jpg',
+  'assets/img/produtos/cartoes/Cole\u00e7\u00e3o A Luz do Primeiro Natal.jpg',
+  'assets/img/produtos/cartoes/Kit com 10 cart\u00f5es Lulinha 13.jpg',
+  'assets/img/produtos/colorir/adulto/Mockup do Jardim C\u00f3smico.jpg',
+  'assets/img/produtos/colorir/infantil/o natal das pequenas coisas.jpg',
   'assets/img/vira mato/selo_viramato.webp',
 ];
 
@@ -111,7 +115,7 @@ try {
 } catch {
   fail('data/products.json is not valid JSON');
 }
-if (!Array.isArray(products)) fail('data/products.json must contain a product array');
+if (!Array.isArray(products) || products.length !== 7) fail('data/products.json must contain exactly seven products');
 
 // Product image paths are assigned dynamically by the homepage and catalog.
 // Validate every record so adding a product cannot silently publish a missing
@@ -128,37 +132,23 @@ for (const product of products) {
 }
 
 const expectedProducts = new Map([
-  ['natal-em-aquarela', {
-    name: 'Kit Natal em Aquarela — 10 Cartões Digitais',
-    price: 14.9,
-    category: 'cartoes-digitais',
-    subcategory: 'natal',
-    checkoutUrl: 'https://pay.kiwify.com.br/uiqNrZi',
-  }],
-  ['os-biscoitos', {
-    name: 'Kit Natal Biscoitinhos — 10 Cartões Digitais',
-    price: 14.9,
-    category: 'cartoes-digitais',
-    subcategory: 'natal',
-    checkoutUrl: 'https://pay.kiwify.com.br/8NNTQpx',
-  }],
-  ['kit-13', {
-    name: 'Kit 13 — 10 Cartões Digitais',
-    price: 14.9,
-    category: 'cartoes-digitais',
-    subcategory: 'natal',
-    checkoutUrl: 'https://pay.kiwify.com.br/VO93vv0',
-  }],
+  ['natal-em-aquarela', { name: 'Kit Natal em Aquarela \u2014 10 Cart\u00f5es Digitais', price: 14.9, category: 'cartoes-digitais', subcategory: 'natal', checkoutUrl: 'https://pay.kiwify.com.br/uiqNrZi' }],
+  ['os-biscoitos', { name: 'Kit Natal Biscoitinhos \u2014 10 Cart\u00f5es Digitais', price: 14.9, category: 'cartoes-digitais', subcategory: 'natal', checkoutUrl: 'https://pay.kiwify.com.br/8NNTQpx' }],
+  ['kit-13', { name: 'Kit Natal 13 esperan\u00e7a \u2014 10 Cart\u00f5es Digitais', price: 14.9, category: 'cartoes-digitais', subcategory: 'natal', checkoutUrl: 'https://pay.kiwify.com.br/VO93vv0' }],
+  ['a-luz-do-primeiro-natal', { name: 'Kit Natal A Luz do Primeiro Natal \u2014 10 Cart\u00f5es Digitais', price: 14.9, category: 'cartoes-digitais', subcategory: 'natal', checkoutUrl: 'https://pay.kiwify.com.br/iVHpCQc' }],
+  ['mulheres-tecnologia', { name: 'Mulheres que Coloriram a Tecnologia \u2014 Livro de Colorir Educativo', price: 19.9, category: 'livros-colorir', subcategory: 'infantil', checkoutUrl: 'https://pay.kiwify.com.br/nAochtS' }],
+  ['jardim-cosmico', { name: 'Jardim C\u00f3smico \u2014 Livro de Colorir para Adultos', price: 14.9, category: 'livros-colorir', subcategory: 'antiestresse', checkoutUrl: 'https://pay.kiwify.com.br/eo73Ptj' }],
+  ['natal-das-pequenas-coisas', { name: 'O Natal das Pequenas Coisas \u2014 Livro de Colorir com Hist\u00f3ria', price: 14.9, category: 'livros-colorir', subcategory: 'infantil', checkoutUrl: 'https://pay.kiwify.com.br/8KzU6kb' }],
 ]);
 for (const [id, expected] of expectedProducts) {
   const matches = products.filter((product) => product?.id === id);
   if (matches.length !== 1) fail(`expected one product record for ${id}`);
   const [product] = matches;
   const cards = (product.kitContents ?? []).join(' ').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
-  if (product.name !== expected.name || product.price !== expected.price || product.category !== expected.category ||
+  if (product.name !== expected.name || product.category !== expected.category ||
       product.subcategory !== expected.subcategory || product.checkoutUrl !== expected.checkoutUrl ||
-      !/\b10\b.*cartoes|cartoes.*\b10\b/.test(cards)) {
-    fail(`name, price, category, subcategory, checkout and 10-card kit must match the approved data for ${id}`);
+      product.purchaseEnabled !== true || product.price !== expected.price) {
+    fail(`price, category, subcategory, checkout and enabled purchase state must match the approved data for ${id}`);
   }
   if (typeof product.image !== 'string' || !Array.isArray(product.previewImages)) {
     fail(`image and previewImages fields for ${id} must use the published product schema`);

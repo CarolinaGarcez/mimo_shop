@@ -99,7 +99,7 @@ async function loadProducts() {
     contents.hidden = !contents.textContent;
     dialog.querySelector('.featured-preview-price').textContent = money(product.price);
     const action = dialog.querySelector('.featured-preview-action'); action.replaceChildren();
-    const url = checkoutUrl(product.checkoutUrl);
+    const url = product.purchaseEnabled === true ? checkoutUrl(product.checkoutUrl) : null;
     if (url) { const link = document.createElement('a'); link.className = 'btn btn-primary'; link.href = url.href; link.target = '_blank'; link.rel = 'noopener noreferrer'; link.textContent = 'Comprar'; action.append(link); }
     else { const button = document.createElement('button'); button.className = 'btn btn-primary'; button.type = 'button'; button.disabled = true; button.textContent = 'Em breve'; action.append(button); }
     dialog.showModal(); dialog.querySelector('.featured-preview-close').focus();
@@ -125,7 +125,7 @@ async function loadProducts() {
     if (window.MimoProductData.hasPreview(product)) {
       const preview = document.createElement('button'); preview.type = 'button'; preview.className = 'product-link product-preview-link'; preview.textContent = 'Ver prévia'; preview.setAttribute('aria-label', `Ver prévia de ${product.name}`); preview.addEventListener('click', () => openPreview(product)); actions.append(preview);
     }
-    const buyUrl = checkoutUrl(product.checkoutUrl);
+    const buyUrl = product.purchaseEnabled === true ? checkoutUrl(product.checkoutUrl) : null;
     if (buyUrl) { const buy = document.createElement('a'); buy.className = 'product-link product-checkout-link'; buy.href = buyUrl.href; buy.target = '_blank'; buy.rel = 'noopener noreferrer'; buy.textContent = 'Comprar'; actions.append(buy); }
     else { const unavailable = document.createElement('button'); unavailable.type = 'button'; unavailable.className = 'product-link product-unavailable'; unavailable.textContent = 'Em breve'; unavailable.disabled = true; actions.append(unavailable); }
     info.append(actions); card.append(frame, info); return card;

@@ -10,15 +10,15 @@
   const error = document.querySelector('#catalog-error');
   const dialog = document.querySelector('#product-preview');
   const categoryNames = {
-    'cartoes-digitais': 'Cartões',
+    'cartoes-digitais': 'Cart\u00f5es',
     'livros-colorir': 'Livros de colorir',
-    'calendarios-organizacao': 'Calendários'
+    'calendarios-organizacao': 'Calend\u00e1rios'
   };
   const subcategoryOptions = {
     'cartoes-digitais': [{ value: 'natal', label: 'Natal' }],
     'livros-colorir': [
       { value: 'infantil', label: 'Infantil' },
-      { value: 'antiestresse', label: 'Antiestresse' }
+      { value: 'antiestresse', label: 'Adulto' }
     ]
   };
   const categoryButtons = [...document.querySelectorAll('[data-category]')];
@@ -53,13 +53,13 @@
     else state.subcategory = '';
   };
 
-  const syncUrl = () => {
+  const syncUrl = (historyMethod = 'replaceState') => {
     const params = new URLSearchParams();
     if (state.category !== 'all') params.set('categoria', state.category);
     if (state.subcategory) params.set('subcategoria', state.subcategory);
     if (state.search.trim()) params.set('busca', state.search.trim());
     const query = params.toString();
-    history.replaceState(null, '', `${location.pathname}${query ? `?${query}` : ''}`);
+    history[historyMethod](null, '', `${location.pathname}${query ? `?${query}` : ''}`);
   };
 
   const matches = (product) => {
@@ -79,7 +79,7 @@
   };
 
   const makeBuyControl = (product, className = 'catalog-buy') => {
-    const checkout = safeCheckout(product.checkoutUrl);
+    const checkout = product.purchaseEnabled === true ? safeCheckout(product.checkoutUrl) : null;
     if (!checkout) {
       const button = document.createElement('button');
       button.className = `${className} is-disabled`;
@@ -149,7 +149,7 @@
     dialog.querySelector('.product-preview-close').focus();
   };
 
-  const render = () => {
+  const render = (historyMethod = 'replaceState') => {
     setSubcategoryOptions();
     categoryButtons.forEach((button) => {
       const selected = button.dataset.category === state.category;
@@ -178,7 +178,7 @@
       }
       empty.append(heading, message);
       grid.append(empty);
-      syncUrl();
+      syncUrl(historyMethod);
       return;
     }
     results.forEach((product) => {
@@ -222,17 +222,17 @@
       card.append(media, body);
       grid.append(card);
     });
-    syncUrl();
+    syncUrl(historyMethod);
   };
 
   categoryButtons.forEach((button) => button.addEventListener('click', () => {
     state.category = button.dataset.category;
     state.subcategory = '';
-    render();
+    render('pushState');
   }));
   search.addEventListener('input', () => { state.search = search.value; render(); });
-  subcategory.addEventListener('change', () => { state.subcategory = subcategory.value; render(); });
-  clearButton.addEventListener('click', () => { state = { category: 'all', subcategory: '', search: '' }; render(); search.focus(); });
+  subcategory.addEventListener('change', () => { state.subcategory = subcategory.value; render('pushState'); });
+  clearButton.addEventListener('click', () => { state = { category: 'all', subcategory: '', search: '' }; render('pushState'); search.focus(); });
   addEventListener('popstate', () => { state = getState(); render(); });
   dialog.querySelector('.product-preview-close').addEventListener('click', () => dialog.close());
   dialog.addEventListener('click', (event) => { if (event.target === dialog) dialog.close(); });
