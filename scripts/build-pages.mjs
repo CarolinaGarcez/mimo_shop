@@ -21,7 +21,9 @@ const files = [
   'css/styles.css',
   'css/tokens.css',
   'data/products.json',
+  'data/campaigns.json',
   'js/catalog.js',
+  'js/campaign-carousel.js',
   'js/main.js',
   'js/product-data.js',
   'assets/img/bg/Fundo.webp',
@@ -45,7 +47,10 @@ const files = [
   'assets/img/produtos/cartoes/cole\u00e7\u00e3o Os Biscoitos_ cart\u00f5es natalinos retr\u00f4.jpg',
   'assets/img/produtos/cartoes/Cole\u00e7\u00e3o A Luz do Primeiro Natal.jpg',
   'assets/img/produtos/cartoes/Kit com 10 cart\u00f5es Lulinha 13.jpg',
+  'assets/img/produtos/calendarios/chamada.png',
+  'assets/img/produtos/calendarios/chamada-conteudo.png',
   'assets/img/produtos/colorir/adulto/Mockup do Jardim C\u00f3smico.jpg',
+  'assets/img/produtos/colorir/infantil/Livro de Colorir Mulheres na Tecnologia - mockup.png',
   'assets/img/produtos/colorir/infantil/o natal das pequenas coisas.jpg',
   'assets/img/vira mato/selo_viramato.webp',
 ];
@@ -109,13 +114,31 @@ function readSource(relativePath) {
 const missingSources = files.filter((file) => !hasExactSourcePath(file));
 if (missingSources.length) fail(`source files missing or case differs: ${missingSources.join(', ')}`);
 
+let campaigns;
+try {
+  campaigns = JSON.parse(readSource('data/campaigns.json'));
+} catch {
+  fail('data/campaigns.json is not valid JSON');
+}
+if (!Array.isArray(campaigns)) fail('data/campaigns.json must contain a campaign array');
+for (const campaign of campaigns) {
+  if (!campaign || typeof campaign.id !== 'string' || typeof campaign.title !== 'string' ||
+      typeof campaign.image !== 'string' || !Array.isArray(campaign.benefits) ||
+      typeof campaign.buttonHref !== 'string' || !campaign.buttonHref.startsWith('/catalogo')) {
+    fail('every campaign must provide an id, title, image, benefits and a catalog destination');
+  }
+  if (!files.includes(campaign.image) || !hasExactSourcePath(campaign.image)) {
+    fail(`campaign image for ${campaign.id} must point to an existing asset included in the publication allowlist`);
+  }
+}
+
 let products;
 try {
   products = JSON.parse(readSource('data/products.json'));
 } catch {
   fail('data/products.json is not valid JSON');
 }
-if (!Array.isArray(products) || products.length !== 7) fail('data/products.json must contain exactly seven products');
+if (!Array.isArray(products) || products.length !== 10) fail('data/products.json must contain exactly ten products');
 
 // Product image paths are assigned dynamically by the homepage and catalog.
 // Validate every record so adding a product cannot silently publish a missing
@@ -136,9 +159,12 @@ const expectedProducts = new Map([
   ['os-biscoitos', { name: 'Kit Natal Biscoitinhos \u2014 10 Cart\u00f5es Digitais', price: 14.9, category: 'cartoes-digitais', subcategory: 'natal', checkoutUrl: 'https://pay.kiwify.com.br/8NNTQpx' }],
   ['kit-13', { name: 'Kit Natal 13 esperan\u00e7a \u2014 10 Cart\u00f5es Digitais', price: 14.9, category: 'cartoes-digitais', subcategory: 'natal', checkoutUrl: 'https://pay.kiwify.com.br/VO93vv0' }],
   ['a-luz-do-primeiro-natal', { name: 'Kit Natal A Luz do Primeiro Natal \u2014 10 Cart\u00f5es Digitais', price: 14.9, category: 'cartoes-digitais', subcategory: 'natal', checkoutUrl: 'https://pay.kiwify.com.br/iVHpCQc' }],
-  ['mulheres-tecnologia', { name: 'Mulheres que Coloriram a Tecnologia \u2014 Livro de Colorir Educativo', price: 19.9, category: 'livros-colorir', subcategory: 'infantil', checkoutUrl: 'https://pay.kiwify.com.br/nAochtS' }],
+  ['mulheres-tecnologia', { name: 'Mulheres que Coloriram a Tecnologia \u2014 Livro de Colorir Educativo', price: 19.9, category: 'livros-colorir', subcategory: 'infantil', checkoutUrl: 'https://pay.kiwify.com.br/nAochtS', image: 'assets/img/produtos/colorir/infantil/Livro de Colorir Mulheres na Tecnologia - mockup.png' }],
   ['jardim-cosmico', { name: 'Jardim C\u00f3smico \u2014 Livro de Colorir para Adultos', price: 14.9, category: 'livros-colorir', subcategory: 'antiestresse', checkoutUrl: 'https://pay.kiwify.com.br/eo73Ptj' }],
   ['natal-das-pequenas-coisas', { name: 'O Natal das Pequenas Coisas \u2014 Livro de Colorir com Hist\u00f3ria', price: 14.9, category: 'livros-colorir', subcategory: 'infantil', checkoutUrl: 'https://pay.kiwify.com.br/8KzU6kb' }],
+  ['calendario-poster-2027-brasilidades', { name: 'Calend\u00e1rio P\u00f4ster 2027 \u2014 Brasilidades', price: 9.9, category: 'calendarios-organizacao', checkoutUrl: 'https://pay.kiwify.com.br/bLpKxSS' }],
+  ['calendario-poster-2027-alma-praiana', { name: 'Calend\u00e1rio P\u00f4ster 2027 \u2014 Alma Praiana', price: 9.9, category: 'calendarios-organizacao', checkoutUrl: 'https://pay.kiwify.com.br/xciZ379' }],
+  ['calendario-poster-2027-universo-mistico', { name: 'Calend\u00e1rio P\u00f4ster 2027 \u2014 Universo M\u00edstico', price: 9.9, category: 'calendarios-organizacao', checkoutUrl: 'https://pay.kiwify.com.br/74oKUjM' }],
 ]);
 for (const [id, expected] of expectedProducts) {
   const matches = products.filter((product) => product?.id === id);
@@ -146,8 +172,9 @@ for (const [id, expected] of expectedProducts) {
   const [product] = matches;
   const cards = (product.kitContents ?? []).join(' ').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
   if (product.name !== expected.name || product.category !== expected.category ||
-      product.subcategory !== expected.subcategory || product.checkoutUrl !== expected.checkoutUrl ||
-      product.purchaseEnabled !== true || product.price !== expected.price) {
+      (expected.subcategory && product.subcategory !== expected.subcategory) || product.checkoutUrl !== expected.checkoutUrl ||
+      product.purchaseEnabled !== true || product.price !== expected.price ||
+      (expected.image && product.image !== expected.image)) {
     fail(`price, category, subcategory, checkout and enabled purchase state must match the approved data for ${id}`);
   }
   if (typeof product.image !== 'string' || !Array.isArray(product.previewImages)) {

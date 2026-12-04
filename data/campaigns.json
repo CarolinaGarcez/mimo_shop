@@ -1,0 +1,21 @@
+[
+  {
+    "id": "calendarios-2027",
+    "image": "assets/img/produtos/calendarios/chamada-conteudo.png",
+    "imageAlt": "Composição completa dos calendários pôster 2027: Brasilidades, Universo Místico e Alma Praiana.",
+    "badge": "NOVOS CALENDÁRIOS 2027",
+    "title": "Um ano inteiro de criatividade por apenas R$ 9,90!",
+    "description": "Escolha o calendário que mais combina com você, imprima e transforme seu cantinho.",
+    "benefits": [
+      "12 meses em uma única página.",
+      "Dois tamanhos: A4 e A2.",
+      "Guia de impressão e cartão de agradecimento."
+    ],
+    "price": "R$ 9,90",
+    "priceNote": "por tema, vendido separadamente.",
+    "buttonText": "Escolher meu calendário",
+    "buttonHref": "/catalogo?categoria=calendarios-organizacao",
+    "notice": "Produto exclusivamente digital. Nenhum produto físico será enviado. Moldura não inclusa.",
+    "signature": "Mimo Digital — Pequenos mimos, muitas possibilidades."
+  }
+]

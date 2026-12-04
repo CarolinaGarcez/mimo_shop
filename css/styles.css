@@ -1007,6 +1007,38 @@ body{background:var(--color-cream)}
 .homepage-scene .hero-actions .btn{width:auto;min-height:52px;padding-inline:clamp(18px,2vw,26px);white-space:nowrap}
 .homepage-scene .hero-art{position:relative;right:auto;bottom:auto;width:100%;max-width:620px;justify-self:end;align-self:center;margin:0;overflow:visible}
 .homepage-scene .hero-art .hero-illustration{display:block;width:100%;height:auto;max-width:none;border:0;border-radius:0;box-shadow:none;mix-blend-mode:normal;object-fit:contain}
+
+/* Reusable launch carousel */
+.calendar-launch.section{position:relative;isolation:isolate;padding-block:clamp(28px,3.4vw,50px);overflow:visible}
+.campaign-carousel{position:relative;min-width:0;padding:clamp(18px,2.4vw,30px);overflow:hidden;border:1px solid var(--color-border);border-radius:var(--radius-banner);background:var(--color-paper);box-shadow:var(--shadow-card)}
+.campaign-slides{min-width:0}
+.campaign-slide{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1fr);align-items:center;gap:clamp(20px,2.5vw,36px);min-width:0}
+.campaign-slide[hidden]{display:none}
+.campaign-copy{min-width:0}
+.calendar-launch-badge{display:inline-flex;margin:0 0 16px;padding:7px 14px;border-radius:var(--radius-pill);background:var(--color-purple);color:var(--color-paper);font-size:.78rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+.campaign-title{max-width:19ch;margin:0 0 14px;color:var(--color-purple);font:400 clamp(2rem,3.35vw,3rem)/1.08 var(--font-display);letter-spacing:-.02em;text-wrap:balance}
+.calendar-launch-description{max-width:48ch;margin:0 0 18px;font-size:1.05rem;line-height:1.6}
+.calendar-launch-benefits{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.calendar-launch-benefits li{display:flex;align-items:flex-start;gap:10px;line-height:1.45}
+.calendar-launch-benefits li span{flex:none;color:var(--color-gold)}
+.calendar-launch-price{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;margin:20px 0 14px;color:var(--color-purple);font-size:1.65rem;font-weight:800}
+.calendar-launch-price span{font-size:.92rem;font-weight:600}
+.calendar-launch-cta{min-height:52px;max-width:100%}
+.calendar-launch-notice{max-width:48ch;margin:12px 0 0;color:var(--color-text);font-size:.88rem;line-height:1.5}
+.calendar-launch-signature{margin:18px 0 0;color:var(--color-purple);font-size:.87rem;font-weight:700}
+.calendar-launch-art{display:grid;min-width:0;place-items:center}
+.calendar-launch-art img{display:block;width:100%;height:auto;max-height:620px;object-fit:contain}
+.campaign-controls{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:18px}
+.campaign-controls[hidden]{display:none}
+.campaign-arrow{display:grid;width:42px;height:42px;place-items:center;border:1px solid var(--color-purple);border-radius:50%;background:var(--color-paper);color:var(--color-purple);font:400 1.8rem/1 var(--font-body);cursor:pointer}
+.campaign-arrow:hover{background:var(--color-rose)}
+.campaign-indicators{display:flex;align-items:center;justify-content:center;gap:9px}
+.campaign-indicator{width:12px;height:12px;padding:0;border:0;border-radius:50%;background:var(--color-border);cursor:pointer}
+.campaign-indicator[aria-current="true"]{background:var(--color-pink-contrast);box-shadow:0 0 0 3px rgba(201,0,97,.15)}
+.campaign-loading{margin:0;color:var(--color-purple);font-weight:700}
+@media(max-width:800px){.campaign-slide{grid-template-columns:minmax(0,1fr);gap:18px}.campaign-title{max-width:23ch;font-size:clamp(2rem,6vw,2.65rem)}.calendar-launch-art{width:100%}.calendar-launch-art img{width:min(100%,760px);max-height:none;margin-inline:auto}}
+@media(max-width:480px){.calendar-launch.section{padding-block:24px}.campaign-carousel{padding:18px;border-radius:var(--radius-card)}.campaign-slide{gap:16px}.campaign-title{font-size:clamp(2rem,8.4vw,2.35rem);line-height:1.08}.calendar-launch-badge{margin-bottom:12px;font-size:.72rem}.calendar-launch-description{font-size:1rem}.calendar-launch-benefits{gap:7px}.calendar-launch-price{font-size:1.5rem}.calendar-launch-price span{font-size:.88rem}.calendar-launch-cta{width:100%;text-align:center}.calendar-launch-notice{font-size:.9rem}.calendar-launch-art img{width:calc(100% + 12px);max-width:none;margin-inline:-6px}}
+@media(prefers-reduced-motion:reduce){.campaign-carousel *{scroll-behavior:auto}}
 .homepage-scene .store-benefits{margin-top:0;padding-top:16px}
 @media(max-width:900px){
   .homepage-scene .hero{padding:38px 0 30px}

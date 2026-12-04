@@ -64,7 +64,7 @@ async function loadProducts() {
     if (!Array.isArray(data)) throw new Error('Invalid products data');
     const publishedProducts = data.filter((product) => product?.status === 'published');
     publishedProductCount = publishedProducts.length;
-    products = window.MimoProductData.displayable(publishedProducts.filter((product) => product.featured === true)).slice(0, 8);
+    products = window.MimoProductData.displayable(publishedProducts.filter((product) => product.featured === true)).slice(0, 10);
   } catch { loadFailed = true; }
   viewport.setAttribute('aria-busy', 'false');
   const showFeaturedState = (failed, hasUnreadyProducts = false) => {
