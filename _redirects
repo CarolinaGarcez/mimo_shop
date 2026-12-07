@@ -1,0 +1,29 @@
+# Block deployment documents and work files if the repository root is published by mistake.
+# The official build also excludes these paths through its allowlist.
+/DEPLOYMENT.md /404.html 302
+/.gitignore /404.html 302
+/.git /404.html 302
+/.git/* /404.html 302
+/.env /404.html 302
+/.env.* /404.html 302
+/.dev.vars /404.html 302
+/.dev.vars.* /404.html 302
+/scripts /404.html 302
+/scripts/* /404.html 302
+/data/products.schema.json /404.html 302
+/campaign-browser-check.php /404.html 302
+/hero-preview.png /404.html 302
+/hero-preview-mobile.png /404.html 302
+/artifacts /404.html 302
+/artifacts/* /404.html 302
+/backups /404.html 302
+/backups/* /404.html 302
+/auditoria-mimo /404.html 302
+/auditoria-mimo/* /404.html 302
+/Mimo_Digital_Auditoria_Completa.zip /404.html 302
+/docs /404.html 302
+/docs/* /404.html 302
+/emails /404.html 302
+/emails/* /404.html 302
+/public /404.html 302
+/public/* /404.html 302

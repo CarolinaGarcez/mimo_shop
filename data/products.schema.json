@@ -15,9 +15,19 @@
       "shortDescription": { "type": "string" },
       "description": { "type": "string", "minLength": 1 },
       "fullDescription": { "type": "string" },
-      "image": { "type": "string" },
+      "image": {
+        "type": "string",
+        "pattern": "^(?:|assets/img/produtos/[A-Za-z0-9._/-]+)$",
+        "description": "Caminho local em ASCII, sem espaços ou caracteres especiais."
+      },
       "imageAlt": { "type": "string" },
-      "previewImages": { "type": "array", "items": { "type": "string" } },
+      "previewImages": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "pattern": "^assets/img/produtos/[A-Za-z0-9._/-]+$"
+        }
+      },
       "kitContents": { "type": "array", "items": { "type": "string" } },
       "price": { "type": "number", "exclusiveMinimum": 0 },
       "format": { "type": "string" },

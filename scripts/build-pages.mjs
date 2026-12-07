@@ -4,7 +4,27 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const output = path.join(root, 'public');
+const outputArgumentIndex = process.argv.indexOf('--out-dir');
+if (outputArgumentIndex !== -1 && !process.argv[outputArgumentIndex + 1]) {
+  console.error('Pages build failed: --out-dir requires a destination path');
+  process.exit(1);
+}
+const customOutput = outputArgumentIndex !== -1;
+const output = customOutput
+  ? path.resolve(process.argv[outputArgumentIndex + 1])
+  : path.join(root, 'public');
+if (customOutput) {
+  const backupRoot = path.join(root, 'backups');
+  const relativeOutput = path.relative(backupRoot, output);
+  if (!relativeOutput || relativeOutput === '..' || relativeOutput.startsWith(`..${path.sep}`) || path.isAbsolute(relativeOutput)) {
+    console.error('Pages build failed: --out-dir must point to a new directory inside backups/');
+    process.exit(1);
+  }
+  if (existsSync(output)) {
+    console.error('Pages build failed: safe --out-dir already exists; choose a new destination');
+    process.exit(1);
+  }
+}
 const productionBase = 'https://mimo-shop.pages.dev';
 
 const files = [
@@ -18,6 +38,7 @@ const files = [
   'robots.txt',
   'sitemap.xml',
   '_headers',
+  '_redirects',
   'css/styles.css',
   'css/tokens.css',
   'data/products.json',
@@ -43,16 +64,21 @@ const files = [
   'assets/img/ilustracoes/lotus.webp',
   'assets/img/logo/logo1.webp',
   'assets/img/logo/principal.webp',
-  'assets/img/produtos/cartoes/cole\u00e7\u00e3o de Natal em aquarela.jpg',
-  'assets/img/produtos/cartoes/cole\u00e7\u00e3o Os Biscoitos_ cart\u00f5es natalinos retr\u00f4.jpg',
-  'assets/img/produtos/cartoes/Cole\u00e7\u00e3o A Luz do Primeiro Natal.jpg',
-  'assets/img/produtos/cartoes/Kit com 10 cart\u00f5es Lulinha 13.jpg',
-  'assets/img/produtos/calendarios/chamada.png',
-  'assets/img/produtos/calendarios/chamada-conteudo.png',
-  'assets/img/produtos/colorir/adulto/Mockup do Jardim C\u00f3smico.jpg',
-  'assets/img/produtos/colorir/infantil/Livro de Colorir Mulheres na Tecnologia - mockup.png',
-  'assets/img/produtos/colorir/infantil/o natal das pequenas coisas.jpg',
-  'assets/img/vira mato/selo_viramato.webp',
+  'assets/img/produtos/cartoes/natal-em-aquarela-mockup.jpg',
+  'assets/img/produtos/cartoes/natal-em-aquarela-preview.png',
+  'assets/img/produtos/cartoes/natal-biscoitinhos-mockup.jpg',
+  'assets/img/produtos/cartoes/natal-biscoitinhos-preview.png',
+  'assets/img/produtos/cartoes/natal-13-esperanca-mockup.jpg',
+  'assets/img/produtos/cartoes/natal-13-esperanca-preview.png',
+  'assets/img/produtos/cartoes/luz-primeiro-natal-mockup.jpg',
+  'assets/img/produtos/cartoes/luz-primeiro-natal-preview.png',
+  'assets/img/produtos/calendarios/chamada-2027.png',
+  'assets/img/produtos/colorir/jardim-cosmico-mockup.jpg',
+  'assets/img/produtos/colorir/jardim-cosmico-preview.png',
+  'assets/img/produtos/colorir/mulheres-tecnologia-mockup.png',
+  'assets/img/produtos/colorir/natal-pequenas-coisas-mockup.jpg',
+  'assets/img/produtos/colorir/natal-pequenas-coisas-preview.png',
+  'assets/img/vira-mato/logo-branco.png',
 ];
 
 const canonicalPages = new Map([
@@ -114,6 +140,19 @@ function readSource(relativePath) {
 const missingSources = files.filter((file) => !hasExactSourcePath(file));
 if (missingSources.length) fail(`source files missing or case differs: ${missingSources.join(', ')}`);
 
+const protectedPaths = [
+  '/DEPLOYMENT.md', '/.gitignore', '/.git', '/.git/*', '/.env', '/.env.*',
+  '/.dev.vars', '/.dev.vars.*', '/scripts', '/scripts/*', '/data/products.schema.json',
+  '/campaign-browser-check.php', '/hero-preview.png', '/hero-preview-mobile.png',
+  '/artifacts', '/artifacts/*', '/backups', '/backups/*', '/auditoria-mimo',
+  '/auditoria-mimo/*', '/Mimo_Digital_Auditoria_Completa.zip', '/docs', '/docs/*',
+  '/emails', '/emails/*', '/public', '/public/*',
+];
+const redirectSources = readSource('_redirects').split(/\r?\n/)
+  .map((line) => line.trim().split(/\s+/)[0]).filter(Boolean);
+const missingProtection = protectedPaths.filter((protectedPath) => !redirectSources.includes(protectedPath));
+if (missingProtection.length) fail(`Pages redirects must protect internal paths: ${missingProtection.join(', ')}`);
+
 let campaigns;
 try {
   campaigns = JSON.parse(readSource('data/campaigns.json'));
@@ -127,7 +166,8 @@ for (const campaign of campaigns) {
       typeof campaign.buttonHref !== 'string' || !campaign.buttonHref.startsWith('/catalogo')) {
     fail('every campaign must provide an id, title, image, benefits and a catalog destination');
   }
-  if (!files.includes(campaign.image) || !hasExactSourcePath(campaign.image)) {
+  if (!/^assets\/img\/produtos\/[A-Za-z0-9._/-]+$/.test(campaign.image) ||
+      !files.includes(campaign.image) || !hasExactSourcePath(campaign.image)) {
     fail(`campaign image for ${campaign.id} must point to an existing asset included in the publication allowlist`);
   }
 }
@@ -148,7 +188,8 @@ for (const product of products) {
   const previewImages = product.previewImages ?? [];
   if (!Array.isArray(previewImages)) fail(`previewImages for ${product.id ?? 'unknown product'} must be an array`);
   for (const image of [product.image, ...previewImages].filter(Boolean)) {
-    if (typeof image !== 'string' || !files.includes(image) || !hasExactSourcePath(image)) {
+    if (typeof image !== 'string' || !/^assets\/img\/produtos\/[A-Za-z0-9._/-]+$/.test(image) ||
+        !files.includes(image) || !hasExactSourcePath(image)) {
       fail(`product image for ${product.id ?? 'unknown product'} must point to an existing asset included in the publication allowlist`);
     }
   }
@@ -159,7 +200,7 @@ const expectedProducts = new Map([
   ['os-biscoitos', { name: 'Kit Natal Biscoitinhos \u2014 10 Cart\u00f5es Digitais', price: 14.9, category: 'cartoes-digitais', subcategory: 'natal', checkoutUrl: 'https://pay.kiwify.com.br/8NNTQpx' }],
   ['kit-13', { name: 'Kit Natal 13 esperan\u00e7a \u2014 10 Cart\u00f5es Digitais', price: 14.9, category: 'cartoes-digitais', subcategory: 'natal', checkoutUrl: 'https://pay.kiwify.com.br/VO93vv0' }],
   ['a-luz-do-primeiro-natal', { name: 'Kit Natal A Luz do Primeiro Natal \u2014 10 Cart\u00f5es Digitais', price: 14.9, category: 'cartoes-digitais', subcategory: 'natal', checkoutUrl: 'https://pay.kiwify.com.br/iVHpCQc' }],
-  ['mulheres-tecnologia', { name: 'Mulheres que Coloriram a Tecnologia \u2014 Livro de Colorir Educativo', price: 19.9, category: 'livros-colorir', subcategory: 'infantil', checkoutUrl: 'https://pay.kiwify.com.br/nAochtS', image: 'assets/img/produtos/colorir/infantil/Livro de Colorir Mulheres na Tecnologia - mockup.png' }],
+  ['mulheres-tecnologia', { name: 'Mulheres que Coloriram a Tecnologia \u2014 Livro de Colorir Educativo', price: 19.9, category: 'livros-colorir', subcategory: 'infantil', checkoutUrl: 'https://pay.kiwify.com.br/nAochtS', image: 'assets/img/produtos/colorir/mulheres-tecnologia-mockup.png' }],
   ['jardim-cosmico', { name: 'Jardim C\u00f3smico \u2014 Livro de Colorir para Adultos', price: 14.9, category: 'livros-colorir', subcategory: 'antiestresse', checkoutUrl: 'https://pay.kiwify.com.br/eo73Ptj' }],
   ['natal-das-pequenas-coisas', { name: 'O Natal das Pequenas Coisas \u2014 Livro de Colorir com Hist\u00f3ria', price: 14.9, category: 'livros-colorir', subcategory: 'infantil', checkoutUrl: 'https://pay.kiwify.com.br/8KzU6kb' }],
   ['calendario-poster-2027-brasilidades', { name: 'Calend\u00e1rio P\u00f4ster 2027 \u2014 Brasilidades', price: 9.9, category: 'calendarios-organizacao', checkoutUrl: 'https://pay.kiwify.com.br/bLpKxSS' }],
@@ -214,6 +255,14 @@ for (const [page, canonical] of canonicalPages) {
   if (canonicalMatch?.[1] !== canonical) fail(`canonical URL is missing or inconsistent in ${page}`);
 }
 
+const catalogHtml = readSource('catalogo.html');
+const homepageHtml = readSource('index.html');
+if (routes.get('/catalogo') !== 'catalogo.html' ||
+    !catalogHtml.includes('data-category="cartoes-digitais"') ||
+    !homepageHtml.includes('/catalogo?categoria=cartoes-digitais')) {
+  fail('the cartoes-digitais category must be reachable through the catalog route and homepage link');
+}
+
 const sitemapText = readSource('sitemap.xml');
 if (!/^<\?xml\s+version="1\.0"\s+encoding="UTF-8"\?>\s*<urlset\b[\s\S]*<\/urlset>\s*$/i.test(sitemapText)) {
   fail('sitemap.xml has an invalid XML document structure');
@@ -232,7 +281,7 @@ if (!/<meta\b[^>]*name="robots"[^>]*content="noindex,follow"/i.test(notFound) ||
   fail('404.html must be noindex and must not declare a canonical URL');
 }
 
-const index = readSource('index.html');
+const index = homepageHtml;
 const headers = readSource('_headers');
 const inlineScript = index.match(/<script>([\s\S]*?)<\/script>/);
 if (!inlineScript) fail('Brevo inline configuration script was not found');
@@ -281,8 +330,8 @@ for (const cssFile of ['css/styles.css', 'css/tokens.css']) {
 }
 if (referenceErrors.length) fail(`broken local references: ${referenceErrors.join('; ')}`);
 
-if (output !== path.join(root, 'public')) fail('refusing to clean an unexpected output directory');
-rmSync(output, { recursive: true, force: true });
+if (!customOutput && output !== path.join(root, 'public')) fail('refusing to clean an unexpected output directory');
+if (!customOutput) rmSync(output, { recursive: true, force: true });
 mkdirSync(output, { recursive: true });
 for (const relativePath of files) {
   const destination = path.join(output, relativePath);
@@ -296,4 +345,9 @@ if (actualOutput.length !== expectedOutput.length || actualOutput.some((file, in
   fail('generated output does not match the publication allowlist');
 }
 
-console.log(`Built and validated ${files.length} allowlisted files into public/`);
+const internalFiles = actualOutput.filter((file) =>
+  /^(?:DEPLOYMENT\.md|\.env(?:\.|$)|\.dev\.vars|auditoria-mimo\/|backups\/|artifacts\/|docs\/|emails\/)/i.test(file) ||
+  /(?:^|\/)\.git(?:\/|$)/i.test(file));
+if (internalFiles.length) fail(`internal files must never be published: ${internalFiles.join(', ')}`);
+
+console.log(`Built and validated ${files.length} allowlisted files into ${output}`);

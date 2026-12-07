@@ -24,6 +24,9 @@ Thumbs.db
 /artifacts/
 /docs/
 /emails/
+/backups/
+/auditoria-mimo/
+/Mimo_Digital_Auditoria_Completa.zip
 /hero-preview*.png
 
 # Private commerce and customer files must stay outside the public Pages output
