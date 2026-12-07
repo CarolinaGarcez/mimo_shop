@@ -283,10 +283,32 @@ if (!/<meta\b[^>]*name="robots"[^>]*content="noindex,follow"/i.test(notFound) ||
 
 const index = homepageHtml;
 const headers = readSource('_headers');
-const inlineScript = index.match(/<script>([\s\S]*?)<\/script>/);
-if (!inlineScript) fail('Brevo inline configuration script was not found');
-const inlineHash = `sha256-${createHash('sha256').update(inlineScript[1], 'utf8').digest('base64')}`;
-if (!headers.includes(inlineHash)) fail('CSP hash does not match the current inline script in index.html');
+const inlineScripts = [...index.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)]
+  .filter(([, attributes]) => !/\bsrc\s*=/i.test(attributes))
+  .map(([, , contents]) => contents);
+if (!inlineScripts.length) fail('no inline scripts were found for CSP validation');
+const cspPolicies = [...headers.matchAll(/^\s*Content-Security-Policy:\s*([^\r\n]+)/gim)]
+  .map(([, policy]) => policy);
+if (!cspPolicies.length) fail('Content-Security-Policy header is missing');
+const hashesForScript = inlineScripts.map((contents) => new Set(
+  ['sha256', 'sha384', 'sha512'].map((algorithm) =>
+    `${algorithm}-${createHash(algorithm).update(contents, 'utf8').digest('base64')}`),
+));
+for (const [policyIndex, policy] of cspPolicies.entries()) {
+  const scriptSource = policy.split(';').map((directive) => directive.trim())
+    .find((directive) => /^script-src\s/i.test(directive));
+  if (!scriptSource) fail(`CSP policy ${policyIndex + 1} has no script-src directive`);
+  const declaredHashes = [...scriptSource.matchAll(/'(sha(?:256|384|512)-[A-Za-z0-9+/=]+)'/gi)]
+    .map(([, hash]) => hash);
+  const expectedHashes = new Set(hashesForScript.flatMap((hashes) => [...hashes]));
+  for (const [scriptIndex, hashes] of hashesForScript.entries()) {
+    if (!declaredHashes.some((hash) => hashes.has(hash))) {
+      fail(`CSP hash does not match inline script ${scriptIndex + 1} in index.html`);
+    }
+  }
+  const staleHashes = declaredHashes.filter((hash) => !expectedHashes.has(hash));
+  if (staleHashes.length) fail(`CSP policy ${policyIndex + 1} contains an unused script hash`);
+}
 for (const origin of ['https://sibforms.com', 'https://6d12f250.sibforms.com', 'https://fonts.googleapis.com', 'https://fonts.gstatic.com']) {
   if (!headers.includes(origin)) fail(`CSP is missing a used integration origin: ${origin}`);
 }
