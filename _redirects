@@ -1,3 +1,4 @@
+/assets/img/inspiracao/Guia-Visual.png /404.html 302
 # Block deployment documents and work files if the repository root is published by mistake.
 # The official build also excludes these paths through its allowlist.
 /DEPLOYMENT.md /404.html 302
