@@ -35,3 +35,28 @@ Thumbs.db
 /contact-exports/
 /contacts/
 /exports/
+
+# Private inspiration references; never include these in the public repository or build
+/assets/img/inspiracao/
+
+# Local evidence archives, screenshots, recordings, and generated caches
+/Mimo_Digital_*.zip
+/Mimo_Digital_*.7z
+*.mp4
+*.mov
+*.webm
+/coverage/
+/.cache/
+/.parcel-cache/
+/.turbo/
+/.vite/
+/dist/
+/screenshots/
+/captures/
+/capturas/
+/test-results/
+/playwright-report/
+/videos/
+/test-videos/
+*.tsbuildinfo
+.eslintcache

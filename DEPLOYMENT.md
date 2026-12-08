@@ -44,6 +44,19 @@ No painel do Cloudflare Pages, abra **Deployments** e compare o branch e o commi
 
 Se um deployment novo falhar, use **Rollback** no deployment de producao anterior que esteja marcado como bem-sucedido, se a opcao estiver disponivel. Alternativamente, reverta o commit defeituoso com `git revert <sha>` e envie o novo commit para `main`. Nao reescreva o historico nem use force push para recuperar a producao.
 
+### Artefato corretivo preservado
+
+O artefato aprovado de recuperacao da Etapa 01.7 fica fora do repositorio, no arquivo privado: `Mimo_Digital_Arquivo/03 — Recuperação segura/prod-artifact-etapa01_7-20261208`. O manifesto SHA-256 correspondente fica nessa mesma categoria. Esse pacote contem exatamente 51 arquivos e a regra `/assets/img/inspiracao/Guia-Visual.png /404.html 302`. Nao use os artefatos `prod-artifact-ca782a6-*` anteriores, pois nao incluem essa correcao.
+
+Antes de qualquer recuperacao, defina localmente `$arquivoPrivado` como a pasta `Mimo_Digital_Arquivo` desta maquina, valide as 51 entradas do manifesto e confira que `_redirects` contem a regra acima. Em seguida, confirme no Cloudflare que a conta, o projeto `mimo-shop` e a branch de producao `main` estao corretos. Publicar exige autorizacao explicita; nao execute o comando abaixo sem essa autorizacao:
+
+```powershell
+$artefato = Join-Path $arquivoPrivado '03 — Recuperação segura/prod-artifact-etapa01_7-20261208'
+npx wrangler pages deploy $artefato --project-name mimo-shop --branch main
+```
+
+Registre o ID/URL do novo deployment e valide as rotas, CSP, headers e a URL privada corrigida. O caminho absoluto do arquivo privado nao deve ser registrado no Git.
+
 ## Validar o preview antes de promover
 
 No painel, confirme que o deployment da branch de preview tem o SHA do commit enviado e uma URL diferente da producao. Substitua o valor de `$previewUrl` pela URL completa fornecida pelo Cloudflare:
