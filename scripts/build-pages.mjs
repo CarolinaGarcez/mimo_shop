@@ -27,7 +27,7 @@ if (customOutput) {
 }
 const productionBase = 'https://mimo-shop.pages.dev';
 
-const files = [
+const sourceFiles = [
   '404.html',
   'catalogo.html',
   'contato.html',
@@ -40,9 +40,12 @@ const files = [
   '_headers',
   '_redirects',
   'css/styles.css',
+  'css/homepage-v2.css',
   'css/tokens.css',
   'data/products.json',
   'data/campaigns.json',
+  'data/homepage.json',
+  'templates/product-page.html',
   'js/catalog.js',
   'js/campaign-carousel.js',
   'js/main.js',
@@ -62,6 +65,7 @@ const files = [
   'assets/img/elementos/star.webp',
   'assets/img/ilustracoes/hero.webp',
   'assets/img/ilustracoes/lotus.webp',
+  'assets/img/ilustracoes/Adesivo de flor.webp',
   'assets/img/logo/logo1.webp',
   'assets/img/logo/principal.webp',
   'assets/img/produtos/cartoes/natal-em-aquarela-mockup.jpg',
@@ -73,31 +77,69 @@ const files = [
   'assets/img/produtos/cartoes/luz-primeiro-natal-mockup.jpg',
   'assets/img/produtos/cartoes/luz-primeiro-natal-preview.png',
   'assets/img/produtos/calendarios/chamada-2027.png',
+  'assets/img/produtos/calendarios/calendario-brasilidades-2027.png',
+  'assets/img/produtos/calendarios/calendario-alma-praiana-2027.png',
+  'assets/img/produtos/calendarios/calendario-universo-mistico-2027.png',
   'assets/img/produtos/colorir/jardim-cosmico-mockup.jpg',
   'assets/img/produtos/colorir/jardim-cosmico-preview.png',
   'assets/img/produtos/colorir/mulheres-tecnologia-mockup.png',
   'assets/img/produtos/colorir/natal-pequenas-coisas-mockup.jpg',
   'assets/img/produtos/colorir/natal-pequenas-coisas-preview.png',
+  'assets/fonts/young-serif-latin.woff2',
+  'assets/fonts/space-grotesk-latin.woff2',
+  'assets/img/optimized/bg/banner-1600.webp',
+  'assets/img/optimized/bg/banner-640.webp',
+  'assets/img/optimized/bg/banner-960.webp',
+  'assets/img/optimized/bg/Fundo-960.webp',
+  'assets/img/optimized/logo/logo1-320.webp',
+  'assets/img/optimized/logo/logo1-480.webp',
+  'assets/img/optimized/logo/logo1-640.webp',
+  'assets/img/optimized/produtos/calendarios/calendario-alma-praiana-2027-320.webp',
+  'assets/img/optimized/produtos/calendarios/calendario-alma-praiana-2027-640.webp',
+  'assets/img/optimized/produtos/calendarios/calendario-alma-praiana-2027-960.webp',
+  'assets/img/optimized/produtos/calendarios/calendario-brasilidades-2027-320.webp',
+  'assets/img/optimized/produtos/calendarios/calendario-brasilidades-2027-640.webp',
+  'assets/img/optimized/produtos/calendarios/calendario-brasilidades-2027-960.webp',
+  'assets/img/optimized/produtos/calendarios/calendario-universo-mistico-2027-320.webp',
+  'assets/img/optimized/produtos/calendarios/calendario-universo-mistico-2027-640.webp',
+  'assets/img/optimized/produtos/calendarios/calendario-universo-mistico-2027-960.webp',
+  'assets/img/optimized/produtos/cartoes/natal-em-aquarela-mockup-320.webp',
+  'assets/img/optimized/produtos/cartoes/natal-em-aquarela-mockup-640.webp',
+  'assets/img/optimized/produtos/cartoes/natal-biscoitinhos-mockup-320.webp',
+  'assets/img/optimized/produtos/cartoes/natal-biscoitinhos-mockup-640.webp',
+  'assets/img/optimized/produtos/cartoes/natal-13-esperanca-mockup-320.webp',
+  'assets/img/optimized/produtos/cartoes/natal-13-esperanca-mockup-640.webp',
+  'assets/img/optimized/produtos/cartoes/luz-primeiro-natal-mockup-320.webp',
+  'assets/img/optimized/produtos/cartoes/luz-primeiro-natal-mockup-640.webp',
+  'assets/img/optimized/produtos/colorir/jardim-cosmico-mockup-320.webp',
+  'assets/img/optimized/produtos/colorir/jardim-cosmico-mockup-640.webp',
+  'assets/img/optimized/produtos/colorir/jardim-cosmico-mockup-960.webp',
+  'assets/img/optimized/produtos/colorir/mulheres-tecnologia-mockup-320.webp',
+  'assets/img/optimized/produtos/colorir/mulheres-tecnologia-mockup-640.webp',
+  'assets/img/optimized/produtos/colorir/mulheres-tecnologia-mockup-960.webp',
+  'assets/img/optimized/produtos/colorir/natal-pequenas-coisas-mockup-320.webp',
+  'assets/img/optimized/produtos/colorir/natal-pequenas-coisas-mockup-640.webp',
+  'assets/img/optimized/produtos/colorir/natal-pequenas-coisas-mockup-960.webp',
   'assets/img/vira-mato/logo-branco.png',
 ];
+const responsiveWidths = [320, 480, 640, 768];
+let productImageRecords;
+try {
+  productImageRecords = JSON.parse(readFileSync(path.join(root, 'data/products.json'), 'utf8'));
+} catch {
+  console.error('Pages build failed: data/products.json is not valid JSON');
+  process.exit(1);
+}
+const responsiveProductImages = [...new Set(productImageRecords.map((product) => product?.image).filter(Boolean))]
+  .flatMap((image) => {
+    const base = image.replace(/^assets\/img\//, '').replace(/\.[^.]+$/, '');
+    return responsiveWidths.map((width) => `assets/img/optimized/${base}-${width}.webp`);
+  });
+const files = [...new Set([...sourceFiles, ...responsiveProductImages])]
+  .filter((file) => file !== 'templates/product-page.html');
 
-const canonicalPages = new Map([
-  ['index.html', `${productionBase}/`],
-  ['catalogo.html', `${productionBase}/catalogo`],
-  ['contato.html', `${productionBase}/contato`],
-  ['entrega-digital.html', `${productionBase}/entrega-digital`],
-  ['privacidade.html', `${productionBase}/privacidade`],
-  ['termos.html', `${productionBase}/termos`],
-]);
-
-const routes = new Map([
-  ['/', 'index.html'],
-  ['/catalogo', 'catalogo.html'],
-  ['/contato', 'contato.html'],
-  ['/entrega-digital', 'entrega-digital.html'],
-  ['/privacidade', 'privacidade.html'],
-  ['/termos', 'termos.html'],
-]);
+const canonicalPages = new Map();
+const routes = new Map();
 
 function fail(message) {
   console.error(`Pages build failed: ${message}`);
@@ -137,12 +179,25 @@ function readSource(relativePath) {
   return readFileSync(path.join(root, relativePath), 'utf8');
 }
 
-const missingSources = files.filter((file) => !hasExactSourcePath(file));
+const missingSources = sourceFiles.filter((file) => !hasExactSourcePath(file));
 if (missingSources.length) fail(`source files missing or case differs: ${missingSources.join(', ')}`);
+
+for (const page of files.filter((file) => file.endsWith('.html') && file !== '404.html')) {
+  const html = readSource(page);
+  const canonical = html.match(/<link\b[^>]*\brel="canonical"[^>]*\bhref="([^"]+)"/i)?.[1];
+  if (!canonical) fail(`${page} is a public HTML page but has no canonical URL`);
+  let canonicalUrl;
+  try { canonicalUrl = new URL(canonical); } catch { fail(`canonical URL in ${page} is invalid`); }
+  if (canonicalUrl.origin !== productionBase || canonicalUrl.search || canonicalUrl.hash) fail(`canonical URL in ${page} must use the public origin and omit query/hash`);
+  canonicalPages.set(page, canonicalUrl.href);
+  if (routes.has(canonicalUrl.pathname)) fail(`multiple public pages claim route ${canonicalUrl.pathname}`);
+  routes.set(canonicalUrl.pathname, page);
+}
 
 const protectedPaths = [
   '/DEPLOYMENT.md', '/.gitignore', '/.git', '/.git/*', '/.env', '/.env.*',
   '/.dev.vars', '/.dev.vars.*', '/scripts', '/scripts/*', '/data/products.schema.json',
+  '/templates', '/templates/*',
   '/campaign-browser-check.php', '/hero-preview.png', '/hero-preview-mobile.png',
   '/artifacts', '/artifacts/*', '/backups', '/backups/*', '/auditoria-mimo',
   '/auditoria-mimo/*', '/Mimo_Digital_Auditoria_Completa.zip', '/docs', '/docs/*',
@@ -161,14 +216,22 @@ try {
 }
 if (!Array.isArray(campaigns)) fail('data/campaigns.json must contain a campaign array');
 for (const campaign of campaigns) {
+  const campaignImages = Array.isArray(campaign?.images)
+    ? campaign.images.map((image) => image?.src)
+    : [campaign?.image];
   if (!campaign || typeof campaign.id !== 'string' || typeof campaign.title !== 'string' ||
-      typeof campaign.image !== 'string' || !Array.isArray(campaign.benefits) ||
+      !campaignImages.length || campaignImages.some((image) => typeof image !== 'string') || !Array.isArray(campaign.benefits) ||
       typeof campaign.buttonHref !== 'string' || !campaign.buttonHref.startsWith('/catalogo')) {
-    fail('every campaign must provide an id, title, image, benefits and a catalog destination');
+    fail('every campaign must provide an id, title, at least one image, benefits and a catalog destination');
   }
-  if (!/^assets\/img\/produtos\/[A-Za-z0-9._/-]+$/.test(campaign.image) ||
-      !files.includes(campaign.image) || !hasExactSourcePath(campaign.image)) {
-    fail(`campaign image for ${campaign.id} must point to an existing asset included in the publication allowlist`);
+  for (const image of campaignImages) {
+    if (!/^assets\/img\/produtos\/[A-Za-z0-9._/-]+$/.test(image) ||
+        !files.includes(image) || !hasExactSourcePath(image)) {
+      fail(`campaign image for ${campaign.id} must point to an existing asset included in the publication allowlist`);
+    }
+  }
+  if (campaign.themes !== undefined && (!Array.isArray(campaign.themes) || campaign.themes.some((theme) => typeof theme !== 'string' || !theme.trim()))) {
+    fail(`themes for ${campaign.id} must be a list of non-empty labels`);
   }
 }
 
@@ -178,13 +241,16 @@ try {
 } catch {
   fail('data/products.json is not valid JSON');
 }
-if (!Array.isArray(products) || products.length !== 10) fail('data/products.json must contain exactly ten products');
+if (!Array.isArray(products) || products.length < 10) fail('data/products.json must contain at least the ten approved products');
+const productIds = new Set();
 
 // Product image paths are assigned dynamically by the homepage and catalog.
 // Validate every record so adding a product cannot silently publish a missing
 // or unapproved asset.
 for (const product of products) {
   if (!product || typeof product !== 'object') fail('every product record must be an object');
+  if (typeof product.id !== 'string' || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(product.id) || productIds.has(product.id)) fail(`product id ${product.id ?? 'unknown'} must be unique and URL-safe`);
+  productIds.add(product.id);
   const previewImages = product.previewImages ?? [];
   if (!Array.isArray(previewImages)) fail(`previewImages for ${product.id ?? 'unknown product'} must be an array`);
   for (const image of [product.image, ...previewImages].filter(Boolean)) {
@@ -231,6 +297,41 @@ for (const [id, expected] of expectedProducts) {
   }
 }
 
+let homepageConfig;
+try {
+  homepageConfig = JSON.parse(readSource('data/homepage.json'));
+} catch {
+  fail('data/homepage.json is not valid JSON');
+}
+if (!homepageConfig || !Array.isArray(homepageConfig.featuredProductIds) ||
+    homepageConfig.featuredProductIds.length !== 6 || new Set(homepageConfig.featuredProductIds).size !== 6) {
+  fail('homepage featuredProductIds must contain six unique products');
+}
+for (const id of homepageConfig.featuredProductIds) {
+  const product = products.find((entry) => entry?.id === id);
+  if (!product || product.status !== 'published' || product.purchaseEnabled !== true || !product.checkoutUrl) {
+    fail(`homepage highlight ${id} must be a published product with purchase enabled and a checkout`);
+  }
+}
+if (!Array.isArray(homepageConfig.categories)) fail('homepage categories must be a list');
+const homepageCategoryIds = new Set();
+for (const category of homepageConfig.categories) {
+  if (!category || typeof category.id !== 'string' || homepageCategoryIds.has(category.id) ||
+      typeof category.title !== 'string' || !category.title.trim() ||
+      typeof category.description !== 'string' || !category.description.trim() ||
+      typeof category.image !== 'string' || typeof category.imageAlt !== 'string') {
+    fail('homepage category entries must have unique IDs, labels, descriptions and image text');
+  }
+  homepageCategoryIds.add(category.id);
+  if (!products.some((product) => product?.category === category.id && product.status === 'published' && product.purchaseEnabled === true)) {
+    fail(`homepage category ${category.id} has no published product available for purchase`);
+  }
+  if (!/^assets\/img\/[A-Za-z0-9._/-]+$/.test(category.image) ||
+      !files.includes(category.image) || !hasExactSourcePath(category.image)) {
+    fail(`homepage category ${category.id} image must be an existing asset included in the publication allowlist`);
+  }
+}
+
 // The catalog and homepage set img.src from product.image and product.previewImages.
 // Product paths above are checked against the allowlist; catch any separate image
 // paths embedded directly in JavaScript as well.
@@ -245,36 +346,174 @@ for (const scriptFile of ['js/catalog.js', 'js/main.js', 'js/product-data.js']) 
   }
 }
 
-for (const [page, canonical] of canonicalPages) {
-  const html = readSource(page);
+function assertSeoMetadata(html, page, canonical) {
   const headings = html.match(/<h1\b/gi) ?? [];
-  const canonicalMatch = html.match(/<link\b[^>]*\brel="canonical"[^>]*\bhref="([^"]+)"/i);
-  if (!/<html\b[^>]*\blang="pt-BR"/i.test(html) || headings.length !== 1) {
-    fail(`${page} must declare pt-BR and exactly one H1`);
+  if (!/<html\b[^>]*\blang="pt-BR"/i.test(html) || headings.length !== 1) fail(`${page} must declare pt-BR and exactly one H1`);
+  if ([...html.matchAll(/<title\b[^>]*>[\s\S]*?<\/title>/gi)].length !== 1) fail(`${page} must have one page title`);
+  for (const [, attributes] of html.matchAll(/<img\b([^>]*)>/gi)) {
+    if (!/\balt\s*=/i.test(attributes)) fail(`${page} contains an image without an alt attribute`);
   }
+  const metaTags = [...html.matchAll(/<meta\b[^>]*>/gi)].map(([tag]) => Object.fromEntries(
+    [...tag.matchAll(/([a-z:-]+)="([^"]*)"/gi)].map(([, key, value]) => [key.toLowerCase(), value]),
+  ));
+  const metaContent = (key) => metaTags.find((meta) => (meta.name === key || meta.property === key) && meta.content?.trim())?.content;
+  for (const value of [
+    ['name', 'description'], ['property', 'og:type'], ['property', 'og:title'], ['property', 'og:description'],
+    ['property', 'og:url'], ['property', 'og:image'], ['property', 'og:image:alt'], ['name', 'twitter:card'],
+    ['name', 'twitter:title'], ['name', 'twitter:description'], ['name', 'twitter:image'], ['name', 'twitter:image:alt'],
+  ].map(([, key]) => key)) if (!metaContent(value)) fail(`${page} is missing a non-empty ${value} metadata value`);
+  const canonicalMatch = html.match(/<link\b[^>]*\brel="canonical"[^>]*\bhref="([^"]+)"/i);
   if (canonicalMatch?.[1] !== canonical) fail(`canonical URL is missing or inconsistent in ${page}`);
+  if (metaContent('og:url') !== canonical) fail(`og:url does not match the canonical URL in ${page}`);
+}
+
+for (const [page, canonical] of canonicalPages) assertSeoMetadata(readSource(page), page, canonical);
+
+const productPageTemplate = readSource('templates/product-page.html');
+const homepageHtml = readSource('index.html');
+const productPages = products.filter((product) => product.status === 'published' && product.purchaseEnabled === true && typeof product.checkoutUrl === 'string' && product.checkoutUrl);
+if (productPages.length < 10) fail('the ten approved products with enabled purchases are required');
+const dynamicCanonicalPages = productPages.map((product) => [
+  `produtos/${product.id}/index.html`, `${productionBase}/produtos/${product.id}/`, product,
+]);
+const dynamicRoutes = new Map(dynamicCanonicalPages.map(([page, , product]) => [`/produtos/${product.id}/`, page]));
+const publishedOutputPaths = new Set([...files, ...dynamicCanonicalPages.map(([page]) => page)]);
+const staticPageShell = homepageHtml;
+const headerStart = staticPageShell.indexOf('<header class="site-header home-header">');
+const headerEnd = staticPageShell.indexOf('</header>', headerStart) + '</header>'.length;
+const footerStart = staticPageShell.indexOf('<footer id="contato" class="site-footer footer-v2">');
+const footerEnd = staticPageShell.indexOf('</footer>', footerStart) + '</footer>'.length;
+if (headerStart < 0 || headerEnd < '</header>'.length || footerStart < 0 || footerEnd < '</footer>'.length) fail('approved homepage header/footer could not be reused for product pages');
+const productHeader = staticPageShell.slice(headerStart, headerEnd).replace(/href="#([^\"]+)"/g, 'href="/#$1"').replace(/src="assets\//g, 'src="/assets/');
+const productFooter = staticPageShell.slice(footerStart, footerEnd).replace(/href="#([^\"]+)"/g, 'href="/#$1"').replace(/src="assets\//g, 'src="/assets/');
+const htmlEscape = (value) => String(value ?? '').replace(/[&<>\"']/g, (character) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[character]);
+const jsonEscape = (value) => JSON.stringify(value).replace(/</g, '\\u003c').replace(/>/g, '\\u003e').replace(/&/g, '\\u0026');
+const money = (value) => new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(value);
+const productCategoryLabels = { 'cartoes-digitais': 'Cartões digitais', 'livros-colorir': 'Livros de colorir', 'calendarios-organizacao': 'Calendários e organização', personalizados: 'Personalizados' };
+const productPageDocuments = new Map();
+for (const [outputPath, canonical, product] of dynamicCanonicalPages) {
+  const description = product.fullDescription || product.description || product.shortDescription;
+  if (!description || typeof product.name !== 'string' || typeof product.price !== 'number' || typeof product.image !== 'string' || !product.image) {
+    fail(`published product ${product.id} is missing indexable sales information or its main mockup`);
+  }
+  const galleryPaths = [product.image, ...(product.previewImages ?? [])].filter(Boolean);
+  const gallery = galleryPaths.map((imagePath, index) => {
+    const extension = path.extname(imagePath);
+    const imageBase = imagePath.slice(0, -extension.length);
+    const variants = [320, 640, 960].map((width) => `assets/img/optimized/${imageBase.slice('assets/img/'.length)}-${width}.webp`)
+      .filter((variant) => files.includes(variant) && hasExactSourcePath(variant));
+    const responsiveSource = variants.length
+      ? `<source type="image/webp" srcset="${variants.map((variant) => `/${variant} ${variant.match(/-(\d+)\.webp$/)[1]}w`).join(', ')}" sizes="(max-width: 800px) 100vw, 55vw">`
+      : '';
+    return `<figure class="product-detail-gallery-item${index === 0 ? ' is-primary' : ''}"><picture>${responsiveSource}<img src="/${htmlEscape(imagePath)}" alt="${htmlEscape(index === 0 ? product.imageAlt || product.name : `${product.name} — prévia ${index}`)}" ${index === 0 ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"></picture><figcaption>${index === 0 ? 'Mockup oficial' : `Prévia ${index}`}</figcaption></figure>`;
+  }).join('');
+  const contents = (product.kitContents ?? []).length ? `<section class="product-detail-section"><h2>O que vem no arquivo</h2><ul>${product.kitContents.map((item) => `<li>${htmlEscape(item)}</li>`).join('')}</ul></section>` : '';
+  const format = product.format || product.fileCount || product.pageCount ? `<section class="product-detail-section"><h2>Formato e arquivos</h2><p>${product.format ? htmlEscape(product.format) : ''}${product.pageCount ? `${product.format ? ' · ' : ''}${product.pageCount} páginas` : ''}${product.fileCount ? `${product.format || product.pageCount ? ' · ' : ''}${product.fileCount} arquivos` : ''}</p></section>` : '';
+  const related = productPages.filter((other) => other.id !== product.id && other.category === product.category).slice(0, 3);
+  const relatedHtml = related.length ? `<section class="product-related" aria-labelledby="product-related-title"><h2 id="product-related-title">Você também pode gostar</h2><div class="product-related-grid">${related.map((other) => `<a class="product-related-card" href="/produtos/${encodeURIComponent(other.id)}/"><img src="/${htmlEscape(other.image)}" alt="" loading="lazy" decoding="async"><span>${htmlEscape(other.name)}</span><strong>${money(other.price)}</strong></a>`).join('')}</div></section>` : '';
+  const checkout = new URL(product.checkoutUrl);
+  if (checkout.protocol !== 'https:' || !(checkout.hostname === 'kiwify.com.br' || checkout.hostname.endsWith('.kiwify.com.br'))) fail(`checkoutUrl for ${product.id} must be a Kiwify HTTPS URL`);
+  const title = `${product.name} | Mimo Digital`;
+  const delivery = '<section class="product-detail-section"><h2>Entrega digital</h2><p>Nenhum item físico será enviado. <a href="/entrega-digital">Consulte como funciona a entrega digital</a>.</p></section>';
+  const usageGuidance = product.format && (product.kitContents ?? []).some((item) => /guia de impressão/i.test(item))
+    ? `<p>Consulte o guia de impressão incluído para orientações sobre os arquivos ${htmlEscape(product.format)}.</p>`
+    : '';
+  const usage = `<section class="product-detail-section"><h2>Orientações de utilização</h2>${usageGuidance}<p>As condições aplicáveis estão nos <a href="/termos">Termos de Uso</a>.</p></section>`;
+  const productSchema = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Product', name: product.name, description,
+        image: galleryPaths.map((imagePath) => `${productionBase}/${imagePath}`),
+        brand: { '@type': 'Brand', name: 'Mimo Digital' },
+        offers: { '@type': 'Offer', url: checkout.href, priceCurrency: 'BRL', price: product.price.toFixed(2), availability: 'https://schema.org/InStock' },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Início', item: `${productionBase}/` },
+          { '@type': 'ListItem', position: 2, name: 'Catálogo', item: `${productionBase}/catalogo` },
+          { '@type': 'ListItem', position: 3, name: product.name, item: canonical },
+        ],
+      },
+    ],
+  };
+  const substitutions = {
+    '{{TITLE}}': htmlEscape(title), '{{DESCRIPTION}}': htmlEscape(description), '{{CANONICAL}}': canonical,
+    '{{IMAGE}}': `${productionBase}/${htmlEscape(product.image)}`, '{{HEADER}}': productHeader,
+    '{{IMAGE_ALT}}': htmlEscape(product.imageAlt || product.name),
+    '{{CATEGORY}}': htmlEscape(productCategoryLabels[product.category] || product.category), '{{NAME}}': htmlEscape(product.name),
+    '{{PRICE}}': htmlEscape(money(product.price)), '{{DESCRIPTION_HTML}}': htmlEscape(description), '{{GALLERY}}': gallery,
+    '{{CONTENTS}}': contents, '{{FORMAT}}': format, '{{DELIVERY}}': delivery, '{{USAGE}}': usage, '{{RELATED}}': relatedHtml,
+    '{{CHECKOUT}}': htmlEscape(checkout.href), '{{ID}}': htmlEscape(product.id), '{{FOOTER}}': productFooter,
+    '{{SCHEMA}}': jsonEscape(productSchema), '{{DIGITAL_FORMAT}}': product.format?.toLowerCase().includes('pdf') ? 'PDF digital' : 'Produto digital',
+  };
+  let document = productPageTemplate;
+  for (const [token, value] of Object.entries(substitutions)) document = document.replaceAll(token, value);
+  if (/\{\{[A-Z_]+\}\}/.test(document)) fail(`unresolved product template token for ${product.id}`);
+  if (!document.includes(product.name) || !document.includes(product.price.toFixed(2)) || !document.includes(product.checkoutUrl)) fail(`product ${product.id} is missing data in its initial HTML`);
+  productPageDocuments.set(outputPath, document);
+}
+
+function parseJsonLd(html, page) {
+  return [...html.matchAll(/<script\b([^>]*)type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi)].map(([, , json]) => {
+    try { return JSON.parse(json); } catch { fail(`${page} contains invalid JSON-LD`); }
+  });
+}
+function schemaTypes(blocks) {
+  return blocks.flatMap((block) => block['@graph'] ?? [block]).map((entry) => entry?.['@type']).flat();
+}
+const homeSchemas = parseJsonLd(homepageHtml, 'index.html');
+const homeTypes = schemaTypes(homeSchemas);
+if (!homeTypes.includes('Organization') || !homeTypes.includes('WebSite')) fail('index.html must include Organization and WebSite structured data');
+const homeGraph = homeSchemas.flatMap((block) => block['@graph'] ?? [block]);
+const mimoOrganization = homeGraph.find((entry) => entry['@type'] === 'Organization');
+const mimoWebsite = homeGraph.find((entry) => entry['@type'] === 'WebSite');
+if (mimoOrganization?.name !== 'Mimo Digital' || mimoOrganization?.url !== `${productionBase}/` ||
+    !mimoOrganization?.logo?.url || !mimoOrganization?.sameAs?.includes('https://www.instagram.com/mimodigital.studio/') ||
+    mimoWebsite?.url !== `${productionBase}/` || mimoWebsite?.publisher?.['@id'] !== mimoOrganization?.['@id']) {
+  fail('Organization and WebSite structured data must use the confirmed Mimo Digital identity and links');
+}
+for (const [outputPath, canonical, product] of dynamicCanonicalPages) {
+  const html = productPageDocuments.get(outputPath);
+  assertSeoMetadata(html, outputPath, canonical);
+  const blocks = parseJsonLd(html, outputPath);
+  const entries = blocks.flatMap((block) => block['@graph'] ?? [block]);
+  const schemaProduct = entries.find((entry) => entry['@type'] === 'Product');
+  const offer = schemaProduct?.offers;
+  const breadcrumb = entries.find((entry) => entry['@type'] === 'BreadcrumbList');
+  if (schemaProduct?.name !== product.name || schemaProduct?.description !== (product.fullDescription || product.description || product.shortDescription) ||
+      offer?.price !== product.price.toFixed(2) || offer?.priceCurrency !== 'BRL' || offer?.url !== product.checkoutUrl ||
+      offer?.availability !== 'https://schema.org/InStock' || !breadcrumb || breadcrumb.itemListElement?.length !== 3 ||
+      entries.some((entry) => ['AggregateRating', 'Review'].includes(entry['@type']))) {
+    fail(`Product, Offer or BreadcrumbList structured data does not match confirmed catalog information for ${product.id}`);
+  }
 }
 
 const catalogHtml = readSource('catalogo.html');
-const homepageHtml = readSource('index.html');
+const sitemapText = readSource('sitemap.xml');
 if (routes.get('/catalogo') !== 'catalogo.html' ||
     !catalogHtml.includes('data-category="cartoes-digitais"') ||
-    !homepageHtml.includes('/catalogo?categoria=cartoes-digitais')) {
-  fail('the cartoes-digitais category must be reachable through the catalog route and homepage link');
+    !homepageConfig.categories.some((category) => category.id === 'cartoes-digitais')) {
+  fail('the cartoes-digitais category must be reachable through the catalog route and homepage category config');
 }
 
-const sitemapText = readSource('sitemap.xml');
 if (!/^<\?xml\s+version="1\.0"\s+encoding="UTF-8"\?>\s*<urlset\b[\s\S]*<\/urlset>\s*$/i.test(sitemapText)) {
   fail('sitemap.xml has an invalid XML document structure');
 }
-const sitemapUrls = [...sitemapText.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]).sort();
-const expectedSitemapUrls = [...canonicalPages.values()].sort();
-if (sitemapUrls.length !== expectedSitemapUrls.length || sitemapUrls.some((url, index) => url !== expectedSitemapUrls[index])) {
-  fail('sitemap.xml URLs do not match the public canonical URLs');
-}
-if (!readSource('robots.txt').includes(`Sitemap: ${productionBase}/sitemap.xml`)) {
+const robotsText = readSource('robots.txt');
+const robotsSitemaps = [...robotsText.matchAll(/^\s*Sitemap:\s*(\S+)\s*$/gim)].map(([, sitemapUrl]) => sitemapUrl);
+if (robotsSitemaps.length !== 1 || robotsSitemaps[0] !== `${productionBase}/sitemap.xml` ||
+    !/^\s*User-agent:\s*\*\s*$/im.test(robotsText) || !/^\s*Allow:\s*\/\s*$/im.test(robotsText)) {
   fail('robots.txt must reference the production sitemap URL');
 }
+const sitemapCanonicalUrls = [
+  ...[...canonicalPages.entries()]
+    .filter(([page]) => !/\bnoindex\b/i.test(readSource(page).match(/<meta\b[^>]*name="robots"[^>]*content="([^"]+)"/i)?.[1] ?? ''))
+    .map(([, canonical]) => canonical),
+  ...dynamicCanonicalPages.map(([, canonical]) => canonical),
+].sort();
+if (new Set(sitemapCanonicalUrls).size !== sitemapCanonicalUrls.length) fail('public canonical URLs must be unique before sitemap generation');
 
 const notFound = readSource('404.html');
 if (!/<meta\b[^>]*name="robots"[^>]*content="noindex,follow"/i.test(notFound) || /<link\b[^>]*\brel="canonical"/i.test(notFound)) {
@@ -285,6 +524,7 @@ const index = homepageHtml;
 const headers = readSource('_headers');
 const inlineScripts = [...index.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)]
   .filter(([, attributes]) => !/\bsrc\s*=/i.test(attributes))
+  .filter(([, attributes]) => !/\btype\s*=\s*["']application\/ld\+json["']/i.test(attributes))
   .map(([, , contents]) => contents);
 if (!inlineScripts.length) fail('no inline scripts were found for CSP validation');
 const cspPolicies = [...headers.matchAll(/^\s*Content-Security-Policy:\s*([^\r\n]+)/gim)]
@@ -292,7 +532,7 @@ const cspPolicies = [...headers.matchAll(/^\s*Content-Security-Policy:\s*([^\r\n
 if (!cspPolicies.length) fail('Content-Security-Policy header is missing');
 const hashesForScript = inlineScripts.map((contents) => new Set(
   ['sha256', 'sha384', 'sha512'].map((algorithm) =>
-    `${algorithm}-${createHash(algorithm).update(contents, 'utf8').digest('base64')}`),
+    `${algorithm}-${createHash(algorithm).update(contents.replace(/\r\n?/g, '\n'), 'utf8').digest('base64')}`),
 ));
 for (const [policyIndex, policy] of cspPolicies.entries()) {
   const scriptSource = policy.split(';').map((directive) => directive.trim())
@@ -329,21 +569,76 @@ function resolveLocalReference(fromFile, rawUrl) {
   try { resolved = new URL(url, `https://mimo-shop.pages.dev${pagePath}`); } catch { return `${fromFile}: malformed URL ${url}`; }
   if (resolved.origin !== productionBase) return null;
   let relative = decodeURIComponent(resolved.pathname).replace(/^\//, '');
-  relative = routes.get(`/${relative}`) ?? relative;
+  relative = routes.get(`/${relative}`) ?? dynamicRoutes.get(resolved.pathname) ?? relative;
   if (!relative && resolved.pathname === '/') relative = 'index.html';
   if (!path.extname(relative)) relative = routes.get(`/${relative}`) ?? `${relative}.html`;
-  return files.includes(relative) ? null : `${fromFile}: missing ${url} (resolves to ${relative})`;
+  return publishedOutputPaths.has(relative) ? null : `${fromFile}: missing ${url} (resolves to ${relative})`;
+}
+
+function collectMarkupReferences(html) {
+  const references = [];
+  for (const match of html.matchAll(/\b(?:src|href|action)=['"]([^'"]+)['"]/gi)) references.push(match[1]);
+  for (const match of html.matchAll(/\b(?:srcset|imagesrcset)=['"]([^'"]+)['"]/gi)) {
+    for (const entry of match[1].split(',')) references.push(entry.trim().split(/\s+/)[0]);
+  }
+  for (const match of html.matchAll(/<meta\b[^>]*>/gi)) {
+    const tag = match[0];
+    if (!/\b(?:property|name)="(?:og:image|twitter:image)"/i.test(tag)) continue;
+    const content = tag.match(/\bcontent="([^"]+)"/i)?.[1];
+    if (content) references.push(content);
+  }
+  return references;
+}
+
+function resolveHtmlDocument(relativePath) {
+  return productPageDocuments.get(relativePath) ?? (files.includes(relativePath) && relativePath.endsWith('.html') ? readSource(relativePath) : null);
+}
+
+function validateInternalAnchors(fromFile, html) {
+  const sourceCanonical = canonicalPages.get(fromFile) ?? dynamicCanonicalPages.find(([page]) => page === fromFile)?.[1];
+  if (!sourceCanonical) return [];
+  const errors = [];
+  for (const match of html.matchAll(/<a\b[^>]*\bhref="([^"]+)"[^>]*>/gi)) {
+    const rawUrl = match[1];
+    if (!rawUrl || /^(?:[a-z][a-z0-9+.-]*:|\/\/)/i.test(rawUrl)) continue;
+    let targetUrl;
+    try { targetUrl = new URL(rawUrl, sourceCanonical); } catch { continue; }
+    if (targetUrl.origin !== productionBase || !targetUrl.hash) continue;
+    let relative = routes.get(targetUrl.pathname) ?? dynamicRoutes.get(targetUrl.pathname);
+    if (!relative) {
+      relative = decodeURIComponent(targetUrl.pathname).replace(/^\//, '');
+      if (!path.extname(relative)) relative = `${relative.replace(/\/$/, '')}/index.html`;
+    }
+    const destination = resolveHtmlDocument(relative);
+    if (!destination) {
+      errors.push(`${fromFile}: anchor link ${rawUrl} points to a missing public page`);
+      continue;
+    }
+    const fragment = decodeURIComponent(targetUrl.hash.slice(1));
+    const hasId = [...destination.matchAll(/\bid="([^"]+)"/gi)].some(([, id]) => id === fragment) ||
+      [...destination.matchAll(/\bname="([^"]+)"/gi)].some(([, name]) => name === fragment);
+    if (!hasId) errors.push(`${fromFile}: anchor ${rawUrl} does not match an ID on its destination page`);
+  }
+  return errors;
 }
 
 const referenceErrors = [];
 for (const page of [...canonicalPages.keys(), '404.html']) {
   const html = readSource(page);
-  for (const match of html.matchAll(/\b(?:src|href|action)=["']([^"']+)["']/gi)) {
-    const error = resolveLocalReference(page, match[1]);
+  for (const reference of collectMarkupReferences(html)) {
+    const error = resolveLocalReference(page, reference);
     if (error) referenceErrors.push(error);
   }
+  referenceErrors.push(...validateInternalAnchors(page, html));
 }
-for (const cssFile of ['css/styles.css', 'css/tokens.css']) {
+for (const [page, html] of productPageDocuments) {
+  for (const reference of collectMarkupReferences(html)) {
+    const error = resolveLocalReference(page, reference);
+    if (error) referenceErrors.push(error);
+  }
+  referenceErrors.push(...validateInternalAnchors(page, html));
+}
+for (const cssFile of ['css/styles.css', 'css/tokens.css', 'css/homepage-v2.css']) {
   const css = readSource(cssFile);
   for (const match of css.matchAll(/url\(\s*["']?([^"')]+)["']?\s*\)/gi)) {
     const error = resolveLocalReference(cssFile, match[1]);
@@ -351,6 +646,18 @@ for (const cssFile of ['css/styles.css', 'css/tokens.css']) {
   }
 }
 if (referenceErrors.length) fail(`broken local references: ${referenceErrors.join('; ')}`);
+
+const redirectRules = readSource('_redirects').split(/\r?\n/)
+  .map((line) => line.trim().split(/\s+/)).filter((parts) => parts.length >= 2 && !parts[0].startsWith('#'));
+for (const [, target] of redirectRules) {
+  if (/^(?:[a-z][a-z0-9+.-]*:|\/\/)/i.test(target)) continue;
+  let targetPath;
+  try { targetPath = new URL(target, productionBase).pathname; } catch { fail(`redirect target ${target} is malformed`); }
+  let targetFile = decodeURIComponent(targetPath).replace(/^\//, '');
+  targetFile = routes.get(targetPath) ?? targetFile;
+  if (!path.extname(targetFile)) targetFile = routes.get(targetPath) ?? `${targetFile}.html`;
+  if (!files.includes(targetFile)) fail(`redirect target ${target} does not exist in the published allowlist`);
+}
 
 if (!customOutput && output !== path.join(root, 'public')) fail('refusing to clean an unexpected output directory');
 if (!customOutput) rmSync(output, { recursive: true, force: true });
@@ -360,9 +667,21 @@ for (const relativePath of files) {
   mkdirSync(path.dirname(destination), { recursive: true });
   writeFileSync(destination, readFileSync(path.join(root, relativePath)));
 }
+for (const [relativePath, document] of productPageDocuments) {
+  const destination = path.join(output, relativePath);
+  mkdirSync(path.dirname(destination), { recursive: true });
+  writeFileSync(destination, document);
+}
+const generatedSitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemapCanonicalUrls.map((canonical) => `  <url><loc>${canonical.replace(/&/g, '&amp;')}</loc></url>`).join('\n')}\n</urlset>\n`;
+const generatedSitemapUrls = [...generatedSitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, url]) => url).sort();
+if (generatedSitemapUrls.length !== sitemapCanonicalUrls.length || generatedSitemapUrls.some((url, index) => url !== sitemapCanonicalUrls[index]) ||
+    generatedSitemapUrls.some((url) => new URL(url).origin !== productionBase)) {
+  fail('generated sitemap contains URLs outside the public canonical pages and published products');
+}
+writeFileSync(path.join(output, 'sitemap.xml'), generatedSitemap);
 
 const actualOutput = listFiles(output);
-const expectedOutput = [...files].sort();
+const expectedOutput = [...files, ...productPageDocuments.keys()].sort();
 if (actualOutput.length !== expectedOutput.length || actualOutput.some((file, index) => file !== expectedOutput[index])) {
   fail('generated output does not match the publication allowlist');
 }

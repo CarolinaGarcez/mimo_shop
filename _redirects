@@ -11,6 +11,8 @@
 /.dev.vars.* /404.html 302
 /scripts /404.html 302
 /scripts/* /404.html 302
+/templates /404.html 302
+/templates/* /404.html 302
 /data/products.schema.json /404.html 302
 /campaign-browser-check.php /404.html 302
 /hero-preview.png /404.html 302

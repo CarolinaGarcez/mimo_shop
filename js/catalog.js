@@ -38,11 +38,13 @@
       search: params.get('busca') || ''
     };
   };
+  const requestedProductId = new URLSearchParams(location.search).get('produto');
   let state = getState();
   let products = [];
   let publishedProductCount = 0;
   let returnFocus = null;
   let previousBodyOverflow = '';
+  let requestedProductOpened = false;
 
   const setSubcategoryOptions = () => {
     const options = subcategoryOptions[state.category] || [];
@@ -58,6 +60,7 @@
     if (state.category !== 'all') params.set('categoria', state.category);
     if (state.subcategory) params.set('subcategoria', state.subcategory);
     if (state.search.trim()) params.set('busca', state.search.trim());
+    if (requestedProductId && !requestedProductOpened) params.set('produto', requestedProductId);
     const query = params.toString();
     history[historyMethod](null, '', `${location.pathname}${query ? `?${query}` : ''}`);
   };
@@ -78,7 +81,7 @@
     ].filter(Boolean).join(' ')).includes(query);
   };
 
-  const makeBuyControl = (product, className = 'catalog-buy') => {
+  const makeBuyControl = (product, className = 'catalog-buy', placement = 'catalog') => {
     const checkout = product.purchaseEnabled === true ? safeCheckout(product.checkoutUrl) : null;
     if (!checkout) {
       const button = document.createElement('button');
@@ -90,10 +93,17 @@
     }
     const link = document.createElement('a');
     link.className = className;
-    link.href = checkout;
-    link.target = '_blank';
-    link.rel = 'noopener noreferrer';
+    window.MimoProductData.setKiwifyCheckoutLink(link, checkout, { productId: product.id, placement });
     link.textContent = 'Comprar';
+    return link;
+  };
+
+  const productDetailsLink = (product, className = 'catalog-details-link') => {
+    const link = document.createElement('a');
+    link.className = className;
+    link.href = `/produtos/${encodeURIComponent(product.id)}/`;
+    link.textContent = 'Ver detalhes';
+    link.setAttribute('aria-label', `Ver detalhes de ${product.name}`);
     return link;
   };
 
@@ -186,7 +196,13 @@
       card.className = 'catalog-card';
       card.dataset.productId = product.id;
       const media = document.createElement('div'); media.className = 'catalog-card-media';
-      if (product.image) media.append(createImage(product.image, product.imageAlt || product.name, 'catalog-card-image'));
+      if (product.image) {
+        const imageLink = document.createElement('a');
+        imageLink.href = `/produtos/${encodeURIComponent(product.id)}/`;
+        imageLink.setAttribute('aria-label', `Ver detalhes de ${product.name}`);
+        imageLink.append(createImage(product.image, product.imageAlt || product.name, 'catalog-card-image'));
+        media.append(imageLink);
+      }
       else {
         const placeholder = document.createElement('div');
         placeholder.className = 'catalog-image-placeholder';
@@ -197,7 +213,7 @@
       const category = document.createElement('p'); category.className = 'catalog-card-category';
       const subcategoryLabel = (subcategoryOptions[product.category] || []).find((option) => option.value === product.subcategory)?.label;
       category.textContent = `${categoryNames[product.category] || ''}${subcategoryLabel ? ` · ${subcategoryLabel}` : ''}`;
-      const title = document.createElement('h2'); title.textContent = product.name;
+      const title = document.createElement('h2'); const titleLink = productDetailsLink(product, 'catalog-title-link'); titleLink.textContent = product.name; title.append(titleLink);
       const description = document.createElement('p'); description.className = 'catalog-card-description'; description.textContent = product.shortDescription || product.description;
       const digitalNote = document.createElement('p'); digitalNote.className = 'catalog-card-kit'; digitalNote.textContent = window.MimoProductData.digitalDeliveryNote;
       const contents = document.createElement('p'); contents.className = 'catalog-card-kit';
@@ -209,11 +225,7 @@
       const price = document.createElement('p'); price.className = 'catalog-card-price';
       price.textContent = typeof product.price === 'number' ? new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(product.price) : '';
       const actions = document.createElement('div'); actions.className = 'catalog-card-actions';
-      if (window.MimoProductData.hasPreview(product)) {
-        const preview = document.createElement('button'); preview.className = 'catalog-preview-button'; preview.type = 'button'; preview.textContent = 'Ver prévia';
-        preview.addEventListener('click', () => openPreview(product, preview));
-        actions.append(preview);
-      }
+      actions.append(productDetailsLink(product));
       actions.append(makeBuyControl(product));
       body.append(category, title, description, digitalNote);
       if (contents.textContent && !normalize(description.textContent).includes(normalize(contents.textContent))) body.append(contents);
@@ -223,6 +235,14 @@
       grid.append(card);
     });
     syncUrl(historyMethod);
+    if (!requestedProductOpened && requestedProductId) {
+      const product = results.find((item) => item.id === requestedProductId);
+      const trigger = product && grid.querySelector(`[data-product-id="${CSS.escape(product.id)}"] .catalog-preview-button`);
+      if (product && trigger) {
+        requestedProductOpened = true;
+        openPreview(product, trigger);
+      }
+    }
   };
 
   categoryButtons.forEach((button) => button.addEventListener('click', () => {
@@ -256,6 +276,10 @@
       publishedProductCount = published.length;
       products = window.MimoProductData.displayable(published);
       error.hidden = true;
+      if (requestedProductId && products.some((product) => product.id === requestedProductId)) {
+        location.replace(`/produtos/${encodeURIComponent(requestedProductId)}/`);
+        return;
+      }
       render();
     })
     .catch(() => {
