@@ -2,6 +2,18 @@
 
 Loja estática de produtos digitais, publicada no Cloudflare Pages a partir de `main`. O site usa HTML, CSS, JavaScript e os dados centralizados em `data/`.
 
+## Estrutura do projeto
+
+- Páginas e configuração do Pages: arquivos HTML da raiz, `_headers`, `_redirects`, `robots.txt` e `sitemap.xml`.
+- `css/`, `js/`, `scripts/` e `templates/`: estilos, comportamento, build/QA e modelo de página de produto.
+- `assets/`: fontes, imagens do site e imagens originais dos produtos.
+- `data/`: catálogo, campanhas, configuração da home e esquema dos produtos.
+- `docs/`: procedimentos internos de Search Console e Kiwify; estes documentos ficam fora do build e não são publicados.
+- `backups/mimo-digital-2-final-candidate/`: build de recuperação e o manifesto SHA-256 correspondente ao commit `bbbbe814709edf38a40652aa06315666d3cb9a90`.
+- Relatórios, capturas históricas, builds regeneráveis e caches locais ficam no arquivo externo `Downloads/Mimo_Digital_Arquivo_2026-12-14`, fora do repositório.
+
+Os arquivos em `assets/img/inspiracao/` são referências internas rastreadas no histórico Git. O build oficial não os inclui. Eles permanecem até a escolha de uma das alternativas de privacidade do repositório.
+
 ## Executar localmente
 
 Requer Node.js 20 ou superior e não instala dependências.
