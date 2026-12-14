@@ -34,7 +34,7 @@ nav?.querySelectorAll('a').forEach((link) => link.addEventListener('click', () =
   menuButton?.setAttribute('aria-expanded', 'false');
   menuButton?.setAttribute('aria-label', 'Abrir menu');
   nav.classList.remove('is-open');
-  if (window.matchMedia('(max-width: 840px)').matches) menuButton?.focus();
+  if (window.matchMedia('(max-width: 840px)').matches) menuButton?.focus({ preventScroll: true });
 }));
 document.addEventListener('keydown', (event) => {
   if (event.key === 'Escape' && menuButton?.getAttribute('aria-expanded') === 'true') {
