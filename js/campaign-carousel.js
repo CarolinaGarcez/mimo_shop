@@ -170,7 +170,7 @@
       const stopTimer = () => { if (timer) window.clearInterval(timer); timer = null; };
       const startTimer = () => {
         stopTimer();
-        if (valid.length > 1 && !reduceMotion.matches && !manuallyPaused && !userInteracting && !document.hidden) timer = window.setInterval(() => setActive(activeIndex + 1, false), 5000);
+        if (valid.length > 1 && !reduceMotion.matches && !manuallyPaused && !userInteracting && !document.hidden) timer = window.setInterval(() => setActive(activeIndex + 1, false), 6500);
       };
       const announcement = document.createElement('span');
       announcement.className = 'sr-only';
@@ -230,7 +230,7 @@
         pause.className = 'campaign-pause';
         pause.type = 'button';
         pause.setAttribute('aria-pressed', 'false');
-        pause.textContent = reduceMotion.matches ? 'Reproducao automatica desativada' : 'Pausar';
+        pause.textContent = reduceMotion.matches ? 'Reprodução automática desativada' : 'Pausar';
         pause.disabled = reduceMotion.matches;
         pause.addEventListener('click', () => {
           manuallyPaused = !manuallyPaused;
@@ -274,7 +274,7 @@
         document.addEventListener('visibilitychange', startTimer);
         reduceMotion.addEventListener?.('change', () => {
           pause.disabled = reduceMotion.matches;
-          pause.textContent = reduceMotion.matches ? 'Reproducao automatica desativada' : manuallyPaused ? 'Reproduzir' : 'Pausar';
+          pause.textContent = reduceMotion.matches ? 'Reprodução automática desativada' : manuallyPaused ? 'Reproduzir' : 'Pausar';
           startTimer();
         });
         startTimer();
