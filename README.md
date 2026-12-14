@@ -4,9 +4,10 @@ Loja estática de produtos digitais da Mimo Digital, publicada no Cloudflare Pag
 
 ## Estrutura
 
-- `index.html` e demais páginas: páginas públicas.
-- `css/`, `js/` e `data/`: estilos, comportamento, catálogo e campanhas.
-- `assets/img/`: logos, ilustrações e imagens comerciais.
+- Páginas públicas: arquivos HTML da raiz e rotas geradas para produtos.
+- `css/`, `js/`, `scripts/` e `templates/`: estilos, comportamento, build, QA e modelo das páginas de produto.
+- `assets/`: fontes, logos, ilustrações, imagens comerciais e originais dos produtos.
+- `data/`: catálogo, campanhas, configuração da página inicial e esquema de produtos.
 - `scripts/build-pages.mjs`: valida e monta a saída pública por allowlist.
 - `public/`: saída gerada localmente; não versionar nem editar manualmente.
 - `DEPLOYMENT.md`: configuração, validação e recuperação da publicação.
@@ -27,7 +28,7 @@ O Wrangler fornece uma prévia local mais próxima do Cloudflare Pages e não ex
 python -m http.server 4173 --directory public
 ```
 
-Abra o endereço informado no terminal. O servidor Python não reproduz redirects nem headers do Cloudflare Pages.
+O servidor Python não reproduz redirects nem headers do Cloudflare Pages.
 
 Para gerar uma saída isolada sem substituir `public/`, use um destino novo dentro de `backups/`:
 
@@ -45,7 +46,7 @@ Coloque mockups comerciais em `assets/img/produtos/`, preservando os originais e
 
 ## Campanhas
 
-Edite `data/campaigns.json`, mantendo os IDs dos produtos relacionados corretos. Use imagem existente, benefícios confirmados e destino válido no catálogo. O build valida o formato e a presença dos arquivos permitidos.
+Edite `data/campaigns.json`, mantendo os IDs dos produtos relacionados corretos. Use imagens existentes, benefícios confirmados e destino válido no catálogo. O build valida o formato e a presença dos arquivos permitidos.
 
 ## Build seguro
 
