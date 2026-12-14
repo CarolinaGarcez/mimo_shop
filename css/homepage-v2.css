@@ -1296,3 +1296,68 @@
 }
 @media(min-width:701px) and (max-width:1200px){.home-v2 .editorial-hero::before{background-image:url('../assets/img/optimized/bg/banner-960.webp')}}
 @media(max-width:700px){.home-v2 .editorial-hero::before{background-image:url('../assets/img/optimized/bg/banner-640.webp')}}
+
+/* Acabamento final de jornada, sem alterar a direção de arte aprovada. */
+.home-v2{scroll-padding-top:140px}
+.home-v2 main section[id],.home-v2 main h2[id],.home-v2 main h3[id]{scroll-margin-top:140px}
+.home-v2 .main-nav{gap:clamp(16px,2vw,30px)}
+.home-v2 .main-nav a:not(.nav-shop-link){min-height:48px;padding-inline:2px;font-size:1rem}
+.home-v2 .main-nav .nav-shop-link{min-height:48px;padding-inline:22px;font-size:.94rem}
+.home-v2 .benefits-strip{background:#fff8f2}
+.home-v2 .benefits-strip .benefits-marquee{min-height:86px;background:var(--home-pink-contrast)}
+.home-v2 .benefits-strip .benefits-group li+li{border-left-color:rgba(255,249,240,.35)}
+.home-v2 .benefits-strip .benefits-group li span{color:#fff1dc}
+.home-v2 .store-benefits{padding:14px 0 18px}
+.home-v2 .store-benefit-grid{width:min(1240px,calc(100% - 64px));border-radius:12px}
+.home-v2 .category-shortcut{min-height:164px;gap:12px}
+.home-v2 .category-shortcut-icon{width:108px;height:108px;font-size:2.8rem}
+.home-v2 .category-shortcut-title{max-width:18ch;min-height:2.6em;display:flex;align-items:flex-start;justify-content:center}
+.home-v2 .purchase-faq-section{padding-block:clamp(42px,5vw,68px);background:#fff9f0}
+.home-v2 .purchase-faq{max-width:940px;margin:0 auto;padding:0;border:0}
+.home-v2 .purchase-faq>.eyebrow{margin-bottom:8px}
+.home-v2 .purchase-faq>h2{margin:0 0 18px;color:var(--home-plum);font:400 clamp(2rem,3.5vw,2.8rem)/1.1 var(--font-display)}
+.home-v2 .purchase-faq-list summary{min-height:48px;display:flex;align-items:center;padding-block:12px}
+.home-v2 .creator-story{max-width:48ch}
+.home-v2 .creator-brand-credit{display:flex;align-items:center;gap:10px;margin-top:14px;color:#514154;font-size:.76rem;line-height:1.4}
+.home-v2 .creator-brand-credit img{width:72px;height:48px;padding:3px;border-radius:3px;background:#fff9f0;object-fit:contain}
+.home-v2 .newsletter-integrated .newsletter-copy h2{max-width:17ch}
+.home-v2 .footer-v2-group h2{font-size:.94rem;line-height:1.35}
+.home-v2 .footer-v2-group>a:not(.footer-v2-brand){font-size:.94rem;line-height:1.55}
+.home-v2 .footer-v2-signoff{font-size:.86rem}
+.home-v2 :where(a,button,summary,select,input):focus-visible{outline:3px solid #af0059;outline-offset:3px}
+@media(min-width:1200px){
+  .home-v2{scroll-padding-top:144px}
+  .home-v2 main section[id],.home-v2 main h2[id],.home-v2 main h3[id]{scroll-margin-top:144px}
+}
+@media(min-width:701px) and (max-width:1199px){
+  .home-v2{scroll-padding-top:136px}
+  .home-v2 main section[id],.home-v2 main h2[id],.home-v2 main h3[id]{scroll-margin-top:136px}
+}
+@media(max-width:850px){
+  .home-v2 .main-nav a:not(.nav-shop-link){padding-inline:10px;font-size:.95rem}
+  .home-v2 .store-benefit-grid{width:calc(100% - 44px)}
+}
+@media(max-width:700px){
+  .home-v2{scroll-padding-top:78px}
+  .home-v2 main section[id],.home-v2 main h2[id],.home-v2 main h3[id]{scroll-margin-top:78px}
+  .home-v2 .benefits-strip .benefits-marquee{min-height:92px}
+  .home-v2 .store-benefit-grid{width:calc(100% - 36px)}
+  .home-v2 .category-shortcut{min-height:122px;gap:8px}
+  .home-v2 .category-shortcut-icon{width:72px;height:72px;font-size:2rem}
+  .home-v2 .category-shortcut-title{min-height:2.5em;font-size:.92rem}
+  .home-v2 .purchase-faq-section{padding-block:38px}
+  .home-v2 .purchase-faq>h2{font-size:2.15rem}
+  .home-v2 .creator-story{max-width:none}
+  .home-v2 .creator-brand-credit{font-size:.75rem}
+  .home-v2 .footer-v2-group h2{font-size:.9rem}
+  .home-v2 .footer-v2-group>a:not(.footer-v2-brand){font-size:.92rem}
+}
+@media(max-width:390px){
+  .home-v2 .category-shortcut-icon{width:68px;height:68px}
+  .home-v2 .category-shortcut-title{font-size:.88rem}
+  .home-v2 .benefits-strip .benefits-marquee{min-height:96px}
+}
+@media(prefers-reduced-motion:reduce){
+  .home-v2 .benefits-track{animation:none!important;transform:none!important}
+  .home-v2 .benefits-group[aria-hidden="true"]{display:none}
+}
