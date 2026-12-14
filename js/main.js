@@ -10,17 +10,15 @@ const loadBrevoForm = () => {
   script.dataset.mimoBrevo = 'true';
   document.head.append(script);
 };
-const newsletterContainer = document.querySelector('#sib-form-container');
-if (newsletterContainer && 'IntersectionObserver' in window) {
+// A biblioteca oficial do Brevo só é necessária quando alguém começa a usar o formulário.
+if (newsletterForm && 'IntersectionObserver' in window) {
   const newsletterObserver = new IntersectionObserver((entries) => {
     if (entries.some((entry) => entry.isIntersecting)) {
       loadBrevoForm();
       newsletterObserver.disconnect();
     }
   }, { rootMargin: '320px 0px' });
-  newsletterObserver.observe(newsletterContainer);
-} else if (newsletterContainer) {
-  newsletterContainer.addEventListener('focusin', loadBrevoForm, { once: true });
+  newsletterObserver.observe(newsletterForm);
 }
 newsletterForm?.addEventListener('focusin', loadBrevoForm, { once: true });
 
