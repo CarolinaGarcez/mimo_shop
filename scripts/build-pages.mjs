@@ -121,6 +121,7 @@ const sourceFiles = [
   'assets/img/optimized/produtos/colorir/natal-pequenas-coisas-mockup-640.webp',
   'assets/img/optimized/produtos/colorir/natal-pequenas-coisas-mockup-960.webp',
   'assets/img/vira-mato/logo-branco.png',
+  'assets/img/vira mato/selo_viramato.webp',
 ];
 const responsiveWidths = [320, 480, 640, 768];
 let productImageRecords;
