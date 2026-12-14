@@ -1,3 +1,27 @@
+const footerYear = document.querySelector('#footer-year');
+if (footerYear) { const year = String(new Date().getFullYear()); footerYear.textContent = year; footerYear.dateTime = year; }
+
+const newsletterForm = document.querySelector('#sib-form');
+const loadBrevoForm = () => {
+  if (!newsletterForm || document.querySelector('script[data-mimo-brevo]')) return;
+  const script = document.createElement('script');
+  script.src = 'https://sibforms.com/forms/end-form/build/main.js';
+  script.async = true;
+  script.dataset.mimoBrevo = 'true';
+  document.head.append(script);
+};
+// A biblioteca oficial do Brevo só é necessária quando alguém começa a usar o formulário.
+if (newsletterForm && 'IntersectionObserver' in window) {
+  const newsletterObserver = new IntersectionObserver((entries) => {
+    if (entries.some((entry) => entry.isIntersecting)) {
+      loadBrevoForm();
+      newsletterObserver.disconnect();
+    }
+  }, { rootMargin: '320px 0px' });
+  newsletterObserver.observe(newsletterForm);
+}
+newsletterForm?.addEventListener('focusin', loadBrevoForm, { once: true });
+
 const menuButton = document.querySelector('.menu-toggle');
 const nav = document.querySelector('#main-nav');
 menuButton?.addEventListener('click', () => {
@@ -10,7 +34,7 @@ nav?.querySelectorAll('a').forEach((link) => link.addEventListener('click', () =
   menuButton?.setAttribute('aria-expanded', 'false');
   menuButton?.setAttribute('aria-label', 'Abrir menu');
   nav.classList.remove('is-open');
-  if (window.matchMedia('(max-width: 760px)').matches) menuButton?.focus();
+  if (window.matchMedia('(max-width: 840px)').matches) menuButton?.focus();
 }));
 document.addEventListener('keydown', (event) => {
   if (event.key === 'Escape' && menuButton?.getAttribute('aria-expanded') === 'true') {
@@ -35,151 +59,38 @@ if (personalizedContact) {
   }
 }
 
+const HOMEPAGE_PRODUCT_LIMIT = 12;
 async function loadProducts() {
-  const viewport = document.querySelector('#products-grid');
-  const carousel = viewport?.closest('.products-carousel');
-  if (!viewport || !carousel) return;
-  const toggle = document.querySelector('#products-motion-toggle');
-  const previous = carousel.querySelector('.products-previous');
-  const next = carousel.querySelector('.products-next');
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const safeUrl = (value) => { if (typeof value !== 'string' || !value.trim()) return null; try { const url = new URL(value.trim(), location.href); return ['https:', 'http:'].includes(url.protocol) && url.origin === location.origin ? url : null; } catch { return null; } };
-  const checkoutUrl = (value) => {
-    if (typeof value !== 'string' || !value.trim()) return null;
-    try {
-      const url = new URL(value.trim());
-      return url.protocol === 'https:' && (url.hostname === 'kiwify.com.br' || url.hostname.endsWith('.kiwify.com.br')) ? url : null;
-    } catch { return null; }
-  };
-  const money = (value) => typeof value === 'number' && Number.isFinite(value) ? new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(value) : '';
-  const productImage = (product) => safeUrl(product.image);
-  const categoryName = (value) => ({ 'cartoes-digitais': 'Cartões digitais', 'livros-colorir': 'Livros de colorir', 'calendarios-organizacao': 'Calendários e organização' }[value] || String(value || 'Destaque').replace(/[-_]/g, ' '));
-  let products = [];
-  let publishedProductCount = 0;
-  let loadFailed = false;
-  try {
-    const response = await fetch(new URL('/data/products.json', window.location.origin));
-    if (!response.ok) throw new Error('Products unavailable');
-    const data = await response.json();
-    if (!Array.isArray(data)) throw new Error('Invalid products data');
-    const publishedProducts = data.filter((product) => product?.status === 'published');
-    publishedProductCount = publishedProducts.length;
-    products = window.MimoProductData.displayable(publishedProducts.filter((product) => product.featured === true)).slice(0, 10);
-  } catch { loadFailed = true; }
-  viewport.setAttribute('aria-busy', 'false');
-  const showFeaturedState = (failed, hasUnreadyProducts = false) => {
-    const state = document.createElement('div'); state.className = `featured-empty-state${failed ? ' is-error' : ''}`;
-    state.setAttribute('role', failed ? 'alert' : 'status');
-    const ornament = document.createElement('span'); ornament.className = 'featured-empty-ornament'; ornament.setAttribute('aria-hidden', 'true'); ornament.textContent = failed ? '!' : '✦';
-    const title = document.createElement('h3'); title.textContent = failed ? 'Não foi possível carregar os destaques' : hasUnreadyProducts ? 'Produtos em preparação' : 'Novos mimos estão sendo preparados';
-    const message = document.createElement('p'); message.textContent = failed ? 'Tente novamente em alguns instantes ou explore o catálogo.' : hasUnreadyProducts ? 'As prévias, os arquivos e o checkout estarão disponíveis quando os produtos estiverem prontos para compra.' : 'Em breve, você encontra aqui os produtos publicados da Mimo Digital.';
-    state.append(ornament, title, message); viewport.replaceChildren(state);
-    viewport.classList.add('is-empty');
-    viewport.removeAttribute('tabindex');
-    toggle.hidden = true; previous.hidden = true; next.hidden = true;
-  };
-  if (loadFailed || !products.length) {
-    showFeaturedState(loadFailed, publishedProductCount > 0);
-    return;
-  }
-  const dialog = document.querySelector('#featured-product-preview');
-  const openPreview = (product) => {
-    if (!dialog) return;
-    const visual = dialog.querySelector('.featured-preview-image'); visual.replaceChildren();
-    const image = productImage(product);
-    if (image) { const img = document.createElement('img'); img.src = image.href; img.alt = product.imageAlt || product.name; visual.append(img); }
-    else { const placeholder = document.createElement('span'); placeholder.className = 'product-image-placeholder'; placeholder.textContent = 'Pr\u00e9via oficial em prepara\u00e7\u00e3o'; visual.append(placeholder); }
-    dialog.querySelector('#featured-preview-title').textContent = product.name;
-    dialog.querySelector('.featured-preview-description').textContent = product.fullDescription || product.description;
-    const contents = dialog.querySelector('.featured-preview-contents');
-    const includedItems = Array.isArray(product.kitContents) ? product.kitContents.join(' · ') : '';
-    const includedFiles = Number.isInteger(product.fileCount) && product.fileCount > 0 ? `${product.fileCount} ${product.fileCount === 1 ? 'arquivo incluído' : 'arquivos incluídos'}` : '';
-    const format = typeof product.format === 'string' && product.format.trim() ? `Formato: ${product.format.trim()}` : '';
-    contents.textContent = [includedItems, includedFiles, format].filter(Boolean).join(' · ');
-    contents.hidden = !contents.textContent;
-    dialog.querySelector('.featured-preview-price').textContent = money(product.price);
-    const action = dialog.querySelector('.featured-preview-action'); action.replaceChildren();
-    const url = product.purchaseEnabled === true ? checkoutUrl(product.checkoutUrl) : null;
-    if (url) { const link = document.createElement('a'); link.className = 'btn btn-primary'; link.href = url.href; link.target = '_blank'; link.rel = 'noopener noreferrer'; link.textContent = 'Comprar'; action.append(link); }
-    else { const button = document.createElement('button'); button.className = 'btn btn-primary'; button.type = 'button'; button.disabled = true; button.textContent = 'Em breve'; action.append(button); }
-    dialog.showModal(); dialog.querySelector('.featured-preview-close').focus();
-  };
-  dialog?.querySelector('.featured-preview-close')?.addEventListener('click', () => dialog.close());
-  dialog?.addEventListener('click', (event) => { if (event.target === dialog) dialog.close(); });
-  const makeCard = (product) => {
-    const card = document.createElement('article'); card.className = 'card product-card'; card.dataset.productId = product.id || '';
-    const frame = document.createElement('div'); frame.className = 'product-image-frame';
-    const image = productImage(product);
-    if (image) { const img = document.createElement('img'); img.src = image.href; img.alt = product.imageAlt || product.name; img.loading = 'lazy'; img.decoding = 'async'; frame.append(img); }
-    else { frame.classList.add('is-placeholder'); const placeholder = document.createElement('span'); placeholder.className = 'product-image-placeholder'; placeholder.textContent = 'Pr\u00e9via oficial em prepara\u00e7\u00e3o'; frame.append(placeholder); }
-    const info = document.createElement('div'); info.className = 'product-info';
-    const category = document.createElement('span'); category.className = 'product-category'; category.textContent = categoryName(product.category); info.append(category);
-    const title = document.createElement('h3'); title.textContent = product.name; info.append(title);
-    const description = document.createElement('p'); description.className = 'product-description'; description.textContent = product.shortDescription || product.description; info.append(description);
-    const digitalNote = document.createElement('p'); digitalNote.className = 'product-digital-note'; digitalNote.textContent = window.MimoProductData.digitalDeliveryNote; info.append(digitalNote);
-    if (Number.isInteger(product.fileCount) && product.fileCount > 0 && typeof product.format === 'string' && product.format.trim()) {
-      const fileDetails = document.createElement('p'); fileDetails.className = 'product-description product-files-info'; fileDetails.textContent = `Arquivos incluídos: ${product.fileCount} · Formato: ${product.format}`; info.append(fileDetails);
-    }
-    const price = document.createElement('p'); price.className = 'product-price'; price.textContent = money(product.price); info.append(price);
-    const actions = document.createElement('div'); actions.className = 'product-actions';
-    if (window.MimoProductData.hasPreview(product)) {
-      const preview = document.createElement('button'); preview.type = 'button'; preview.className = 'product-link product-preview-link'; preview.textContent = 'Ver prévia'; preview.setAttribute('aria-label', `Ver prévia de ${product.name}`); preview.addEventListener('click', () => openPreview(product)); actions.append(preview);
-    }
-    const buyUrl = product.purchaseEnabled === true ? checkoutUrl(product.checkoutUrl) : null;
-    if (buyUrl) { const buy = document.createElement('a'); buy.className = 'product-link product-checkout-link'; buy.href = buyUrl.href; buy.target = '_blank'; buy.rel = 'noopener noreferrer'; buy.textContent = 'Comprar'; actions.append(buy); }
-    else { const unavailable = document.createElement('button'); unavailable.type = 'button'; unavailable.className = 'product-link product-unavailable'; unavailable.textContent = 'Em breve'; unavailable.disabled = true; actions.append(unavailable); }
-    info.append(actions); card.append(frame, info); return card;
-  };
-  {
-    const shouldAnimate = products.length >= 4;
-    const track = document.createElement('div'); track.className = 'products-track';
-    const originalSet = document.createElement('div'); originalSet.className = 'products-track-set';
-    products.forEach((product) => originalSet.append(makeCard(product)));
-    viewport.replaceChildren(track);
-    viewport.classList.add('has-products');
-    viewport.classList.toggle('is-static', !shouldAnimate);
-    viewport.classList.remove('is-empty', 'manual-navigation');
-    if (shouldAnimate) viewport.setAttribute('tabindex', '0');
-    else viewport.removeAttribute('tabindex');
-    if (!shouldAnimate) {
-      track.append(originalSet);
-    } else {
-    const makeCopy = () => {
-      const copy = document.createElement('div'); copy.className = 'products-track-copy'; copy.setAttribute('aria-hidden', 'true'); copy.inert = true;
-      products.forEach((product) => copy.append(makeCard(product)));
-      return copy;
-    };
-    const leadingCopy = makeCopy();
-    const copies = [makeCopy()]; track.append(leadingCopy, originalSet, ...copies);
-    const measure = () => {
-      const period = originalSet.getBoundingClientRect().width;
-      if (!period) return;
-      const copyCount = Math.max(1, Math.ceil(viewport.clientWidth / period));
-      while (copies.length < copyCount) { const copy = makeCopy(); copies.push(copy); track.append(copy); }
-      while (copies.length > copyCount) copies.pop().remove();
-      track.style.setProperty('--products-loop-start', `-${period}px`);
-      track.style.setProperty('--products-loop-end', `-${period * 2}px`);
-    };
-    requestAnimationFrame(measure);
-    if ('ResizeObserver' in window) { const observer = new ResizeObserver(measure); observer.observe(viewport); observer.observe(originalSet); }
-    else window.addEventListener('resize', measure);
-    }
-    const sync = () => {
-      const manuallyPaused = toggle.getAttribute('aria-pressed') === 'true';
-      carousel.classList.toggle('motion-paused', manuallyPaused || reducedMotion.matches);
-      toggle.textContent = manuallyPaused ? 'Retomar movimento' : 'Pausar movimento';
-      toggle.hidden = !shouldAnimate || reducedMotion.matches;
-      previous.hidden = next.hidden = !shouldAnimate || !reducedMotion.matches;
-      carousel.classList.toggle('manual-controls', shouldAnimate && reducedMotion.matches);
-      viewport.classList.toggle('manual-navigation', shouldAnimate && reducedMotion.matches);
-    };
-    toggle.addEventListener('click', () => { toggle.setAttribute('aria-pressed', String(toggle.getAttribute('aria-pressed') !== 'true')); sync(); });
-    previous.addEventListener('click', () => viewport.scrollBy({ left: -viewport.clientWidth * .8, behavior: 'auto' }));
-    next.addEventListener('click', () => viewport.scrollBy({ left: viewport.clientWidth * .8, behavior: 'auto' }));
-    reducedMotion.addEventListener?.('change', () => { viewport.scrollLeft = 0; sync(); }); sync();
-  }
+  const viewport=document.querySelector('#products-grid'); if(!viewport)return;
+  const filterBar=document.querySelector('#products-filters'), sortSelect=document.querySelector('#products-sort');
+  const checkoutUrl=(value)=>{try{const url=new URL(value);return url.protocol==='https:'&&(url.hostname==='kiwify.com.br'||url.hostname.endsWith('.kiwify.com.br'))?url:null}catch{return null}};
+  const safeImage=(value)=>{try{const url=new URL(value,location.href);return url.origin===location.origin&&['http:','https:'].includes(url.protocol)?url:null}catch{return null}};
+  const money=(value)=>typeof value==='number'&&Number.isFinite(value)?new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'}).format(value):'';
+  const labels={'cartoes-digitais':'Cart\u00f5es','livros-colorir':'Livros de colorir','calendarios-organizacao':'Calend\u00e1rios'};
+  const displayName=(value)=>labels[value]||String(value||'').replace(/[-_]/g,' ').replace(/\b\p{L}/gu,(letter)=>letter.toLocaleUpperCase('pt-BR'));
+  let products=[], activeCategory='all'; const dialog=document.querySelector('#featured-product-preview');
+  const openDetails=(product,trigger)=>{if(!dialog)return;const area=dialog.querySelector('.featured-preview-image');area.replaceChildren();const src=safeImage(product.image);if(src){const picture=document.createElement('picture');const source=window.MimoProductData.responsiveImageSource(src.href);if(source){source.sizes='(max-width: 700px) 90vw, 45vw';picture.append(source)}const image=document.createElement('img');image.alt=product.imageAlt||product.name;image.decoding='async';picture.append(image);area.append(picture);image.src=src.href}
+    dialog.querySelector('#featured-preview-title').textContent=product.name;dialog.querySelector('.featured-preview-description').textContent=product.fullDescription||product.description||product.shortDescription||'';
+    const contents=dialog.querySelector('.featured-preview-contents'),included=Array.isArray(product.kitContents)?product.kitContents.join(' \u00b7 '):'',files=Number.isInteger(product.fileCount)&&product.fileCount>0?product.fileCount+' '+(product.fileCount===1?'arquivo inclu\u00eddo':'arquivos inclu\u00eddos'):'',format=typeof product.format==='string'&&product.format.trim()?'Formato: '+product.format.trim():'';
+    contents.textContent=[included,files,format].filter(Boolean).join(' \u00b7 ');contents.hidden=!contents.textContent;dialog.querySelector('.featured-preview-price').textContent=money(product.price);
+    const action=dialog.querySelector('.featured-preview-action');action.replaceChildren();const checkout=product.purchaseEnabled===true?checkoutUrl(product.checkoutUrl):null;if(checkout){const buy=document.createElement('a');buy.className='btn btn-primary';window.MimoProductData.setKiwifyCheckoutLink(buy,checkout.href,{productId:product.id,placement:'home_showcase'});buy.textContent='Comprar agora';action.append(buy)}dialog.showModal();dialog.querySelector('.featured-preview-close').focus();dialog.addEventListener('close',()=>trigger&&trigger.focus(),{once:true});};
+  dialog?.querySelector('.featured-preview-close')?.addEventListener('click',()=>dialog.close());dialog?.addEventListener('click',(event)=>{if(event.target===dialog)dialog.close()});
+  const render=()=>{const ordered=products.filter(p=>activeCategory==='all'||p.category===activeCategory);if(sortSelect?.value==='price-asc')ordered.sort((a,b)=>a.price-b.price);else if(sortSelect?.value==='price-desc')ordered.sort((a,b)=>b.price-a.price);else ordered.sort((a,b)=>b.sourceOrder-a.sourceOrder);
+    const cards=ordered.map((product)=>{const card=document.createElement('article');card.className='card product-card';card.dataset.productId=product.id;const frame=document.createElement('div');frame.className='product-image-frame';const productUrl=`/produtos/${encodeURIComponent(product.id)}/`;const src=safeImage(product.image);
+      if(src){const imageLink=document.createElement('a');imageLink.className='product-image-link';imageLink.href=productUrl;imageLink.setAttribute('aria-label','Ver detalhes de '+product.name);const picture=document.createElement('picture');const source=window.MimoProductData.responsiveImageSource(src.href,[320,480,640,768]);if(source){source.sizes='(max-width: 700px) 90vw, (max-width: 1050px) 42vw, 25vw';picture.append(source)}const image=document.createElement('img');image.dataset.originalSrc=src.href;image.alt=product.imageAlt||product.name;image.loading='lazy';image.fetchPriority='low';image.decoding='async';image.addEventListener('error',()=>{frame.classList.add('is-image-error');frame.setAttribute('role','img');frame.setAttribute('aria-label','Imagem indispon\u00edvel: '+product.name);const error=document.createElement('span');error.className='product-image-error';error.textContent='Mockup indispon\u00edvel';frame.replaceChildren(error)},{once:true});picture.append(image);imageLink.append(picture);frame.append(imageLink)}else{frame.classList.add('is-image-error');const imageLink=document.createElement('a');imageLink.className='product-image-link';imageLink.href=productUrl;imageLink.setAttribute('aria-label','Ver detalhes de '+product.name);const error=document.createElement('span');error.className='product-image-error';error.textContent='Mockup n\u00e3o cadastrado';imageLink.append(error);frame.append(imageLink)}
+      const info=document.createElement('div');info.className='product-info';const category=document.createElement('span');category.className='product-category';category.textContent=displayName(product.category);const title=document.createElement('h3');const titleLink=document.createElement('a');titleLink.className='product-title-link';titleLink.href=productUrl;titleLink.textContent=product.name;title.append(titleLink);const description=document.createElement('p');description.className='product-description';description.textContent=product.shortDescription||product.description||'';info.append(category,title,description);
+      if(product.category==='calendarios-organizacao'&&typeof product.format==='string'&&product.format.trim()){const item=document.createElement('p');item.className='product-format';item.textContent='PDF digital · '+product.format.trim();info.append(item)}else if(['cartoes-digitais','livros-colorir'].includes(product.category)){const item=document.createElement('p');item.className='product-format';item.textContent='PDF digital';info.append(item)}
+      const price=document.createElement('p');price.className='product-price';price.textContent=money(product.price);const actions=document.createElement('div');actions.className='product-actions';const buyUrl=product.purchaseEnabled===true?checkoutUrl(product.checkoutUrl):null;
+      if(buyUrl){const buy=document.createElement('a');buy.className='product-link product-checkout-link';window.MimoProductData.setKiwifyCheckoutLink(buy,buyUrl.href,{productId:product.id,placement:'home_showcase'});buy.textContent='Comprar agora';actions.append(buy)}
+      const details=document.createElement('a');details.className='product-link product-preview-link';details.href=productUrl;details.textContent='Ver detalhes';details.setAttribute('aria-label','Ver detalhes de '+product.name);actions.append(details);info.append(price,actions);card.append(frame,info);return card});viewport.replaceChildren(...cards);viewport.querySelectorAll('img[data-original-src]').forEach(image=>{image.src=image.dataset.originalSrc;delete image.dataset.originalSrc});viewport.setAttribute('aria-busy','false')};
+  try{const response=await fetch('/data/products.json');if(!response.ok)throw Error('products request failed');const data=await response.json();if(!Array.isArray(data))throw Error('invalid products');const published=window.MimoProductData.displayable(data.filter(p=>p?.status==='published'&&p.purchaseEnabled===true&&checkoutUrl(p.checkoutUrl)));products=published.slice(0,HOMEPAGE_PRODUCT_LIMIT).map((p,index)=>({...p,sourceOrder:index}));window.mimoProducts=data;
+    const categoryGrid=document.querySelector('#homepage-categories');if(categoryGrid){const available=new Set(products.map(p=>p.category));const shortcuts=[{title:'Calendários',category:'calendarios-organizacao',icon:'▦',tone:'calendar'},{title:'Planners e organização',comingSoon:true,icon:'✎',tone:'planner'},{title:'Cartões digitais',category:'cartoes-digitais',icon:'♡',tone:'cards'},{title:'Livros de colorir',category:'livros-colorir',icon:'✿',tone:'coloring'},{title:'Personalizados',href:'/contato',icon:'✳',tone:'custom'}];const cards=shortcuts.filter(item=>item.comingSoon||item.href||available.has(item.category)).map(item=>{const link=document.createElement(item.comingSoon?'div':'a');link.className=`category-shortcut category-shortcut-${item.tone}${item.comingSoon?' is-coming-soon':''}`;if(item.href)link.href=item.href;else if(item.category)link.href=`/catalogo?categoria=${encodeURIComponent(item.category)}`;if(item.comingSoon){link.setAttribute('aria-label',`${item.title}, em breve`);link.setAttribute('aria-disabled','true')}else link.setAttribute('aria-label',item.href?`${item.title}: solicitar um produto personalizado. Fale conosco`:`Explorar ${item.title}`);const icon=document.createElement('span');icon.className='category-shortcut-icon';icon.setAttribute('aria-hidden','true');icon.textContent=item.icon;const title=document.createElement('span');title.className='category-shortcut-title';title.textContent=item.title;link.append(icon,title);if(item.comingSoon){const status=document.createElement('span');status.className='category-shortcut-status';status.textContent='Em breve';link.append(status)}return link});categoryGrid.replaceChildren(...cards)}
+    if(filterBar){const categories=[...new Set(products.map(p=>p.category))];const makeFilter=(id,label)=>{const button=document.createElement('button');button.type='button';button.className='products-filter';button.textContent=label;button.setAttribute('aria-pressed',String(activeCategory===id));button.addEventListener('click',()=>{activeCategory=id;filterBar.querySelectorAll('button').forEach(item=>item.setAttribute('aria-pressed',String(item===button)));render()});return button};filterBar.replaceChildren(makeFilter('all','Todos'),...categories.map(id=>makeFilter(id,displayName(id))));filterBar.hidden=false}
+    sortSelect?.addEventListener('change',render);render();
+  }catch(error){console.error('A vitrine n\u00e3o p\u00f4de carregar os produtos.',error);viewport.setAttribute('aria-busy','false');viewport.replaceChildren(Object.assign(document.createElement('p'),{className:'products-loading',textContent:'N\u00e3o foi poss\u00edvel carregar os produtos.'}))}
 }
 loadProducts();
+
 // O script oficial do Brevo valida os campos e controla a resposta real do envio.
 const brevoSuccess = document.querySelector('#success-message');
 const brevoError = document.querySelector('#error-message');

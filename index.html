@@ -3,232 +3,248 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Conheça cartões digitais, livros de colorir, calendários e criações personalizadas do Mimo Digital. Consulte os detalhes e a disponibilidade de cada arquivo.">
-  <title>Mimo Digital — Arquivos Criativos para Presentear</title>
+  <meta name="description" content="Arquivos criativos para colorir, organizar e presentear. Conheça os produtos digitais autorais da Mimo Digital.">
+  <title>Mimo Digital — Arquivos criativos para o seu dia</title>
   <link rel="canonical" href="https://mimo-shop.pages.dev/">
   <link rel="icon" type="image/webp" href="/assets/img/logo/logo1.webp">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
   <meta property="og:site_name" content="Mimo Digital">
-  <meta property="og:title" content="Mimo Digital — Arquivos Criativos">
-  <meta property="og:description" content="Mimo Digital: arquivos criativos para criar, organizar e presentear.">
+  <meta property="og:title" content="Mimo Digital — Arquivos criativos para o seu dia">
+  <meta property="og:description" content="Pequenos mimos, muitas possibilidades. Arquivos digitais para colorir, organizar e presentear.">
   <meta property="og:url" content="https://mimo-shop.pages.dev/">
   <meta property="og:image" content="https://mimo-shop.pages.dev/assets/img/bg/banner.png">
-  <meta property="og:image:alt" content="Fundo ilustrado oficial do Mimo Digital em tons de rosa, creme, laranja e verde.">
+  <meta property="og:image:alt" content="Identidade visual Mimo Digital em rosa, creme, laranja e verde.">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Mimo Digital — Arquivos Criativos">
-  <meta name="twitter:description" content="Mimo Digital: arquivos criativos para criar, organizar e presentear.">
+  <meta name="twitter:title" content="Mimo Digital — Arquivos criativos">
+  <meta name="twitter:description" content="Pequenos mimos, muitas possibilidades.">
   <meta name="twitter:image" content="https://mimo-shop.pages.dev/assets/img/bg/banner.png">
-  <meta name="twitter:image:alt" content="Fundo ilustrado oficial do Mimo Digital em tons de rosa, creme, laranja e verde.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <meta name="twitter:image:alt" content="Identidade visual Mimo Digital em rosa, creme, laranja e verde.">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://mimo-shop.pages.dev/#organization","name":"Mimo Digital","url":"https://mimo-shop.pages.dev/","logo":{"@type":"ImageObject","url":"https://mimo-shop.pages.dev/assets/img/logo/logo1.webp"},"email":"mimodigital.studio@gmail.com","sameAs":["https://www.instagram.com/mimodigital.studio/"]},{"@type":"WebSite","@id":"https://mimo-shop.pages.dev/#website","url":"https://mimo-shop.pages.dev/","name":"Mimo Digital","inLanguage":"pt-BR","publisher":{"@id":"https://mimo-shop.pages.dev/#organization"}}]}</script>
+  <link rel="preload" href="assets/fonts/young-serif-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/img/optimized/bg/banner-640.webp" as="image" type="image/webp" media="(max-width: 700px)" fetchpriority="high">
+  <link rel="preload" href="assets/img/optimized/bg/banner-960.webp" as="image" type="image/webp" media="(min-width: 701px) and (max-width: 1200px)" fetchpriority="high">
+  <link rel="preload" href="assets/img/optimized/bg/banner-1600.webp" as="image" type="image/webp" media="(min-width: 1201px)" fetchpriority="high">
+  <link rel="preload" as="image" type="image/webp" href="assets/img/optimized/produtos/colorir/jardim-cosmico-mockup-640.webp" imagesrcset="assets/img/optimized/produtos/colorir/jardim-cosmico-mockup-320.webp 320w, assets/img/optimized/produtos/colorir/jardim-cosmico-mockup-640.webp 640w, assets/img/optimized/produtos/colorir/jardim-cosmico-mockup-960.webp 960w" imagesizes="(max-width: 700px) 70vw, 38vw" fetchpriority="high">
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/homepage-v2.css">
 </head>
-<body>
-  <div class="homepage-scene">
-  <header class="site-header">
+<body class="home-v2">
+  <div class="announcement-bar"><span>Pequenos mimos, muitas possibilidades</span><a href="#produtos">Veja os produtos <span aria-hidden="true">↗</span></a></div>
+  <header class="site-header home-header">
     <div class="container header-inner">
-      <a class="brand" href="#inicio" aria-label="Mimo Digital, início"><img src="assets/img/logo/logo1.webp" alt="Mimo Digital — Arquivos Criativos" width="1536" height="1024"></a>
+      <a class="brand" href="#inicio" aria-label="Mimo Digital, início"><img src="assets/img/logo/logo1.webp" srcset="/assets/img/optimized/logo/logo1-320.webp 320w, /assets/img/optimized/logo/logo1-480.webp 480w, /assets/img/optimized/logo/logo1-640.webp 640w" sizes="(max-width: 700px) 150px, 166px" alt="Mimo Digital — Arquivos Criativos" width="1536" height="1024"></a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Abrir menu"><span></span><span></span><span></span></button>
       <nav id="main-nav" class="main-nav" aria-label="Navegação principal">
-        <a class="active" href="#inicio" aria-current="page">Início</a>
-        <a href="/catalogo">Loja</a>
-        <a href="#personalizados">Personalizados</a>
-        <a href="#sobre">Sobre</a>
-        <a href="/contato">Contato</a>
+        <a href="#produtos">Produtos</a><a href="#categorias">Categorias</a><a href="#novidades">Lançamentos</a><a href="#sobre-mimo">Sobre a Mimo</a>
+        <a class="nav-shop-link" href="/catalogo">Explorar a loja <span aria-hidden="true">↗</span></a>
       </nav>
     </div>
   </header>
 
   <main>
-    <section id="inicio" class="hero" aria-labelledby="hero-title">
-      <div class="container hero-grid">
-        <div class="hero-copy">
-          <p class="hero-intro">Pequenos mimos, muitas possibilidades.</p>
-          <h1 id="hero-title"><span class="hero-title-line">Arquivos <span class="hero-title-accent">criativos</span></span> <span class="hero-title-line">para imprimir,</span> <span class="hero-title-line">organizar, presentear</span> <span class="hero-title-line">e <span class="hero-title-accent">colorir!</span></span></h1>
-          <p class="hero-description">Livros de colorir, cartões digitais, planners e muito mais.</p>
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="/catalogo">Explorar a Loja <span aria-hidden="true">→</span></a>
-            <a class="btn btn-secondary" href="#personalizados">Encomenda personalizada</a>
-          </div>
+    <section id="inicio" class="editorial-hero" aria-labelledby="hero-title">
+      <div class="container hero-v2-grid">
+        <div class="hero-v2-copy">
+          <p class="eyebrow"><span class="eyebrow-mark" aria-hidden="true">✳</span> Mimo Digital · arquivos criativos</p>
+          <h1 id="hero-title">Criar, organizar, <em>presentear.</em></h1>
+          <p class="hero-v2-deck">Arquivos digitais criativos para transformar sua rotina, presentear e dar vida às suas ideias.</p>
+          <div class="hero-v2-actions"><a class="btn btn-primary" href="#produtos" data-mimo-touchpoint="hero_banner">Ver produtos <span aria-hidden="true">→</span></a><a class="btn hero-v2-secondary" href="#personalizados">Quero personalizar <span aria-hidden="true">↗</span></a></div>
+          <p class="hero-v2-note"><span aria-hidden="true">✦</span> Produtos digitais. Nenhum item físico será enviado.</p>
         </div>
-        <div class="hero-art">
-          <img class="hero-illustration" src="/assets/img/ilustracoes/hero.webp" alt="Ilustração colorida com calendário de dezembro, cartões de Natal, caderno floral, lápis e flor de lótus." width="1448" height="1086" fetchpriority="high" decoding="async">
+        <div class="hero-v2-art" aria-label="Mockups reais de produtos digitais da Mimo Digital">
+          <figure class="hero-product hero-product-left"><picture><source type="image/webp" srcset="assets/img/optimized/produtos/calendarios/calendario-alma-praiana-2027-320.webp 320w, assets/img/optimized/produtos/calendarios/calendario-alma-praiana-2027-640.webp 640w, assets/img/optimized/produtos/calendarios/calendario-alma-praiana-2027-960.webp 960w" sizes="(max-width: 700px) 42vw, 25vw"><img src="assets/img/produtos/calendarios/calendario-alma-praiana-2027.png" alt="Mockup real do Calendário Pôster 2027 — Alma Praiana" width="1024" height="1536" loading="lazy" fetchpriority="low" decoding="async"></picture><figcaption>Calendário · Alma Praiana 2027</figcaption></figure>
+          <figure class="hero-product hero-product-main"><picture><source type="image/webp" srcset="assets/img/optimized/produtos/colorir/jardim-cosmico-mockup-320.webp 320w, assets/img/optimized/produtos/colorir/jardim-cosmico-mockup-640.webp 640w, assets/img/optimized/produtos/colorir/jardim-cosmico-mockup-960.webp 960w" sizes="(max-width: 700px) 70vw, 38vw"><img src="assets/img/produtos/colorir/jardim-cosmico-mockup.jpg" alt="Mockup real do livro de colorir Jardim Cósmico" width="1000" height="750" fetchpriority="high" decoding="async"></picture><figcaption>Livro de colorir · Jardim Cósmico</figcaption></figure>
+          <figure class="hero-product hero-product-right"><picture><source type="image/webp" srcset="assets/img/optimized/produtos/cartoes/natal-em-aquarela-mockup-320.webp 320w, assets/img/optimized/produtos/cartoes/natal-em-aquarela-mockup-640.webp 640w" sizes="(max-width: 700px) 50vw, 25vw"><img src="assets/img/produtos/cartoes/natal-em-aquarela-mockup.jpg" alt="Mockup do kit Natal em Aquarela com cartões digitais" width="800" height="1000" loading="lazy" fetchpriority="low" decoding="async"></picture><figcaption>Cartões digitais · Natal em Aquarela</figcaption></figure>
+          <span class="hero-art-stamp hero-art-custom">Personalizados<small>sob encomenda</small></span>
         </div>
+      </div>
+      <div class="container hero-bottomline" aria-label="Sobre os produtos da Mimo"><span class="hero-claim">Arquivos digitais autorais.</span><span class="hero-claim">Para imprimir ou usar na tela.</span><span class="hero-claim">Feitos para presentear e viver.</span></div>
+    </section>
+
+<section id="faixa-animada" class="announcement-marquee-section" aria-label="Faixa animada de frases da Mimo Digital">
+      <div class="benefits-marquee" aria-label="Faixa animada de frases">
+        <input class="benefits-motion-toggle" id="banner-motion-toggle" type="checkbox" aria-label="Pausar ou retomar a faixa de frases">
+        <label class="benefits-toggle-label" for="banner-motion-toggle"><span class="pause-label">Pausar</span><span class="resume-label">Retomar</span></label>
+        <div class="benefits-track-window"><div class="benefits-track">
+          <ul class="benefits-group"><li>Arquivos digitais autorais <span aria-hidden="true">✳</span></li><li>Criatividade para todos <span aria-hidden="true">✦</span></li><li>Imprima em casa <span aria-hidden="true">✿</span></li><li>Presentes criativos <span aria-hidden="true">✧</span></li><li>Use do seu jeito <span aria-hidden="true">♥</span></li><li>Feito com carinho <span aria-hidden="true">✳</span></li></ul>
+          <ul class="benefits-group" aria-hidden="true"><li>Arquivos digitais autorais <span>✳</span></li><li>Criatividade para todos <span>✦</span></li><li>Imprima em casa <span>✿</span></li><li>Presentes criativos <span>✧</span></li><li>Use do seu jeito <span>♥</span></li><li>Feito com carinho <span>✳</span></li></ul>
+          <ul class="benefits-group" aria-hidden="true"><li>Arquivos digitais autorais <span>✳</span></li><li>Criatividade para todos <span>✦</span></li><li>Imprima em casa <span>✿</span></li><li>Presentes criativos <span>✧</span></li><li>Use do seu jeito <span>♥</span></li><li>Feito com carinho <span>✳</span></li></ul>
+          <ul class="benefits-group" aria-hidden="true"><li>Arquivos digitais autorais <span>✳</span></li><li>Criatividade para todos <span>✦</span></li><li>Imprima em casa <span>✿</span></li><li>Presentes criativos <span>✧</span></li><li>Use do seu jeito <span>♥</span></li><li>Feito com carinho <span>✳</span></li></ul>
+        </div></div>
+      </div>
+    </section>
+    <section class="benefits-strip" aria-label="Ideias para aproveitar seus arquivos digitais">
+      <div class="benefits-marquee" aria-label="Faixa de benefícios animada">
+        <input class="benefits-motion-toggle" id="benefits-motion-toggle" type="checkbox" aria-label="Pausar ou retomar o movimento da faixa">
+        <label class="benefits-toggle-label" for="benefits-motion-toggle"><span class="pause-label">Pausar</span><span class="resume-label">Retomar</span></label>
+        <div class="benefits-track-window"><div class="benefits-track">
+          <ul class="benefits-group"><li>Arquivos digitais autorais <span aria-hidden="true">✳</span></li><li>Para imprimir ou usar na tela <span aria-hidden="true">✦</span></li><li>Feitos para presentear e viver <span aria-hidden="true">✿</span></li><li>Pequenos mimos, muitas possibilidades <span aria-hidden="true">✳</span></li><li>Ideias para deixar o cotidiano mais seu <span aria-hidden="true">✦</span></li><li>Do nosso cantinho criativo <span aria-hidden="true">✿</span></li></ul>
+          <ul class="benefits-group" aria-hidden="true"><li>Arquivos digitais autorais <span>✳</span></li><li>Para imprimir ou usar na tela <span>✦</span></li><li>Feitos para presentear e viver <span>✿</span></li><li>Pequenos mimos, muitas possibilidades <span>✳</span></li><li>Ideias para deixar o cotidiano mais seu <span>✦</span></li><li>Do nosso cantinho criativo <span>✿</span></li></ul>
+          <ul class="benefits-group" aria-hidden="true"><li>Arquivos digitais autorais <span>✳</span></li><li>Para imprimir ou usar na tela <span>✦</span></li><li>Feitos para presentear e viver <span>✿</span></li><li>Pequenos mimos, muitas possibilidades <span>✳</span></li><li>Ideias para deixar o cotidiano mais seu <span>✦</span></li><li>Do nosso cantinho criativo <span>✿</span></li></ul>
+          <ul class="benefits-group" aria-hidden="true"><li>Arquivos digitais autorais <span>✳</span></li><li>Para imprimir ou usar na tela <span>✦</span></li><li>Feitos para presentear e viver <span>✿</span></li><li>Pequenos mimos, muitas possibilidades <span>✳</span></li><li>Ideias para deixar o cotidiano mais seu <span>✦</span></li><li>Do nosso cantinho criativo <span>✿</span></li></ul>
+        </div></div>
+        </div>
+      <div class="store-benefits" aria-label="Benefícios da loja">
+          <span class="store-benefit-decoration store-benefit-decoration-left" aria-hidden="true">✿</span>
+          <ul class="store-benefit-grid">
+            <li class="store-benefit"><span class="store-benefit-icon" aria-hidden="true">▧</span><div><h2>Arquivos digitais</h2><p>Para imprimir ou usar digitalmente, conforme cada arquivo.</p></div></li>
+            <li class="store-benefit"><span class="store-benefit-icon" aria-hidden="true">↗</span><div><h2>Sem envio físico</h2><p>Você recebe seus arquivos digitalmente, sem esperar entrega.</p></div></li>
+            <li class="store-benefit"><span class="store-benefit-icon" aria-hidden="true">✳</span><div><h2>Feito com criatividade</h2><p>Produtos autorais com atenção aos detalhes.</p></div></li>
+            <li class="store-benefit"><span class="store-benefit-icon" aria-hidden="true">✎</span><div><h2>Personalização</h2><p>Possibilidade de solicitar produtos personalizados.</p></div></li>
+          </ul>
+          <span class="store-benefit-decoration store-benefit-decoration-right" aria-hidden="true">✦</span>
+        </div>
+    </section>
+
+    <section id="categorias" class="category-v2 section" aria-labelledby="categories-title">
+      <div class="container">
+        <header class="section-heading-v2"><p class="eyebrow">Escolha o seu caminho</p><h2 id="categories-title">Qual vai ser seu mimo de hoje?</h2><p>Um presente para alguém, uma pausa para colorir ou um plano para os próximos dias.</p></header>
+        <div id="homepage-categories" class="category-showcase-grid category-v2-grid" aria-label="Atalhos de categorias e serviços"></div>
       </div>
     </section>
 
-    <section class="calendar-launch section" aria-label="Novidades da loja">
+
+
+
+    <section id="produtos" class="products-section products-v2 section" aria-labelledby="products-title">
       <div class="container">
-        <div id="campaign-carousel" class="campaign-carousel" role="region" aria-roledescription="carrossel" aria-label="Novidades">
-          <div id="campaign-slides" class="campaign-slides" aria-live="polite">
-            <p class="campaign-loading" role="status">Carregando novidades...</p>
-          </div>
+        <div class="products-v2-heading"><div class="section-heading-v2"><p class="eyebrow">Escolhidos com carinho</p><h2 id="products-title">Encontre seu pr&oacute;ximo mimo.</h2></div></div>
+        <div class="products-toolbar">
+          <div id="products-filters" class="products-filters" role="group" aria-label="Filtrar produtos" hidden></div>
+          <label class="products-sort-label">Ordenar por
+            <select id="products-sort" aria-label="Ordenar produtos">
+              <option value="launches">Lan&#231;amentos</option>
+              <option value="price-asc">Menor pre&#231;o</option>
+              <option value="price-desc">Maior pre&#231;o</option>
+            </select>
+          </label>
+        </div>
+        <div id="products-grid" class="products-grid" aria-busy="true" aria-label="Produtos dispon&iacute;veis"><p class="products-loading" role="status">Carregando produtos...</p></div>
+        <div class="products-actions"><a class="products-catalog-link" href="/catalogo">Explorar o catálogo <span aria-hidden="true">→</span></a><a class="products-category-link" href="#categorias">Ver categorias</a></div>
+      </div>
+    </section>
+
+    <section id="novidades" class="launch-section" aria-labelledby="launch-section-title">
+      <div class="container launch-container">
+        <header class="section-heading-v2 launch-heading"><p class="eyebrow">Acabou de sair do nosso cantinho criativo</p><h2 id="launch-section-title">Lan&ccedil;amentos da Mimo Digital</h2></header>
+        <div id="campaign-carousel" class="campaign-carousel" role="region" aria-roledescription="carrossel" aria-label="Lan&ccedil;amentos e novidades">
+          <div id="campaign-slides" class="campaign-slides" aria-live="polite"><p class="campaign-loading" role="status">Carregando novidades...</p></div>
           <div id="campaign-controls" class="campaign-controls" hidden></div>
         </div>
+        <div class="planner-teaser"><span class="planner-teaser-kicker">Um pr&oacute;ximo cap&iacute;tulo est&aacute; sendo preparado</span><p><strong>Minha Vida em Ordem</strong><span> &mdash; novidades em breve.</span></p><a href="#newsletter">Acompanhe os pr&oacute;ximos lan&ccedil;amentos <span aria-hidden="true">&#x2197;</span></a></div>
       </div>
     </section>
 
-    <section class="store-benefits" aria-labelledby="store-benefits-title">
-      <h2 class="sr-only" id="store-benefits-title">Benefícios — Por que escolher o Mimo?</h2>
-      <img class="store-benefit-decoration store-benefit-decoration-left" src="assets/img/elementos/star.webp" alt="" aria-hidden="true" width="56" height="50" loading="lazy" decoding="async">
-      <img class="store-benefit-decoration store-benefit-decoration-right" src="assets/img/elementos/lot.webp" alt="" aria-hidden="true" width="72" height="56" loading="lazy" decoding="async">
-      <div class="container store-benefit-shell">
-        <ul class="store-benefit-grid">
-          <li class="store-benefit">
-            <img class="store-benefit-icon" src="assets/img/elementos/raio.webp" alt="" aria-hidden="true" width="32" height="36" loading="lazy" decoding="async">
-            <div><h3>Arquivos digitais</h3><p>Criações para usar ou imprimir, conforme cada produto.</p></div>
-          </li>
-          <li class="store-benefit">
-            <img class="store-benefit-icon" src="assets/img/elementos/dw.webp" alt="" aria-hidden="true" width="34" height="32" loading="lazy" decoding="async">
-            <div><h3>Sem envio físico</h3><p>Você recebe um arquivo digital, não um produto físico.</p></div>
-          </li>
-          <li class="store-benefit">
-            <img class="store-benefit-icon" src="assets/img/elementos/s2.webp" alt="" aria-hidden="true" width="36" height="33" loading="lazy" decoding="async">
-            <div><h3>Feito com criatividade</h3><p>Arquivos para organizar, colorir e presentear.</p></div>
-          </li>
-          <li class="store-benefit">
-            <img class="store-benefit-icon" src="assets/img/elementos/star.webp" alt="" aria-hidden="true" width="35" height="32" loading="lazy" decoding="async">
-            <div><h3>Personalização</h3><p>Também criamos arquivos e imagens sob encomenda.</p></div>
-          </li>
-        </ul>
-      </div>
-    </section>
-
-    <section id="loja" class="section category-showcase" aria-labelledby="categories-title">
-      <div class="container">
-        <div class="section-heading"><h2 id="categories-title">Descubra seu próximo mimo</h2></div>
-        <div class="category-showcase-grid">
-          <a class="category-showcase-card" href="/catalogo?categoria=livros-colorir" data-category="livros-colorir" aria-label="Ver livros de colorir no catálogo">
-            <div class="category-showcase-image"><img src="assets/img/categoria/livro.webp" alt="Livro aberto com desenhos florais para colorir e lápis de cor" width="1122" height="1402" loading="lazy" decoding="async"></div>
-            <div class="category-showcase-copy"><h3>Livros de Colorir</h3><p>Desenhos para imprimir e colorir no seu ritmo.</p></div><span class="category-showcase-arrow" aria-hidden="true">↗</span>
-          </a>
-          <a class="category-showcase-card" href="/catalogo?categoria=cartoes-digitais" data-category="cartoes-digitais" aria-label="Ver cartões digitais no catálogo">
-            <div class="category-showcase-image"><img src="assets/img/categoria/cartao_natal.webp" alt="Cartões de Natal ilustrados com um biscoito sorridente" width="1536" height="1024" loading="lazy" decoding="async"></div>
-            <div class="category-showcase-copy"><h3>Cartões Digitais</h3><p>Para celebrar e surpreender quem você ama.</p></div><span class="category-showcase-arrow" aria-hidden="true">↗</span>
-          </a>
-          <a class="category-showcase-card" href="/catalogo?categoria=calendarios-organizacao" data-category="calendarios-organizacao" aria-label="Ver calendários e itens de organização no catálogo">
-            <div class="category-showcase-image"><img src="assets/img/categoria/calendario.webp" alt="Calendário de mesa e planner ao lado de uma flor de lótus" width="1122" height="1402" loading="lazy" decoding="async"></div>
-            <div class="category-showcase-copy"><h3>Calendários e Organização</h3><p>Para organizar os dias e dar espaço aos seus planos.</p></div><span class="category-showcase-arrow" aria-hidden="true">↗</span>
-          </a>
-          <a class="category-showcase-card" href="#personalizados" data-category="personalizados" aria-label="Conhecer os serviços personalizados">
-            <div class="category-showcase-image"><img src="assets/img/categoria/personalizado.webp" alt="Girafa ilustrada com óculos azuis e chiclete" width="1122" height="1402" loading="lazy" decoding="async"></div>
-            <div class="category-showcase-copy"><h3>Personalizados</h3><p>Arquivos e imagens criados especialmente para você.</p></div><span class="category-showcase-arrow" aria-hidden="true">↗</span>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <section id="como-funciona" class="process-section section" aria-labelledby="process-title">
-      <div class="container">
-        <header class="process-heading">
-          <span class="eyebrow">Como funciona</span>
-          <h2 id="process-title">Simples assim!</h2>
-          <p>Seu próximo mimo está a poucos passos de você.</p>
-        </header>
-        <ol class="process-steps">
-          <li class="process-step">
-            <span class="process-number">01</span>
-            <span class="process-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M6 8.5h20l-2 17H8l-2-17Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M11 11V8a5 5 0 0 1 10 0v3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
-            <h3>Escolha seu mimo</h3>
-            <p>Explore as categorias e encontre o arquivo ideal.</p>
-          </li>
-          <li class="process-step">
-            <span class="process-number">02</span>
-            <span class="process-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><rect x="4.5" y="7" width="23" height="18" rx="3" stroke="currentColor" stroke-width="1.8"/><path d="M5.5 12h21" stroke="currentColor" stroke-width="1.8"/><path d="M9 19h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
-            <h3>Confira os detalhes</h3>
-            <p>Veja as informações, o formato e as orientações do produto.</p>
-          </li>
-          <li class="process-step">
-            <span class="process-number">03</span>
-            <span class="process-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M16 4v15m0 0 5-5m-5 5-5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 21v5h20v-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-            <h3>Faça sua compra</h3>
-            <p>Quando disponível, finalize o pedido pelo checkout indicado.</p>
-          </li>
-          <li class="process-step">
-            <span class="process-number">04</span>
-            <span class="process-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M16 27s-10-5.8-10-13a5.5 5.5 0 0 1 10-3.2A5.5 5.5 0 0 1 26 14c0 7.2-10 13-10 13Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m11.5 16 3 3 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-            <h3>Receba e aproveite</h3>
-            <p>Siga as instruções de acesso informadas no produto.</p>
-          </li>
+    <section id="como-funciona" class="how-v2 section" aria-labelledby="how-title">
+      <div class="container how-v2-grid">
+        <header class="how-v2-intro"><p class="eyebrow">Do clique ao seu cantinho</p><h2 id="how-title">Simples assim!</h2><p>Seu próximo mimo em apenas quatro passos.</p></header>
+        <ol class="how-v2-steps">
+          <li><span class="how-step-icon" aria-hidden="true">&#x2315;</span><span class="how-step-number">01</span><div><h3>Escolha seu produto.</h3><p>Explore os mimos dispon&iacute;veis no cat&aacute;logo.</p></div></li>
+          <li><span class="how-step-icon" aria-hidden="true">&#x2727;</span><span class="how-step-number">02</span><div><h3>Confira o conte&uacute;do e os formatos.</h3><p>Consulte a descri&ccedil;&atilde;o do produto antes da compra.</p></div></li>
+          <li><span class="how-step-icon" aria-hidden="true">&#x2661;</span><span class="how-step-number">03</span><div><h3>Finalize a compra pela Kiwify.</h3><p>Use o checkout indicado na oferta.</p></div></li>
+          <li><span class="how-step-icon" aria-hidden="true">&#x2193;</span><span class="how-step-number">04</span><div><h3>Acesse seu arquivo digital.</h3><p>Siga as instru&ccedil;&otilde;es de entrega do produto.</p></div></li>
         </ol>
-        <p class="digital-note">Produto digital. Nenhum item f&#237;sico ser&#225; enviado.</p>
-      </div>
-    </section>
-
-    <section id="produtos" class="products-section section" aria-labelledby="products-title">
-      <div class="container">
-        <div class="section-heading"><h2 id="products-title">Produtos em destaque</h2></div>
-        <div class="products-carousel" role="region" aria-label="Vitrine de produtos em destaque">
-          <button class="products-control products-previous" type="button" aria-label="Ver produto anterior" aria-controls="products-grid" hidden>‹</button>
-          <div id="products-grid" class="products-grid" aria-busy="true" aria-label="Produtos em destaque">
-            <p class="products-loading" role="status">Carregando produtos...</p>
+        <p class="how-v2-note">Todos os produtos são digitais. Nenhum item físico será enviado.</p>
+        <section class="purchase-faq" aria-labelledby="purchase-faq-title">
+          <h3 id="purchase-faq-title">D&uacute;vidas frequentes</h3>
+          <div class="purchase-faq-list">
+            <details><summary>Como finalizo a compra?</summary><p>Os pre&ccedil;os e as condi&ccedil;&otilde;es aparecem antes da compra, que &eacute; conclu&iacute;da no checkout indicado na oferta.</p></details>
+            <details><summary>Como recebo o arquivo digital?</summary><p>Formato, acesso e entrega s&atilde;o informados na descri&ccedil;&atilde;o do produto e nas condi&ccedil;&otilde;es antes da compra. Consulte as instru&ccedil;&otilde;es da oferta.</p></details>
+            <details><summary>Posso imprimir o arquivo?</summary><p>Confira na p&aacute;gina do produto o formato e os requisitos de impress&atilde;o. Eles podem variar conforme o arquivo.</p></details>
+            <details><summary>Como posso usar os arquivos?</summary><p>O uso deve respeitar a finalidade, os formatos e as permiss&otilde;es informadas para cada produto.</p></details>
           </div>
-          <button class="products-control products-next" type="button" aria-label="Ver próximo produto" aria-controls="products-grid" hidden>›</button>
-        </div>
-        <div class="products-actions"><a class="products-catalog-link" href="/catalogo">Ver todos os produtos</a><button id="products-motion-toggle" class="products-motion-toggle" type="button" aria-pressed="false" hidden>Pausar movimento</button></div>
+        </section>
       </div>
     </section>
 
-    <section id="personalizados" class="personalized-section section" aria-labelledby="personalized-title">
-      <div class="container personalized-layout">
-        <div class="personalized-copy">
-          <span class="eyebrow">SERVIÇOS PERSONALIZADOS</span>
-          <h2 id="personalized-title">Sua ideia vira um mimo.</h2>
-          <p class="personalized-description">A gente cria com você! Arquivos e imagens digitais sob encomenda para presentear, organizar ou dar vida à sua ideia.</p>
-          <p class="personalized-description personalized-ai-description">Também criamos ensaios fotográficos com inteligência artificial a partir das suas fotos.</p>
-          <ul class="personalized-services" aria-label="Tipos de serviços personalizados">
-            <li>Cartões</li>
-            <li>Livros de colorir</li>
-            <li>Calendários</li>
-            <li>Ensaios com IA</li>
+    <section id="personalizados" class="personalized-v2 section" aria-labelledby="personalized-v2-title">
+      <div class="container personalized-v2-layout">
+        <div class="personalized-v2-copy">
+          <p class="eyebrow">Criações sob encomenda</p>
+          <h2 id="personalized-v2-title">Sua ideia vira um mimo.</h2>
+          <p class="personalized-v2-description">Tem uma ideia especial? A gente transforma em arte. Criamos produtos digitais personalizados para presentear, organizar e celebrar momentos do seu jeito.</p>
+          <ul class="personalized-v2-services" aria-label="Servi&ccedil;os personalizados oferecidos">
+            <li>Cart&otilde;es personalizados</li><li>Livros de colorir personalizados</li><li>Calend&aacute;rios</li><li>Artes digitais</li><li>Ensaios fotogr&aacute;ficos com intelig&ecirc;ncia artificial</li>
           </ul>
-          <p class="personalized-support">Não encontrou o que imaginou? Conte sua ideia para avaliarmos as possibilidades.</p>
-          <a class="btn btn-primary personalized-whatsapp" href="https://api.whatsapp.com/send/?phone=5513991065598&amp;text=Ol%C3%A1%21+Gostaria+de+pedir+um+or%C3%A7amento+para+um+servi%C3%A7o+personalizado+do+Mimo+Digital.&amp;type=phone_number&amp;app_absent=0" data-whatsapp-number="5513991065598" data-whatsapp-message="Olá! Gostaria de pedir um orçamento para um serviço personalizado do Mimo Digital." target="_blank" rel="noopener noreferrer">Pedir um orçamento</a>
+          <a class="btn btn-primary personalized-v2-cta" href="https://api.whatsapp.com/send/?phone=5513991065598&amp;text=Ol%C3%A1%21+Gostaria+de+pedir+um+or%C3%A7amento+para+um+servi%C3%A7o+personalizado+do+Mimo+Digital.&amp;type=phone_number&amp;app_absent=0" target="_blank" rel="noopener noreferrer">Quero meu mimo personalizado <span aria-hidden="true">↗</span></a>
+          <p class="personalized-v2-quote-note">Cada or&ccedil;amento &eacute; feito para a ideia: escopo e valor s&atilde;o definidos ap&oacute;s avalia&ccedil;&atilde;o; prazo e ajustes s&atilde;o combinados antes da contrata&ccedil;&atilde;o.</p>
         </div>
-        <div class="personalized-art" role="group" aria-label="Referências visuais de calendário e planner, livro de colorir e cartão ilustrado de Natal">
-          <span class="personalized-art-shape" aria-hidden="true"></span>
-          <figure class="personalized-sample personalized-sample-calendar">
-            <img src="assets/img/categoria/calendario.webp" alt="Calendário de mesa e planner aberto em tons suaves" width="1122" height="1402" loading="lazy" decoding="async">
-            <figcaption>Calendário e planner</figcaption>
-          </figure>
-          <figure class="personalized-sample personalized-sample-book">
-            <img src="assets/img/categoria/livro.webp" alt="Livro de colorir aberto com ilustrações florais" width="1122" height="1402" loading="lazy" decoding="async">
-            <figcaption>Livro de colorir</figcaption>
-          </figure>
-          <figure class="personalized-sample personalized-sample-card">
-            <img src="assets/img/categoria/cartao_natal.webp" alt="Cartão ilustrado com tema de Natal" width="1536" height="1024" loading="lazy" decoding="async">
-            <figcaption>Cartão ilustrado de Natal</figcaption>
-          </figure>
+        <div class="personalized-v2-art" role="group" aria-label="Exemplos de criações digitais da Mimo">
+          <span class="personalized-v2-paper-shape" aria-hidden="true"></span>
+          <p class="personalized-v2-examples-label">Trabalhos reais do cat&aacute;logo</p>
+          <figure class="personalized-v2-sample personalized-v2-sample-calendar"><picture><source type="image/webp" srcset="assets/img/optimized/produtos/calendarios/calendario-alma-praiana-2027-320.webp 320w, assets/img/optimized/produtos/calendarios/calendario-alma-praiana-2027-480.webp 480w, assets/img/optimized/produtos/calendarios/calendario-alma-praiana-2027-640.webp 640w, assets/img/optimized/produtos/calendarios/calendario-alma-praiana-2027-768.webp 768w, assets/img/optimized/produtos/calendarios/calendario-alma-praiana-2027-960.webp 960w" sizes="(max-width: 700px) 46vw, (max-width: 900px) 258px, 285px"><img src="assets/img/produtos/calendarios/calendario-alma-praiana-2027.png" alt="Mockup do Calendário Pôster 2027 Alma Praiana" width="1024" height="1536" loading="lazy" decoding="async"></picture><figcaption>Alma Praiana 2027</figcaption></figure>
+          <figure class="personalized-v2-sample personalized-v2-sample-book"><picture><source type="image/webp" srcset="assets/img/optimized/produtos/colorir/jardim-cosmico-mockup-320.webp 320w, assets/img/optimized/produtos/colorir/jardim-cosmico-mockup-480.webp 480w, assets/img/optimized/produtos/colorir/jardim-cosmico-mockup-640.webp 640w, assets/img/optimized/produtos/colorir/jardim-cosmico-mockup-768.webp 768w, assets/img/optimized/produtos/colorir/jardim-cosmico-mockup-960.webp 960w" sizes="(max-width: 700px) 38vw, (max-width: 900px) 213px, 236px"><img src="assets/img/produtos/colorir/jardim-cosmico-mockup.jpg" alt="Mockup do livro de colorir Jardim Cósmico" width="1000" height="750" loading="lazy" decoding="async"></picture><figcaption>Jardim C&oacute;smico</figcaption></figure>
+          <figure class="personalized-v2-sample personalized-v2-sample-card"><picture><source type="image/webp" srcset="assets/img/optimized/produtos/cartoes/natal-em-aquarela-mockup-320.webp 320w, assets/img/optimized/produtos/cartoes/natal-em-aquarela-mockup-480.webp 480w, assets/img/optimized/produtos/cartoes/natal-em-aquarela-mockup-640.webp 640w, assets/img/optimized/produtos/cartoes/natal-em-aquarela-mockup-768.webp 768w" sizes="(max-width: 700px) 37vw, (max-width: 900px) 207px, 229px"><img src="assets/img/produtos/cartoes/natal-em-aquarela-mockup.jpg" alt="Mockup de cartões digitais Natal em Aquarela" width="800" height="1000" loading="lazy" decoding="async"></picture><figcaption>Natal em Aquarela</figcaption></figure>
+          <span class="personalized-v2-sticker" aria-hidden="true">feito<br>com carinho</span>
         </div>
       </div>
     </section>
-
-    <div class="essence-newsletter-scene">
-    <section id="sobre" class="about-section section" aria-labelledby="about-title">
-      <div class="container about-layout">
-        <div class="about-art">
-          <img class="about-lotus" src="assets/img/ilustracoes/lotus.webp" alt="Ilustração da flor de lótus da marca Mimo Digital" width="1536" height="1024" loading="lazy" decoding="async">
-          <img class="about-logo" src="assets/img/logo/logo1.webp" alt="Mimo Digital — Arquivos Criativos" width="1536" height="1024" loading="lazy" decoding="async">
+    <section id="sobre-mimo" class="brand-story-v2 section" aria-labelledby="brand-story-title">
+      <div class="container brand-story-v2-layout">
+        <div class="brand-story-v2-mark" aria-label="Mimo Digital">
+          <span class="brand-story-v2-cut brand-story-v2-cut-one" aria-hidden="true"></span>
+          <span class="brand-story-v2-cut brand-story-v2-cut-two" aria-hidden="true"></span>
+          <img src="assets/img/logo/logo1.webp" srcset="/assets/img/optimized/logo/logo1-320.webp 320w, /assets/img/optimized/logo/logo1-480.webp 480w, /assets/img/optimized/logo/logo1-640.webp 640w" sizes="(max-width: 700px) 86vw, 390px" alt="Logo original da Mimo Digital" width="1536" height="1024" loading="lazy" decoding="async">
+          <img class="brand-story-v2-flower" src="assets/img/ilustracoes/Adesivo de flor.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
         </div>
-        <div class="about-copy">
-          <span class="eyebrow">Nossa essência</span>
-          <h2 id="about-title">Pequenas ideias, grandes afetos.</h2>
-          <p>O Mimo Digital é um cantinho criativo onde ideias viram arquivos digitais para colorir, organizar, celebrar e presentear.</p>
-          <p>Criamos produtos prontos e também desenvolvemos ideias personalizadas, porque até os pequenos gestos merecem um toque especial.</p>
+        <div class="brand-story-v2-copy">
+          <p class="eyebrow">Duas marcas, um mesmo cuidado</p>
+          <h2 id="brand-story-title">Pequenas ideias, grandes afetos.</h2>
+          <p>A Mimo Digital é a loja criativa da Vira Mato — Estúdio Criativo.</p>
+          <p>Por aqui, ideias ganham forma em arquivos digitais para imprimir, organizar, colorir e presentear.</p>
+          <p>Criamos produtos autorais e personalizados porque acreditamos que a criatividade pode fazer parte da vida de todo mundo.</p>
+          <div class="brand-story-v2-relationship">
+            <div class="brand-story-v2-origin"><img src="assets/img/vira-mato/logo-branco.png" alt="Logo original da Vira Mato — Estúdio Criativo" loading="lazy" decoding="async"><p><strong>Vira Mato — Estúdio Criativo</strong><span>Criação e desenvolvimento.</span></p></div>
+            <p class="brand-story-v2-retail"><strong>Mimo Digital</strong><span>Loja e comercialização dos produtos criativos.</span></p>
+          </div>
         </div>
       </div>
     </section>
+    <section id="sobre" class="creator-newsletter-section section" aria-label="Sobre a Carol e novidades da Mimo">
+      <div class="container creator-newsletter-layout">
+        <div class="creator-polaroid-area">
+          <figure class="creator-polaroid">
+            <span class="creator-photo-tape" aria-hidden="true"></span>
+            <div class="creator-photo-surface" role="img" aria-label="Composição tipográfica provisória; espaço preparado para uma foto real da Carol">
+              <div class="creator-photo-placeholder">
+                <img src="assets/img/ilustracoes/lotus.webp" alt="" width="1200" height="800" loading="lazy" decoding="async">
+                <p>um cantinho<br>feito de ideias<br>e carinho</p>
+                <span>CAROL · MIMO DIGITAL</span>
+              </div>
+            </div>
+            <figcaption>criado com carinho, por aqui</figcaption>
+          </figure>
+          <span class="creator-polaroid-mark" aria-hidden="true">feito à mão, com afeto</span>
+        </div>
 
-  <section class="newsletter" aria-labelledby="newsletter-title">
-    <div class="container newsletter-inner">
-      <div class="newsletter-art" aria-hidden="true"><span class="newsletter-envelope">✉</span><span class="newsletter-sparkle">✦</span></div>
-      <div class="newsletter-copy">
-        <h2 id="newsletter-title">Receba novidades e lançamentos</h2>
-        <p>Entre na nossa lista e não perca nenhuma novidade!</p>
-      </div>
-      <div class="newsletter-form-area">
+        <div class="creator-story">
+          <p class="eyebrow">Um oi do meu cantinho</p>
+          <h2 id="about-title">Oi, eu sou a Carol!</h2>
+          <p>A Mimo nasceu da minha vontade de criar coisas bonitas, úteis e acessíveis. Gosto de transformar pequenas ideias em coisas que deixam a rotina mais leve, organizada e colorida.</p>
+          <p>Por aqui, cada mimo é pensado com carinho para você aproveitar do seu jeito.</p>
+          <div class="creator-signature" aria-label="Com carinho, Carol.">
+            <span>Com carinho,</span>
+            <span class="creator-signature-name" aria-hidden="true">Carol</span>
+          </div>
+        </div>
+        <section id="newsletter" class="newsletter-v2-wrap newsletter-integrated" aria-label="Novidades por e-mail">
+          <div class="newsletter-paper">
+            <section class="newsletter" aria-labelledby="newsletter-title">
+              <div class="newsletter-inner">
+                <div class="newsletter-art" aria-hidden="true">
+                  <svg class="newsletter-envelope-doodle" viewBox="0 0 92 72" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M11 21.5 45.7 45 81 20.5v38H11v-37Z" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>
+                    <path d="m12 22 33.5 24L80 21M5 12l-2-5m17 3-1-6m60 4 4-5m5 15 6-2" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+                    <path d="m34 34 12 9 13-9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+                <div class="newsletter-copy">
+                  <p class="eyebrow">Cartinhas do ateliê</p>
+                  <h2 id="newsletter-title">Receba novidades e lançamentos da Mimo.</h2>
+                </div>                <div class="newsletter-form-area">
         <div id="sib-form-container" class="sib-form-container">
           <div id="error-message" class="sib-form-message-panel newsletter-message newsletter-error" role="alert" aria-live="assertive">
             <div class="sib-form-message-panel__text"><span class="sib-form-message-panel__inner-text">Não conseguimos concluir sua inscrição. Tente novamente.</span></div>
@@ -243,7 +259,7 @@
                   <div class="form__label-row">
                     <label class="sr-only entry__label" for="newsletter-email" data-required="*">Seu e-mail</label>
                     <div class="entry__field">
-                      <input class="input" id="newsletter-email" name="EMAIL" type="email" autocomplete="email" inputmode="email" maxlength="254" placeholder="Seu e-mail..." data-required="true" aria-describedby="newsletter-error" required>
+                      <input class="input" id="newsletter-email" name="EMAIL" type="email" autocomplete="email" inputmode="email" maxlength="254" placeholder="Seu melhor e-mail" data-required="true" aria-describedby="newsletter-error" required>
                     </div>
                   </div>
                   <p id="newsletter-error" class="entry__error entry__error--primary newsletter-message newsletter-error" role="alert" aria-live="polite"></p>
@@ -268,43 +284,44 @@
           </form>
         </div>
       </div>
-    </div>
-  </section>
-  </div>
+              </div>
+            </section>
+          </div>
+        </section>
+      </div>
+    </section>
   </main>
 
-  </div>
-  <footer id="contato" class="site-footer">
-    <div class="container footer-columns">
-      <section class="footer-column footer-mimo" aria-label="Mimo Digital">
-        <img src="assets/img/logo/principal.webp" alt="Mimo Digital — Arquivos Criativos" width="1356" height="1159" loading="lazy" decoding="async">
-        <p>Pequenas ideias, grandes afetos.</p>
+  <footer id="contato" class="site-footer footer-v2">
+    <div class="container footer-v2-main">
+      <section class="footer-v2-group footer-v2-brand-group" aria-labelledby="footer-brand-title">
+        <h2 id="footer-brand-title">Sobre a Mimo</h2>
+        <a class="footer-v2-brand" href="#inicio" aria-label="Mimo Digital, voltar ao início"><img src="assets/img/logo/logo1.webp" srcset="/assets/img/optimized/logo/logo1-320.webp 320w, /assets/img/optimized/logo/logo1-480.webp 480w, /assets/img/optimized/logo/logo1-640.webp 640w" sizes="120px" alt="Logo original da Mimo Digital" width="1536" height="1024" loading="lazy" decoding="async"></a>
+        <p>Uma loja criativa de arquivos autorais para imprimir, organizar, colorir e presentear.</p>
+        <p class="footer-v2-digital-note">Produtos digitais. Nenhum item físico será enviado.</p>
       </section>
-      <nav class="footer-column footer-navigation" aria-labelledby="footer-nav-title">
-        <h2 id="footer-nav-title">Navegação</h2><span class="footer-rule" aria-hidden="true"></span>
-        <a href="#inicio">Início</a><a href="/catalogo">Loja</a><a href="#personalizados">Personalizados</a><a href="#sobre">Sobre</a><a href="/contato">Contato</a>
+      <nav class="footer-v2-group" aria-labelledby="footer-explore-title">
+        <h2 id="footer-explore-title">Produtos e categorias</h2>
+        <a href="#inicio">Início</a><a href="#produtos">Produtos</a><a href="#categorias">Categorias</a><a href="#personalizados">Personalizados</a><a href="#sobre-mimo">Sobre a Mimo</a>
       </nav>
-      <section id="footer-contact" class="footer-column footer-contact" aria-labelledby="footer-contact-title">
-        <h2 id="footer-contact-title">Contato</h2><span class="footer-rule" aria-hidden="true"></span>
-        <a class="footer-email" href="mailto:mimodigital.studio@gmail.com">mimodigital.studio@gmail.com</a>
-      </section>
-      <section class="footer-column footer-vira" aria-labelledby="footer-vira-title">
-        <h2 id="footer-vira-title">Site desenvolvido por</h2><span class="footer-rule" aria-hidden="true"></span>
-        <a href="https://carolinagarcez.github.io/estudioviramato/" target="_blank" rel="noopener noreferrer" aria-label="Vira Mato — Estúdio Criativo (abre em nova aba)"><img src="assets/img/vira-mato/logo-branco.png" alt="Vira Mato — Estúdio Criativo" width="1536" height="1024" loading="lazy" decoding="async"></a>
-      </section>
-    </div>
-    <div class="footer-copyright">
-      <div class="container footer-copyright-inner">
-        <p>© 2026 Mimo Digital — Arquivos Criativos. Todos os direitos reservados.</p>
-        <nav class="footer-legal" aria-label="Informações e contato">
-          <a href="/privacidade">Política de Privacidade</a>
-          <a href="/termos">Termos de Uso</a>
-          <a href="/entrega-digital">Entrega Digital</a>
-          <a href="/contato">Contato</a>
-        </nav>
+      <div class="footer-v2-group footer-v2-service" aria-labelledby="footer-service-title">
+        <h2 id="footer-service-title">Atendimento</h2>
+        <a href="/contato">Contato</a><a class="footer-v2-channel" href="mailto:mimodigital.studio@gmail.com">mimodigital.studio@gmail.com</a><a class="footer-v2-channel" href="https://www.instagram.com/mimodigital.studio/" target="_blank" rel="noopener noreferrer">Instagram <span aria-hidden="true">↗</span></a><a href="/entrega-digital">Informações sobre entrega digital</a>
       </div>
+      <nav class="footer-v2-group" aria-labelledby="footer-legal-title">
+        <h2 id="footer-legal-title">Informações legais</h2>
+        <a href="/privacidade">Política de privacidade</a><a href="/termos">Termos de uso</a><a href="/entrega-digital">Entrega digital</a>
+      </nav>
     </div>
+    <div class="container footer-v2-signoff">
+      <p class="footer-v2-copyright">© <time id="footer-year" datetime="2026">2026</time> Mimo Digital. Todos os direitos reservados.</p>
+      <a class="footer-v2-development" href="https://carolinagarcez.github.io/estudioviramato/" target="_blank" rel="noopener noreferrer" aria-label="Site desenvolvido por Vira Mato — Estúdio Criativo. Abrir site oficial">
+        <span>Site desenvolvido por</span><img src="assets/img/vira-mato/logo-branco.png" alt="Vira Mato — Estúdio Criativo" width="1536" height="1024" loading="lazy" decoding="async">
+      </a>
+    </div>
+
   </footer>
+
   <dialog id="featured-product-preview" class="featured-product-preview" aria-labelledby="featured-preview-title">
     <button class="featured-preview-close" type="button" aria-label="Fechar prévia">×</button>
     <div class="featured-preview-content">
@@ -319,7 +336,6 @@
     window.GENERIC_INVALID_MESSAGE = 'Não conseguimos concluir sua inscrição. Tente novamente.';
     window.AUTOHIDE = Boolean(0);
   </script>
-  <script defer src="https://sibforms.com/forms/end-form/build/main.js"></script>
   <script defer src="js/product-data.js"></script>
   <script defer src="js/campaign-carousel.js"></script>
   <script defer src="js/main.js"></script>

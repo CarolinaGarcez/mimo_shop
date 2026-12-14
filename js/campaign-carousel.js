@@ -24,10 +24,18 @@
     slidesElement.replaceChildren(message, link);
   };
 
-  const makeSlide = (campaign, index, count) => {
-    const image = internalUrl(campaign.image);
+  const makeSlide = (campaign, index, count, products) => {
+    const imageEntries = Array.isArray(campaign.images)
+      ? campaign.images
+      : campaign.image ? [{ src: campaign.image, alt: campaign.imageAlt }] : [];
+    const images = imageEntries.map((entry) => {
+      if (!entry || typeof entry.src !== 'string') return null;
+      const url = internalUrl(entry.src);
+      if (!url) return null;
+      return { url, alt: typeof entry.alt === 'string' ? entry.alt : campaign.title, label: typeof entry.label === 'string' ? entry.label.trim() : '' };
+    });
     const destination = internalUrl(campaign.buttonHref);
-    if (!image || !destination || typeof campaign.title !== 'string' ||
+    if (!images.length || images.some((image) => !image) || !destination || typeof campaign.title !== 'string' ||
         !Array.isArray(campaign.benefits) || !campaign.benefits.length) return null;
 
     const slide = document.createElement('article');
@@ -56,19 +64,27 @@
       const item = document.createElement('li');
       const sparkle = document.createElement('span');
       sparkle.setAttribute('aria-hidden', 'true');
-      sparkle.textContent = '✨';
+      sparkle.textContent = '\u2022';
       item.append(sparkle, document.createTextNode(` ${benefit}`));
       benefits.append(item);
     });
-    const price = document.createElement('p');
-    price.className = 'calendar-launch-price';
-    price.append(document.createTextNode(`${campaign.price || ''} `));
-    const priceNote = document.createElement('span');
-    priceNote.textContent = campaign.priceNote || '';
-    price.append(priceNote);
+    let price = null;
+    if (typeof campaign.price === 'string' && campaign.price.trim()) {
+      price = document.createElement('p');
+      price.className = 'calendar-launch-price';
+      price.append(document.createTextNode(`${campaign.price.trim()} `));
+      const priceNote = document.createElement('span');
+      priceNote.textContent = campaign.priceNote || '';
+      price.append(priceNote);
+    }
     const link = document.createElement('a');
     link.className = 'btn btn-primary calendar-launch-cta';
-    link.href = destination.href;
+    link.dataset.mimoTouchpoint = 'launch_carousel';
+    link.dataset.mimoCampaign = campaign.id || 'campaign';
+    const product = products.find((item) => item.id === campaign.productId);
+    const checkout = product && typeof product.checkoutUrl === 'string' && /^https:\/\/pay\.kiwify\.com\.br\/[A-Za-z0-9]+$/.test(product.checkoutUrl) ? product.checkoutUrl : null;
+    if (checkout) window.MimoProductData.setKiwifyCheckoutLink(link, checkout, { productId: product.id, placement: 'launch_carousel', campaign: campaign.id });
+    else link.href = destination.href;
     link.append(document.createTextNode(campaign.buttonText || 'Saiba mais'));
     const arrow = document.createElement('span');
     arrow.setAttribute('aria-hidden', 'true');
@@ -81,28 +97,81 @@
     signature.className = 'calendar-launch-signature';
     signature.textContent = campaign.signature || '';
 
-    copy.append(badge, title, description, benefits, price, link, notice, signature);
+    copy.append(badge, title, description, benefits);
+    if (price) copy.append(price);
+    copy.append(link, notice, signature);
     const art = document.createElement('div');
     art.className = 'calendar-launch-art';
-    const imageElement = document.createElement('img');
-    imageElement.src = image.href;
-    imageElement.alt = campaign.imageAlt || campaign.title;
-    imageElement.loading = index === 0 ? 'eager' : 'lazy';
-    imageElement.decoding = 'async';
-    art.append(imageElement);
+    const mockups = document.createElement('div');
+    mockups.className = 'campaign-mockups';
+    images.forEach((image, imageIndex) => {
+      const figure = document.createElement('figure');
+      figure.className = `campaign-mockup campaign-mockup-${imageIndex + 1}`;
+      const picture = document.createElement('picture');
+      const responsiveSource = window.MimoProductData.responsiveImageSource(image.url.href);
+      if (responsiveSource) {
+        responsiveSource.sizes = '(max-width: 700px) 26vw, (max-width: 1050px) 15vw, 12vw';
+        picture.append(responsiveSource);
+      }
+      const imageElement = document.createElement('img');
+      imageElement.dataset.originalSrc = image.url.href;
+      imageElement.width = 320;
+      imageElement.height = 480;
+      imageElement.alt = image.alt;
+      imageElement.loading = 'lazy';
+      imageElement.fetchPriority = 'low';
+      imageElement.decoding = 'async';
+      picture.append(imageElement);
+      const product = imageEntries[imageIndex] && products.find((item) => item.id === imageEntries[imageIndex].productId && item.status === 'published');
+      if (product) {
+        const detailLink = document.createElement('a');
+        detailLink.className = 'campaign-product-detail';
+        detailLink.href = `/catalogo?categoria=${encodeURIComponent(product.category)}&produto=${encodeURIComponent(product.id)}`;
+        detailLink.setAttribute('aria-label', `Ver detalhes de ${product.name}`);
+        detailLink.append(picture);
+        figure.append(detailLink);
+      } else figure.append(picture);
+      if (image.label) {
+        const caption = document.createElement('figcaption');
+        caption.textContent = image.label;
+        figure.append(caption);
+      }
+      mockups.append(figure);
+    });
+    art.append(mockups);
+    if (Array.isArray(campaign.themes) && campaign.themes.length) {
+      const themes = document.createElement('ul');
+      themes.className = 'campaign-themes';
+      themes.setAttribute('aria-label', 'Temas dos calendários');
+      campaign.themes.forEach((theme) => {
+        if (typeof theme !== 'string' || !theme.trim()) return;
+        const item = document.createElement('li');
+        item.textContent = theme.trim();
+        themes.append(item);
+      });
+      if (themes.childElementCount) art.append(themes);
+    }
     slide.append(copy, art);
     return slide;
   };
 
-  fetch('/data/campaigns.json')
-    .then((response) => { if (!response.ok) throw new Error('Campaign data unavailable'); return response.json(); })
-    .then((campaigns) => {
-      if (!Array.isArray(campaigns)) throw new Error('Invalid campaign data');
-      const valid = campaigns.map((campaign, index) => makeSlide(campaign, index, campaigns.length));
+  Promise.all(['/data/campaigns.json', '/data/products.json'].map((url) => fetch(url).then((response) => { if (!response.ok) throw new Error('Campaign data unavailable'); return response.json(); })))
+    .then(([campaigns, products]) => {
+      if (!Array.isArray(campaigns) || !Array.isArray(products)) throw new Error('Invalid campaign data');
+      const valid = campaigns.map((campaign, index) => makeSlide(campaign, index, campaigns.length, products));
       if (!valid.length || valid.some((slide) => !slide)) throw new Error('Invalid campaign entry');
 
       let activeIndex = 0;
       const indicators = [];
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      let timer = null;
+      let manuallyPaused = false;
+      let userInteracting = false;
+      const stopTimer = () => { if (timer) window.clearInterval(timer); timer = null; };
+      const startTimer = () => {
+        stopTimer();
+        if (valid.length > 1 && !reduceMotion.matches && !manuallyPaused && !userInteracting && !document.hidden) timer = window.setInterval(() => setActive(activeIndex + 1, false), 5000);
+      };
       const announcement = document.createElement('span');
       announcement.className = 'sr-only';
       announcement.setAttribute('aria-live', 'polite');
@@ -115,6 +184,10 @@
           slide.hidden = !active;
           slide.inert = !active;
           slide.setAttribute('aria-hidden', String(!active));
+          if (active) slide.querySelectorAll('img[data-original-src]').forEach((image) => {
+            image.src = image.dataset.originalSrc;
+            delete image.dataset.originalSrc;
+          });
         });
         indicators.forEach((indicator, indicatorIndex) => {
           indicator.setAttribute('aria-pressed', String(indicatorIndex === activeIndex));
@@ -124,6 +197,7 @@
 
       slidesElement.replaceChildren(...valid);
       if (valid.length > 1) {
+        carousel.tabIndex = 0;
         const previous = document.createElement('button');
         previous.className = 'campaign-arrow campaign-previous';
         previous.type = 'button';
@@ -152,9 +226,25 @@
           indicators.push(indicator);
           dots.append(indicator);
         });
-        controls.replaceChildren(previous, dots, next, announcement);
+        const pause = document.createElement('button');
+        pause.className = 'campaign-pause';
+        pause.type = 'button';
+        pause.setAttribute('aria-pressed', 'false');
+        pause.textContent = reduceMotion.matches ? 'Reproducao automatica desativada' : 'Pausar';
+        pause.disabled = reduceMotion.matches;
+        pause.addEventListener('click', () => {
+          manuallyPaused = !manuallyPaused;
+          pause.setAttribute('aria-pressed', String(manuallyPaused));
+          pause.textContent = manuallyPaused ? 'Reproduzir' : 'Pausar';
+          startTimer();
+        });
+        controls.replaceChildren(previous, dots, next, pause, announcement);
         controls.hidden = false;
 
+        carousel.addEventListener('pointerenter', () => { userInteracting = true; stopTimer(); });
+        carousel.addEventListener('pointerleave', () => { userInteracting = false; startTimer(); });
+        carousel.addEventListener('focusin', () => { userInteracting = true; stopTimer(); });
+        carousel.addEventListener('focusout', (event) => { if (!carousel.contains(event.relatedTarget)) { userInteracting = false; startTimer(); } });
         carousel.addEventListener('keydown', (event) => {
           if (event.altKey || event.ctrlKey || event.metaKey) return;
           if (event.key === 'ArrowLeft') { event.preventDefault(); setActive(activeIndex - 1); }
@@ -166,19 +256,28 @@
         let touchStartX = null;
         let suppressSwipeClick = false;
         carousel.addEventListener('pointerdown', (event) => {
+          userInteracting = true; stopTimer();
           touchStartX = event.pointerType === 'touch' ? event.clientX : null;
         }, { passive: true });
         carousel.addEventListener('pointerup', (event) => {
           if (touchStartX === null) return;
           const distance = event.clientX - touchStartX;
           touchStartX = null;
+          userInteracting = false; startTimer();
           if (Math.abs(distance) > 48) {
             suppressSwipeClick = true;
             setActive(activeIndex + (distance < 0 ? 1 : -1));
             window.setTimeout(() => { suppressSwipeClick = false; }, 400);
           }
         }, { passive: true });
-        carousel.addEventListener('pointercancel', () => { touchStartX = null; }, { passive: true });
+        carousel.addEventListener('pointercancel', () => { touchStartX = null; userInteracting = false; startTimer(); }, { passive: true });
+        document.addEventListener('visibilitychange', startTimer);
+        reduceMotion.addEventListener?.('change', () => {
+          pause.disabled = reduceMotion.matches;
+          pause.textContent = reduceMotion.matches ? 'Reproducao automatica desativada' : manuallyPaused ? 'Reproduzir' : 'Pausar';
+          startTimer();
+        });
+        startTimer();
         carousel.addEventListener('click', (event) => {
           if (!suppressSwipeClick) return;
           event.preventDefault();
@@ -186,6 +285,7 @@
         }, true);
       } else {
         controls.hidden = true;
+        carousel.removeAttribute('tabindex');
       }
       setActive(0, false);
     })
