@@ -1366,6 +1366,8 @@
 .home-v2 .creator-polaroid{width:min(100%,270px);padding:12px 12px 15px;box-shadow:0 18px 34px rgba(75,7,80,.18);transform:rotate(-3.2deg)}
 .home-v2 .creator-photo-tape{top:-13px;width:94px;height:29px;background-color:#f6c8d6}
 .home-v2 .creator-photo-surface{aspect-ratio:.88;background:#f9f0df}
+.home-v2 .creator-photo{display:block;width:100%;height:100%;object-fit:cover;object-position:center center}
+.home-v2 .creator-photo-placeholder{display:none}
 .home-v2 .creator-photo-placeholder{gap:10px;background-color:#f9f0df;background-image:radial-gradient(rgba(75,7,80,.11) .7px,transparent .7px),linear-gradient(145deg,rgba(255,255,255,.45),transparent 60%);background-size:10px 10px,100% 100%}
 .home-v2 .creator-photo-icon{width:54px;height:46px;color:#8a5579}
 .home-v2 .creator-photo-placeholder p{margin:0;color:#4b0750;font:400 clamp(1rem,1.35vw,1.2rem)/1.2 var(--font-display);transform:none}
@@ -1408,6 +1410,34 @@
 }
 
 /* Newsletter: uma cartinha de papel do ateliê, com a integração Brevo preservada. */
+.homepage-scene .newsletter-integrated .newsletter-paper{border:0;border-radius:38px 18px 42px 22px;background-color:#fff9ef;background-image:repeating-linear-gradient(0deg,transparent 0 22px,rgba(75,7,80,.035) 22px 23px),repeating-linear-gradient(90deg,transparent 0 22px,rgba(75,7,80,.028) 22px 23px);box-shadow:0 14px 30px rgba(75,7,80,.08);transform:rotate(-.45deg)}
+.homepage-scene .newsletter-integrated .newsletter-paper::before{inset:9px -8px -9px 8px;border:1px solid rgba(75,7,80,.1);border-radius:42px 16px 35px 19px;background-color:#f8edda;background-image:repeating-linear-gradient(0deg,transparent 0 18px,rgba(75,7,80,.04) 18px 19px),repeating-linear-gradient(90deg,transparent 0 18px,rgba(75,7,80,.035) 18px 19px);transform:rotate(1.4deg)}
+.homepage-scene .newsletter-integrated .newsletter-paper::after{top:-12px;left:clamp(30px,5vw,64px);width:92px;height:28px;background-color:#f4c9d7;box-shadow:0 2px 5px rgba(75,7,80,.1);transform:rotate(-5deg)}
+.homepage-scene .newsletter-integrated .newsletter{position:relative;z-index:1}
+.homepage-scene .newsletter-integrated .newsletter-inner{gap:clamp(18px,2.8vw,36px);padding:clamp(26px,3.2vw,40px) clamp(22px,3.4vw,44px) clamp(24px,2.8vw,34px)}
+.homepage-scene .newsletter-integrated .newsletter-art{min-height:150px}
+.homepage-scene .newsletter-integrated .newsletter-envelope{border-width:3px;border-radius:22px;background:#fffdf7;box-shadow:7px 8px 0 rgba(75,7,80,.12);transform:rotate(-7deg)}
+.homepage-scene .newsletter-integrated .newsletter-sparkle{color:#bf7c17}
+.homepage-scene .newsletter-integrated .newsletter-copy{align-self:center;padding-inline:4px}
+.homepage-scene .newsletter-integrated .newsletter-copy h2{margin-bottom:10px;font-size:clamp(2rem,3vw,2.7rem);line-height:1.02}
+.homepage-scene .newsletter-integrated .newsletter-subtitle{max-width:28ch;font-size:1.05rem;font-weight:700;line-height:1.35}
+.homepage-scene .newsletter-integrated .newsletter-description{max-width:36ch;margin-top:12px;color:#594653;line-height:1.55}
+.homepage-scene .newsletter-integrated .newsletter-note{display:inline-flex;gap:6px;margin-top:14px;color:#6e3d62;font-family:var(--font-display);font-size:.93rem;transform:rotate(-2deg)}
+.homepage-scene .newsletter-integrated .newsletter-form-area{align-self:center;padding:18px 0 8px}
+.homepage-scene .newsletter-integrated .newsletter-form input[type=email]{border:2px solid rgba(75,7,80,.72);background:#fffdf7;box-shadow:inset 0 2px 0 rgba(75,7,80,.035)}
+.homepage-scene .newsletter-integrated .newsletter-submit{min-width:158px;border:2px solid var(--color-purple);box-shadow:4px 4px 0 rgba(75,7,80,.14);font-weight:800}
+.homepage-scene .newsletter-integrated .newsletter-submit:active{box-shadow:1px 1px 0 rgba(75,7,80,.14);transform:translate(3px,3px)}
+.homepage-scene .newsletter-integrated .newsletter-consent{color:#4f4350}
+.homepage-scene .newsletter-integrated .newsletter-privacy{color:#554752}
+@media(max-width:700px){
+  .homepage-scene .newsletter-integrated .newsletter-paper{border-radius:28px 14px 32px 16px;transform:none}
+  .homepage-scene .newsletter-integrated .newsletter-inner{gap:8px;padding:24px 20px 22px}
+  .homepage-scene .newsletter-integrated .newsletter-art{min-height:108px}
+  .homepage-scene .newsletter-integrated .newsletter-copy{text-align:center}
+  .homepage-scene .newsletter-integrated .newsletter-subtitle,.homepage-scene .newsletter-integrated .newsletter-description{margin-inline:auto}
+  .homepage-scene .newsletter-integrated .newsletter-note{justify-content:center}
+  .homepage-scene .newsletter-integrated .newsletter-form-area{padding-top:12px}
+}
 .home-v2 .newsletter-integrated .newsletter-paper{position:relative;isolation:isolate;overflow:visible;padding:30px clamp(20px,2.2vw,30px) 26px;border:1px solid rgba(75,7,80,.13);border-radius:18px 7px 17px 8px;background:#fff9ef;box-shadow:0 17px 34px rgba(75,7,80,.13)}
 .home-v2 .newsletter-integrated .newsletter-paper::before{inset:8px -8px -8px 8px;border:1px solid rgba(75,7,80,.1);border-radius:52% 48% 43% 57% / 22% 28% 72% 78%;background-color:#f8edda;background-image:radial-gradient(rgba(75,7,80,.075) .65px,transparent .65px),repeating-linear-gradient(0deg,transparent 0 15px,rgba(75,7,80,.035) 15px 16px);background-size:10px 10px,100% 16px;box-shadow:none;transform:rotate(1.2deg)}
 .home-v2 .newsletter-integrated .newsletter-paper::after{position:absolute;z-index:3;top:-11px;left:clamp(26px,4vw,48px);width:86px;height:27px;content:"";background-color:#f4c9d7;background-image:repeating-linear-gradient(135deg,transparent 0 8px,rgba(75,7,80,.11) 8px 9px);box-shadow:0 2px 5px rgba(75,7,80,.1);transform:rotate(-4deg);pointer-events:none}
@@ -1463,4 +1493,27 @@
 @media(max-width:390px){
   .home-v2 .footer-v2-brand{width:148px}
   .home-v2 .footer-v2-brand img{height:104px}
+}
+
+/* Acabamento final das Cartinhas: papel organico e correspondencia artesanal. */
+.homepage-scene .newsletter-integrated .newsletter-paper{border:0;border-radius:38px 18px 42px 22px;background-color:#fff9ef;background-image:repeating-linear-gradient(0deg,transparent 0 22px,rgba(75,7,80,.035) 22px 23px),repeating-linear-gradient(90deg,transparent 0 22px,rgba(75,7,80,.028) 22px 23px);box-shadow:0 14px 30px rgba(75,7,80,.08);transform:rotate(-.45deg)}
+.homepage-scene .newsletter-integrated .newsletter-paper::before{inset:9px -8px -9px 8px;border:1px solid rgba(75,7,80,.1);border-radius:42px 16px 35px 19px;background-color:#f8edda;background-image:repeating-linear-gradient(0deg,transparent 0 18px,rgba(75,7,80,.04) 18px 19px),repeating-linear-gradient(90deg,transparent 0 18px,rgba(75,7,80,.035) 18px 19px);transform:rotate(1.4deg)}
+.homepage-scene .newsletter-integrated .newsletter-paper::after{top:-12px;left:clamp(30px,5vw,64px);width:92px;height:28px;background-color:#f4c9d7;box-shadow:0 2px 5px rgba(75,7,80,.1);transform:rotate(-5deg)}
+.homepage-scene .newsletter-integrated .newsletter{position:relative;z-index:1}
+.homepage-scene .newsletter-integrated .newsletter-envelope{border-width:3px;border-radius:22px;background:#fffdf7;box-shadow:7px 8px 0 rgba(75,7,80,.12)}
+.homepage-scene .newsletter-integrated .newsletter-copy h2{margin-bottom:10px;font-size:clamp(2rem,3vw,2.7rem);line-height:1.02}
+.homepage-scene .newsletter-integrated .newsletter-subtitle{max-width:28ch;font-size:1.05rem;font-weight:700;line-height:1.35}
+.homepage-scene .newsletter-integrated .newsletter-description{max-width:36ch;margin-top:12px;color:#594653;line-height:1.55}
+.homepage-scene .newsletter-integrated .newsletter-note{display:inline-flex;gap:6px;margin-top:14px;color:#6e3d62;font-family:var(--font-display);font-size:.93rem;transform:rotate(-2deg)}
+.homepage-scene .newsletter-integrated .newsletter-form-area{padding:18px 0 8px}
+.homepage-scene .newsletter-integrated .newsletter-submit{min-width:158px;border:2px solid var(--color-purple);box-shadow:4px 4px 0 rgba(75,7,80,.14);font-weight:800}
+.homepage-scene .newsletter-integrated .newsletter-consent,.homepage-scene .newsletter-integrated .newsletter-privacy{color:#4f4350}
+@media(max-width:700px){
+  .homepage-scene .newsletter-integrated .newsletter-paper{border-radius:28px 14px 32px 16px;transform:none}
+  .homepage-scene .newsletter-integrated .newsletter-inner{gap:8px;padding:24px 20px 22px}
+  .homepage-scene .newsletter-integrated .newsletter-art{min-height:108px}
+  .homepage-scene .newsletter-integrated .newsletter-copy{text-align:center}
+  .homepage-scene .newsletter-integrated .newsletter-subtitle,.homepage-scene .newsletter-integrated .newsletter-description{margin-inline:auto}
+  .homepage-scene .newsletter-integrated .newsletter-note{justify-content:center}
+  .homepage-scene .newsletter-integrated .newsletter-form-area{padding-top:12px}
 }

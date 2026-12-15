@@ -107,3 +107,21 @@ curl.exe -i "$previewUrl/exports/"
 Esperado: paginas e recursos usados respondem 200; robots e sitemap retornam texto e XML respectivamente; URL inexistente e caminhos internos retornam 404; os headers incluem CSP, HSTS, X-Frame-Options, X-Content-Type-Options, Referrer-Policy e Permissions-Policy. Pages deve fornecer `Cache-Control: public, max-age=0, must-revalidate`; os nomes atuais de assets nao sao versionados por hash, portanto nao defina `immutable`. Em navegador, teste newsletter sem enviar o formulario, filtros, menu, teclado, zoom 200%, larguras de 360, 390, 768 e 1440 px e console/rede para bloqueios de CSP ou recursos mistos.
 
 O build local nao simula os headers, redirects ou status HTTP do runtime Pages. A verificacao acima deve ocorrer no preview antes de promover. Depois de validar, confira novamente o SHA e os mesmos endpoints na producao.
+
+## Manutencao enxuta do projeto
+
+Estas regras orientam a manutencao continua do projeto e devem ser preservadas em futuras alteracoes:
+
+- Mantenha somente um backup seguro da producao atual e, quando necessario, um candidato de desenvolvimento.
+- Nao acumule builds antigos nem crie backups completos para cada pequena alteracao.
+- Nao gere PDFs, videos, ZIPs ou capturas sem solicitacao explicita.
+- Registre resultados em relatorios resumidos em Markdown.
+- Use diretorios temporarios fora do OneDrive para testes e ferramentas descartaveis.
+- Depois da validacao, remova artefatos temporarios comprovadamente regeneraveis, somente quando a remocao estiver autorizada e segura.
+- Nao duplique imagens ou outros assets sem necessidade.
+- Preserve materiais autorais, produtos digitais originais e mockups comerciais.
+- Preserve o Git e as configuracoes de seguranca.
+- Mantenha esta documentacao operacional atualizada.
+- Nao tente contornar bloqueios de seguranca para excluir diretorios vazios.
+
+Nao executar novas exclusoes, alterar layout, codigo funcional, produtos, precos ou producao sem solicitacao especifica. O desenvolvimento deve continuar a partir do commit candidato atual, preservando todas as alteracoes aprovadas.

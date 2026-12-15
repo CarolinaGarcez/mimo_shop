@@ -94,6 +94,7 @@ const sourceFiles = [
   'assets/img/optimized/logo/logo1-320.webp',
   'assets/img/optimized/logo/logo1-480.webp',
   'assets/img/optimized/logo/logo1-640.webp',
+  'assets/img/eu/carol.webp',
   'assets/img/optimized/produtos/calendarios/calendario-alma-praiana-2027-320.webp',
   'assets/img/optimized/produtos/calendarios/calendario-alma-praiana-2027-640.webp',
   'assets/img/optimized/produtos/calendarios/calendario-alma-praiana-2027-960.webp',
