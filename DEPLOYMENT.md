@@ -1,127 +1,138 @@
-# Publicacao no Cloudflare Pages
+# Publicação no Cloudflare Pages
 
-## Configuracao do projeto
+Este documento descreve como preparo, confiro e publico a Mimo Digital. Nenhuma alteração no Git ou na pasta local deve ser entendida como publicação concluída: o estado efetivo só é confirmado no deployment do Cloudflare Pages e na URL pública.
 
-- Repositorio: `CarolinaGarcez/mimo_shop` (publico; confirme a conexao no painel).
-- Branch padrao do GitHub: `main`; confirme que ela esta selecionada como branch de producao no Pages.
+## Repositório, pasta local e saída pública
+
+- **Repositório:** contém os arquivos versionados e o histórico de commits. O remoto configurado neste projeto é `CarolinaGarcez/mimo_shop`; a branch padrão local é `main`. A configuração de produção no painel Cloudflare deve ser conferida separadamente.
+- **Pasta local:** é a cópia de trabalho no computador ou ambiente do Codex. Pode conter alterações não commitadas e arquivos locais ignorados pelo Git. `git status --short` mostra o estado rastreado e não rastreado, mas não lista tudo o que o `.gitignore` exclui.
+- **`public/`:** é regenerada por `node scripts/build-pages.mjs`, ignorada pelo Git e formada apenas pelos arquivos aprovados na allowlist do script, mais as páginas de produto geradas. Não é o repositório inteiro e não deve ser editada manualmente.
+
+Quando o Pages está ligado ao Git, ele pode executar o build a partir de uma branch. Quando envio um diretório com Wrangler, a saída `public/` já precisa ter sido gerada localmente. Antes de publicar, identifico qual desses fluxos está configurado para o projeto.
+
+## Configuração do projeto Pages
+
+Os valores correspondentes ao projeto no código são:
+
+- Repositório: `CarolinaGarcez/mimo_shop`.
+- Diretório raiz do projeto: `/`.
 - Comando de build: `node scripts/build-pages.mjs`.
-- Diretorio de saida: `public`.
-- Root directory: `/` (raiz do repositorio).
-- Previews: configure previews para branches que nao sejam `main`; somente `main` deve promover uma producao. Essa separacao depende da configuracao no painel.
+- Diretório de saída: `public`.
+- URL canônica usada pelo build: `https://mimo-shop.pages.dev`.
 
-O site usa HTML, CSS, JavaScript e dados estaticos. O script Node sem dependencias valida as fontes e os dados, remove somente a pasta gerada `public/` e a recria a partir de uma lista permitida. A validacao confere JSON dos kits, imagens dos produtos, canonicals, sitemap, referencias locais e hash CSP do script Brevo; a saida final precisa corresponder exatamente a allowlist. Isso remove residuos de builds anteriores sem apagar fontes ou materiais de trabalho. `public/` e uma pasta gerada localmente e esta no `.gitignore`; nao a adicione ao commit.
+O repositório não contém uma configuração versionada do painel. Em **Workers & Pages → mimo-shop → Settings → Builds & deployments**, confirmo a conexão, o diretório raiz, o comando, a saída e a branch de produção efetivamente selecionada. `main` é a branch local padrão, mas não presumo que esteja selecionada no Pages nem que builds automáticos estejam habilitados.
 
-## Publicar
+Se a integração Git estiver ativa, verifico no painel quais branches geram preview e qual branch publica produção. Se não estiver ativa, posso solicitar um deployment pelo Wrangler. Não trato um `git push` como prova de que houve build ou publicação.
 
-Revise as alteracoes e o indice do Git antes de criar um commit. Adicione explicitamente os arquivos aprovados; nao use `git add -A` se houver outras alteracoes no workspace.
+## Build e allowlist
 
-```powershell
-git status --short
-git switch -c pages-publication-preview
-git add .gitignore _headers DEPLOYMENT.md scripts/build-pages.mjs index.html catalogo.html contato.html entrega-digital.html privacidade.html termos.html 404.html robots.txt sitemap.xml css/styles.css css/tokens.css data/products.json js/catalog.js js/main.js js/product-data.js assets/img/ilustracoes/hero.webp
-git diff --cached --stat
-git commit -m "Prepare isolated Cloudflare Pages output"
-git push -u origin pages-publication-preview
-```
-
-Revise o resumo staged antes do commit e inclua somente fontes aprovadas. Os diretorios `artifacts/`, `docs/` e `emails/` e os arquivos `hero-preview*.png` ficam fora da saida por causa da allowlist; nao os remova do workspace nem use `git add -u` para excluir materiais de trabalho. A geracao limpa de `public/` nao apaga esses arquivos nem altera o historico Git. `public/` e ignorada pelo Git porque o Cloudflare executa o build ao criar o deployment.
-
-Configure `main` como branch de producao e deployments de preview para branches nao produtivas antes de enviar a branch. O push de `pages-publication-preview` deve criar apenas um preview. Depois de validar o preview e confirmar a configuracao, promova o mesmo commit:
+Executo o build na raiz do repositório:
 
 ```powershell
-git switch main
-git merge --ff-only pages-publication-preview
-git push origin main
+node scripts/build-pages.mjs
 ```
 
-O push de `main` inicia a publicacao de producao quando o painel esta configurado para essa branch. Nao promova o preview antes de validar as rotas, o 404 e os recursos.
+O script valida os dados dos produtos e campanhas, as imagens referenciadas, as páginas e canonicals, o sitemap, JSON-LD, links e âncoras locais, redirects e regras relacionadas à publicação. A saída final precisa corresponder à allowlist. O script recria somente `public/`; não remove fontes, materiais internos ou arquivos privados fora dessa pasta.
 
-## Identificar uma versao publicada
+Arquivos novos não passam a ser públicos só por estarem no repositório. Páginas e recursos adicionados precisam ser incluídos na allowlist do build e ter suas referências validadas. Para um produto, as imagens declaradas no catálogo e suas variantes responsivas são incluídas pelo próprio script. Materiais internos, credenciais e arquivos de recuperação não devem entrar na allowlist.
 
-No painel do Cloudflare Pages, abra **Deployments** e compare o branch e o commit SHA do deployment de producao com o commit no GitHub (`git rev-parse HEAD`). Registre o SHA aprovado. Um preview deve exibir uma URL de preview separada e o SHA de sua branch/commit; confirme que o ambiente continua separado da URL de producao.
+## Headers, CSP e redirects
 
-## Recuperar a versao anterior
+`_headers` e `_redirects` são copiados para `public/` e aplicados pelo runtime do Cloudflare Pages. A configuração atual de `_headers` inclui:
 
-Se um deployment novo falhar, use **Rollback** no deployment de producao anterior que esteja marcado como bem-sucedido, se a opcao estiver disponivel. Alternativamente, reverta o commit defeituoso com `git revert <sha>` e envie o novo commit para `main`. Nao reescreva o historico nem use force push para recuperar a producao.
+- Content Security Policy com origem própria e permissões específicas para Google Fonts e Brevo.
+- `base-uri`, `object-src`, `frame-ancestors`, `form-action`, `script-src`, `style-src`, `font-src`, `img-src` e `connect-src` restritos ao necessário.
+- Um hash SHA-256 que autoriza o bloco inline de configuração do Brevo.
+- HSTS, `X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy` e `Permissions-Policy`.
 
-### Artefato corretivo preservado
+Se o bloco inline do Brevo mudar, atualizo o hash CSP correspondente em `_headers` e rodo o build. Não amplio diretivas ou origens sem uma necessidade concreta e sem conferir o recurso no navegador.
 
-O artefato aprovado de recuperacao da Etapa 01.7 fica fora do repositorio, no arquivo privado: `Mimo_Digital_Arquivo/03 — Recuperação segura/prod-artifact-etapa01_7-20261208`. O manifesto SHA-256 correspondente fica nessa mesma categoria. Esse pacote contem exatamente 51 arquivos e a regra `/assets/img/inspiracao/Guia-Visual.png /404.html 302`. Nao use os artefatos `prod-artifact-ca782a6-*` anteriores, pois nao incluem essa correcao.
+`_redirects` protege caminhos de arquivos internos e redireciona para a página 404 certos caminhos privados ou não publicados. A regra para `assets/img/inspiracao/Guia-Visual.png` é intencional. Não removo regras de proteção só porque os arquivos não estão na saída pública.
 
-Antes de qualquer recuperacao, defina localmente `$arquivoPrivado` como a pasta `Mimo_Digital_Arquivo` desta maquina, valide as 51 entradas do manifesto e confira que `_redirects` contem a regra acima. Em seguida, confirme no Cloudflare que a conta, o projeto `mimo-shop` e a branch de producao `main` estao corretos. Publicar exige autorizacao explicita; nao execute o comando abaixo sem essa autorizacao:
+## Fluxo seguro de preview e publicação
+
+1. Confiro `git status --short`, a branch atual e os diffs. Não incluo mudanças alheias à publicação.
+2. Executo o build e testo a saída localmente.
+3. Confirmo no painel se a integração Git e os previews por branch estão ativos. Se estiverem, uso uma branch de preview e verifico que seu deployment não é produção.
+4. Se não houver preview automático, posso enviar a saída já validada para uma branch de preview usando Wrangler. Isso exige autenticação Cloudflare local e não deve receber credenciais em comandos, documentação ou commits:
+
+   ```powershell
+   npx wrangler pages deploy public --project-name mimo-shop --branch docs-preview
+   ```
+
+   `docs-preview` é o nome de uma branch de preview de exemplo; uso uma branch não configurada como produção. Confiro no resultado do Wrangler e no painel o deployment e a URL criados.
+5. Na URL de preview, confiro páginas, imagens, filtros, carrossel, checkout e respostas dos caminhos protegidos, conforme a seção de validação abaixo.
+6. Para publicar, confirmo a branch de produção configurada no painel. Com Git integrado, só envio o commit aprovado a essa branch se a configuração indicar que isso inicia a produção. Com publicação manual, faço um novo build e só então executo o deploy autorizado para a branch de produção. Não uso o comando de preview para publicar a produção.
+
+Exemplo do comando manual de produção, somente depois de confirmação explícita do deployment e da branch de produção correta:
 
 ```powershell
-$artefato = Join-Path $arquivoPrivado '03 — Recuperação segura/prod-artifact-etapa01_7-20261208'
-npx wrangler pages deploy $artefato --project-name mimo-shop --branch main
+npx wrangler pages deploy public --project-name mimo-shop --branch main
 ```
 
-Registre o ID/URL do novo deployment e valide as rotas, CSP, headers e a URL privada corrigida. O caminho absoluto do arquivo privado nao deve ser registrado no Git.
+Esse comando pode publicar em produção se `main` for a branch de produção do projeto. Antes de executá-lo, reconfirmo a conta, o projeto, a branch, a saída atualizada e a autorização para publicar.
 
-## Validar o preview antes de promover
+## Validar o preview e o site publicado
 
-No painel, confirme que o deployment da branch de preview tem o SHA do commit enviado e uma URL diferente da producao. Substitua o valor de `$previewUrl` pela URL completa fornecida pelo Cloudflare:
+Uso a URL exata informada pelo deployment, sem assumir que a URL de preview seja a de produção. Em PowerShell, defino a URL do ambiente que estou verificando:
 
 ```powershell
-$previewUrl = "https://REPLACE-WITH-CLOUDFLARE-PREVIEW"
-curl.exe -i "$previewUrl/"
-curl.exe -i "$previewUrl/robots.txt"
-curl.exe -i "$previewUrl/sitemap.xml"
-curl.exe -i "$previewUrl/__rota-inexistente-para-teste"
-curl.exe -i "$previewUrl/css/styles.css"
-curl.exe -i "$previewUrl/js/main.js"
-curl.exe -i "$previewUrl/data/products.json"
-curl.exe -i "$previewUrl/assets/img/logo/logo1.webp"
-curl.exe -i "$previewUrl/.gitignore"
-curl.exe -i "$previewUrl/DEPLOYMENT.md"
-curl.exe -i "$previewUrl/scripts/build-pages.mjs"
-curl.exe -i "$previewUrl/data/products.schema.json"
-curl.exe -i "$previewUrl/hero-preview.png"
-curl.exe -i "$previewUrl/hero-preview-mobile.png"
-curl.exe -i "$previewUrl/docs/desing_system.md"
-curl.exe -i "$previewUrl/emails/boas-vindas.html"
-curl.exe -i "$previewUrl/artifacts/hero/after-desktop.png"
-curl.exe -i "$previewUrl/assets/img/inspiracao/Guia-Visual.png"
-curl.exe -i "$previewUrl/assets/img/inspiracao/mock.png"
-curl.exe -i "$previewUrl/assets/img/ilustracoes/hero.png"
-curl.exe -i "$previewUrl/assets/img/produtos/"
-curl.exe -i "$previewUrl/assets/img/produtos/cartoes/Cole%C3%A7%C3%A3o%20A%20Luz%20do%20Primeiro%20Natal.png"
-curl.exe -i "$previewUrl/assets/img/produtos/cartoes/cole%C3%A7%C3%A3o%20de%20Natal%20em%20aquarela.png"
-curl.exe -i "$previewUrl/assets/img/produtos/cartoes/cole%C3%A7%C3%A3o%20Os%20Biscoitos_%20cart%C3%B5es%20natalinos%20retr%C3%B4.png"
-curl.exe -i "$previewUrl/assets/img/produtos/cartoes/Kit%20com%2010%20cart%C3%B5es%20Lulinha%2013.png"
-curl.exe -i "$previewUrl/assets/img/produtos/colorir/adulto/Mockup%20do%20Jardim%20C%C3%B3smico.png"
-curl.exe -i "$previewUrl/assets/img/produtos/colorir/infantil/o%20natal%20das%20pequenas%20coisas.png"
-curl.exe -i "$previewUrl/.env"
-curl.exe -i "$previewUrl/.dev.vars"
-curl.exe -i "$previewUrl/.git/config"
-curl.exe -i "$previewUrl/scripts/build-pages.mjs.bak"
-curl.exe -i "$previewUrl/DEPLOYMENT.md.old"
-curl.exe -i "$previewUrl/index.html~"
-curl.exe -i "$previewUrl/assets/img/inspiracao/Guia-Visual.png.bak"
-curl.exe -i "$previewUrl/private-delivery/"
-curl.exe -i "$previewUrl/customer-data/"
-curl.exe -i "$previewUrl/contact-exports/"
-curl.exe -i "$previewUrl/contacts/"
-curl.exe -i "$previewUrl/exports/"
+$siteUrl = "https://URL-DO-DEPLOYMENT"
+curl.exe -i "$siteUrl/"
+curl.exe -i "$siteUrl/catalogo"
+curl.exe -i "$siteUrl/produtos/mulheres-tecnologia/"
+curl.exe -i "$siteUrl/data/products.json"
+curl.exe -i "$siteUrl/assets/img/logo/logo1.webp"
+curl.exe -i "$siteUrl/robots.txt"
+curl.exe -i "$siteUrl/sitemap.xml"
+curl.exe -i "$siteUrl/rota-que-nao-existe"
+curl.exe -i "$siteUrl/DEPLOYMENT.md"
+curl.exe -i "$siteUrl/scripts/build-pages.mjs"
+curl.exe -i "$siteUrl/.git/config"
 ```
 
-Esperado: paginas e recursos usados respondem 200; robots e sitemap retornam texto e XML respectivamente; URL inexistente e caminhos internos retornam 404; os headers incluem CSP, HSTS, X-Frame-Options, X-Content-Type-Options, Referrer-Policy e Permissions-Policy. Pages deve fornecer `Cache-Control: public, max-age=0, must-revalidate`; os nomes atuais de assets nao sao versionados por hash, portanto nao defina `immutable`. Em navegador, teste newsletter sem enviar o formulario, filtros, menu, teclado, zoom 200%, larguras de 360, 390, 768 e 1440 px e console/rede para bloqueios de CSP ou recursos mistos.
+As páginas e os recursos publicados devem responder com sucesso. A URL inexistente deve mostrar a página 404. Caminhos internos são tratados pelos redirects de proteção e podem responder com redirecionamento para `/404.html`; verifico o `Location` e o resultado final em vez de presumir um status único. Arquivos internos, configuração Git e fontes do build não devem ser servidos como conteúdo público. A regra especial do Guia Visual deve redirecionar para a página 404.
 
-O build local nao simula os headers, redirects ou status HTTP do runtime Pages. A verificacao acima deve ocorrer no preview antes de promover. Depois de validar, confira novamente o SHA e os mesmos endpoints na producao.
+Confiro os cabeçalhos da resposta inicial de uma página com `curl.exe -i "$siteUrl/"`: CSP, HSTS, `X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy` e `Permissions-Policy`. O build local não simula o runtime Pages e, portanto, não substitui esta verificação HTTP.
 
-## Manutencao enxuta do projeto
+No navegador, testo em larguras de celular e desktop: menu, busca e filtros do catálogo, páginas dos produtos, imagens, carrossel, links de checkout e ausência de erros de CSP ou recursos mistos. Confiro a URL final dos botões Kiwify sem concluir uma compra.
 
-Estas regras orientam a manutencao continua do projeto e devem ser preservadas em futuras alteracoes:
+### Conferir newsletter/Brevo
 
-- Mantenha somente um backup seguro da producao atual e, quando necessario, um candidato de desenvolvimento.
-- Nao acumule builds antigos nem crie backups completos para cada pequena alteracao.
-- Nao gere PDFs, videos, ZIPs ou capturas sem solicitacao explicita.
-- Registre resultados em relatorios resumidos em Markdown.
-- Use diretorios temporarios fora do OneDrive para testes e ferramentas descartaveis.
-- Depois da validacao, remova artefatos temporarios comprovadamente regeneraveis, somente quando a remocao estiver autorizada e segura.
-- Nao duplique imagens ou outros assets sem necessidade.
-- Preserve materiais autorais, produtos digitais originais e mockups comerciais.
-- Preserve o Git e as configuracoes de seguranca.
-- Mantenha esta documentacao operacional atualizada.
-- Nao tente contornar bloqueios de seguranca para excluir diretorios vazios.
+O formulário da página inicial é servido pelo Brevo; o script externo só é carregado quando o formulário se aproxima da tela ou recebe foco. No preview:
 
-Nao executar novas exclusoes, alterar layout, codigo funcional, produtos, precos ou producao sem solicitacao especifica. O desenvolvimento deve continuar a partir do commit candidato atual, preservando todas as alteracoes aprovadas.
+1. Abro as ferramentas de desenvolvimento do navegador e a aba Network.
+2. Levo o formulário à tela e confirmo que os recursos do Brevo carregam sem erro de rede ou bloqueio de CSP.
+3. Confiro validação do formato do e-mail e do consentimento obrigatório sem enviar dados reais.
+4. Se for necessário validar o envio completo, uso um endereço de teste controlado e autorizado, verifico a resposta de sucesso ou erro e trato a remoção do contato de teste conforme as regras da conta Brevo.
+
+Não copio para o repositório chaves, tokens ou dados de contatos. Se alterar o bloco inline de configuração, atualizo o hash CSP e repito o build e as verificações de preview.
+
+## Confirmar qual versão está efetivamente publicada
+
+No painel, abro o deployment que atende ao domínio público e confirmo:
+
+- ambiente de produção, estado bem-sucedido e domínio associado;
+- branch e commit SHA mostrados pelo Cloudflare, quando a publicação veio do Git;
+- que o commit coincide com a versão aprovada localmente (`git rev-parse HEAD`) e com o histórico do repositório;
+- que a URL do deployment responde com os arquivos e cabeçalhos esperados.
+
+Em publicação direta pelo Wrangler, registro o ID e a URL retornados pelo deployment e o commit local cujo `public/` foi enviado. A saída de um build, um push ou um deployment de preview, isoladamente, não prova que a produção foi atualizada.
+
+## Recuperar uma versão segura
+
+Não faço rollback só porque um deployment antigo aparece como bem-sucedido. Primeiro confirmo que o conteúdo daquele deployment foi gerado a partir de uma versão conhecida e não expunha arquivos internos. Não uso como recuperação um deployment antigo sem essa comprovação.
+
+Se houver um deployment anterior comprovadamente seguro, posso usar a opção de rollback do Pages depois de confirmar no painel o projeto, o ambiente e o conteúdo daquele deployment. Depois verifico novamente os cabeçalhos, redirects, páginas e arquivos internos.
+
+Se não houver deployment anterior comprovado, recupero o código a partir de um commit revisado e seguro ou crio um commit corretivo com `git revert <sha>` para uma alteração específica. Reconstruo `public/`, rodo a validação, envio primeiro para preview e publico o commit corretivo somente após aprová-lo. Não reescrevo o histórico, não uso force push e não envio um artefato privado sem revalidá-lo.
+
+## Teste auxiliar do carrossel
+
+`scripts/qa/campaign-browser-check.php` é uma página auxiliar local; ela não faz parte da allowlist e não deve ser publicada. Posso servi-la com o servidor PHP na raiz do repositório:
+
+```powershell
+php -S 127.0.0.1:4173 -t .
+```
+
+Depois abro `http://127.0.0.1:4173/scripts/qa/campaign-browser-check.php` em um navegador. O teste básico confere o estado de uma campanha. O modo `?exercise=1` espera duas campanhas para exercitar setas, teclado, indicadores e gesto de deslizar. Atualmente `data/campaigns.json` tem uma campanha; portanto esse modo não é compatível com os dados atuais e falha ao exigir dois slides. Não o uso como validação da configuração atual sem dados de teste próprios. A página também não testa filtros do catálogo, envio do Brevo ou checkout.

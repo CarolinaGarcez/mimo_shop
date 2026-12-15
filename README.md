@@ -1,71 +1,158 @@
-﻿# Mimo Digital
+# Mimo Digital
 
-Loja estática de produtos digitais da Mimo Digital, publicada no Cloudflare Pages. O site usa HTML, CSS, JavaScript e dados centralizados em `data/`.
+Sou estudante de Análise e Desenvolvimento de Sistemas, desenvolvedora e criadora da Mimo Digital, uma loja de produtos digitais autorais da Vira Mato — Estúdio Criativo. Desenvolvi a loja para reunir em um só lugar materiais criativos que faço, apresentar cada produto com clareza e facilitar o caminho até a compra.
 
-## Estrutura
+O site é estático: as páginas são feitas com HTML, CSS e JavaScript, e as informações do catálogo ficam em arquivos JSON. O projeto é publicado no Cloudflare Pages. Este README explica como mantenho os produtos e preparo a saída do site.
 
-- Páginas públicas: arquivos HTML da raiz e rotas geradas para produtos.
-- `css/`, `js/`, `scripts/` e `templates/`: estilos, comportamento, build, QA e modelo das páginas de produto.
-- `assets/`: fontes, logos, ilustrações, imagens comerciais e originais dos produtos.
-- `data/`: catálogo, campanhas, configuração da página inicial e esquema de produtos.
-- `scripts/build-pages.mjs`: valida e monta a saída pública por allowlist.
-- `public/`: saída gerada localmente; não versionar nem editar manualmente.
-- `DEPLOYMENT.md`: configuração, validação e recuperação da publicação.
-- `Mimo_Digital_Arquivo`: arquivo privado, fora do repositório, para materiais históricos e o artefato seguro de recuperação.
+## Estrutura do projeto
 
-## Ambiente local
+- Arquivos HTML na raiz: páginas da loja, catálogo, contato, entrega digital, privacidade, termos e página 404.
+- `css/`: estilos do site.
+- `js/`: catálogo, carrossel de campanhas, funções compartilhadas e integrações do site.
+- `data/products.json`: produtos, preços, imagens, conteúdo e links de checkout.
+- `data/campaigns.json`: campanhas e imagens exibidas no carrossel.
+- `data/homepage.json`: conteúdo configurável da página inicial.
+- `data/products.schema.json`: formato esperado para os registros de produto.
+- `assets/img/`: imagens originais usadas pelo site, logos, ilustrações e fotografia.
+- `assets/img/optimized/`: versões WebP responsivas usadas em produtos e áreas específicas.
+- `assets/fonts/`: fontes locais e respectivas licenças.
+- `templates/product-page.html`: modelo das páginas de produto.
+- `scripts/build-pages.mjs`: valida as fontes e gera as páginas individuais e a saída pública.
+- `scripts/qa/`: ferramentas auxiliares de verificação.
+- `public/`: saída regenerável do build; não edito manualmente nem incluo no Git.
+- `_headers` e `_redirects`: regras do Cloudflare Pages para cabeçalhos e redirecionamentos.
+- `README.md` e `DEPLOYMENT.md`: instruções de desenvolvimento e publicação.
 
-Requer Node.js 20 ou superior. Na raiz do repositório:
+O repositório guarda os arquivos versionados e seu histórico de commits. A pasta local pode conter alterações ainda não commitadas e arquivos ignorados pelo Git. `public/` é a saída gerada para conferência local ou publicação; o script a reconstrói a partir dos arquivos permitidos. Ela não substitui o código-fonte.
+
+## Executar localmente
+
+Preciso do Node.js instalado. Na raiz do projeto, gero o site e inicio a prévia local do Cloudflare Pages:
 
 ```powershell
 node scripts/build-pages.mjs
 npx wrangler pages dev public --ip 127.0.0.1
 ```
 
-O Wrangler fornece uma prévia local mais próxima do Cloudflare Pages e não exige autenticação para esse uso. Como alternativa para uma conferência estática simples:
+O Wrangler pode pedir para baixar sua ferramenta na primeira execução. O modo `pages dev` serve a pasta gerada localmente; não publica o site. Para uma visualização estática simples, também posso usar:
 
 ```powershell
 python -m http.server 4173 --directory public
 ```
 
-O servidor Python não reproduz redirects nem headers do Cloudflare Pages.
+O servidor Python não aplica as regras de `_headers` e `_redirects` do Cloudflare Pages.
 
-Para gerar uma saída isolada sem substituir `public/`, use um destino novo dentro de `backups/`:
+O build aceita uma saída isolada dentro de `backups/`, desde que o destino ainda não exista:
 
 ```powershell
 node scripts/build-pages.mjs --out-dir backups/mimo-digital-build-review
 ```
 
-## Produtos, mockups e links Kiwify
+Esse comando não substitui `public/`. A pasta de destino precisa ser nova e ficar dentro de `backups/`.
 
-Edite `data/products.json`, respeitando `data/products.schema.json`. Confirme nome, descrições, categoria, preço aprovado, mockup, prévias, formato, conteúdo, quantidade de arquivos, URL real da Kiwify, `purchaseEnabled` e `status`. Produtos sem link ou dados comerciais confirmados devem ficar indisponíveis e fora do catálogo público. O build gera páginas individuais em `/produtos/<id>/`; não edite páginas geradas manualmente.
+## Cadastrar ou atualizar um produto
 
-Use em `checkoutUrl` a URL oficial fornecida no painel da Kiwify. `js/product-data.js` acrescenta UTMs aos links de compra. Não invente links, parâmetros comerciais ou valores. Para alterar preço, atualize também descrições e campanhas que repitam esse valor e confira a consistência com o checkout da Kiwify.
+1. Abro `data/products.json` e sigo o formato de `data/products.schema.json` e dos produtos já cadastrados.
+2. Informo um `id` único, nome, descrições, categoria, preço numérico, caminho de imagem e texto alternativo.
+3. Para incluir imagens adicionais, uso `previewImages`. Para informar itens entregues, uso `kitContents`. Só preencho `format`, `dimensions`, `fileCount`, `pageCount`, `printInstructions`, `deliveryMethod` ou `usageLicense` quando os materiais reais do produto confirmarem esses dados. Campos opcionais sem informação confirmada ficam de fora do registro.
+4. Coloco a URL oficial do checkout em `checkoutUrl`, habilito a compra com `purchaseEnabled: true` apenas quando o produto estiver pronto e uso `status: "published"` para exibi-lo.
+5. Confiro a oferta e o preço no painel Kiwify. O site não altera o valor da oferta na Kiwify.
+6. Executo o build e confiro a página em `/produtos/<id>/`.
 
-Coloque mockups comerciais em `assets/img/produtos/`, preservando os originais e sem deformar a arte. Imagens novas só entram no site quando referenciadas pelos dados ou código e adicionadas explicitamente à allowlist em `scripts/build-pages.mjs`. Imagens otimizadas ficam em `assets/img/optimized/` e devem seguir os caminhos e larguras usados pelo build.
+Para pausar a exibição, altero o estado do produto seguindo os valores e as regras já usados no catálogo. Não apago nem substituo IDs existentes sem verificar as rotas, campanhas e links que dependem deles.
 
-## Campanhas
+### Exemplo de cadastro
 
-Edite `data/campaigns.json`, mantendo os IDs dos produtos relacionados corretos. Use imagens existentes, benefícios confirmados e destino válido no catálogo. O build valida o formato e a presença dos arquivos permitidos.
+Este é um modelo didático para um rascunho, não um produto real. Substituo os textos entre sinais de menor e maior e o caminho da imagem pelos dados e arquivos confirmados antes de salvar. Para publicar, também preciso definir o preço e o checkout reais:
 
-## Build seguro
+```json
+{
+  "id": "produto-exemplo",
+  "name": "Nome confirmado do produto",
+  "category": "livros-colorir",
+  "description": "Descrição confirmada do produto.",
+  "image": "assets/img/produtos/exemplo/mockup.png",
+  "imageAlt": "Descrição objetiva do mockup",
+  "previewImages": [],
+  "kitContents": [],
+  "format": "<formato confirmado>",
+  "dimensions": "<dimensões confirmadas>",
+  "printInstructions": "<orientações confirmadas>",
+  "deliveryMethod": "<forma de entrega confirmada>",
+  "usageLicense": "<licença confirmada>",
+  "status": "draft",
+  "featured": false,
+  "purchaseEnabled": false
+}
+```
 
-Execute:
+Os textos entre sinais de menor e maior e o caminho da imagem são marcadores; substituo-os antes de usar o registro. O modelo fica como rascunho sem preço nem checkout. Para publicar, informo o preço confirmado e o checkout Kiwify. Se houver contagem de páginas ou arquivos, incluo `pageCount` ou `fileCount` com um inteiro positivo comprovado; se não houver informação confirmada, omito o campo. O caminho da imagem precisa apontar para um arquivo existente e ter as variantes responsivas exigidas pelo build. Campos não usados podem ser omitidos.
+
+Não há campos separados de SEO no registro. A página usa `name` para o título e `fullDescription`, `description` ou `shortDescription` (nessa ordem) para a descrição de busca e compartilhamento. O build gera canonical, Open Graph, Twitter Cards e dados estruturados a partir dessas informações.
+
+### Checklist comercial
+
+Antes de publicar um produto, confiro:
+
+- nome, categoria e descrição revisados;
+- preço e checkout correspondentes à oferta atual no painel Kiwify;
+- mockup correto, texto alternativo e prévias autorizadas, sem disponibilizar o produto pago por inteiro;
+- formato, dimensões, páginas, arquivos e conteúdo conferidos nos arquivos originais;
+- instruções de impressão, forma de entrega e licença incluídas somente quando confirmadas;
+- informações `name` e descrição adequadas para busca e compartilhamento;
+- `status`, `purchaseEnabled` e `featured` compatíveis com a decisão de publicação;
+- JSON, caminhos de imagens, variantes responsivas, página gerada e build validados.
+
+### Preços e checkouts
+
+O preço e o link do botão de compra vêm de `data/products.json`. Atualizo `price` e `checkoutUrl` com os dados confirmados no painel Kiwify. Se o preço também aparecer em descrições ou campanhas, atualizo esses textos para manter a informação coerente. Depois confiro o preço renderizado, a página individual e o destino do botão.
+
+`js/product-data.js` acrescenta dados de atribuição aos links Kiwify. Por isso, guardo em `checkoutUrl` a URL oficial recebida da plataforma, sem criar parâmetros por conta própria.
+
+### Imagens
+
+Guardo os originais em `assets/img/produtos/` e preservo os arquivos autorais. No JSON, uso caminhos relativos à raiz do projeto, por exemplo `assets/img/produtos/...`. Para uma imagem de produto, o build procura versões WebP responsivas em `assets/img/optimized/` nas larguras 320, 480, 640 e 768 pixels; os nomes seguem o caminho da imagem original com o sufixo da largura. Uma imagem nova precisa ter os arquivos necessários presentes para que o build passe.
+
+Imagens usadas diretamente por páginas ou campanhas também precisam constar na lista `sourceFiles` de `scripts/build-pages.mjs`. Para produtos, o build acrescenta as imagens indicadas no catálogo e suas variantes responsivas à lista final. Não adiciono materiais internos ou imagens que não devam ser públicas à allowlist.
+
+### Campanhas
+
+Cadastro campanhas em `data/campaigns.json`. Cada campanha precisa ter um ID, título, pelo menos uma imagem existente e permitida, benefícios e um destino iniciado por `/catalogo`. Posso usar `images` para uma campanha com várias imagens, incluindo os dados de cada produto relacionado, ou o campo `image` no formato compatível com os dados existentes. O build confere campos, caminhos e produtos associados. Mantenho preços, benefícios e características alinhados com a oferta real.
+
+## Build e organização
+
+Para validar e gerar o site, executo:
 
 ```powershell
 node scripts/build-pages.mjs
 ```
 
-O script recria `public/` a partir da allowlist e verifica dados, imagens, rotas protegidas, canonicals, sitemap, JSON-LD, CSP, headers, redirects e demais regras de publicação. Não copie o repositório inteiro para publicação nem adicione `public/` ao Git.
+O script valida os dados, as imagens, os caminhos locais, as páginas, os dados estruturados, os redirects, a CSP e a composição final da allowlist. Em seguida, recria `public/`. Se o build falhar, leio a mensagem, corrijo o arquivo de origem e executo novamente. Não corrijo o resultado editando arquivos dentro de `public/`.
+
+Mantenho o código e os materiais necessários nas pastas correspondentes, uso nomes claros e evito cópias de imagens ou builds antigos. Antes de remover qualquer material autoral ou de produto, verifico sua finalidade, referências e possibilidade de recuperação. Arquivos privados e credenciais ficam fora do repositório e da saída pública.
+
+## Trabalhar pelo Codex na nuvem e sincronizar
+
+Quando trabalho em uma sessão do Codex na nuvem, confiro primeiro a branch e as alterações existentes:
+
+```powershell
+git status --short
+git branch --show-current
+```
+
+Faço as alterações na branch de trabalho, executo o build e reviso cada diff. Para levar commits da branch compartilhada para o computador, salvo ou guardo com segurança qualquer trabalho local ainda não commitado e então atualizo a branch correspondente:
+
+```powershell
+git fetch origin
+git switch main
+git pull --ff-only origin main
+git status --short
+```
+
+Se o trabalho estiver em outra branch, troco `main` pelo nome dessa branch. Antes de sincronizar mudanças do computador para a nuvem, faço commit apenas dos arquivos que revisei e envio a branch correspondente ao remoto configurado. Não misturo alterações locais pendentes nem uso `git add -A` sem conferir o que será incluído.
+
+As alterações no repositório não publicam necessariamente o site. O comportamento depende da integração e das opções configuradas no Cloudflare Pages; sigo o fluxo de preview e publicação descrito em `DEPLOYMENT.md`.
 
 ## Publicação
 
-Consulte `DEPLOYMENT.md` antes de publicar. Revise o estado do Git, cada diff e o SHA; adicione somente arquivos aprovados; valide o build e o artefato; confirme o projeto e a branch corretos no Wrangler. A branch `main` pode iniciar a publicação de produção quando estiver configurada como branch de produção no Cloudflare Pages. Obtenha autorização explícita antes de qualquer publicação em produção. Não use `git add -A` em uma árvore com materiais locais.
-
-## Recuperação segura
-
-O artefato corretivo de 51 arquivos, seu manifesto SHA-256 e as instruções detalhadas ficam no arquivo privado, em `03 — Recuperação segura/prod-artifact-etapa01_7-20261208`. O artefato inclui o redirecionamento de `assets/img/inspiracao/Guia-Visual.png` para `/404.html`. Antes de reutilizá-lo, valide todos os hashes e confirme a conta Cloudflare, o projeto `mimo-shop`, a branch `main` e a autorização para publicar. Preserve o SHA do commit e do deployment aprovado. Em caso de falha após publicação autorizada, use o rollback do Cloudflare Pages para o deployment bem-sucedido ou crie um commit `git revert <sha>` e valide-o primeiro em preview. Não reescreva o histórico nem use force push.
-
-## Arquivo privado
-
-`Mimo_Digital_Arquivo` fica fora do repositório e da saída pública. Use suas categorias numeradas para organizar relatórios, recuperação, propostas, capturas, builds, materiais originais e documentação histórica. Não armazene tokens, credenciais ou estado de autenticação nesse arquivo.
+Antes de publicar, reviso a branch, o commit, os arquivos alterados e o conteúdo de `public/`. A publicação exige que eu confirme o projeto e o ambiente corretos no Cloudflare Pages. Os passos de preview, verificação em produção e recuperação estão em [`DEPLOYMENT.md`](DEPLOYMENT.md).

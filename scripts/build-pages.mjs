@@ -253,6 +253,11 @@ for (const product of products) {
   if (!product || typeof product !== 'object') fail('every product record must be an object');
   if (typeof product.id !== 'string' || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(product.id) || productIds.has(product.id)) fail(`product id ${product.id ?? 'unknown'} must be unique and URL-safe`);
   productIds.add(product.id);
+  for (const field of ['dimensions', 'printInstructions', 'deliveryMethod', 'usageLicense']) {
+    if (product[field] !== undefined && (typeof product[field] !== 'string' || !product[field].trim())) {
+      fail(`${field} for ${product.id} must be a non-empty string when provided; omit it when unconfirmed`);
+    }
+  }
   const previewImages = product.previewImages ?? [];
   if (!Array.isArray(previewImages)) fail(`previewImages for ${product.id ?? 'unknown product'} must be an array`);
   for (const image of [product.image, ...previewImages].filter(Boolean)) {
@@ -394,11 +399,13 @@ const money = (value) => new Intl.NumberFormat('pt-BR', { style: 'currency', cur
 const productCategoryLabels = { 'cartoes-digitais': 'Cartões digitais', 'livros-colorir': 'Livros de colorir', 'calendarios-organizacao': 'Calendários e organização', personalizados: 'Personalizados' };
 const productPageDocuments = new Map();
 for (const [outputPath, canonical, product] of dynamicCanonicalPages) {
-  const description = product.fullDescription || product.description || product.shortDescription;
+  const description = [product.fullDescription, product.description, product.shortDescription]
+    .find((value) => typeof value === 'string' && value.trim());
   if (!description || typeof product.name !== 'string' || typeof product.price !== 'number' || typeof product.image !== 'string' || !product.image) {
     fail(`published product ${product.id} is missing indexable sales information or its main mockup`);
   }
-  const galleryPaths = [product.image, ...(product.previewImages ?? [])].filter(Boolean);
+  const galleryPaths = [product.image, ...(product.previewImages ?? [])]
+    .filter((imagePath) => typeof imagePath === 'string' && imagePath.trim());
   const gallery = galleryPaths.map((imagePath, index) => {
     const extension = path.extname(imagePath);
     const imageBase = imagePath.slice(0, -extension.length);
@@ -407,20 +414,35 @@ for (const [outputPath, canonical, product] of dynamicCanonicalPages) {
     const responsiveSource = variants.length
       ? `<source type="image/webp" srcset="${variants.map((variant) => `/${variant} ${variant.match(/-(\d+)\.webp$/)[1]}w`).join(', ')}" sizes="(max-width: 800px) 100vw, 55vw">`
       : '';
-    return `<figure class="product-detail-gallery-item${index === 0 ? ' is-primary' : ''}"><picture>${responsiveSource}<img src="/${htmlEscape(imagePath)}" alt="${htmlEscape(index === 0 ? product.imageAlt || product.name : `${product.name} — prévia ${index}`)}" ${index === 0 ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"></picture><figcaption>${index === 0 ? 'Mockup oficial' : `Prévia ${index}`}</figcaption></figure>`;
+    return `<figure class="product-detail-gallery-item${index === 0 ? ' is-primary' : ''}"><picture>${responsiveSource}<img src="/${htmlEscape(imagePath)}" alt="${htmlEscape(index === 0 ? (typeof product.imageAlt === 'string' && product.imageAlt.trim() ? product.imageAlt.trim() : product.name) : `${product.name} — prévia ${index}`)}" ${index === 0 ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"></picture><figcaption>${index === 0 ? 'Mockup oficial' : `Prévia ${index}`}</figcaption></figure>`;
   }).join('');
-  const contents = (product.kitContents ?? []).length ? `<section class="product-detail-section"><h2>O que vem no arquivo</h2><ul>${product.kitContents.map((item) => `<li>${htmlEscape(item)}</li>`).join('')}</ul></section>` : '';
-  const format = product.format || product.fileCount || product.pageCount ? `<section class="product-detail-section"><h2>Formato e arquivos</h2><p>${product.format ? htmlEscape(product.format) : ''}${product.pageCount ? `${product.format ? ' · ' : ''}${product.pageCount} páginas` : ''}${product.fileCount ? `${product.format || product.pageCount ? ' · ' : ''}${product.fileCount} arquivos` : ''}</p></section>` : '';
+  const kitContents = (product.kitContents ?? []).filter((item) => typeof item === 'string' && item.trim());
+  const contents = kitContents.length ? `<section class="product-detail-section"><h2>O que vem no arquivo</h2><ul>${kitContents.map((item) => `<li>${htmlEscape(item.trim())}</li>`).join('')}</ul></section>` : '';
+  const fileDetails = [
+    typeof product.format === 'string' && product.format.trim() ? product.format.trim() : '',
+    typeof product.dimensions === 'string' && product.dimensions.trim() ? `Dimensões: ${product.dimensions.trim()}` : '',
+    Number.isInteger(product.pageCount) && product.pageCount > 0 ? `${product.pageCount} páginas` : '',
+    Number.isInteger(product.fileCount) && product.fileCount > 0 ? `${product.fileCount} arquivos` : '',
+  ].filter(Boolean);
+  const format = fileDetails.length ? `<section class="product-detail-section"><h2>Formato, dimensões e arquivos</h2><p>${fileDetails.map(htmlEscape).join(' · ')}</p></section>` : '';
   const related = productPages.filter((other) => other.id !== product.id && other.category === product.category).slice(0, 3);
   const relatedHtml = related.length ? `<section class="product-related" aria-labelledby="product-related-title"><h2 id="product-related-title">Você também pode gostar</h2><div class="product-related-grid">${related.map((other) => `<a class="product-related-card" href="/produtos/${encodeURIComponent(other.id)}/"><img src="/${htmlEscape(other.image)}" alt="" loading="lazy" decoding="async"><span>${htmlEscape(other.name)}</span><strong>${money(other.price)}</strong></a>`).join('')}</div></section>` : '';
   const checkout = new URL(product.checkoutUrl);
   if (checkout.protocol !== 'https:' || !(checkout.hostname === 'kiwify.com.br' || checkout.hostname.endsWith('.kiwify.com.br'))) fail(`checkoutUrl for ${product.id} must be a Kiwify HTTPS URL`);
   const title = `${product.name} | Mimo Digital`;
-  const delivery = '<section class="product-detail-section"><h2>Entrega digital</h2><p>Nenhum item físico será enviado. <a href="/entrega-digital">Consulte como funciona a entrega digital</a>.</p></section>';
-  const usageGuidance = product.format && (product.kitContents ?? []).some((item) => /guia de impressão/i.test(item))
-    ? `<p>Consulte o guia de impressão incluído para orientações sobre os arquivos ${htmlEscape(product.format)}.</p>`
+  const deliveryDetails = typeof product.deliveryMethod === 'string' && product.deliveryMethod.trim()
+    ? `<p>${htmlEscape(product.deliveryMethod.trim())}</p>`
     : '';
-  const usage = `<section class="product-detail-section"><h2>Orientações de utilização</h2>${usageGuidance}<p>As condições aplicáveis estão nos <a href="/termos">Termos de Uso</a>.</p></section>`;
+  const delivery = `<section class="product-detail-section"><h2>Entrega digital</h2><p>Nenhum item físico será enviado. <a href="/entrega-digital">Consulte como funciona a entrega digital</a>.</p>${deliveryDetails}</section>`;
+  const printInstructions = typeof product.printInstructions === 'string' && product.printInstructions.trim()
+    ? `<p>${htmlEscape(product.printInstructions.trim())}</p>`
+    : product.format && kitContents.some((item) => /guia de impressão/i.test(item))
+      ? `<p>Consulte o guia de impressão incluído para orientações sobre os arquivos ${htmlEscape(product.format)}.</p>`
+      : '';
+  const usageLicense = typeof product.usageLicense === 'string' && product.usageLicense.trim()
+    ? `<p>${htmlEscape(product.usageLicense.trim())}</p>`
+    : '';
+  const usage = `<section class="product-detail-section"><h2>Orientações de utilização</h2>${printInstructions}${usageLicense}<p>As condições aplicáveis estão nos <a href="/termos">Termos de Uso</a>.</p></section>`;
   const productSchema = {
     '@context': 'https://schema.org',
     '@graph': [

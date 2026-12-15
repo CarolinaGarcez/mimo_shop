@@ -135,12 +135,21 @@
       ? new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(product.price)
       : '';
     const kit = document.querySelector('#preview-kit');
-    kit.replaceChildren(...(Array.isArray(product.kitContents) ? product.kitContents : []).map((item) => {
-      const li = document.createElement('li'); li.textContent = item; return li;
+    kit.replaceChildren(...(Array.isArray(product.kitContents) ? product.kitContents : []).filter((item) => typeof item === 'string' && item.trim()).map((item) => {
+      const li = document.createElement('li'); li.textContent = item.trim(); return li;
     }));
     const format = document.querySelector('#preview-format');
-    format.hidden = !(typeof product.format === 'string' && product.format.trim());
-    format.textContent = format.hidden ? '' : `Arquivos incluídos: ${product.fileCount} · Formato: ${product.format}`;
+    const fileDetails = [
+      typeof product.format === 'string' && product.format.trim() ? `Formato: ${product.format.trim()}` : '',
+      typeof product.dimensions === 'string' && product.dimensions.trim() ? `Dimensões: ${product.dimensions.trim()}` : '',
+      Number.isInteger(product.pageCount) && product.pageCount > 0 ? `${product.pageCount} páginas` : '',
+      Number.isInteger(product.fileCount) && product.fileCount > 0 ? `${product.fileCount} arquivos` : '',
+      typeof product.printInstructions === 'string' && product.printInstructions.trim() ? `Impressão: ${product.printInstructions.trim()}` : '',
+      typeof product.deliveryMethod === 'string' && product.deliveryMethod.trim() ? `Entrega: ${product.deliveryMethod.trim()}` : '',
+      typeof product.usageLicense === 'string' && product.usageLicense.trim() ? `Licença: ${product.usageLicense.trim()}` : '',
+    ].filter(Boolean);
+    format.hidden = fileDetails.length === 0;
+    format.textContent = fileDetails.join(' · ');
     const gallery = document.querySelector('#preview-gallery');
     const images = [product.image, ...(Array.isArray(product.previewImages) ? product.previewImages : [])].filter(Boolean);
     gallery.replaceChildren();
