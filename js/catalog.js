@@ -226,11 +226,14 @@
       const description = document.createElement('p'); description.className = 'catalog-card-description'; description.textContent = product.shortDescription || product.description;
       const digitalNote = document.createElement('p'); digitalNote.className = 'catalog-card-kit'; digitalNote.textContent = window.MimoProductData.digitalDeliveryNote;
       const contents = document.createElement('p'); contents.className = 'catalog-card-kit';
-      contents.textContent = Array.isArray(product.kitContents) ? product.kitContents.join(' · ') : '';
+      contents.textContent = Array.isArray(product.kitContents) ? product.kitContents.filter((item) => typeof item === 'string' && item.trim()).map((item) => item.trim()).join(' · ') : '';
       const files = document.createElement('p'); files.className = 'catalog-card-kit catalog-card-files';
-      files.textContent = Number.isInteger(product.fileCount) && product.fileCount > 0 && typeof product.format === 'string' && product.format.trim()
-        ? `Arquivos incluídos: ${product.fileCount} · Formato: ${product.format}`
-        : '';
+      files.textContent = [
+        typeof product.format === 'string' && product.format.trim() ? `Formato: ${product.format.trim()}` : '',
+        typeof product.dimensions === 'string' && product.dimensions.trim() ? `Dimensões: ${product.dimensions.trim()}` : '',
+        Number.isInteger(product.pageCount) && product.pageCount > 0 ? `${product.pageCount} páginas` : '',
+        Number.isInteger(product.fileCount) && product.fileCount > 0 ? `${product.fileCount} arquivos` : '',
+      ].filter(Boolean).join(' · ');
       const price = document.createElement('p'); price.className = 'catalog-card-price';
       price.textContent = typeof product.price === 'number' ? new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(product.price) : '';
       const actions = document.createElement('div'); actions.className = 'catalog-card-actions';
