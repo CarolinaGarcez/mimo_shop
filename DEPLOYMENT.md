@@ -1,3 +1,8 @@
+## Prévia local do Mimo Astral
+
+Para gerar e servir uma revisão sem publicar, siga os comandos em `docs/mimo-astral/README.md`. O `scripts/serve-pages-local.mjs` agora resolve `/` e rotas `.html` sem extensão. Essa prévia não reproduz os headers/redirects do edge; faça a validação Cloudflare somente em um preview autorizado.
+
+
 # Publicação no Cloudflare Pages
 
 Este documento descreve como preparo, confiro e publico a Mimo Digital. Nenhuma alteração no Git ou na pasta local deve ser entendida como publicação concluída: o estado efetivo só é confirmado no deployment do Cloudflare Pages e na URL pública.

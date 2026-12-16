@@ -1,3 +1,11 @@
+## Pendencias da auditoria — Implementacao 11
+
+- Capturar e comparar charts diretos Astro.com/Astro-Seek com inputs e convenções idênticos para validar ascendente externamente.
+- Expandir as 50 referências independentes, especialmente datas anteriores a 1972 e mais posições lunares próximas de divisas; reavaliar a faixa cautelar de signo.
+- Diagnosticar falha do fixture de uma campanha no auxiliar `scripts/qa/campaign-browser-check.php`; a campanha real da loja renderizou no navegador.
+- Completar auditoria de leitor de tela, contraste e execução de headers/redirects no edge após autorização de preview.
+- Revalidar `npm audit` quando dependências forem atualizadas.
+
 
 - Incluir as URLs dos signos no sitemap somente apos aprovacao do lancamento.
 - Definir identidade visual e fornecer as ilustracoes, fundos, elementos graficos e artes sociais finais aprovados.

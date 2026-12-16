@@ -1,3 +1,8 @@
+## Implementacao 11 — auditoria tecnica
+
+A auditoria funcional, de privacidade, regressao e astronomia foi registrada em [RELATORIO-AUDITORIA-IMPLEMENTACAO-11.md](RELATORIO-AUDITORIA-IMPLEMENTACAO-11.md). A suite final passou 109/109. As 50 comparacoes Sun/Lua usam respostas NASA/JPL Horizons fixadas. Foram adicionadas uma guarda de signo perto de limites e correcao do servidor local. A lista para a futura fase visual esta em [CHECKLIST-IDENTIDADE-VISUAL.md](CHECKLIST-IDENTIDADE-VISUAL.md); a identidade final nao foi iniciada.
+
+
 ## Implementacao 10 — paginas de signos
 
 O gerador estatico `scripts/generate-astral-sign-pages.mjs` cria o indice e as 12 paginas individuais a partir da base central. Execute `node scripts/generate-astral-sign-pages.mjs` apos editar os conteudos. As paginas incluem links de navegacao, metadados SEO e chamada ao produto Universo Mistico do catalogo existente. O build publica os arquivos de rota, mas retira suas URLs do sitemap ate aprovacao do lancamento. Nenhuma arte ou paleta final e definida nesta etapa.

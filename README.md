@@ -1,3 +1,19 @@
+## Executar e auditar o Mimo Astral localmente
+
+Na raiz do repositório, em PowerShell, instale as versões do lock e gere uma saída isolada para revisão:
+
+```powershell
+npm ci
+npm run test:astral
+npm audit
+node scripts/build-pages.mjs --out-dir backups/mimo-astral-audit-local
+$env:PAGES_ROOT = (Resolve-Path 'backups/mimo-astral-audit-local').Path
+node scripts/serve-pages-local.mjs
+```
+
+Escolha outro nome caso a pasta de saída já exista. Abra `http://127.0.0.1:8788/mimo-astral/`. O servidor local serve a raiz e rotas sem extensão, mas não aplica `_headers`/`_redirects` do Cloudflare. Os resultados da Implementacao 11 estão em `docs/mimo-astral/RELATORIO-AUDITORIA-IMPLEMENTACAO-11.md`.
+
+
 # Mimo Digital
 
 Sou estudante de Análise e Desenvolvimento de Sistemas, desenvolvedora e criadora da Mimo Digital, uma loja de produtos digitais autorais da Vira Mato — Estúdio Criativo. Desenvolvi a loja para reunir em um só lugar materiais criativos que faço, apresentar cada produto com clareza e facilitar o caminho até a compra.

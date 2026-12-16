@@ -1,3 +1,10 @@
+## Implementacao 11 — auditoria
+
+O servico de posicoes compara suas longitudes com um fixture reproduzivel NASA/JPL Horizons em `tests/astral/fixtures/jpl-horizons-reference.json`. `celestial-positions.js` inclui uma faixa cautelar empirica de 0,0011 graus: perto de limite, mantem a longitude numerica, omite signo/grau/interpretacao confirmados e lista os dois signos. Esse numero nao e um limite formal de precisao. O relatorio completo e `RELATORIO-AUDITORIA-IMPLEMENTACAO-11.md`.
+
+`scripts/serve-pages-local.mjs` serve `/` como `index.html` e tenta `<rota>.html` para caminhos sem extensao; nao aplica os headers/redirects do edge.
+
+
 ## Implementacao 10 — paginas dos signos
 
 `data/astral/signs/signs.json` continua como fonte unica do conteudo e agora guarda `visualSettings` por signo: paleta, caminho previsto da ilustracao principal, fundo, elementos graficos e arte social futura. Campos sem arte/configuracao aprovada ficam vazios; o gerador nao os converte em referencias de arquivo. `scripts/generate-astral-sign-pages.mjs` produz as doze paginas e o indice estatico, reutilizando um template. A chamada comercial seleciona o item publicado e habilitado `calendario-poster-2027-universo-mistico` do catalogo e aponta para sua pagina interna.

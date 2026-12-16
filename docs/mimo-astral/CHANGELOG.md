@@ -1,3 +1,12 @@
+## 1.0.11 — auditoria tecnica e funcional
+
+- Comparadas 50 longitudes solares/lunares com NASA/JPL Horizons DE441; todas dentro de 0,05 grau.
+- Identificada diferença de classificação no limite solar; resultados dentro da faixa cautelar de 0,0011 grau agora são incertos e não recebem interpretação confirmada.
+- Corrigido o servidor local para `/` e rotas sem extensão.
+- Registrados relatório completo, matriz de status e checklist da futura fase visual.
+- `npm run test:astral`: 109/109; `npm audit`: zero vulnerabilidades. Sem merge, deploy ou identidade visual.
+
+
 ## 1.0.10 — Implementacao 10
 
 - Aprimorado o gerador reutilizavel das paginas de signo com chamada a colecao apontando para o produto publicado existente no catalogo.

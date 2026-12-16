@@ -1,3 +1,7 @@
+## Auditoria da Implementacao 11
+
+A cobertura atual segue o snapshot e os critérios descritos acima. O navegador confirmou pesquisa local de Santos e carregamento sob demanda do JSON brasileiro; não houve requests a GeoNames/Nominatim com termos ou dados de nascimento. O relatório registra cobertura e tamanhos.
+
 # Inventário da base local de cidades
 
 - Snapshot GeoNames: **2026-12-16** (obtido em 2026-12-16T13:06:13.732Z).

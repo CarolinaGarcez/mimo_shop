@@ -1,3 +1,11 @@
+## D13 — incerteza próxima a divisa zodiacal
+
+Uma referência JPL e Astronomy Engine classificaram o Sol em lados opostos de 90 graus num caso de ingresso, com diferença de 0,0000288 graus. A partir da Implementacao 11, posições até 0,0011 graus de um limite são retornadas como incertas e sem grau/signo único. A faixa é empírica, relativa à amostra fixa de 50 referências, e não representa limite certificado do motor. Expandir a amostra em auditorias futuras.
+
+## D14 — validação externa e fase visual
+
+Longitudes foram confrontadas com JPL Horizons; ascendente foi confrontado algebricamente com fórmula técnica Astro.com, mas não com charts diretos. A identidade visual permanece bloqueada até aprovação do relatório da Implementacao 11.
+
 ## D12 — paginas dos signos e aprovacao de lancamento
 
 As 12 paginas sao HTML estatico gerado por template reutilizavel a partir da base central. Configuracoes individuais de paleta/arte ficam como metadados neutros sem arquivos provisorios. O produto Universo Mistico e resolvido pelo ID existente no catalogo e nao replica preco nem checkout. As paginas fazem parte do build e das rotas locais, mas seus canonical URLs sao temporariamente excluidos do sitemap; inclusao futura exige aprovacao de lancamento.

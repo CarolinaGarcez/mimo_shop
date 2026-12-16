@@ -1,3 +1,7 @@
+## Evidencia de auditoria — Implementacao 11
+
+No Chrome headless, o fluxo astral usou requests de mesma origem para módulos, índice/arquivo local de cidades, conteúdo e catálogo estático. A única origem `data:` observada era SVG de ícones nativos de data/hora do navegador. Com dados sintéticos, a URL não recebeu query/hash, `document.cookie` ficou vazio e local/session storage tinham zero entradas; não houve exceções JS nem envio a geocodificação/analytics. A inspeção está limitada à rota astral e ao servidor local, não aos cabeçalhos reais Cloudflare.
+
 ﻿# Privacidade
 
 A pesquisa de cidades ocorre no navegador usando somente dados GeoNames empacotados no próprio site. Carrega-se um índice local pequeno; o arquivo estático do país escolhido é buscado no mesmo domínio. Consultas, sugestões e seleção não são enviadas à GeoNames, Nominatim, mecanismos de busca ou outros serviços.

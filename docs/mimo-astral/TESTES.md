@@ -1,3 +1,13 @@
+## Implementacao 11 — suite e auditoria
+
+- `npm run test:astral`: 109/109 aprovados, incluindo 50 subtestes com longitudes JPL Horizons fixadas em fixture local.
+- Máxima diferença: Sol 0,000287983°; Lua 0,001022893°. Todos os pontos abaixo de 0,05°. Dez casos solares foram marcados incertos pela faixa cautelar; o signo JPL permaneceu entre os possíveis.
+- Ascendente: cinco comparações à forma escalar publicada pela Astrodienst/Astro.com (<1e-10° entre fórmulas); comparação direta de chart permanece não testada.
+- Build seguro `node scripts/build-pages.mjs --out-dir backups/astral-impl11-audit-v2`: 390 arquivos allowlisted, mais dez documentos de produtos gerados; sem `docs/`, `tests/` ou `node_modules/`. Sitemap segue sem páginas de signos.
+- Chrome headless confirmou validação e fluxos de cálculo; requests foram locais, sem URL/storage/cookies com dados de nascimento. A nova mensagem de incerteza solar próxima ao limite passou nos testes de API/integração, mas não foi revalidada visualmente após o ajuste final da interface. Viewports 390×844 e 1440×1000 sem overflow.
+- Teste original de campanha (`php -S ...` + `scripts/qa/campaign-browser-check.php`) falhou apenas no fixture de uma campanha; homepage real mostrou a campanha comercial e dez produtos. Registrar como ressalva, não esconder a falha.
+- Relatório completo com 50 entradas, resultados, diferenças, matriz de status e riscos: `RELATORIO-AUDITORIA-IMPLEMENTACAO-11.md`.
+
 # Testes
 
 ## Implementação 10 — páginas individuais

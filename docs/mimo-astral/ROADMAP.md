@@ -1,3 +1,7 @@
+## Implementacao 11 — auditoria e aprovacao visual
+
+Auditoria técnica concluída com ressalvas registradas em `RELATORIO-AUDITORIA-IMPLEMENTACAO-11.md`. Próxima etapa visual só começa após aprovação explícita; o checklist de assets, acessibilidade, regressão e gates está em `CHECKLIST-IDENTIDADE-VISUAL.md`. A comparação externa direta de ascendente e pontos de auditoria de acessibilidade/edge permanecem pendentes.
+
 
 ## Implementacao 10
 
