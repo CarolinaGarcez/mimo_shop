@@ -190,3 +190,7 @@ O objeto também contém `location` resolvida, `time` (UTC, offset/DST ou opçõ
 ## Integração na interface — Implementação 08
 
 A página não adiciona fórmulas nem troca convenções. Ela valida a data civil e o formato do horário, resolve o registro local escolhido e encaminha `date`, `time`, `timeUnknown` e localização ao `createNatalCalculationService`. UTC, offsets históricos, longitudes, classificação zodiacal e estados continuam sendo responsabilidade dos serviços descritos acima. Estados ambíguos e horários desconhecidos são mostrados como possibilidades/incertezas; a UI não escolhe um instante.
+
+## Interpretações simbólicas — Implementação 09
+
+Os textos em `data/astral/signs/signs.json` são conteúdo editorial autoral inspirado na tradição astrológica. Não alteram longitudes, classificação tropical, conversão UTC ou estado do cálculo; não são diagnósticos, previsões determinísticas ou fatos científicos sobre personalidade. A interface personaliza um bloco somente quando o serviço retorna o corpo como válido e com signo único. Para horário desconhecido ou duplicado, apresenta apenas os signos possíveis e sua incerteza, sem grau nem interpretação personalizada confirmada.

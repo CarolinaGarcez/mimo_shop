@@ -7,6 +7,8 @@ Data, horário e local de nascimento não são transmitidos nem persistidos por 
 O serviço central de cálculo também opera apenas em memória: não mantém histórico entre chamadas, não escreve no console e normaliza exceções sem incluir valores de entrada ou stack trace na resposta. A integração usa somente os arquivos estáticos same-origin do catálogo local; fusos e cálculos astronômicos são executados nas bibliotecas já carregadas no cliente/Node.
 
 O seletor exibe atribuição CC BY 4.0 a GeoNames. Esta nota interna não substitui revisão da política pública antes do lançamento.
+
+Na Implementação 09, o navegador também carrega por caminhos same-origin a base editorial estática dos signos e `data/products.json`. Esses arquivos não recebem informações do formulário. A chamada da coleção é filtrada localmente e aponta para uma rota interna de produto; não envia data, hora ou local de nascimento.
 ## Implementação 08 — formulário
 
 Data, horário e local permanecem em memória na página e são passados diretamente ao motor local. Não são salvos em cookies, local/session storage, URL ou logs; não há ferramenta de análise nem requisições de geocodificação. As requisições de catálogo são somente arquivos JSON estáticos do mesmo site. Recarregar/fechar a página descarta os valores.

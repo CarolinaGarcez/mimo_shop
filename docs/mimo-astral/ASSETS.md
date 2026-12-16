@@ -1,6 +1,6 @@
 ﻿# Assets
 
-Nenhuma arte foi criada nem referenciada. Preservar os diretórios para materiais finais aprovados:
+Nenhuma arte nova foi criada nem referenciada. Os doze caminhos previstos de ilustração zodiacal são registrados em `data/astral/signs/signs.json` como metadados futuros; não devem ser usados em `<img>`, CSS ou Open Graph até a arte aprovada existir. As páginas atuais usam somente tipografia e símbolos textuais. Preservar os diretórios para materiais finais aprovados:
 
 - `assets/astral/backgrounds/`
 - `assets/astral/zodiac/`

@@ -10,11 +10,11 @@ A experiência é gratuita e permanente, sem APIs pagas e sem armazenamento de d
 
 Mini livro personalizado em PDF. Artes para Instagram não são requisito funcional da primeira versão. Não estão aprovados cálculos aproximados apresentados como exatos, nem resultados simulados.
 
-## Etapas futuras
+## Continuidade
 
-Implementar e validar cálculos astronômicos; interface e acessibilidade; páginas de signos e integração comercial; compartilhamento social. Requisitos de conteúdo, precisão, cobertura geográfica e critérios de aceite ainda precisam ser definidos em `PENDENCIAS.md`.
-# Estado da Implementação 08
+Identidade visual final, revisão editorial para publicação, ilustrações aprovadas e compartilhamento de artes permanecem futuras. Validação astronômica externa, acessibilidade assistiva, cobertura GeoNames e política pública estão registradas em `PENDENCIAS.md`.
+# Estado da Implementação 09
 
-Concluídos nesta etapa: página provisória acessível, data/hora, horário desconhecido, país/cidade local, entrada manual, validação de formulário, cálculo integrado e renderização de resultado/incerteza.
+Concluídos: calculadora integrada da Implementação 08; base autoral estruturada com os 12 signos e 36 interpretações; páginas individuais; resultados personalizados; estados incertos sem interpretação atribuída como confirmada; chamada discreta ao produto Universo Místico publicado no catálogo.
 
-Permanecem fora desta etapa: identidade visual definitiva, interpretações editoriais completas, doze páginas de signos, compartilhamento de artes e integração comercial. O mini livro PDF continua fora da V1.0.
+Permanecem fora desta etapa: identidade visual definitiva, geração de artes para Instagram e mini livro personalizado em PDF. Não há previsões determinísticas nem armazenamento dos dados de nascimento.

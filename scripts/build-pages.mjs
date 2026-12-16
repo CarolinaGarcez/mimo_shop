@@ -34,6 +34,19 @@ const sourceFiles = [
   'entrega-digital.html',
   'index.html',
   'mimo-astral/index.html',
+  'mimo-astral/signos/index.html',
+  'mimo-astral/signos/aries/index.html',
+  'mimo-astral/signos/touro/index.html',
+  'mimo-astral/signos/gemeos/index.html',
+  'mimo-astral/signos/cancer/index.html',
+  'mimo-astral/signos/leao/index.html',
+  'mimo-astral/signos/virgem/index.html',
+  'mimo-astral/signos/libra/index.html',
+  'mimo-astral/signos/escorpiao/index.html',
+  'mimo-astral/signos/sagitario/index.html',
+  'mimo-astral/signos/capricornio/index.html',
+  'mimo-astral/signos/aquario/index.html',
+  'mimo-astral/signos/peixes/index.html',
   'privacidade.html',
   'termos.html',
   'robots.txt',
@@ -48,12 +61,14 @@ const sourceFiles = [
   'data/campaigns.json',
   'data/homepage.json',
   'data/astral/cities/index.json',
+  'data/astral/signs/signs.json',
   'templates/product-page.html',
   'js/catalog.js',
   'js/campaign-carousel.js',
   'js/main.js',
   'js/product-data.js',
   'js/astral/services/city-data.js',
+  'js/astral/services/sign-content.js',
   'js/astral/services/timezone-conversion.js',
   'js/astral/services/celestial-positions.js',
   'js/astral/services/ascendant.js',
@@ -213,6 +228,22 @@ function readSource(relativePath) {
 
 const missingSources = sourceFiles.filter((file) => !hasExactSourcePath(file));
 if (missingSources.length) fail(`source files missing or case differs: ${missingSources.join(', ')}`);
+
+let astralSignData;
+try { astralSignData = JSON.parse(readSource('data/astral/signs/signs.json')); }
+catch { fail('data/astral/signs/signs.json is not valid JSON'); }
+if (!Array.isArray(astralSignData.signs) || astralSignData.signs.length !== 12) fail('Mimo Astral must publish exactly twelve signs');
+if (new Set(astralSignData.signs.map((sign) => sign.slug)).size !== 12) fail('Mimo Astral sign slugs must be unique');
+for (const sign of astralSignData.signs) {
+  if (!/^[a-z]+$/.test(sign.slug ?? '')) fail(`invalid Mimo Astral sign slug: ${sign.slug ?? 'missing'}`);
+  const pagePath = `mimo-astral/signos/${sign.slug}/index.html`;
+  if (!sourceFiles.includes(pagePath)) fail(`sign page is not included in the publication allowlist: ${pagePath}`);
+  const pageHtml = readSource(pagePath);
+  if (!pageHtml.includes(sign.phrase) || !Object.values(sign.interpretations ?? {}).every((text) => pageHtml.includes(text))) {
+    fail(`${pagePath} is stale; run node scripts/generate-astral-sign-pages.mjs`);
+  }
+  if (/<img\b[^>]*assets\/astral\/zodiac\//i.test(pageHtml)) fail(`${pagePath} references a zodiac illustration that is not part of this implementation`);
+}
 
 for (const page of files.filter((file) => file.endsWith('.html') && file !== '404.html')) {
   const html = readSource(page);

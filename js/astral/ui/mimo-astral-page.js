@@ -3,6 +3,7 @@ import { createTimeZoneConverter } from '../services/timezone-conversion.js';
 import { createCelestialPositionService } from '../services/celestial-positions.js';
 import { createAscendantService } from '../services/ascendant.js';
 import { createNatalCalculationService } from '../core/natal-calculation.js';
+import { createAstralContentService } from '../services/sign-content.js';
 import { createCityPicker } from './city-picker.js';
 
 const form = document.querySelector('#natal-form');
@@ -30,6 +31,7 @@ const engine = createNatalCalculationService({
   celestialPositionService: createCelestialPositionService(globalThis.Astronomy),
   ascendantService: createAscendantService(globalThis.Astronomy),
 });
+const contentService = createAstralContentService();
 
 const cityPicker = await createCityPicker(document.querySelector('#city-picker'), {
   service: cityService,
@@ -106,30 +108,83 @@ function list(items) {
   return ul;
 }
 
-function appendBody(parent, label, body) {
+const BODY_PRESENTATION = Object.freeze({
+  sun: { title: 'Seu Sol — Sua essência', interpretation: 'sun' },
+  moon: { title: 'Sua Lua — Seu universo emocional', interpretation: 'moon' },
+  ascendant: { title: 'Seu Ascendente — Sua expressão', interpretation: 'ascendant' },
+});
+
+function appendBody(parent, bodyName, body, signsByName) {
+  const presentation = BODY_PRESENTATION[bodyName];
   const card = node('article', 'astral-result-card');
-  card.append(node('h3', '', label));
+  card.append(node('h3', '', presentation.title));
   const state = body?.status ?? 'unavailable';
   const stateText = state === 'valid' ? 'Calculado' : state === 'uncertain' ? 'Incerto' : 'Indisponível';
   const badge = node('span', 'astral-result-status', stateText);
   badge.dataset.state = state;
   card.append(badge);
-  if (body?.sign) card.append(node('p', 'astral-result-sign', body.sign));
-  if (Number.isFinite(body?.longitude)) card.append(node('p', 'astral-result-detail', `Longitude eclíptica: ${body.longitude.toFixed(5)}°`));
-  if (Number.isFinite(body?.degreesInSign)) card.append(node('p', 'astral-result-detail', `${body.degreesInSign.toFixed(4)}° no signo`));
-  if (body?.element) card.append(node('p', 'astral-result-detail', `Elemento: ${body.element}`));
-  if (body?.modality) card.append(node('p', 'astral-result-detail', `Modalidade: ${body.modality}`));
-  if (body?.possibleSigns?.length) card.append(node('p', 'astral-result-detail', `Signos possíveis: ${body.possibleSigns.join(', ')}`));
-  if (body?.options?.length) {
-    card.append(node('p', 'astral-result-detail', 'Opções correspondentes aos instantes UTC possíveis:'));
-    card.append(list(body.options.map((option) => `${option.utc}: ${option.sign ?? 'posição indisponível'}${Number.isFinite(option.longitude) ? ` (${option.longitude.toFixed(5)}°)` : ''}`)));
+
+  if (state === 'valid' && body?.sign) {
+    const sign = signsByName.get(body.sign);
+    card.append(node('p', 'astral-result-sign', body.sign));
+    if (Number.isFinite(body.degreesInSign)) card.append(node('p', 'astral-result-detail', `${body.degreesInSign.toFixed(4)}° dentro de ${body.sign}`));
+    if (body.element) card.append(node('p', 'astral-result-detail', `Elemento: ${body.element}`));
+    if (body.modality) card.append(node('p', 'astral-result-detail', `Modalidade: ${body.modality}`));
+    if (sign) {
+      card.append(node('p', 'astral-result-interpretation', sign.interpretations[presentation.interpretation]));
+      card.append(node('p', 'astral-result-detail', 'Frase astral'));
+      card.append(node('blockquote', 'astral-result-phrase', `“${sign.phrase}”`));
+      const link = node('a', 'astral-result-sign-link', `Conheça o signo de ${sign.name}`);
+      link.href = `/mimo-astral/signos/${sign.slug}/`;
+      card.append(link);
+    } else {
+      card.append(node('p', 'astral-result-detail', 'A interpretação deste signo não está disponível no conteúdo local.'));
+    }
+  } else if (state === 'uncertain') {
+    const reason = body?.reason === 'unknown-time'
+      ? 'Sem o horário de nascimento, esta posição pode percorrer mais de um grau ou signo ao longo do dia local.'
+      : body?.reason === 'ambiguous-local-time'
+        ? 'O horário local ocorreu mais de uma vez; as possibilidades são exibidas separadamente e nenhuma foi escolhida.'
+        : 'Os dados históricos trazem uma incerteza para esta posição.';
+    card.append(node('p', 'astral-result-detail', reason));
+    if (body?.possibleSigns?.length) {
+      card.append(node('p', 'astral-result-detail', body.possibleSigns.length > 1
+        ? 'Signos possíveis — não confirmados:'
+        : 'Signo possível — não confirmado:'));
+      const possible = node('ul', 'astral-possible-signs');
+      for (const name of body.possibleSigns) {
+        const sign = signsByName.get(name);
+        const item = node('li');
+        if (sign) {
+          const link = node('a', '', `${sign.symbol} ${sign.name} — conhecer o simbolismo`);
+          link.href = `/mimo-astral/signos/${sign.slug}/`;
+          item.append(link);
+        } else item.textContent = name;
+        possible.append(item);
+      }
+      card.append(possible);
+    }
+    if (body?.options?.length) {
+      card.append(node('p', 'astral-result-detail', 'Opções correspondentes aos instantes UTC possíveis:'));
+      card.append(list(body.options.map((option) => `${option.utc}: ${option.sign ?? 'posição indisponível'}`)));
+    }
+  } else {
+    card.append(node('p', 'astral-result-detail', body?.reason === 'unknown-time'
+      ? 'O ascendente não é calculado sem um horário de nascimento conhecido.'
+      : 'Esta posição não está disponível para os dados informados.'));
   }
+
   if (body?.warnings?.length) card.append(list(body.warnings));
   if (body?.reason && !body?.warnings?.length) card.append(node('p', 'astral-result-detail', `Motivo: ${body.reason}`));
   parent.append(card);
 }
 
-function renderResult(result) {
+async function renderResult(result) {
+  let signs = [];
+  let products = [];
+  try { signs = await contentService.loadSigns(); } catch { /* Keep the astronomical result available if editorial data cannot load. */ }
+  try { products = await contentService.loadCollectionProducts(); } catch { /* Product promotion must never block calculation results. */ }
+  const signsByName = new Map(signs.map((sign) => [sign.name, sign]));
   resultsContent.replaceChildren();
   const summary = node('div', 'astral-result-summary');
   summary.append(node('h3', '', result.status === 'valid' ? 'Cálculo concluído' : result.status === 'uncertain' ? 'Resultado com incertezas' : 'Resultado indisponível'));
@@ -146,9 +201,9 @@ function renderResult(result) {
   resultsContent.append(summary);
 
   const grid = node('div', 'astral-result-grid');
-  appendBody(grid, 'Sol', result.sun);
-  appendBody(grid, 'Lua', result.moon);
-  appendBody(grid, 'Ascendente', result.ascendant);
+  appendBody(grid, 'sun', result.sun, signsByName);
+  appendBody(grid, 'moon', result.moon, signsByName);
+  appendBody(grid, 'ascendant', result.ascendant, signsByName);
   resultsContent.append(grid);
 
   const notes = [...(result.uncertainties ?? []), ...(result.limitations ?? []), ...(result.errors ?? []).map((error) => error.message)];
@@ -157,6 +212,23 @@ function renderResult(result) {
     section.append(node('h3', '', 'Incertezas e limitações'));
     section.append(list([...new Set(notes)]));
     resultsContent.append(section);
+  }
+  if (products.length) {
+    const collection = node('section', 'astral-collection-callout');
+    collection.append(node('p', 'astral-kicker', 'Um universo para levar com você'));
+    collection.append(node('h3', '', 'Conheça a coleção Universo Místico'));
+    collection.append(node('p', '', 'Uma seleção da Mimo Digital para continuar sua exploração simbólica.'));
+    const productList = node('ul');
+    for (const product of products) {
+      const item = node('li');
+      const link = node('a', '', product.name);
+      link.href = `/produtos/${encodeURIComponent(product.id)}/`;
+      item.append(link);
+      if (product.shortDescription) item.append(node('p', '', product.shortDescription));
+      productList.append(item);
+    }
+    collection.append(productList);
+    resultsContent.append(collection);
   }
   resultsPlaceholder.hidden = true;
   resultsContent.hidden = false;
@@ -195,7 +267,7 @@ form.addEventListener('submit', async (event) => {
       timeUnknown: unknownTimeInput.checked,
       location: latestCity,
     });
-    renderResult(result);
+    await renderResult(result);
     status.textContent = result.status === 'valid' ? 'Cálculo concluído.' : result.status === 'uncertain' ? 'Cálculo concluído com incertezas indicadas nos resultados.' : 'Não foi possível obter todos os resultados.';
     resultsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
     resultsTitle.focus({ preventScroll: true });

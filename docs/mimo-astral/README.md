@@ -10,7 +10,9 @@
 - Implementação 04 criou conversão histórica de hora civil e intervalos UTC para dias locais sem horário.
 - Implementação 05 calculou longitudes geocêntricas tropicais do Sol e da Lua e signos possíveis em dias sem horário.
 - Implementação 06 implementou o ascendente por interseção geométrica oriental, com comparação algébrica publicada; validação direta com Astro.com/Astro-Seek ainda pendente.
-- A página funcional provisória foi integrada em `/mimo-astral/`: apresentação, formulário, seleção local de cidade ou coordenadas, resultados do motor e estados de incerteza. A identidade visual definitiva, interpretações simbólicas editoriais e páginas individuais dos signos permanecem futuras. Não há resultados astrológicos simulados.
+- Implementação 08 integrou a página funcional provisória em `/mimo-astral/`: apresentação, formulário, seleção local de cidade ou coordenadas, resultados do motor e estados de incerteza. A identidade visual definitiva permanece futura. Não há resultados astronômicos simulados.
+- Implementação 09 acrescentou conteúdo autoral estruturado para os 12 signos, 36 interpretações (Sol, Lua e ascendente), páginas estáticas individuais e apresentação personalizada que só interpreta posições confirmadas.
+- A chamada da coleção Universo Místico consulta o catálogo de produtos publicado e habilitado; atualmente identifica o Calendário Pôster 2027, sem copiar preço ou checkout para o Mimo Astral.
 
 ## Dados locais de cidades
 
@@ -32,9 +34,15 @@ A atualização online requer acesso à Internet e `curl` (`curl.exe` no Windows
 
 A cobertura internacional usa lugares povoados do `cities5000`; lugares menores podem não aparecer. Brasil utiliza o dump nacional completo de povoações. A busca por país carrega JSON local sob demanda, sem enviar consultas ou dados de nascimento a serviços externos. Alternativamente, pode-se informar coordenadas e fuso IANA manualmente.
 
+## Signos e conteúdo
+
+O arquivo `data/astral/signs/signs.json` é a fonte estruturada de nomes, símbolos, regências, elementos, modalidades, características e interpretações. As páginas estáticas são geradas a partir dessa fonte com `node scripts/generate-astral-sign-pages.mjs`; rode o gerador depois de alterar os textos e revise o diff. As páginas geradas ficam em `mimo-astral/signos/<slug>/` e são publicadas pela allowlist.
+
+As interpretações são leituras simbólicas, não diagnósticos nem fatos comprovados sobre personalidade. Resultados incertos mostram apenas posições/signos possíveis e não exibem interpretação personalizada como confirmada.
+
 ## Convenções
 
-- Interface futura em `/mimo-astral/`; páginas de signos em `/mimo-astral/signos/`.
+- Interface em `/mimo-astral/`; índice e 12 páginas individuais em `/mimo-astral/signos/`.
 - Código em `js/astral/`, estilos em `css/astral/`, dados em `data/astral/`, artes finais em `assets/astral/`.
 - Testes em `tests/astral/`; documentação interna neste diretório.
 - O site estático usa `node scripts/build-pages.mjs`, com allowlist. Fontes do GeoNames, documentação, testes e `node_modules/` não entram na publicação.
@@ -42,8 +50,9 @@ A cobertura internacional usa lugares povoados do `cities5000`; lugares menores 
 ## Abrir localmente
 
 Na raiz do repositório, execute `node scripts/build-pages.mjs` e, em outro terminal, `node scripts/serve-pages-local.mjs`. Abra `http://127.0.0.1:8788/mimo-astral/`. O servidor estático precisa servir os módulos e JSON locais pelo mesmo host; não abra o HTML por `file://`. A saída fica em `public/` e contém apenas os arquivos na allowlist.
-- As rotas da ferramenta permanecem protegidas até integração da página completa. O mini livro personalizado em PDF está fora do escopo da V1.0.
+
+O mini livro personalizado em PDF continua fora do escopo da V1.0.
 
 ## Testes
 
-Execute `npm run test:astral` para os testes de dependências e catálogo. Consulte `TESTES.md` para resultados e limitações.
+Execute `npm run test:astral` para os testes de dependências, catálogo, motor, conteúdo e integração. Consulte `TESTES.md` para resultados e limitações.

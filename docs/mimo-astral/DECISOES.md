@@ -89,3 +89,11 @@ Astro.com publica fórmula e resolução de quadrantes em tabela técnica de cas
 - `fetch` global é associado a `globalThis` no construtor do serviço de cidades para compatibilidade entre navegador e Node.
 - Data/hora/local só existem em memória durante a sessão; reset e recarga descartam os valores. A API não recebe essas informações por URL e nenhum serviço externo é chamado.
 - A rota `/mimo-astral/` é incluída na allowlist e no sitemap gerado; páginas de signos ainda são direcionadas à página 404.
+
+## Decisões — Implementação 09
+
+- `data/astral/signs/signs.json` é a fonte única dos metadados e textos autorais. O gerador cria uma página índice e 12 páginas canônicas estáticas sem arte provisória; após editar a base, regenerar e revisar HTMLs.
+- A UI exibe interpretação e frase apenas para componente com `status: valid` e signo único. Em estados incertos, lista todas as possibilidades e pode oferecer leitura geral do signo, mas não mostra graus nem interpretação personalizada.
+- O conteúdo usa linguagem possibilística e não determinística; todas as páginas exibem o aviso de entretenimento e ausência de comprovação científica.
+- A chamada comercial lê `data/products.json` em runtime local, seleciona somente itens publicados/habilitados que mencionam a coleção e cria link para `/produtos/<id>/`. Não duplicar preço ou URL de checkout.
+- Nenhuma biblioteca ou serviço externo foi acrescentado nesta etapa; imagens zodiacais permanecem caminhos futuros em metadados e não são requisitadas.

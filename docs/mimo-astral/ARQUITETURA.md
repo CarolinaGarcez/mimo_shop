@@ -7,6 +7,7 @@ A loja usa HTML, CSS e JavaScript estáticos, publicados pelo `scripts/build-pag
 - `js/astral/core/`: regras de domínio e coordenação de cálculos.
 - `js/astral/core/natal-calculation.js`: API independente de HTML `createNatalCalculationService(...).calculateNatalChart(input)`. Coordena seleção estrita de cidade local/manual, validação civil, resolução UTC, Sol, Lua, ascendente, classificação e estados/erros estruturados.
 - `js/astral/services/city-data.js`: normalização sem acentos/caixa, busca, validação manual, carregamento do índice e cache de um catálogo JSON por país; só busca caminhos locais.
+- `js/astral/services/sign-content.js`: carrega a base autoral local dos signos e filtra produtos publicados/habilitados que mencionam Universo Místico no catálogo existente.
 - `js/astral/services/timezone-conversion.js`: conversão de data/hora civil local para UTC e intervalos UTC de um dia local, usando uma instância Moment Timezone injetada.
 - `js/astral/services/celestial-positions.js`: longitudes zodiacais aparentes geocêntricas do Sol e da Lua e análise de signos possíveis em todos os intervalos UTC de um dia sem horário. Recebe Astronomy Engine por injeção.
 - `js/astral/services/ascendant.js`: ascendente tropical como interseção geométrica oriental entre horizonte local e eclíptica da data; exige UTC e coordenadas validadas.
@@ -14,6 +15,9 @@ A loja usa HTML, CSS e JavaScript estáticos, publicados pelo `scripts/build-pag
 - `js/astral/ui/mimo-astral-bootstrap.js`: verifica os bundles locais UMD (Astronomy Engine, Moment base e Moment Timezone) e inicia o módulo de página sem scripts inline.
 - `js/astral/ui/mimo-astral-page.js`: formulário acessível, validação civil, prevenção de chamadas duplicadas, chamada do serviço central e renderização segura via `textContent`.
 - `mimo-astral/index.html` e `css/astral/mimo-astral.css`: página autônoma provisória; estilos sob `.astral-page`, sem importar ou alterar o CSS da loja.
+- `data/astral/signs/signs.json`: fonte de conteúdo estruturado, com doze signos e 36 interpretações posicionais.
+- `scripts/generate-astral-sign-pages.mjs`: gera o índice de signos e as 12 páginas estáticas da fonte de conteúdo; não é publicado.
+- `mimo-astral/signos/<slug>/index.html`: conteúdo individual acessível, com metadados canônicos, links de navegação e interpretação simbólica geral.
 - `js/astral/services/`: demais adaptadores para dados e cálculos, sem APIs pagas.
 - `js/astral/ui/`: interface e páginas de signos.
 - `js/astral/utils/`: utilitários genéricos.
@@ -32,7 +36,9 @@ O serviço de ascendente usa a mesma biblioteca local injetada e combina `Sidere
 
 O orquestrador recebe por injeção `CityDataService`, conversor Moment Timezone, serviço de posições celestes e serviço de ascendente; não acessa `document`, não mantém estado de chamadas anteriores e não grava ou registra dados. Cidades do catálogo são resolvidas por país e ID em arquivo local, nunca pelo nome livre. Local manual passa pelas validações de latitude/longitude e fuso. A saída contém estados `valid`, `uncertain`, `unavailable` ou `invalid`, `completeness`, campos de Sol/Lua/ascendente, tempo UTC/opções, erros, incertezas e limitações. Horário duplicado calcula cada candidato UTC e não elege um. Horário desconhecido usa os intervalos do dia local para signos possíveis e omite o ascendente.
 
-O seletor é integrado à rota `/mimo-astral/`. O build publica apenas HTML, CSS e módulos da página e os serviços/bibliotecas necessários. A rota base sem barra redireciona à rota canônica; páginas de signos continuam em 404 até implementação.
+O seletor é integrado à rota `/mimo-astral/`. O build publica apenas HTML, CSS e módulos da página e os serviços/bibliotecas necessários. A rota base sem barra redireciona à rota canônica; o índice dos signos e as páginas individuais são publicados pela allowlist.
+
+A tela de resultados associa Sol, Lua e ascendente ao conteúdo apenas se o componente vier como `valid` com signo único. `uncertain` mostra signos possíveis, aviso e links de leitura geral, sem grau e sem atribuir interpretação personalizada. `unavailable` não recebe conteúdo de signo. A integração comercial consulta `data/products.json`, filtra registros publicados com compra habilitada que mencionem a coleção e aponta para a página de produto gerada pelo build; não replica preço nem checkout.
 
 ## Base Geográfica
 
@@ -42,4 +48,4 @@ Na geração atual há 70.235 localidades em 245 códigos; Brasil tem 4.423. Det
 
 ## Privacidade e limites
 
-Não persistir data/hora/local de nascimento, nem incluir esses valores em URL, log, cookie ou armazenamento. Busca é local ao catálogo publicado. A atribuição CC BY 4.0 da GeoNames aparece no seletor. Cobertura internacional limitada a `cities5000`; localidades menores podem faltar. A base GeoNames declara não garantir exatidão/completude. O motor real está integrado à rota funcional da Implementação 08; interpretações editoriais e identidade visual final continuam futuras.
+Não persistir data/hora/local de nascimento, nem incluir esses valores em URL, log, cookie ou armazenamento. Busca é local ao catálogo publicado. A atribuição CC BY 4.0 da GeoNames aparece no seletor. Cobertura internacional limitada a `cities5000`; localidades menores podem faltar. A base GeoNames declara não garantir exatidão/completude. O conteúdo astrológico é autoral e simbólico; não é diagnóstico, previsão ou evidência científica de personalidade. Identidade visual final continua futura.

@@ -9,8 +9,9 @@
 - Testar em navegador real falhas de carregamento/repetição de cidade, entrada manual, lacuna/ambiguidade histórica e tamanhos móveis; o smoke test headless cobriu formulário, Santos, cálculo conhecido, desconhecido e reset.
 - Fazer revisão de acessibilidade com leitor de tela e auditoria de contraste da identidade visual final.
 - Revisar amostragem astronômica adaptativa e ampliar referências independentes, mantendo parâmetros/convenções equivalentes.
-- Fornecer conteúdo simbólico revisado para doze signos.
-- Confirmar produtos e apresentação da coleção Universo Místico sem alterar o catálogo existente.
+- Revisar com a responsável editorial o tom das interpretações antes da publicação comercial permanente.
+- Confirmar futuramente novos itens da coleção Universo Místico no catálogo; a chamada atual reflete apenas produtos publicados e habilitados já cadastrados.
+- Criar e aprovar as 12 ilustrações finais; as páginas usam símbolos textuais enquanto os caminhos esperados permanecem apenas metadados.
 - Fornecer identidade visual final e ativos com direitos/licenças documentados.
 - Revisar efeitos de CSP/headers no ambiente Cloudflare Pages real após implementação da rota; o build valida configuração, mas o smoke browser usou servidor estático local.
 - Revisar privacidade e política pública antes do lançamento.

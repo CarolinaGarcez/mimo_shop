@@ -72,3 +72,10 @@
 - Incluída a dependência local Moment 2.31.0 exigida pelo Moment Timezone no navegador e corrigidos o vínculo do `fetch` global e o formato de seleção do catálogo; validado cálculo interativo no Chrome headless.
 - Adicionado `scripts/serve-pages-local.mjs` para testar a saída do build sem instalar ferramenta ou carregar dependência por CDN.
 - Identidade visual final, testes interativos de navegador (conforme disponibilidade) e interpretação editorial seguem pendentes.
+# 1.0.9 — Implementação 09
+
+- Criada a fonte local `data/astral/signs/signs.json` com metadados, frases aprovadas e 36 interpretações autorais para Sol, Lua e ascendente.
+- Gerados o índice e 12 páginas estáticas individuais dos signos, com canonical próprio, navegação, conteúdo geral, disclaimer e sem imagem provisória.
+- Personalizada a tela de resultados: só posições confirmadas recebem grau, elemento, modalidade, interpretação, frase astral e link do signo; estados incertos mostram possibilidades e não recebem graus nem interpretação personalizada confirmada.
+- Adicionada chamada discreta ao Universo Místico que lê `data/products.json`, filtra produto publicado/habilitado e aponta à página interna do produto existente, sem duplicar preço ou checkout.
+- Criados testes para esquema, frases aprovadas, 36 interpretações, páginas geradas, produto real e integração com cálculo natal. Sem nova biblioteca, imagens para Instagram ou PDF.

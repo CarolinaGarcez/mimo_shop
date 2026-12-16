@@ -2,6 +2,8 @@
 
 ## Pacotes fixados
 
+A Implementação 09 não adicionou bibliotecas nem serviços externos. Os textos dos signos e o catálogo de produtos são arquivos JSON locais. O catálogo continua sendo servido pela allowlist do build.
+
 | Pacote | Versão | Licença | Dependências de runtime | Uso |
 |---|---:|---|---|---|
 | `astronomy-engine` | 2.1.19 | MIT | Nenhuma | Cálculos astronômicos em JavaScript. |

@@ -1,0 +1,136 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import { resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import moment from 'moment-timezone';
+import * as Astronomy from 'astronomy-engine';
+import { createAstralContentService } from '../../js/astral/services/sign-content.js';
+import { createNatalCalculationService } from '../../js/astral/core/natal-calculation.js';
+import { CityDataService } from '../../js/astral/services/city-data.js';
+import { createTimeZoneConverter } from '../../js/astral/services/timezone-conversion.js';
+import { createCelestialPositionService } from '../../js/astral/services/celestial-positions.js';
+import { createAscendantService } from '../../js/astral/services/ascendant.js';
+
+const repositoryRoot = resolve(fileURLToPath(new URL('../..', import.meta.url)));
+const signsData = JSON.parse(await readFile(resolve(repositoryRoot, 'data/astral/signs/signs.json'), 'utf8'));
+const approvedPhrases = new Map([
+  ['Áries', 'Carrego o fogo dos começos e a coragem de abrir meus próprios caminhos.'],
+  ['Touro', 'Tenho raízes na terra e encontro magia na beleza das coisas simples.'],
+  ['Gêmeos', 'Minha mente é uma constelação de ideias, perguntas e possibilidades.'],
+  ['Câncer', 'Assim como a Lua, tenho fases, profundidades e um universo de sentimentos.'],
+  ['Leão', 'Carrego o Sol dentro de mim e floresço quando permito que minha luz brilhe.'],
+  ['Virgem', 'Encontro o extraordinário nos detalhes que o mundo costuma esquecer.'],
+  ['Libra', 'Entre a razão e o coração, busco a beleza de existir em equilíbrio.'],
+  ['Escorpião', 'Sou feita de mistérios, transformações e da coragem de renascer.'],
+  ['Sagitário', 'Minha alma aponta para o infinito e meu coração pertence à liberdade.'],
+  ['Capricórnio', 'Com os pés na terra e os olhos nas estrelas, construo meu próprio destino.'],
+  ['Aquário', 'Minha essência é liberdade. Nasci para imaginar universos que ainda não existem.'],
+  ['Peixes', 'Entre sonhos e marés, encontro universos que os olhos não conseguem enxergar.'],
+]);
+
+test('contains the twelve tropical signs with unique slugs, expected metadata and 36 original interpretations', () => {
+  const signs = signsData.signs;
+  assert.equal(signs.length, 12);
+  assert.equal(new Set(signs.map((sign) => sign.slug)).size, 12);
+  assert.equal(new Set(signs.map((sign) => sign.name)).size, 12);
+  for (const sign of signs) {
+    assert.match(sign.slug, /^[a-z]+$/);
+    assert.match(sign.symbol, /^\p{Extended_Pictographic}$/u);
+    assert.ok(['Fogo', 'Terra', 'Ar', 'Água'].includes(sign.element));
+    assert.ok(['Cardinal', 'Fixa', 'Mutável'].includes(sign.modality));
+    assert.ok(sign.traditionalRuler);
+    assert.ok(sign.archetype && sign.essence && sign.relationships && sign.curiosities);
+    assert.ok(Array.isArray(sign.symbolicCharacteristics) && sign.symbolicCharacteristics.length >= 3);
+    assert.ok(Array.isArray(sign.potentialities) && sign.potentialities.length >= 3);
+    assert.ok(Array.isArray(sign.challenges) && sign.challenges.length >= 3);
+    assert.match(sign.illustrationPath, /^assets\/astral\/zodiac\/[a-z]+\.webp$/);
+    assert.equal(sign.phrase, approvedPhrases.get(sign.name));
+    assert.deepEqual(Object.keys(sign.interpretations).sort(), ['ascendant', 'moon', 'sun']);
+  }
+  const interpretations = signs.flatMap((sign) => Object.values(sign.interpretations));
+  assert.equal(interpretations.length, 36);
+  assert.equal(new Set(interpretations).size, 36);
+  assert.ok(interpretations.every((text) => text.length > 80 && /pode|convida|sugere|possibilidade/i.test(text)));
+  assert.match(signsData.contentNotice, /simbólica/i);
+});
+
+test('each generated public sign page is canonical, links to the sign list, and avoids missing illustration files', async () => {
+  const listPage = await readFile(resolve(repositoryRoot, 'mimo-astral/signos/index.html'), 'utf8');
+  assert.match(listPage, /canonical" href="https:\/\/mimo-shop\.pages\.dev\/mimo-astral\/signos\//);
+  for (const sign of signsData.signs) {
+    const html = await readFile(resolve(repositoryRoot, `mimo-astral/signos/${sign.slug}/index.html`), 'utf8');
+    assert.ok(html.includes(`https://mimo-shop.pages.dev/mimo-astral/signos/${sign.slug}/`));
+    assert.ok(html.includes(`<h1 id="sign-title"><span aria-hidden="true">${sign.symbol}</span> ${sign.name}</h1>`));
+    assert.ok(html.includes(sign.interpretations.sun));
+    assert.ok(html.includes(sign.interpretations.moon));
+    assert.ok(html.includes(sign.interpretations.ascendant));
+    assert.ok(html.includes(sign.phrase));
+    assert.ok(html.includes('/mimo-astral/signos/'));
+    assert.doesNotMatch(html, /<img\b[^>]*assets\/astral\/zodiac\//i);
+  }
+});
+
+test('loads sign content and only the published Universo Místico products from local catalog paths', async () => {
+  const products = JSON.parse(await readFile(resolve(repositoryRoot, 'data/products.json'), 'utf8'));
+  const requests = [];
+  const service = createAstralContentService({
+    async fetchImpl(url) {
+      requests.push(url);
+      const file = url === '/data/astral/signs/signs.json'
+        ? signsData
+        : url === '/data/products.json'
+          ? products
+          : null;
+      return { ok: Boolean(file), status: file ? 200 : 404, async json() { return file; } };
+    },
+  });
+  const [signs, collection] = await Promise.all([service.loadSigns(), service.loadCollectionProducts()]);
+  assert.equal(signs.length, 12);
+  assert.deepEqual(collection.map((product) => product.id), ['calendario-poster-2027-universo-mistico']);
+  assert.equal(collection[0].status, 'published');
+  assert.equal(collection[0].purchaseEnabled, true);
+  assert.deepEqual(requests.sort(), ['/data/astral/signs/signs.json', '/data/products.json']);
+  assert.ok(requests.every((url) => url.startsWith('/data/')));
+});
+
+test('joins real natal calculation results to the correct positional interpretation and keeps unknown time unconfirmed', async () => {
+  const cityIndex = JSON.parse(await readFile(resolve(repositoryRoot, 'data/astral/cities/index.json'), 'utf8'));
+  const brazilFile = cityIndex.countries.find((country) => country.code === 'BR').file;
+  const brazil = JSON.parse(await readFile(resolve(repositoryRoot, `data/astral/cities/${brazilFile}`), 'utf8'));
+  const cityFetch = async (url) => {
+    if (url.endsWith('/index.json')) return { ok: true, json: async () => cityIndex };
+    if (url.endsWith('/BR.json')) return { ok: true, json: async () => brazil };
+    return { ok: false, status: 404 };
+  };
+  const natal = createNatalCalculationService({
+    cityDataService: new CityDataService({ fetchImpl: cityFetch }),
+    timeZoneConverter: createTimeZoneConverter(moment),
+    celestialPositionService: createCelestialPositionService(Astronomy),
+    ascendantService: createAscendantService(Astronomy),
+  });
+  const content = createAstralContentService({
+    async fetchImpl(url) {
+      return { ok: true, json: async () => url === '/data/astral/signs/signs.json' ? signsData : [] };
+    },
+  });
+  const signsByName = new Map((await content.loadSigns()).map((sign) => [sign.name, sign]));
+  const location = { source: 'catalog', countryCode: 'BR', cityId: 3449433 };
+  const result = await natal.calculateNatalChart({ date: '2024-05-15', time: '10:30', location });
+  assert.equal(result.status, 'valid');
+  for (const [body, position] of [[result.sun, 'sun'], [result.moon, 'moon'], [result.ascendant, 'ascendant']]) {
+    const sign = signsByName.get(body.sign);
+    assert.equal(body.status, 'valid');
+    assert.ok(sign, `missing content for ${body.sign}`);
+    assert.ok(sign.interpretations[position].length > 80);
+  }
+
+  const unknown = await natal.calculateNatalChart({ date: '2024-03-20', timeUnknown: true, location });
+  assert.equal(unknown.status, 'uncertain');
+  for (const body of [unknown.sun, unknown.moon]) {
+    assert.equal(body.status, 'uncertain');
+    assert.equal(body.degreesInSign, null);
+    assert.ok(body.possibleSigns.length > 0);
+  }
+  assert.equal(unknown.ascendant.status, 'unavailable');
+});

@@ -1,5 +1,14 @@
 # Testes
 
+## Implementação 09 — conteúdo, resultados e produto
+
+- `npm run test:astral`: 56/56 aprovados. Quatro novos casos verificam estrutura dos doze signos, 36 interpretações únicas, frases fornecidas, páginas estáticas/canonicals, filtro de produto e integração das posições reais com a interpretação correspondente.
+- `node scripts/generate-astral-sign-pages.mjs` gerou índice e 12 páginas individuais; `node scripts/build-pages.mjs --out-dir backups/astral-impl09-verified-build` validou 390 arquivos, referências internas e allowlist.
+- Chrome headless, saída do build servida localmente: Santos em 15/05/1990 12:00 local retornou Sol em Touro (25,2050°), Lua em Leão (25,9874°) e ascendente em Câncer (17,9696°); as três interpretações, frases e links foram exibidos. O link Touro abriu a página canônica com oito seções de conteúdo. A chamada levou ao produto publicado `calendario-poster-2027-universo-mistico`.
+- Horário desconhecido em Santos em 20/03/2024 exibiu signos possíveis (Áries/Peixes para Sol, Leão para Lua), sem interpretações, frases posicionais nem graus; o ascendente ficou indisponível.
+- Hora ambígua em Nova York (07/11/2021 01:30) exibiu os dois UTC `05:30Z` e `06:30Z`, sem escolher grau ou interpretação confirmada.
+- O navegador testou interações no servidor estático local; não é auditoria visual de breakpoints nem execução com os headers reais do edge Cloudflare.
+
 ## Implementação 07 — integração do motor natal
 
 Ambiente: Node v26.14.0, npm 11.21.3. `tests/astral/natal-calculation.test.js` injeta os módulos reais e lê registros do snapshot GeoNames local; Fetch é substituído por adaptador de arquivos em memória.
