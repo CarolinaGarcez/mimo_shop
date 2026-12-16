@@ -30,8 +30,9 @@
 /docs/mimo-astral/* /404.html 302
 /tests /404.html 302
 /tests/* /404.html 302
-/mimo-astral /404.html 302
-/mimo-astral/* /404.html 302
+/mimo-astral /mimo-astral/ 301
+/mimo-astral/signos /404.html 302
+/mimo-astral/signos/* /404.html 302
 /emails /404.html 302
 /emails/* /404.html 302
 /public /404.html 302

@@ -3,6 +3,8 @@ import {
   findLoadedCity,
   formatCitySuggestion,
   searchCities,
+  validateCoordinates,
+  validateIanaTimeZone,
   validateManualLocation,
 } from '../services/city-data.js';
 
@@ -17,6 +19,9 @@ export async function createCityPicker(container, { service = new CityDataServic
   const root = element('section', { class: 'astral-city-picker', 'aria-label': 'Local de nascimento' });
   const countryLabel = element('label', {}, 'País');
   const countrySelect = element('select', { required: '', name: 'birth-country' });
+  const countryNames = typeof Intl.DisplayNames === 'function'
+    ? new Intl.DisplayNames(['pt-BR'], { type: 'region' })
+    : null;
   countrySelect.append(element('option', { value: '' }, 'Selecione um país'));
   countryLabel.append(countrySelect);
 
@@ -29,7 +34,7 @@ export async function createCityPicker(container, { service = new CityDataServic
   citySelect.append(element('option', { value: '' }, 'Busque e selecione uma cidade'));
   cityLabel.append(citySelect);
   const details = element('p', { id: 'astral-city-details', 'aria-live': 'polite' });
-  const message = element('p', { role: 'status', 'aria-live': 'polite' });
+  const message = element('p', { id: 'astral-location-message', role: 'status', 'aria-live': 'polite' });
   const retryButton = element('button', { type: 'button' }, 'Tentar carregar novamente');
   retryButton.hidden = true;
   const attribution = element('p');
@@ -42,9 +47,9 @@ export async function createCityPicker(container, { service = new CityDataServic
   manualLabel.append(manualToggle, document.createTextNode(' Informar coordenadas manualmente'));
   const manualFields = element('fieldset');
   manualFields.append(element('legend', {}, 'Localização manual'));
-  const latitudeInput = element('input', { type: 'number', min: '-90', max: '90', step: 'any', name: 'birth-latitude', required: '' });
-  const longitudeInput = element('input', { type: 'number', min: '-180', max: '180', step: 'any', name: 'birth-longitude', required: '' });
-  const timeZoneInput = element('input', { type: 'text', name: 'birth-time-zone', placeholder: 'America/Sao_Paulo', required: '' });
+  const latitudeInput = element('input', { type: 'number', min: '-90', max: '90', step: 'any', name: 'birth-latitude', required: '', 'aria-describedby': 'astral-location-message' });
+  const longitudeInput = element('input', { type: 'number', min: '-180', max: '180', step: 'any', name: 'birth-longitude', required: '', 'aria-describedby': 'astral-location-message' });
+  const timeZoneInput = element('input', { type: 'text', name: 'birth-time-zone', placeholder: 'America/Sao_Paulo', required: '', 'aria-describedby': 'astral-location-message' });
   for (const [labelText, input] of [['Latitude', latitudeInput], ['Longitude', longitudeInput], ['Fuso horário IANA', timeZoneInput]]) {
     const label = element('label', {}, labelText);
     label.append(input);
@@ -75,20 +80,28 @@ export async function createCityPicker(container, { service = new CityDataServic
       return result.valid ? { ...result, source: 'manual' } : null;
     }
     if (!selectedCity || findLoadedCity(loadedCities, selectedCity.id) !== selectedCity) return null;
-    return selectedCity;
+    return { source: 'catalog', countryCode: selectedCity.countryCode, cityId: selectedCity.id };
   }
 
   async function loadCountryIndex() {
+    countrySelect.disabled = true;
+    root.setAttribute('aria-busy', 'true');
+    message.textContent = 'Carregando a lista local de países…';
     try {
-    countryIndex = await service.loadIndex();
-    countrySelect.replaceChildren(element('option', { value: '' }, 'Selecione um país'));
-    for (const country of countryIndex.countries) {
-      countrySelect.append(element('option', { value: country.code }, country.code === 'BR' ? 'Brasil' : country.name));
-    }
+      countryIndex = await service.loadIndex();
+      countrySelect.replaceChildren(element('option', { value: '' }, 'Selecione um país'));
+      for (const country of countryIndex.countries) {
+        const localizedName = countryNames?.of(country.code);
+        countrySelect.append(element('option', { value: country.code }, localizedName && localizedName !== country.code ? localizedName : country.name));
+      }
+      countrySelect.disabled = false;
+      message.textContent = '';
       retryButton.hidden = true;
     } catch (error) {
       message.textContent = error.message;
       retryButton.hidden = false;
+    } finally {
+      root.removeAttribute('aria-busy');
     }
   }
   await loadCountryIndex();
@@ -104,12 +117,20 @@ export async function createCityPicker(container, { service = new CityDataServic
   });
 
   countrySelect.addEventListener('change', async () => {
+    countrySelect.disabled = true;
     clearSelection();
     loadedCities = [];
     citySelect.replaceChildren(element('option', { value: '' }, 'Carregando cidades…'));
     message.textContent = '';
+    root.setAttribute('aria-busy', 'true');
     retryButton.hidden = true;
-    if (!countrySelect.value) return;
+    if (!countrySelect.value) {
+      citySelect.replaceChildren(element('option', { value: '' }, 'Busque e selecione uma cidade'));
+      root.removeAttribute('aria-busy');
+      countrySelect.disabled = !countryIndex;
+      publishValue();
+      return;
+    }
     try {
       loadedCities = await service.loadCountry(countrySelect.value);
       citySelect.replaceChildren(element('option', { value: '' }, 'Busque e selecione uma cidade'));
@@ -118,6 +139,9 @@ export async function createCityPicker(container, { service = new CityDataServic
       citySelect.replaceChildren(element('option', { value: '' }, 'Não foi possível carregar cidades'));
       message.textContent = error.message;
       retryButton.hidden = false;
+    } finally {
+      root.removeAttribute('aria-busy');
+      countrySelect.disabled = !countryIndex;
     }
     publishValue();
   });
@@ -146,15 +170,67 @@ export async function createCityPicker(container, { service = new CityDataServic
     searchInput.disabled = manual;
     citySelect.required = !manual;
     citySelect.disabled = manual;
+    if (manual) citySelect.removeAttribute('aria-invalid');
     message.textContent = '';
     publishValue();
   });
 
   for (const input of [latitudeInput, longitudeInput, timeZoneInput]) input.addEventListener('input', () => {
     const result = validateManualLocation({ latitude: latitudeInput.value, longitude: longitudeInput.value, timeZone: timeZoneInput.value });
+    const coordinatesValid = Boolean(validateCoordinates(latitudeInput.value, longitudeInput.value));
+    const timeZoneValid = validateIanaTimeZone(timeZoneInput.value.trim());
+    latitudeInput.setAttribute('aria-invalid', String(manualToggle.checked && !coordinatesValid));
+    longitudeInput.setAttribute('aria-invalid', String(manualToggle.checked && !coordinatesValid));
+    timeZoneInput.setAttribute('aria-invalid', String(manualToggle.checked && !timeZoneValid));
     message.textContent = manualToggle.checked && !result.valid ? result.error : '';
     publishValue();
   });
 
-  return { element: root, getValue, destroy: () => root.remove() };
+  function getValidationMessage() {
+    if (manualToggle.checked) {
+      const result = validateManualLocation({ latitude: latitudeInput.value, longitude: longitudeInput.value, timeZone: timeZoneInput.value });
+      const coordinatesValid = Boolean(validateCoordinates(latitudeInput.value, longitudeInput.value));
+      const timeZoneValid = validateIanaTimeZone(timeZoneInput.value.trim());
+      latitudeInput.setAttribute('aria-invalid', String(!coordinatesValid));
+      longitudeInput.setAttribute('aria-invalid', String(!coordinatesValid));
+      timeZoneInput.setAttribute('aria-invalid', String(!timeZoneValid));
+      return result.valid ? '' : result.error;
+    }
+    for (const input of [latitudeInput, longitudeInput, timeZoneInput]) input.removeAttribute('aria-invalid');
+    if (!countryIndex) return 'A lista de países ainda não foi carregada. Tente carregar novamente.';
+    const validSelection = Boolean(selectedCity && findLoadedCity(loadedCities, selectedCity.id) === selectedCity);
+    citySelect.setAttribute('aria-invalid', String(!validSelection));
+    if (!validSelection) return 'Selecione uma cidade válida nas sugestões.';
+    return '';
+  }
+
+  function reset() {
+    countrySelect.value = '';
+    searchInput.value = '';
+    searchInput.disabled = false;
+    clearSelection();
+    loadedCities = [];
+    citySelect.replaceChildren(element('option', { value: '' }, 'Busque e selecione uma cidade'));
+    citySelect.disabled = false;
+    citySelect.required = true;
+    citySelect.removeAttribute('aria-invalid');
+    countrySelect.required = true;
+    manualToggle.checked = false;
+    manualFields.hidden = true;
+    latitudeInput.value = '';
+    longitudeInput.value = '';
+    timeZoneInput.value = '';
+    message.textContent = '';
+    retryButton.hidden = true;
+    publishValue();
+  }
+
+  return {
+    element: root,
+    getValue,
+    getValidationMessage,
+    focus: () => (manualToggle.checked ? latitudeInput : countrySelect.value && countryIndex ? citySelect : countrySelect).focus(),
+    reset,
+    destroy: () => root.remove(),
+  };
 }

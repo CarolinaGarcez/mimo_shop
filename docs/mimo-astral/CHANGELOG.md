@@ -62,3 +62,13 @@
 - Criada documentação interna do produto.
 - Protegidas as rotas internas `/mimo-astral/` e `/tests/` durante a preparação.
 - Nenhum cálculo, ativo visual, dependência, mudança de loja ou publicação adicionados.
+# 1.0.8 — Implementação 08
+
+- Criada página provisória `/mimo-astral/` com três seções, formulário acessível e CSS isolado.
+- Integrado formulário ao serviço natal real, catálogo local e bibliotecas servidas pelo próprio site; resultados distinguem cálculo válido, incerto e indisponível.
+- Implementados controles para horário desconhecido, cidade manual, validações de nascimento/local, falhas de catálogo, carregamento, prevenção de submissões duplicadas, reset e correção dos dados.
+- Nenhum dado do formulário é persistido, colocado na URL ou enviado a serviços de busca/telemetria.
+- Incluídos página, CSS e módulos na allowlist do build; rota base canonizada e rotas de signos permanecem indisponíveis.
+- Incluída a dependência local Moment 2.31.0 exigida pelo Moment Timezone no navegador e corrigidos o vínculo do `fetch` global e o formato de seleção do catálogo; validado cálculo interativo no Chrome headless.
+- Adicionado `scripts/serve-pages-local.mjs` para testar a saída do build sem instalar ferramenta ou carregar dependência por CDN.
+- Identidade visual final, testes interativos de navegador (conforme disponibilidade) e interpretação editorial seguem pendentes.

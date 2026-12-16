@@ -10,7 +10,7 @@
 - Implementação 04 criou conversão histórica de hora civil e intervalos UTC para dias locais sem horário.
 - Implementação 05 calculou longitudes geocêntricas tropicais do Sol e da Lua e signos possíveis em dias sem horário.
 - Implementação 06 implementou o ascendente por interseção geométrica oriental, com comparação algébrica publicada; validação direta com Astro.com/Astro-Seek ainda pendente.
-- A calculadora completa, interpretação astrológica e interface/identidade visual final ainda não foram implementadas. Não há resultados astrológicos simulados.
+- A página funcional provisória foi integrada em `/mimo-astral/`: apresentação, formulário, seleção local de cidade ou coordenadas, resultados do motor e estados de incerteza. A identidade visual definitiva, interpretações simbólicas editoriais e páginas individuais dos signos permanecem futuras. Não há resultados astrológicos simulados.
 
 ## Dados locais de cidades
 
@@ -38,6 +38,10 @@ A cobertura internacional usa lugares povoados do `cities5000`; lugares menores 
 - Código em `js/astral/`, estilos em `css/astral/`, dados em `data/astral/`, artes finais em `assets/astral/`.
 - Testes em `tests/astral/`; documentação interna neste diretório.
 - O site estático usa `node scripts/build-pages.mjs`, com allowlist. Fontes do GeoNames, documentação, testes e `node_modules/` não entram na publicação.
+
+## Abrir localmente
+
+Na raiz do repositório, execute `node scripts/build-pages.mjs` e, em outro terminal, `node scripts/serve-pages-local.mjs`. Abra `http://127.0.0.1:8788/mimo-astral/`. O servidor estático precisa servir os módulos e JSON locais pelo mesmo host; não abra o HTML por `file://`. A saída fica em `public/` e contém apenas os arquivos na allowlist.
 - As rotas da ferramenta permanecem protegidas até integração da página completa. O mini livro personalizado em PDF está fora do escopo da V1.0.
 
 ## Testes

@@ -13,3 +13,8 @@ Mini livro personalizado em PDF. Artes para Instagram não são requisito funcio
 ## Etapas futuras
 
 Implementar e validar cálculos astronômicos; interface e acessibilidade; páginas de signos e integração comercial; compartilhamento social. Requisitos de conteúdo, precisão, cobertura geográfica e critérios de aceite ainda precisam ser definidos em `PENDENCIAS.md`.
+# Estado da Implementação 08
+
+Concluídos nesta etapa: página provisória acessível, data/hora, horário desconhecido, país/cidade local, entrada manual, validação de formulário, cálculo integrado e renderização de resultado/incerteza.
+
+Permanecem fora desta etapa: identidade visual definitiva, interpretações editoriais completas, doze páginas de signos, compartilhamento de artes e integração comercial. O mini livro PDF continua fora da V1.0.

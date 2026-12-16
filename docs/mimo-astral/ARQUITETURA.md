@@ -10,7 +10,10 @@ A loja usa HTML, CSS e JavaScript estáticos, publicados pelo `scripts/build-pag
 - `js/astral/services/timezone-conversion.js`: conversão de data/hora civil local para UTC e intervalos UTC de um dia local, usando uma instância Moment Timezone injetada.
 - `js/astral/services/celestial-positions.js`: longitudes zodiacais aparentes geocêntricas do Sol e da Lua e análise de signos possíveis em todos os intervalos UTC de um dia sem horário. Recebe Astronomy Engine por injeção.
 - `js/astral/services/ascendant.js`: ascendente tropical como interseção geométrica oriental entre horizonte local e eclíptica da data; exige UTC e coordenadas validadas.
-- `js/astral/ui/city-picker.js`: seletor acessível de país, consulta, sugestões, distinção de homônimos, seleção obrigatória, coordenadas/fuso e formulário manual.
+- `js/astral/ui/city-picker.js`: seletor acessível de país, consulta, sugestões, distinção de homônimos, seleção obrigatória, coordenadas/fuso e formulário manual; carrega índice e países sob demanda e expõe reset/validação para a página.
+- `js/astral/ui/mimo-astral-bootstrap.js`: verifica os bundles locais UMD (Astronomy Engine, Moment base e Moment Timezone) e inicia o módulo de página sem scripts inline.
+- `js/astral/ui/mimo-astral-page.js`: formulário acessível, validação civil, prevenção de chamadas duplicadas, chamada do serviço central e renderização segura via `textContent`.
+- `mimo-astral/index.html` e `css/astral/mimo-astral.css`: página autônoma provisória; estilos sob `.astral-page`, sem importar ou alterar o CSS da loja.
 - `js/astral/services/`: demais adaptadores para dados e cálculos, sem APIs pagas.
 - `js/astral/ui/`: interface e páginas de signos.
 - `js/astral/utils/`: utilitários genéricos.
@@ -21,7 +24,7 @@ A loja usa HTML, CSS e JavaScript estáticos, publicados pelo `scripts/build-pag
 - `tests/astral/`: testes determinísticos de catálogo, busca e validação.
 - `vendor/astral/`: bibliotecas locais e licenças.
 
-O módulo de fuso não consulta `Date` no fuso do dispositivo. A página futura deve carregar primeiro o bundle local de Moment Timezone e criar o serviço com `createTimeZoneConverter(globalThis.moment)`. A rota ainda não o integra a um formulário.
+O módulo de fuso não consulta `Date` no fuso do dispositivo para conversões. A interface usa a data civil local somente para barrar datas futuras; o nascimento é convertido exclusivamente pelo fuso IANA selecionado e Moment Timezone local.
 
 O serviço de posições deve ser criado após carregar o bundle local `vendor/astral/astronomy-engine-2.1.19.min.js`, usando `createCelestialPositionService(globalThis.Astronomy)` no navegador. Em Node, os testes injetam o pacote fixado. A API não usa `GeoMoon` como se fosse eclíptica da data: usa `SunPosition` e `EclipticGeoMoon`, conforme metodologia em `CALCULOS.md`.
 
@@ -29,7 +32,7 @@ O serviço de ascendente usa a mesma biblioteca local injetada e combina `Sidere
 
 O orquestrador recebe por injeção `CityDataService`, conversor Moment Timezone, serviço de posições celestes e serviço de ascendente; não acessa `document`, não mantém estado de chamadas anteriores e não grava ou registra dados. Cidades do catálogo são resolvidas por país e ID em arquivo local, nunca pelo nome livre. Local manual passa pelas validações de latitude/longitude e fuso. A saída contém estados `valid`, `uncertain`, `unavailable` ou `invalid`, `completeness`, campos de Sol/Lua/ascendente, tempo UTC/opções, erros, incertezas e limitações. Horário duplicado calcula cada candidato UTC e não elege um. Horário desconhecido usa os intervalos do dia local para signos possíveis e omite o ascendente.
 
-O seletor é uma implementação modular disponível no build; a rota da calculadora segue protegida até integração da página futura.
+O seletor é integrado à rota `/mimo-astral/`. O build publica apenas HTML, CSS e módulos da página e os serviços/bibliotecas necessários. A rota base sem barra redireciona à rota canônica; páginas de signos continuam em 404 até implementação.
 
 ## Base Geográfica
 
@@ -39,4 +42,4 @@ Na geração atual há 70.235 localidades em 245 códigos; Brasil tem 4.423. Det
 
 ## Privacidade e limites
 
-Não persistir data/hora/local de nascimento, nem incluir esses valores em URL, log, cookie ou armazenamento. Busca é local ao catálogo publicado. A atribuição CC BY 4.0 da GeoNames aparece no seletor. Cobertura internacional limitada a `cities5000`; localidades menores podem faltar. A base GeoNames declara não garantir exatidão/completude. Nenhum cálculo astrológico completo foi implementado nesta etapa.
+Não persistir data/hora/local de nascimento, nem incluir esses valores em URL, log, cookie ou armazenamento. Busca é local ao catálogo publicado. A atribuição CC BY 4.0 da GeoNames aparece no seletor. Cobertura internacional limitada a `cities5000`; localidades menores podem faltar. A base GeoNames declara não garantir exatidão/completude. O motor real está integrado à rota funcional da Implementação 08; interpretações editoriais e identidade visual final continuam futuras.

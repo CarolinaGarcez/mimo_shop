@@ -81,3 +81,11 @@ Rejeitar latitude |φ| ≥ 89,999° por ambiguidade do meridiano local polar; re
 ## D20 — Comparação externa do ascendente ainda não certificada
 
 Astro.com publica fórmula e resolução de quadrantes em tabela técnica de casas, permitindo comparação algébrica. Neste ambiente a página de cálculo do Astro.com não forneceu uma sessão/chart reproduzível e Astro-Seek respondeu HTTP 403 às URLs de cálculo; não fabricar saídas. A comparação direta com resultados de ambos os sites continua pendente e deve preceder a aprovação final de precisão.
+## Decisões — Implementação 08
+
+- A página é um documento HTML standalone, publicado em `/mimo-astral/`; CSS próprio fica sob os seletores `.astral-page` e `.astral-*`, sem carregar os estilos da loja.
+- A UI chama exclusivamente `calculateNatalChart` e apresenta os estados do núcleo sem sintetizar dados. O seletor emite `source: catalog` com país/ID para resolução local pelo serviço central.
+- Os bundles UMD são servidos localmente. Moment 2.31.0 precisa preceder Moment Timezone 0.6.6 no navegador; scripts inline e CDN não são usados.
+- `fetch` global é associado a `globalThis` no construtor do serviço de cidades para compatibilidade entre navegador e Node.
+- Data/hora/local só existem em memória durante a sessão; reset e recarga descartam os valores. A API não recebe essas informações por URL e nenhum serviço externo é chamado.
+- A rota `/mimo-astral/` é incluída na allowlist e no sitemap gerado; páginas de signos ainda são direcionadas à página 404.

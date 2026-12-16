@@ -3,7 +3,7 @@
 1. **Implementação 01 — preparação:** auditoria, branch, diretórios, documentação e proteção de arquivos internos. Concluída neste commit após revisão.
 2. **Metodologia e dados:** método definido para fusos, GeoNames, Sol/Lua e ascendente tropical; validação ampliada de precisão e comparação direta do ascendente com sites externos pendentes.
 3. **Núcleo astronômico:** conversão civil UTC, longitudes solares/lunares e interseção geométrica oriental implementadas com testes locais; comparação externa e integração entre etapas permanecem pendentes.
-4. **Interface funcional:** apresentação, formulário, horário desconhecido, validação e resultados acessíveis.
+4. **Interface funcional:** apresentação, formulário, horário desconhecido, validação e resultados acessíveis. Concluída na Implementação 08, com identidade visual provisória.
 5. **Conteúdo:** doze páginas de signos e integração informativa da coleção Universo Místico.
 6. **Integração e lançamento:** identidade visual aprovada, allowlist, CSP, rotas, sitemap/robots, revisão de privacidade, QA e aprovação explícita antes de publicação.
 

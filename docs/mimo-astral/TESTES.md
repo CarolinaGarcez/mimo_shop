@@ -41,4 +41,13 @@ Snapshot GeoNames de 16/12/2026: 70.235 localidades em 245 códigos territoriais
 
 - `npm audit` reportou zero vulnerabilidades conhecidas na árvore instalada na etapa anterior.
 - O build usa allowlist e exclui documentação, testes, fontes e `node_modules/` da saída publicada.
-- Ainda não há página funcional integrada nem validação em navegador real.
+- As etapas anteriores à Implementação 08 não tinham página integrada nem validação de navegador; o smoke test atual está documentado acima.
+# Implementação 08 — formulário e página
+
+Verificações: `node --check` nos módulos de UI, seletor, serviço de cidades e servidor local; `npm run test:astral` (52/52); build isolado em `backups/astral-impl08-final-v2` (375 arquivos). Verificada a ausência de `docs/mimo-astral/`, `tests/` e `node_modules/` no build.
+
+Chrome headless, servido por `scripts/serve-pages-local.mjs` contra a saída do build em `http://127.0.0.1:8788/mimo-astral/`: formulário obrigatório sem dados exibiu erros; a opção de horário desconhecido desabilitou o campo de hora; seleção local de Santos (GeoNames ID 3449433) com 15/06/1990 12:00 produziu UTC `1990-06-15T15:00:00Z`, offset `-03:00`, Sol 84,24887°/Gêmeos, Lua 347,03130°/Peixes e ascendente 169,63433°/Virgem. Com horário desconhecido em 20/03/2024 foram mostrados estados incertos para Sol/Lua e ascendente indisponível. Limpar apagou campos e resultados. Nenhum erro funcional no fluxo executado.
+
+O build automatizado validou referências e allowlist; a sessão headless serviu o diretório estático local e não reproduziu os headers reais do edge Cloudflare. Breakpoints visuais foram revisados por CSS responsivo, sem captura de teste visual.
+
+Chrome headless valida comportamento DOM, não contraste por leitor de tela nem composição visual em dispositivos físicos.

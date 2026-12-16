@@ -35,7 +35,7 @@ A distribuição local Moment Timezone usa todos os dados da TZDB 2026f, e não 
 
 ## Tamanhos e segurança
 
-Os bundles minificados já preparados são Astronomy Engine 116.424 B (46.706 B gzip) e Moment Timezone com dados completos 735.209 B (40.302 B gzip). `fflate` só roda no importador. `npm audit` (16/12/2026) reportou zero vulnerabilidades conhecidas na árvore instalada; repetir após atualizações.
+Os arquivos locais minificados são Astronomy Engine 116.424 B (46.706 B gzip), Moment 2.31.0 60.887 B e Moment Timezone com dados completos 735.209 B (40.302 B gzip). O bundle do Moment Timezone requer o Moment base carregado antes, por isso os dois scripts locais são incluídos no HTML. `fflate` só roda no importador. `npm audit` (16/12/2026) reportou zero vulnerabilidades conhecidas na árvore instalada; repetir após atualizações.
 
 ## Swiss Ephemeris
 

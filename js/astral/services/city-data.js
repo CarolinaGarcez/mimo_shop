@@ -70,7 +70,7 @@ export class CityDataService {
   #indexPromise;
   #countryPromises = new Map();
 
-  constructor({ fetchImpl = globalThis.fetch, basePath = '/data/astral/cities' } = {}) {
+  constructor({ fetchImpl = globalThis.fetch?.bind(globalThis), basePath = '/data/astral/cities' } = {}) {
     if (typeof fetchImpl !== 'function') throw new TypeError('A Fetch API is required to load the local city catalog.');
     this.#fetch = fetchImpl;
     this.#basePath = basePath.replace(/\/$/, '');

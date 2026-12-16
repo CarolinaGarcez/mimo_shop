@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Descubra os signos solar, lunar e ascendente com cálculos astronômicos e fuso histórico.">
+  <link rel="canonical" href="https://mimo-shop.pages.dev/mimo-astral/">
+  <link rel="icon" type="image/webp" href="/assets/img/logo/logo1.webp">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="Mimo Astral — Seu universo nas estrelas">
+  <meta property="og:description" content="Explore seus signos solar, lunar e ascendente com cálculos astronômicos locais.">
+  <meta property="og:url" content="https://mimo-shop.pages.dev/mimo-astral/">
+  <meta property="og:image" content="https://mimo-shop.pages.dev/assets/img/logo/principal.webp">
+  <meta property="og:image:alt" content="Mimo Digital">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Mimo Astral — Seu universo nas estrelas">
+  <meta name="twitter:description" content="Explore seus signos solar, lunar e ascendente com cálculos astronômicos locais.">
+  <meta name="twitter:image" content="https://mimo-shop.pages.dev/assets/img/logo/principal.webp">
+  <meta name="twitter:image:alt" content="Mimo Digital">
+  <title>Mimo Astral — Seu universo nas estrelas</title>
+  <link rel="stylesheet" href="/css/astral/mimo-astral.css">
+  <script defer src="/vendor/astral/astronomy-engine-2.1.19.min.js"></script>
+  <script defer src="/vendor/astral/moment-2.31.0.min.js"></script>
+  <script defer src="/vendor/astral/moment-timezone-0.6.6-with-data.min.js"></script>
+  <script defer src="/js/astral/ui/mimo-astral-bootstrap.js"></script>
+</head>
+<body class="astral-page">
+  <a class="astral-skip-link" href="#conteudo-principal">Pular para o conteúdo</a>
+  <header class="astral-header">
+    <a class="astral-brand" href="#apresentacao" aria-label="Mimo Astral, início">
+      <span><strong>Mimo Astral</strong><small>Seu universo nas estrelas</small></span>
+    </a>
+    <nav aria-label="Navegação do Mimo Astral">
+      <a href="#apresentacao">Apresentação</a>
+      <a href="#calculadora">Calculadora</a>
+      <a href="#resultados">Resultados</a>
+    </nav>
+  </header>
+
+  <main id="conteudo-principal" class="astral-main">
+    <section id="apresentacao" class="astral-intro" aria-labelledby="titulo-principal">
+      <p class="astral-kicker">Mimo Digital apresenta</p>
+      <h1 id="titulo-principal">Mimo Astral</h1>
+      <p class="astral-lead">Uma exploração simbólica dos céus no momento do seu nascimento.</p>
+      <p>Informe a data, o horário e o local para conhecer suas posições solar, lunar e o ascendente. Os cálculos acontecem nesta página com dados astronômicos e fusos históricos locais.</p>
+      <a class="astral-button astral-button-secondary" href="#calculadora">Começar meu mapa</a>
+    </section>
+
+    <section id="calculadora" class="astral-calculator" aria-labelledby="titulo-calculadora">
+      <div class="astral-section-heading">
+        <p class="astral-kicker">Seus dados</p>
+        <h2 id="titulo-calculadora">Calculadora astral</h2>
+        <p>Preencha as informações com cuidado. Se não souber o horário, ainda podemos verificar quais signos podem ocorrer naquele dia.</p>
+      </div>
+
+      <form id="natal-form" novalidate>
+        <div class="astral-form-grid">
+          <div class="astral-field">
+            <label for="birth-date">Data de nascimento</label>
+            <input id="birth-date" name="date" type="date" required aria-describedby="birth-date-hint">
+            <small id="birth-date-hint">Faixa computacional: 1900 a 2400. Datas futuras não são aceitas.</small>
+          </div>
+          <div class="astral-field">
+            <label for="birth-time">Horário de nascimento</label>
+            <input id="birth-time" name="time" type="time" step="60" required>
+          </div>
+        </div>
+
+        <div class="astral-checkbox-field">
+          <input id="time-unknown" name="timeUnknown" type="checkbox">
+          <label for="time-unknown">Não sei o horário de nascimento</label>
+        </div>
+
+        <fieldset class="astral-location-fieldset">
+          <legend>Local de nascimento</legend>
+          <p class="astral-field-hint">Escolha o país e a cidade correta. Cidades com o mesmo nome aparecem separadas por região.</p>
+          <div id="city-picker" class="astral-city-picker-host"></div>
+        </fieldset>
+
+        <div id="form-errors" class="astral-error-summary" role="alert" tabindex="-1" hidden></div>
+        <p id="calculation-status" class="astral-form-status" role="status" aria-live="polite"></p>
+        <div class="astral-form-actions">
+          <button id="calculate-button" class="astral-button" type="submit">Calcular meus signos</button>
+          <button id="reset-button" class="astral-button astral-button-text" type="button">Limpar e começar de novo</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="resultados" class="astral-results" aria-labelledby="titulo-resultados">
+      <div class="astral-section-heading">
+        <p class="astral-kicker">Seu céu de nascimento</p>
+        <h2 id="titulo-resultados" tabindex="-1">Resultados</h2>
+      </div>
+      <p id="results-placeholder" class="astral-results-placeholder">Seus resultados aparecerão aqui depois do cálculo.</p>
+      <div id="results-content" hidden></div>
+      <button id="new-calculation-button" class="astral-button astral-button-secondary" type="button" hidden>Corrigir dados e calcular novamente</button>
+    </section>
+  </main>
+
+  <footer class="astral-footer">
+    <p class="astral-disclaimer">O Mimo Astral é uma ferramenta de entretenimento e exploração simbólica. Embora utilize cálculos astronômicos para determinar posições celestes, as interpretações astrológicas não possuem comprovação científica.</p>
+    <p>Uma criação da Mimo Digital, desenvolvida pelo Vira Mato — Estúdio Criativo.</p>
+  </footer>
+</body>
+</html>
