@@ -117,4 +117,9 @@ Astro.com publica fórmula e resolução de quadrantes em tabela técnica de cas
 - A UI exibe interpretação e frase apenas para componente com `status: valid` e signo único. Em estados incertos, lista todas as possibilidades e pode oferecer leitura geral do signo, mas não mostra graus nem interpretação personalizada.
 - O conteúdo usa linguagem possibilística e não determinística; todas as páginas exibem o aviso de entretenimento e ausência de comprovação científica.
 - A chamada comercial lê `data/products.json` em runtime local, seleciona somente itens publicados/habilitados que mencionam a coleção e cria link para `/produtos/<id>/`. Não duplicar preço ou URL de checkout.
-- Nenhuma biblioteca ou serviço externo foi acrescentado nesta etapa; imagens zodiacais permanecem caminhos futuros em metadados e não são requisitadas.
+- Implementação 13: não foram adicionadas bibliotecas nem serviços. O processamento de imagem usa Chromium já instalado e uma rotina Node local; logos são copiadas sem recompressão.
+- Implementação 13: `data/astral/assets/manifest.json` é a fonte central dos assets públicos. O gerador de build publica apenas os arquivos ali enumerados e valida sua existência, tamanho e associação aos signos.
+- Implementação 13: preservar os arquivos de origem em `mimo-astral/referencias_mimo_astral/`, mantê-los locais e ignorados pelo Git. Não publicar pranchas, mockups ou originais.
+- Implementação 13: usar WebP de qualidade 0,98 para fundo, elementos celestes e ilustrações; manter os arquivos fonte em alta resolução e as duas logos fornecidas byte a byte.
+- Implementação 13: associar visualmente a arte de trigo a Virgem (o nome original não contém o signo) e manter os caminhos ASCII previstos no catálogo. Os assets entram no catálogo de conteúdo, mas não são renderizados antes da etapa de layout.
+- Implementação 13: não recortar a prancha de elementos nem extrair símbolos de mockups. Falta de fontes independentes é registrada para decisão posterior.

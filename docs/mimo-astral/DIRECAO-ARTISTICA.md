@@ -1,0 +1,39 @@
+# Direção artística registrada — Mimo Astral
+
+Este registro descreve a direção presente nos mockups fornecidos. Ele prepara a próxima etapa e não implementa o layout, componentes ou animações.
+
+## Sistema visual aprovado
+
+| Token | Cor |
+|---|---|
+| Roxo cósmico profundo | `#21162F` |
+| Lilás astral | `#C9AFE9` |
+| Dourado lunar | `#DCC197` |
+| Creme | `#FCF6EF` |
+
+- Títulos e destaques editoriais: Young Serif.
+- Texto de interface e leitura: Space Grotesk.
+- Os arquivos WOFF2 e licenças OFL já estão localmente em `assets/fonts/`; não há chamada de fonte externa necessária nem duplicação para a área Astral.
+- Sensação geral: mística, celeste e sofisticada, com contraste entre o fundo escuro e textos claros.
+
+## Composição observada
+
+- **Apresentação desktop:** moldura fina dourada; navegação no topo; título, subtítulo e chamada principal à esquerda; mandala zodiacal grande à direita; estrelas e nuvens cósmicas no fundo. O rodapé do mockup assina as duas marcas.
+- **Página de signo:** nome e arquétipo em destaque, ilustração em posição dominante, seguida por dados de elemento/modalidade/regência e blocos de conteúdo. A prancha de Aquário mostra cards, frase em destaque e curiosidades.
+- **Relatório editorial:** páginas verticais claras com filetes ornamentais, títulos serifados, pequenos glifos e cards roxos. A imagem é referência conceitual; não autoriza implementar PDF, que permanece fora do escopo.
+- **Pôster social:** composição vertical centrada em uma arte zodiacal, moldura dourada, frase autoral e dados simbólicos. Só Aquário está representado.
+- **Prancha de elementos:** reúne mandala, ícones, glifos, botões e ornamentos em uma única imagem achatada. Não é fonte de arquivos individuais nem será dividida nesta etapa.
+
+## Hierarquia e espaçamento
+
+Os mockups usam margens externas generosas, grupos de conteúdo separados por respiro, linhas douradas finas e cards delimitados por bordas claras. Títulos serifados estabelecem o ponto de entrada; subtítulos cursivos e frases têm destaque secundário; texto de leitura usa fonte sem serifa e largura mais contida. Os mockups são referências rasterizadas, então não permitem extrair medidas CSS exatas. Os espaçamentos numéricos devem ser definidos e testados na implementação visual.
+
+## Elementos decorativos e movimento futuro
+
+Estrelas e partículas, arcos orbitais, fases da Lua, linhas de constelação e folhagens aparecem incorporados ao fundo, às artes zodiacais e à prancha. A organização atual mantém os assets autônomos existentes como arquivos separados para suportar fundos e ilustrações de Sol/Lua. A mandala, os ícones de Ascendente, os botões e os ornamentos da prancha não são independentes; solicitar fontes separadas antes de animá-los. Nenhuma animação, cursor ou transição foi implementada.
+
+## Responsividade e marcas
+
+Não foi fornecido mockup mobile nem tela do formulário. O layout para telas estreitas deve ser validado com a proprietária na futura etapa, sem inferir dimensões a partir de imagens desktop.
+
+Os logos avulsos são preservados byte a byte: Mimo Digital em lótus e magenta/creme; selo do Vira Mato em folhas, verde-escuro. O mockup da homepage apresenta símbolo estelar e raposa, que não estão disponíveis como arquivos isolados. Confirmar a variante visual antes de posicionar marcas na página; não recortar os símbolos da captura.

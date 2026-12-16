@@ -14,6 +14,7 @@ import { createAscendantService } from '../../js/astral/services/ascendant.js';
 
 const repositoryRoot = resolve(fileURLToPath(new URL('../..', import.meta.url)));
 const signsData = JSON.parse(await readFile(resolve(repositoryRoot, 'data/astral/signs/signs.json'), 'utf8'));
+const assetsData = JSON.parse(await readFile(resolve(repositoryRoot, 'data/astral/assets/manifest.json'), 'utf8'));
 const approvedPhrases = new Map([
   ['Áries', 'Carrego o fogo dos começos e a coragem de abrir meus próprios caminhos.'],
   ['Touro', 'Tenho raízes na terra e encontro magia na beleza das coisas simples.'],
@@ -92,6 +93,8 @@ test('loads sign content and only the published Universo Místico products from 
       requests.push(url);
       const file = url === '/data/astral/signs/signs.json'
         ? signsData
+        : url === '/data/astral/assets/manifest.json'
+          ? assetsData
         : url === '/data/products.json'
           ? products
           : null;
@@ -100,10 +103,11 @@ test('loads sign content and only the published Universo Místico products from 
   });
   const [signs, collection] = await Promise.all([service.loadSigns(), service.loadCollectionProducts()]);
   assert.equal(signs.length, 12);
+  assert.ok(signs.every((sign) => sign.illustrationAsset?.sign === sign.slug));
   assert.deepEqual(collection.map((product) => product.id), ['calendario-poster-2027-universo-mistico']);
   assert.equal(collection[0].status, 'published');
   assert.equal(collection[0].purchaseEnabled, true);
-  assert.deepEqual(requests.sort(), ['/data/astral/signs/signs.json', '/data/products.json']);
+  assert.deepEqual(requests.sort(), ['/data/astral/assets/manifest.json', '/data/astral/signs/signs.json', '/data/products.json']);
   assert.ok(requests.every((url) => url.startsWith('/data/')));
 });
 
@@ -124,7 +128,9 @@ test('joins real natal calculation results to the correct positional interpretat
   });
   const content = createAstralContentService({
     async fetchImpl(url) {
-      return { ok: true, json: async () => url === '/data/astral/signs/signs.json' ? signsData : [] };
+      const data = url === '/data/astral/signs/signs.json' ? signsData
+        : url === '/data/astral/assets/manifest.json' ? assetsData : [];
+      return { ok: true, json: async () => data };
     },
   });
   const signsByName = new Map((await content.loadSigns()).map((sign) => [sign.name, sign]));

@@ -62,6 +62,7 @@ const sourceFiles = [
   'data/homepage.json',
   'data/astral/cities/index.json',
   'data/astral/signs/signs.json',
+  'data/astral/assets/manifest.json',
   'templates/product-page.html',
   'js/catalog.js',
   'js/campaign-carousel.js',
@@ -69,6 +70,7 @@ const sourceFiles = [
   'js/product-data.js',
   'js/astral/services/city-data.js',
   'js/astral/services/sign-content.js',
+  'js/astral/services/asset-catalog.js',
   'js/astral/services/timezone-conversion.js',
   'js/astral/services/celestial-positions.js',
   'js/astral/services/ascendant.js',
@@ -169,6 +171,7 @@ const responsiveProductImages = [...new Set(productImageRecords.map((product) =>
     return responsiveWidths.map((width) => `assets/img/optimized/${base}-${width}.webp`);
   });
 let cityCountryFiles = [];
+let astralAssetFiles = [];
 const cityIndexPath = path.join(root, 'data/astral/cities/index.json');
 if (existsSync(cityIndexPath)) {
   let cityIndex;
@@ -182,7 +185,47 @@ if (existsSync(cityIndexPath)) {
     return `data/astral/cities/${country.file}`;
   });
 }
-const files = [...new Set([...sourceFiles, ...cityCountryFiles, ...responsiveProductImages])]
+const astralManifestPath = path.join(root, 'data/astral/assets/manifest.json');
+if (existsSync(astralManifestPath)) {
+  let astralManifest;
+  try { astralManifest = JSON.parse(readFileSync(astralManifestPath, 'utf8')); }
+  catch { fail('data/astral/assets/manifest.json is not valid JSON'); }
+  if (astralManifest.version !== 1 || !Array.isArray(astralManifest.assets)) fail('astral asset manifest must contain version 1 and an assets array');
+  const manifestPaths = new Set();
+  const signAssets = new Map();
+  astralAssetFiles = astralManifest.assets.map((asset) => {
+    const relative = typeof asset.path === 'string' ? asset.path.replace(/^\//, '') : '';
+    if (!/^assets\/astral\/[a-z0-9/-]+\.(?:webp|png)$/.test(relative) ||
+        asset.path !== `/${relative}` || asset.format !== path.extname(relative).slice(1) ||
+        !Number.isInteger(asset.width) || !Number.isInteger(asset.height) ||
+        !Number.isInteger(asset.bytes) || typeof asset.hasTransparency !== 'boolean' ||
+        typeof asset.altText !== 'string' || manifestPaths.has(relative)) {
+      fail(`invalid or duplicate Mimo Astral asset manifest entry: ${asset.id ?? 'unknown'}`);
+    }
+    const assetFile = path.resolve(root, relative);
+    if (!assetFile.startsWith(`${path.join(root, 'assets', 'astral')}${path.sep}`) || !existsSync(assetFile) || statSync(assetFile).size !== asset.bytes) {
+      fail(`Mimo Astral asset is missing or has a stale byte size: ${relative}`);
+    }
+    manifestPaths.add(relative);
+    if (asset.sign) {
+      if (signAssets.has(asset.sign)) fail(`duplicate Mimo Astral illustration for sign ${asset.sign}`);
+      signAssets.set(asset.sign, `/${relative}`);
+    }
+    return relative;
+  });
+  const signsPath = path.join(root, 'data/astral/signs/signs.json');
+  if (existsSync(signsPath)) {
+    let signs;
+    try { signs = JSON.parse(readFileSync(signsPath, 'utf8')).signs; }
+    catch { fail('data/astral/signs/signs.json is not valid JSON'); }
+    if (!Array.isArray(signs) || signs.length !== 12 || signs.some((sign) =>
+      sign.illustrationPath !== signAssets.get(sign.slug)?.slice(1) ||
+      sign.visualSettings?.principalIllustration !== sign.illustrationPath)) {
+      fail('each sign must reference its matching illustration from the Mimo Astral asset manifest');
+    }
+  }
+}
+const files = [...new Set([...sourceFiles, ...cityCountryFiles, ...astralAssetFiles, ...responsiveProductImages])]
   .filter((file) => file !== 'templates/product-page.html');
 
 const canonicalPages = new Map();
@@ -776,7 +819,7 @@ if (actualOutput.length !== expectedOutput.length || actualOutput.some((file, in
 }
 
 const internalFiles = actualOutput.filter((file) =>
-  /^(?:DEPLOYMENT\.md|\.env(?:\.|$)|\.dev\.vars|auditoria-mimo\/|backups\/|artifacts\/|docs\/|emails\/)/i.test(file) ||
+  /^(?:DEPLOYMENT\.md|\.env(?:\.|$)|\.dev\.vars|auditoria-mimo\/|backups\/|artifacts\/|docs\/|emails\/|scripts\/|tests\/|node_modules\/|mimo-astral\/referencias_mimo_astral\/)/i.test(file) ||
   /(?:^|\/)\.git(?:\/|$)/i.test(file));
 if (internalFiles.length) fail(`internal files must never be published: ${internalFiles.join(', ')}`);
 

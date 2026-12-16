@@ -58,6 +58,16 @@ O orquestrador recebe por injeção `CityDataService`, conversor Moment Timezone
 
 O seletor é integrado à rota `/mimo-astral/`. O build publica apenas HTML, CSS e módulos da página e os serviços/bibliotecas necessários. A rota base sem barra redireciona à rota canônica; o índice dos signos e as páginas individuais são publicados pela allowlist.
 
+## Implementação 13 — catálogo de artes
+
+`data/astral/assets/manifest.json` é o catálogo único dos 17 assets aprovados para distribuição. O manifesto contém identificador, caminho público, finalidade, dimensões, formato, bytes, transparência, texto alternativo e signo/marca associado. `js/astral/services/asset-catalog.js` valida e carrega esse catálogo localmente; `sign-content.js` associa cada signo ao arquivo correspondente, sem renderizar nem mudar o layout nesta etapa.
+
+`scripts/optimize-astral-assets.mjs` lê apenas as referências locais ignoradas do Git, converte as artes aprovadas para WebP de qualidade 0,98 pelo navegador local e copia as duas marcas sem alterações. `scripts/build-pages.mjs` acrescenta somente os caminhos do manifesto à lista de publicação, valida extensões, dimensões, bytes, caminhos restritos a `assets/astral/` e o vínculo entre cada signo e sua arte. O restante das referências nunca é enumerado para publicação.
+
+O build continua sendo uma allowlist estática. `mimo-astral/referencias_mimo_astral/`, documentação, scripts, testes, `node_modules/` e originais não são arquivos publicados. A pasta local de referências também é ignorada pelo Git para não enviar mockups ou material fonte ao repositório.
+
+As fontes Young Serif e Space Grotesk são reutilizadas de `assets/fonts/`, com licenças OFL existentes. Não foi adicionado CSS de composição, renderização de ilustrações ou animações à interface nesta implementação.
+
 A tela de resultados associa Sol, Lua e ascendente ao conteúdo apenas se o componente vier como `valid` com signo único. `uncertain` mostra signos possíveis, aviso e links de leitura geral, sem grau e sem atribuir interpretação personalizada. `unavailable` não recebe conteúdo de signo. A integração comercial consulta `data/products.json`, filtra registros publicados com compra habilitada que mencionem a coleção e aponta para a página de produto gerada pelo build; não replica preço nem checkout.
 
 ## Base Geográfica
@@ -69,3 +79,7 @@ Na geração atual há 70.235 localidades em 245 códigos; Brasil tem 4.423. Det
 ## Privacidade e limites
 
 Não persistir data/hora/local de nascimento, nem incluir esses valores em URL, log, cookie ou armazenamento. Busca é local ao catálogo publicado. A atribuição CC BY 4.0 da GeoNames aparece no seletor. Cobertura internacional limitada a `cities5000`; localidades menores podem faltar. A base GeoNames declara não garantir exatidão/completude. O conteúdo astrológico é autoral e simbólico; não é diagnóstico, previsão ou evidência científica de personalidade. Identidade visual final continua futura.
+
+### Estado atualizado após Implementação 13
+
+As observações anteriores que descreviam ilustrações como caminhos futuros referem-se ao estado anterior à entrega das artes. Agora os doze caminhos existem, são validados em `manifest.json` e são associados pelo catálogo de conteúdo. A interface ainda não os renderiza, pois esta implementação preparou os arquivos e não aplicou o layout visual.

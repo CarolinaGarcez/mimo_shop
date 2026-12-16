@@ -106,3 +106,12 @@
 - Personalizada a tela de resultados: só posições confirmadas recebem grau, elemento, modalidade, interpretação, frase astral e link do signo; estados incertos mostram possibilidades e não recebem graus nem interpretação personalizada confirmada.
 - Adicionada chamada discreta ao Universo Místico que lê `data/products.json`, filtra produto publicado/habilitado e aponta à página interna do produto existente, sem duplicar preço ou checkout.
 - Criados testes para esquema, frases aprovadas, 36 interpretações, páginas geradas, produto real e integração com cálculo natal. Sem nova biblioteca, imagens para Instagram ou PDF.
+
+## Implementação 13 — organização de assets
+
+- Inspecionadas visualmente 24 referências locais e inventariadas as lacunas de ícones independentes, mockup mobile/formulário e artes sociais completas.
+- Criados 15 arquivos WebP locais com qualidade 0,98, sem corte ou redimensionamento; os dois logos fornecidos foram copiados sem recompressão.
+- Criados `data/astral/assets/manifest.json` e `js/astral/services/asset-catalog.js`, com validação de arquivos e vínculo às páginas/resultados sem mudar o layout.
+- Corrigidos os caminhos das doze ilustrações em `signs.json` e adicionados testes de integridade, transparência, duplicatas e associação por signo.
+- O build Cloudflare agora publica somente os assets declarados no manifesto e verifica que referências, fontes, testes e arquivos internos permaneçam fora da saída.
+- Nenhuma dependência npm foi adicionada; as fontes Young Serif e Space Grotesk locais e suas licenças OFL foram reutilizadas. Nenhum cálculo, produto, preço, checkout ou layout da loja foi alterado.

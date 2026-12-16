@@ -1,3 +1,5 @@
+import { createAstralAssetCatalog } from './asset-catalog.js';
+
 const SIGNS_PATH = '/data/astral/signs/signs.json';
 const PRODUCTS_PATH = '/data/products.json';
 
@@ -9,6 +11,7 @@ export function createAstralContentService({ fetchImpl = globalThis.fetch?.bind(
   if (typeof fetchImpl !== 'function') throw new TypeError('A Fetch API is required to load local Mimo Astral content.');
   let signsPromise;
   let productsPromise;
+  const assetCatalog = createAstralAssetCatalog({ fetchImpl });
 
   function loadSigns() {
     if (!signsPromise) {
@@ -17,9 +20,16 @@ export function createAstralContentService({ fetchImpl = globalThis.fetch?.bind(
           if (!response.ok) throw new Error(`HTTP ${response.status}`);
           return response.json();
         })
-        .then((data) => {
+        .then(async (data) => {
           if (!Array.isArray(data.signs) || data.signs.length !== 12) throw new Error('Invalid local sign data.');
-          return data.signs;
+          return Promise.all(data.signs.map(async (sign) => {
+            const illustration = await assetCatalog.getSignIllustration(sign.slug);
+            if (!illustration || sign.illustrationPath !== illustration.path.slice(1) ||
+                sign.visualSettings?.principalIllustration !== sign.illustrationPath) {
+              throw new Error(`Missing approved local illustration for sign ${sign.slug}.`);
+            }
+            return Object.freeze({ ...sign, illustrationAsset: illustration });
+          }));
         })
         .catch((error) => {
           signsPromise = undefined;

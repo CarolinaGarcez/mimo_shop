@@ -35,3 +35,14 @@
 - Fornecer identidade visual final e ativos com direitos/licenças documentados.
 - Revisar efeitos de CSP/headers no ambiente Cloudflare Pages real após implementação da rota; o build valida configuração, mas o smoke browser usou servidor estático local.
 - Revisar privacidade e política pública antes do lançamento.
+
+## Implementação 13 — preparação visual
+
+- [ ] Confirmar a variante de logo a apresentar: os arquivos avulsos fornecidos mostram lótus e selo botânico, enquanto a homepage mockup mostra estrela e raposa; os símbolos do mockup não existem isolados.
+- [ ] Receber os elementos independentes de mandala zodiacal, ícone do Ascendente, partículas, estrelas e ornamentos se forem necessários para animação.
+- [ ] Receber/aprovar composições de calculadora e mobile. Só há mockups de homepage desktop, página de Aquário, relatório editorial, pôster de Aquário e prancha achatada.
+- [ ] Produzir/aprovar artes sociais para os demais signos, quando essa etapa for iniciada.
+- [ ] Aplicar layout e animações numa etapa posterior; nesta implementação os assets ficam catalogados e associados, sem alterar a apresentação atual.
+- [ ] Manter pendente a referência externa do Ascendente e o teste de campanha preexistente apontados nas auditorias anteriores.
+
+A pendência anterior de criar doze ilustrações foi atendida pelas artes fornecidas e otimizadas nesta etapa; a tarefa atual é definir sua composição no layout futuro.

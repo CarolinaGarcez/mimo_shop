@@ -6,7 +6,9 @@
     "test:astral": "node --test tests/astral",
     "test:astral:dependencies": "node --test tests/astral/dependencies.test.js",
     "test:astral:cities": "node --test tests/astral/cities.test.js",
-    "data:astral:import": "node scripts/import-geonames-cities.mjs"
+    "data:astral:import": "node scripts/import-geonames-cities.mjs",
+    "assets:astral:optimize": "node scripts/optimize-astral-assets.mjs",
+    "qa:shop:campaign-browser": "node scripts/qa/run-campaign-browser-check.mjs"
   },
   "dependencies": {
     "astronomy-engine": "2.1.19",

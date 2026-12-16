@@ -42,6 +42,7 @@ Thumbs.db
 # Private inspiration references; never include these in the public repository or build
 /assets/img/inspiracao/
 /data/astral/source/
+/mimo-astral/referencias_mimo_astral/
 
 # Local evidence archives, screenshots, recordings, and generated caches
 /Mimo_Digital_*.zip

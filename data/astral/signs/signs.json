@@ -35,8 +35,8 @@
         "moon": "A Lua em Touro pode apontar para conforto, ritmos confiáveis e cuidado sensorial como imagens de acolhimento. O convite é perceber o que traz segurança sem se fechar ao novo.",
         "ascendant": "O ascendente em Touro pode dar à presença um tom sereno e atento ao ambiente. Essa primeira impressão não resume sua identidade nem determina seu modo de agir."
       },
-      "illustrationPath": "assets/astral/zodiac/taurus.webp",
-      "visualSettings": {"palette": {"primary": null, "secondary": null, "background": null}, "principalIllustration": "assets/astral/zodiac/taurus.webp", "background": null, "graphicElements": [], "shareArt": null}
+      "illustrationPath": "assets/astral/zodiac/touro.webp",
+      "visualSettings": {"palette": {"primary": null, "secondary": null, "background": null}, "principalIllustration": "assets/astral/zodiac/touro.webp", "background": null, "graphicElements": [], "shareArt": null}
     },
     {
       "name": "Gêmeos", "slug": "gemeos", "symbol": "♊", "element": "Ar", "modality": "Mutável",
@@ -53,8 +53,8 @@
         "moon": "A Lua em Gêmeos pode sugerir que nomear e conversar sobre sentimentos ajuda a organizá-los. Nem toda emoção precisa ser explicada de imediato; algumas também pedem silêncio.",
         "ascendant": "O ascendente em Gêmeos pode aparecer como uma presença observadora, comunicativa ou cheia de perguntas. É uma linguagem possível de chegada, não um rótulo fixo."
       },
-      "illustrationPath": "assets/astral/zodiac/gemini.webp",
-      "visualSettings": {"palette": {"primary": null, "secondary": null, "background": null}, "principalIllustration": "assets/astral/zodiac/gemini.webp", "background": null, "graphicElements": [], "shareArt": null}
+      "illustrationPath": "assets/astral/zodiac/gemeos.webp",
+      "visualSettings": {"palette": {"primary": null, "secondary": null, "background": null}, "principalIllustration": "assets/astral/zodiac/gemeos.webp", "background": null, "graphicElements": [], "shareArt": null}
     },
     {
       "name": "Câncer", "slug": "cancer", "symbol": "♋", "element": "Água", "modality": "Cardinal",
@@ -89,8 +89,8 @@
         "moon": "A Lua em Leão pode sugerir um coração que se sente nutrido por afeto expresso e reconhecimento sincero. O autocuidado também pode oferecer aplauso quando o mundo está quieto.",
         "ascendant": "O ascendente em Leão pode trazer uma presença calorosa, expressiva ou criativa ao primeiro encontro. Essa imagem é um símbolo de expressão, não uma promessa de comportamento."
       },
-      "illustrationPath": "assets/astral/zodiac/leo.webp",
-      "visualSettings": {"palette": {"primary": null, "secondary": null, "background": null}, "principalIllustration": "assets/astral/zodiac/leo.webp", "background": null, "graphicElements": [], "shareArt": null}
+      "illustrationPath": "assets/astral/zodiac/leao.webp",
+      "visualSettings": {"palette": {"primary": null, "secondary": null, "background": null}, "principalIllustration": "assets/astral/zodiac/leao.webp", "background": null, "graphicElements": [], "shareArt": null}
     },
     {
       "name": "Virgem", "slug": "virgem", "symbol": "♍", "element": "Terra", "modality": "Mutável",
@@ -107,8 +107,8 @@
         "moon": "A Lua em Virgem pode sugerir que pequenos rituais e gestos concretos ajudam a criar chão emocional. Nem todo sentimento precisa ser consertado para ser acolhido.",
         "ascendant": "O ascendente em Virgem pode aparecer como uma presença atenta, reservada ou prestativa. É uma possibilidade simbólica de expressão, não uma descrição definitiva."
       },
-      "illustrationPath": "assets/astral/zodiac/virgo.webp",
-      "visualSettings": {"palette": {"primary": null, "secondary": null, "background": null}, "principalIllustration": "assets/astral/zodiac/virgo.webp", "background": null, "graphicElements": [], "shareArt": null}
+      "illustrationPath": "assets/astral/zodiac/virgem.webp",
+      "visualSettings": {"palette": {"primary": null, "secondary": null, "background": null}, "principalIllustration": "assets/astral/zodiac/virgem.webp", "background": null, "graphicElements": [], "shareArt": null}
     },
     {
       "name": "Libra", "slug": "libra", "symbol": "♎", "element": "Ar", "modality": "Cardinal",
@@ -143,8 +143,8 @@
         "moon": "A Lua em Escorpião pode sugerir um mundo emocional reservado, que busca confiança antes de se abrir. Acolher o que sente pode acontecer em etapas, sem pressa ou julgamento.",
         "ascendant": "O ascendente em Escorpião pode oferecer uma presença observadora e intensa à primeira vista. Essa leitura não determina suas intenções nem o modo como cada pessoa a percebe."
       },
-      "illustrationPath": "assets/astral/zodiac/scorpio.webp",
-      "visualSettings": {"palette": {"primary": null, "secondary": null, "background": null}, "principalIllustration": "assets/astral/zodiac/scorpio.webp", "background": null, "graphicElements": [], "shareArt": null}
+      "illustrationPath": "assets/astral/zodiac/escorpiao.webp",
+      "visualSettings": {"palette": {"primary": null, "secondary": null, "background": null}, "principalIllustration": "assets/astral/zodiac/escorpiao.webp", "background": null, "graphicElements": [], "shareArt": null}
     },
     {
       "name": "Sagitário", "slug": "sagitario", "symbol": "♐", "element": "Fogo", "modality": "Mutável",
@@ -161,8 +161,8 @@
         "moon": "A Lua em Sagitário pode sugerir que esperança, humor ou perspectiva ajudam a atravessar emoções. Há espaço para sentir a tristeza sem precisar transformá-la rapidamente em lição.",
         "ascendant": "O ascendente em Sagitário pode colorir a chegada com espontaneidade ou entusiasmo por novas possibilidades. Essa impressão varia com o contexto e não define seu destino."
       },
-      "illustrationPath": "assets/astral/zodiac/sagittarius.webp",
-      "visualSettings": {"palette": {"primary": null, "secondary": null, "background": null}, "principalIllustration": "assets/astral/zodiac/sagittarius.webp", "background": null, "graphicElements": [], "shareArt": null}
+      "illustrationPath": "assets/astral/zodiac/sagitario.webp",
+      "visualSettings": {"palette": {"primary": null, "secondary": null, "background": null}, "principalIllustration": "assets/astral/zodiac/sagitario.webp", "background": null, "graphicElements": [], "shareArt": null}
     },
     {
       "name": "Capricórnio", "slug": "capricornio", "symbol": "♑", "element": "Terra", "modality": "Cardinal",
@@ -179,8 +179,8 @@
         "moon": "A Lua em Capricórnio pode sugerir uma busca por segurança em planos, limites e responsabilidade. Descansar e receber cuidado também podem ser formas de sustentação.",
         "ascendant": "O ascendente em Capricórnio pode oferecer uma presença reservada, centrada ou cuidadosa com compromissos. Essa imagem não mede sua capacidade nem antecipa resultados."
       },
-      "illustrationPath": "assets/astral/zodiac/capricorn.webp",
-      "visualSettings": {"palette": {"primary": null, "secondary": null, "background": null}, "principalIllustration": "assets/astral/zodiac/capricorn.webp", "background": null, "graphicElements": [], "shareArt": null}
+      "illustrationPath": "assets/astral/zodiac/capricornio.webp",
+      "visualSettings": {"palette": {"primary": null, "secondary": null, "background": null}, "principalIllustration": "assets/astral/zodiac/capricornio.webp", "background": null, "graphicElements": [], "shareArt": null}
     },
     {
       "name": "Aquário", "slug": "aquario", "symbol": "♒", "element": "Ar", "modality": "Fixa",
@@ -197,8 +197,8 @@
         "moon": "A Lua em Aquário pode sugerir que amizade, espaço e compreensão intelectual participam do acolhimento emocional. Dar nome ao sentir pode aproximar liberdade e intimidade.",
         "ascendant": "O ascendente em Aquário pode aparecer como uma presença original, observadora ou aberta a ideias incomuns. A expressão concreta depende de muitas dimensões além deste símbolo."
       },
-      "illustrationPath": "assets/astral/zodiac/aquarius.webp",
-      "visualSettings": {"palette": {"primary": null, "secondary": null, "background": null}, "principalIllustration": "assets/astral/zodiac/aquarius.webp", "background": null, "graphicElements": [], "shareArt": null}
+      "illustrationPath": "assets/astral/zodiac/aquario.webp",
+      "visualSettings": {"palette": {"primary": null, "secondary": null, "background": null}, "principalIllustration": "assets/astral/zodiac/aquario.webp", "background": null, "graphicElements": [], "shareArt": null}
     },
     {
       "name": "Peixes", "slug": "peixes", "symbol": "♓", "element": "Água", "modality": "Mutável",
@@ -215,8 +215,8 @@
         "moon": "A Lua em Peixes pode sugerir um mundo emocional receptivo a atmosferas, arte e compaixão. Descanso e limites ajudam a sensibilidade a encontrar um lugar seguro.",
         "ascendant": "O ascendente em Peixes pode oferecer uma primeira impressão acolhedora, sonhadora ou difícil de definir. Essa imagem é apenas uma lente simbólica, nunca um diagnóstico."
       },
-      "illustrationPath": "assets/astral/zodiac/pisces.webp",
-      "visualSettings": {"palette": {"primary": null, "secondary": null, "background": null}, "principalIllustration": "assets/astral/zodiac/pisces.webp", "background": null, "graphicElements": [], "shareArt": null}
+      "illustrationPath": "assets/astral/zodiac/peixes.webp",
+      "visualSettings": {"palette": {"primary": null, "secondary": null, "background": null}, "principalIllustration": "assets/astral/zodiac/peixes.webp", "background": null, "graphicElements": [], "shareArt": null}
     }
   ]
 }

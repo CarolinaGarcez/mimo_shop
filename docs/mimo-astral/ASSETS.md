@@ -1,24 +1,26 @@
-# Assets
+# Catálogo de assets — Mimo Astral
 
-## Implementação 12
+## Implementação 13
 
-Nenhum asset foi criado, substituído ou referenciado nesta estabilização. A identidade visual definitiva permanece pendente de aprovação e entrega dos arquivos finais; veja `CHECKLIST-IDENTIDADE-VISUAL.md`.
+Os arquivos finais preparados estão em `assets/astral/`. O manifesto versionado `data/astral/assets/manifest.json` registra identificador, caminho público, finalidade, dimensões, formato, bytes, transparência real, texto alternativo e signo ou marca associado. A lista de imagens publicada é montada a partir desse manifesto pelo build.
 
-## Auditoria da Implementacao 11
+Há 17 assets listados: 1 fundo, 2 ilustrações celestes, 12 ilustrações zodiacais e 2 logos. Não há imagem referenciada sem arquivo. Os caminhos dos doze signos também são preenchidos em `data/astral/signs/signs.json`; o catálogo de conteúdo associa a ilustração correta a cada signo sem alterar a apresentação atual.
 
-Nenhuma arte, paleta ou identidade visual foi criada nesta etapa. O checklist da fase visual futura esta em `CHECKLIST-IDENTIDADE-VISUAL.md`; manter caminhos para assets sem arquivo somente como metadados e nunca como referencias renderizadas.
+### Organização
 
+- `assets/astral/backgrounds/`: fundo galáctico.
+- `assets/astral/zodiac/`: as doze ilustrações, em nomes ASCII padronizados.
+- `assets/astral/celestial/`: Sol e Lua, com transparência confirmada por leitura dos pixels.
+- `assets/astral/logos/`: cópias fornecidas das marcas, sem recompressão ou alteração de cor.
+- `assets/astral/icons/`: vazio; o material de ícones recebido é uma prancha composta, não arquivos isolados.
+- `assets/astral/elements/`: vazio; estrelas, mandala e ornamentos aparecem incorporados em composições e na prancha.
+- `assets/astral/social/`: vazio; foi recebido um pôster de Aquário, mas não um conjunto exportável de artes sociais.
+- `assets/fonts/`: Young Serif e Space Grotesk locais, com arquivos de licença OFL já existentes; são compartilhados pela loja e não foram duplicados.
 
-## Configuracoes individuais preparatorias
+### Produção e publicação
 
-Cada signo possui `visualSettings` na base: chaves de paleta vazias, caminho previsto da ilustracao (metadado apenas), fundo vazio, elementos graficos vazios e arte social futura vazia. Esses caminhos nao sao emitidos como imagem, CSS ou Open Graph ate existir um arquivo aprovado.
+`npm run assets:astral:optimize` recria as cópias WebP a partir das referências locais usando Chrome, Chromium ou Edge instalado, sem dependência npm nova. A qualidade configurada é 0,98; não há recorte, redimensionamento ou alteração da proporção. As duas logos são copiadas byte a byte. O diretório local `mimo-astral/referencias_mimo_astral/` está ignorado pelo Git e não entra no build. O build copia exclusivamente os assets enumerados pelo manifesto, valida caminhos e tamanho registrado e recusa entradas fora de `assets/astral/`.
 
-Nenhuma arte nova foi criada nem referenciada. Os doze caminhos previstos de ilustração zodiacal são registrados em `data/astral/signs/signs.json` como metadados futuros; não devem ser usados em `<img>`, CSS ou Open Graph até a arte aprovada existir. As páginas atuais usam somente tipografia e símbolos textuais. Preservar os diretórios para materiais finais aprovados:
+Mockups, material fonte, testes, scripts e documentação continuam fora da saída do Cloudflare Pages. A saída de build contém apenas os arquivos aprovados por allowlist.
 
-- `assets/astral/backgrounds/`
-- `assets/astral/zodiac/`
-- `assets/astral/icons/`
-- `assets/astral/celestial/`
-- `assets/astral/social/`
-
-Adicionar artes somente quando fornecidas/aprovadas, com origem, licença, dimensões, formato e texto alternativo registrados. Não usar placeholders visuais ou caminhos para arquivos inexistentes.
+Consulte [INVENTARIO-ASSETS.md](INVENTARIO-ASSETS.md), [DIRECAO-ARTISTICA.md](DIRECAO-ARTISTICA.md) e [RELATORIO-IMPLEMENTACAO-13.md](RELATORIO-IMPLEMENTACAO-13.md) para origem, inspeção, comparação de tamanhos e limitações.

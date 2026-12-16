@@ -20,4 +20,7 @@ Paginas estaticas dos doze signos geradas da base central e integradas ao build.
 5. **Conteúdo:** doze páginas de signos, interpretações solares/lunares/ascendentes e chamada baseada no catálogo da coleção Universo Místico. Concluída na Implementação 09.
 6. **Integração e lançamento:** identidade visual aprovada, allowlist, CSP, rotas, sitemap/robots, revisão de privacidade, QA e aprovação explícita antes de publicação.
 
+7. **Preparação visual (Implementação 13):** inventário visual, otimização local sem dependências novas, assets originais preservados, manifesto e validação de publicação. Concluída sem aplicar layout ou animações.
+8. **Identidade visual (Implementação 14):** aguardar aprovação desta preparação; confirmar variantes de marca e artes que faltam; aplicar tokens e composição responsiva isolada; validar acessibilidade e regressão da loja.
+
 Cada etapa depende de critérios de aceite registrados antes de começar. Este roadmap não autoriza merge ou deploy.
