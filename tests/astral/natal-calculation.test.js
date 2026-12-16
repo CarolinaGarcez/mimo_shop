@@ -51,6 +51,22 @@ test('integrates the local Santos city, historical-zone conversion and three ast
   }
 });
 
+test('marks a natal solar sign uncertain within the independently observed model-disagreement band', async () => {
+  const result = await service.calculateNatalChart({
+    date: '2024-03-20', time: '00:06', location: selected('BR', 3449433),
+  });
+  assert.equal(result.time.utc, '2024-03-20T03:06:00.000Z');
+  assert.equal(result.status, 'uncertain');
+  assert.equal(result.sun.status, 'uncertain-sign-boundary');
+  assert.equal(result.sun.sign, null);
+  assert.equal(result.sun.degreesInSign, null);
+  assert.deepEqual(result.sun.possibleSigns, ['Peixes', 'Áries']);
+  assert.ok(Number.isFinite(result.sun.longitude));
+  assert.ok(result.uncertainties.some((message) => message.includes('perto de um limite')));
+  assert.equal(result.moon.valid, true);
+  assert.equal(result.ascendant.valid, true);
+});
+
 test('integrates an actual local city record across Brazil DST in 2018', async () => {
   const result = await service.calculateNatalChart({
     date: '2018-11-04', time: '01:30', location: selected('BR', 3449433),

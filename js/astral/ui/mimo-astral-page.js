@@ -118,7 +118,8 @@ function appendBody(parent, bodyName, body, signsByName) {
   const presentation = BODY_PRESENTATION[bodyName];
   const card = node('article', 'astral-result-card');
   card.append(node('h3', '', presentation.title));
-  const state = body?.status ?? 'unavailable';
+  const rawState = body?.status ?? 'unavailable';
+  const state = rawState === 'uncertain-sign-boundary' ? 'uncertain' : rawState;
   const stateText = state === 'valid' ? 'Calculado' : state === 'uncertain' ? 'Incerto' : 'Indisponível';
   const badge = node('span', 'astral-result-status', stateText);
   badge.dataset.state = state;
@@ -145,6 +146,8 @@ function appendBody(parent, bodyName, body, signsByName) {
       ? 'Sem o horário de nascimento, esta posição pode percorrer mais de um grau ou signo ao longo do dia local.'
       : body?.reason === 'ambiguous-local-time'
         ? 'O horário local ocorreu mais de uma vez; as possibilidades são exibidas separadamente e nenhuma foi escolhida.'
+        : body?.reason === 'near-sign-boundary'
+          ? 'A longitude está muito próxima da divisa entre dois signos e referências independentes podem classificá-la em lados diferentes.'
         : 'Os dados históricos trazem uma incerteza para esta posição.';
     card.append(node('p', 'astral-result-detail', reason));
     if (body?.possibleSigns?.length) {

@@ -35,10 +35,22 @@ test('normalizes negative and over-range angles into [0, 360)', () => {
 
 test('calculates apparent geocentric Sun longitude of date around the March 2024 ingress', () => {
   const result = service.getSunPosition('2024-03-20T03:06:00Z');
-  assert.equal(result.valid, true);
+  assert.equal(result.valid, false);
+  assert.equal(result.status, 'uncertain-sign-boundary');
   assert.equal(result.coordinate, 'geocentric-apparent-ecliptic-of-date');
-  assert.equal(result.sign, 'Peixes');
+  assert.equal(result.sign, null);
+  assert.deepEqual(result.possibleSigns, ['Peixes', 'Áries']);
+  assert.equal(result.degreesInSign, null);
   assert.ok(Math.abs(result.longitude - 359.9997093) < 0.0001);
+});
+
+test('withholds a definite solar sign when JPL and Astronomy Engine fall on opposite sides of an ingress', () => {
+  const result = service.getSunPosition('2024-06-20T20:51:00Z');
+  assert.equal(result.status, 'uncertain-sign-boundary');
+  assert.deepEqual(result.possibleSigns, ['Gêmeos', 'Câncer']);
+  assert.equal(result.sign, null);
+  assert.equal(result.degreesInSign, null);
+  assert.ok(result.warnings.some((warning) => warning.includes('referências independentes')));
 });
 
 test('calculates apparent geocentric Moon longitude of date', () => {

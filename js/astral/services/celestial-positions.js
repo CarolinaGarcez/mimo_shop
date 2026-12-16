@@ -17,6 +17,9 @@ const BODY_CONFIG = Object.freeze({
   sun: { sampleMinutes: 30, source: 'SunPosition' },
   moon: { sampleMinutes: 20, source: 'EclipticGeoMoon' },
 });
+// Largest angular difference observed against the pinned JPL Horizons audit set,
+// with a small margin. This is a caution band, not a formal accuracy bound.
+export const SIGN_BOUNDARY_CAUTION_DEGREES = 0.0011;
 
 export function normalizeLongitude(longitude) {
   if (!Number.isFinite(longitude)) return null;
@@ -67,6 +70,31 @@ function calculate(engine, body, instantUtc) {
   if (timestamp === null) return invalidResult(body, instantUtc, 'invalid-utc-instant', 'Informe um instante ISO 8601 válido em UTC, terminado em Z.');
   const longitude = angleAt(engine, body, timestamp);
   if (!Number.isFinite(longitude)) return invalidResult(body, instantUtc, 'calculation-error', 'A efeméride não retornou uma longitude finita.');
+  const classification = classifyZodiac(longitude);
+  const nearestBoundaryIndex = Math.round(longitude / 30);
+  const boundaryLongitude = normalizeLongitude(nearestBoundaryIndex * 30);
+  const boundaryDistance = Math.abs(((longitude - boundaryLongitude + 540) % 360) - 180);
+  if (boundaryDistance <= SIGN_BOUNDARY_CAUTION_DEGREES) {
+    const nextSignIndex = nearestBoundaryIndex % 12;
+    const previousSignIndex = (nextSignIndex + 11) % 12;
+    return {
+      valid: false,
+      body,
+      instantUtc: new Date(timestamp).toISOString(),
+      status: 'uncertain-sign-boundary',
+      reason: 'near-sign-boundary',
+      coordinate: 'geocentric-apparent-ecliptic-of-date',
+      longitude,
+      sign: null,
+      signIndex: null,
+      degreesInSign: null,
+      element: null,
+      modality: null,
+      possibleSigns: [ZODIAC_SIGNS[previousSignIndex].name, ZODIAC_SIGNS[nextSignIndex].name],
+      sourceFunction: BODY_CONFIG[body].source,
+      warnings: [`A longitude está a ${boundaryDistance.toFixed(6)}° de um limite zodiacal; a comparação com referências independentes encontrou classificações diferentes nesta faixa. O signo fica incerto (faixa cautelar de ${SIGN_BOUNDARY_CAUTION_DEGREES}°).`],
+    };
+  }
   return {
     valid: true,
     body,
@@ -74,7 +102,7 @@ function calculate(engine, body, instantUtc) {
     status: 'valid',
     coordinate: 'geocentric-apparent-ecliptic-of-date',
     longitude,
-    ...classifyZodiac(longitude),
+    ...classification,
     sourceFunction: BODY_CONFIG[body].source,
     warnings: [],
   };

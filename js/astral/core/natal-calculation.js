@@ -88,7 +88,7 @@ function createLocationRecord(source, location) {
 
 function summarizeCandidateResults(bodyName, results, utcOptions) {
   const bodyResults = results.map((result) => result[bodyName]);
-  const signs = [...new Set(bodyResults.filter((result) => result.valid).map((result) => result.sign))];
+  const signs = [...new Set(bodyResults.flatMap((result) => result.valid ? [result.sign] : (result.possibleSigns ?? [])))];
   const allValid = bodyResults.every((result) => result.valid);
   const signCertain = allValid && signs.length === 1;
   const base = {
@@ -114,7 +114,7 @@ function summarizeCandidateResults(bodyName, results, utcOptions) {
         sign: bodyResults[index].sign,
         element: bodyResults[index].element,
         modality: bodyResults[index].modality,
-      } : { status: bodyResults[index].status }),
+      } : { status: bodyResults[index].status, ...(bodyResults[index].possibleSigns?.length ? { possibleSigns: bodyResults[index].possibleSigns } : {}) }),
     })),
   };
   if (!allValid) base.warnings.push('Uma ou mais opções UTC não produziram resultado astronômico disponível.');
@@ -283,8 +283,8 @@ export function createNatalCalculationService({ cityDataService, timeZoneConvert
     base.time.offsetSeconds = converted.offsetSeconds;
     base.time.isDaylightSaving = converted.isDaylightSaving;
     const results = calculateAtUtc(converted.utc, location);
-    base.sun = { ...results.sun, body: 'sun', possibleSigns: results.sun.valid ? [results.sun.sign] : [], transitions: [] };
-    base.moon = { ...results.moon, body: 'moon', possibleSigns: results.moon.valid ? [results.moon.sign] : [], transitions: [] };
+    base.sun = { ...results.sun, body: 'sun', possibleSigns: results.sun.valid ? [results.sun.sign] : (results.sun.possibleSigns ?? []), transitions: [] };
+    base.moon = { ...results.moon, body: 'moon', possibleSigns: results.moon.valid ? [results.moon.sign] : (results.moon.possibleSigns ?? []), transitions: [] };
     base.ascendant = { ...results.ascendant, body: 'ascendant', possibleSigns: results.ascendant.valid ? [results.ascendant.sign] : [], transitions: [] };
     limitations.push(...(converted.warnings ?? []));
 
@@ -294,7 +294,10 @@ export function createNatalCalculationService({ cityDataService, timeZoneConvert
       unavailable.forEach((body) => limitations.push(...(body.warnings ?? [])));
       base.status = validCount === 0 ? 'unavailable' : 'uncertain';
       base.completeness = validCount === 0 ? 'none' : 'partial';
-      if (validCount > 0) uncertainties.push('Um ou mais componentes astronômicos estão indisponíveis para estes dados.');
+      if ([base.sun, base.moon].some((body) => body.reason === 'near-sign-boundary')) {
+        uncertainties.push('Sol ou Lua está perto de um limite entre signos; os signos vizinhos são apresentados como possibilidades sem escolher um deles.');
+      }
+      if (validCount > 0 && !uncertainties.length) uncertainties.push('Um ou mais componentes astronômicos estão indisponíveis para estes dados.');
       return base;
     }
 
