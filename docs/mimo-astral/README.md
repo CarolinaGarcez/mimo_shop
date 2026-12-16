@@ -7,6 +7,9 @@
 - Implementação 01 preparou arquitetura e documentação.
 - Implementação 02 fixou Astronomy Engine e Moment Timezone com dados TZDB completos.
 - Implementação 03 criou um catálogo local GeoNames, importador reproduzível, busca por país e validação de localização manual.
+- Implementação 04 criou conversão histórica de hora civil e intervalos UTC para dias locais sem horário.
+- Implementação 05 calculou longitudes geocêntricas tropicais do Sol e da Lua e signos possíveis em dias sem horário.
+- Implementação 06 implementou o ascendente por interseção geométrica oriental, com comparação algébrica publicada; validação direta com Astro.com/Astro-Seek ainda pendente.
 - A calculadora completa, interpretação astrológica e interface/identidade visual final ainda não foram implementadas. Não há resultados astrológicos simulados.
 
 ## Dados locais de cidades

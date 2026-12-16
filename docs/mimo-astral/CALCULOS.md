@@ -54,8 +54,6 @@ Moment Timezone usa a TZDB IANA 2026f completa, não uma distribuição de dez a
 
 Fonte sobre cobertura e limitações: [IANA — Time zone database](https://data.iana.org/time-zones/tz-link.html); [documentação Moment Timezone sobre bundles completos e limites](https://momentjs.com/timezone/docs/).
 
-## Próxima validação astronômica
-
 ## Posições geocêntricas do Sol e da Lua (Implementação 05)
 
 `js/astral/services/celestial-positions.js` expõe `createCelestialPositionService(engine)`. Em navegador, carregue o bundle local Astronomy Engine antes e injete `globalThis.Astronomy`; em Node, injete o módulo local `astronomy-engine`. Não há serviço externo durante a execução. O serviço aceita instantes ISO 8601 UTC explícitos terminados em `Z`.
@@ -84,3 +82,78 @@ Referência obtida na API JPL Horizons (DE441), `EPHEM_TYPE=OBSERVER`, `CENTER=5
 Nos dois pontos registrados, a diferença fica abaixo da meta inicial de 0,05°. São apenas duas amostras em uma data; não comprovam essa margem para outros séculos, datas, eventos ou todas as posições lunares. Testes comparam esses valores pontuais e datas de ingresso, sem consultar a internet durante a suíte. Fontes: [manual do JPL Horizons — parâmetros e quantidade 31](https://ssd.jpl.nasa.gov/horizons/manual.html), [documentação Astronomy Engine 2.1.19](https://github.com/cosinekitty/astronomy/blob/master/README.md) e implementação distribuída no pacote instalado.
 
 Uma consulta astrológica pode divergir de calculadoras que usam longitude média, eclíptica média, coordenadas J2000, efeméride/versão diferente ou ajustes astrológicos próprios. Nesta implementação nenhum desses quadros é misturado silenciosamente.
+
+## Ascendente tropical (Implementação 06)
+
+`js/astral/services/ascendant.js` exporta `createAscendantService(engine)` e `calculateAscendant({ instantUtc, latitude, longitude, timeKnown })`. A função exige horário conhecido e instante ISO UTC terminado em `Z`. Latitude e longitude são números decimais em graus: latitude norte positiva/sul negativa, longitude leste positiva/oeste negativa. Faixas aceitas: `−90° ≤ φ ≤ +90°` e `−180° ≤ L ≤ +180°`, com polos geográficos exatos (|φ| ≥ 89,999°) recusados porque longitude não define um meridiano local confiável no polo.
+
+### Tempo sideral e obliquidade coerentes
+
+O módulo usa a API instalada Astronomy Engine 2.1.19:
+
+1. `t = Astronomy.MakeTime(Date)` recebe o instante UTC. A biblioteca converte internamente para UT, usado na rotação terrestre, e TT, usado nos modelos de precessão/nutação e obliquidade. O modelo de ΔT é o da versão instalada; não há consulta de DUT1/EOP em runtime.
+2. `GAST_h = Astronomy.SiderealTime(t)` retorna Greenwich Apparent Sidereal Time em horas siderais `[0,24)`, relativo ao equinócio verdadeiro da data.
+3. `ε = Astronomy.e_tilt(t).tobl` retorna obliquidade verdadeira da eclíptica em graus, incluindo nutação, para a data.
+4. Com longitude terrestre `L` em graus positivos a leste, o ângulo sideral local aparente é `θ = normalize(15° × GAST_h + L)`. Não usar longitude oeste com sinal positivo nem somar longitude em horas sem conversão.
+
+Combinar GAST e obliquidade verdadeira mantém o eixo equatorial e o equinócio/eclíptica no quadro da data. O cálculo não usa sidereal médio com obliquidade verdadeira, nem coordenadas J2000 sem precessão.
+
+### Interseção vetorial e escolha do ramo oriental
+
+Todas as componentes vetoriais abaixo são adimensionais e expressas no sistema equatorial verdadeiro da data; trigonometria recebe radianos. Converter `φ`, `θ` e `ε` de graus por `rad = grau × π/180`.
+
+O vetor zenital local (normal unitária ao plano do horizonte) é:
+
+```text
+n_h = (cos φ cos θ, cos φ sin θ, sin φ)
+```
+
+A normal unitária ao plano eclíptico da data é:
+
+```text
+n_e = (0, −sin ε, cos ε)
+```
+
+Ela é ortogonal a qualquer ponto eclíptico `r(λ) = (cos λ, sin λ cos ε, sin λ sin ε)`. A direção da linha de interseção entre os planos vem do produto vetorial:
+
+```text
+d = n_h × n_e
+P = d / ||d||
+```
+
+`P` e `−P` são os dois pontos opostos onde horizonte e eclíptica se cruzam. O eixo unitário local para leste no quadro equatorial é `e = (−sin θ, cos θ, 0)`. Escolher `P` quando `P·e > 0`; caso contrário escolher `−P`. Isso resolve os quadrantes via produto vetorial/`atan2` e escolhe o cruzamento oriental, em vez do descendente ocidental. `P·e` próximo de zero não discrimina leste/oeste de modo confiável e retorna erro explícito.
+
+Para transformar o vetor equatorial escolhido de volta à eclíptica da data, inverter a rotação de obliquidade em torno do eixo x:
+
+```text
+x_ecl = x_eq
+y_ecl = y_eq cos ε + z_eq sin ε
+λ_asc = normalize(deg(atan2(y_ecl, x_ecl)))
+normalize(a) = ((a mod 360°) + 360°) mod 360°
+```
+
+O intervalo final é `[0°,360°)`. Signo é `floor(λ_asc/30°)` sem arredondar antes; o grau dentro do signo é `λ_asc − 30° × índice`. A normalização e `atan2(y,x)` preservam quadrantes e o sinal de longitude geográfica. Refração não participa: o ascendente aqui é a interseção geométrica definida, não um fenômeno de visibilidade atmosférica.
+
+### Degenerações e latitudes extremas
+
+- Se `||n_h × n_e||` for numericamente nulo, os planos são paralelos/quase paralelos e não há solução única confiável.
+- Se a projeção leste do ponto for numericamente nula, o cruzamento não tem ramo oriental discriminável.
+- Polos |φ| ≥ 89,999° são recusados; a longitude geográfica não ancora um meridiano local único ali.
+- Para |φ| > 66,56°, a função retorna resultado com aviso polar. Em latitudes circumpolares, durações de signos podem ser muito curtas e o ascendente pode variar de modo não intuitivo ou descontínuo; a interseção ainda deve passar os critérios geométricos acima.
+- `timeKnown: false` sempre retorna `unknown-time`. Data sem horário não autoriza assumir meio-dia.
+
+### Verificação matemática independente e amostras
+
+A implementação vetorial é comparada em teste com a forma escalar `atan2(cos θ, −sin θ cos ε − tan φ sin ε)`, que é a forma de quadrante oriental derivada do cruzamento horizonte/eclíptica. Ela é equivalente à expressão de ascendente e às instruções de resolução de quadrantes publicadas no material técnico do [Astro.com/Astrodienst](https://www.astro.com/swisseph/Table_Arctic_Placidus_readme.pdf) e à derivação astronômica com triângulo PZX de [Kerykeion](https://kerykeion.net/content/learn-astrology/tech-chart-angles). Teste em 2024-06-21T12:00:00Z, Astronomy Engine 2.1.19, mesma GAST/obliquidade para ambos os lados:
+
+| Latitude | Longitude | Ascendente pelo produto vetorial | Fórmula `atan2` | Diferença angular |
+|---:|---:|---:|---:|---:|
+| +51,5074° | −0,1278° | 180,03394593° (Libra 0,03394593°) | 180,03394593° | < 1e−10° |
+| −23,5505° | −46,6333° | 122,32508263° (Leão 2,32508263°) | 122,32508263° | < 1e−10° |
+| 0° | 0° | 180,19174551° (Libra 0,19174551°) | 180,19174551° | < 1e−10° |
+| +35° | +151,2° | 317,71934272° (Aquário 17,71934272°) | 317,71934272° | < 1e−10° |
+| +40° | −74° | 121,53567447° (Leão 1,53567447°) | 121,53567447° | < 1e−10° |
+
+Essa tabela valida equivalência matemática, não é uma leitura direta dos outputs dos sites. A página técnica do Astro.com descreve a fórmula e a necessidade de corrigir quadrantes; a FAQ declara que o hemisfério sul não altera a definição física do ponto oriental ([FAQ Astro.com](https://www.astro.com/faq/fq_fh_calc_e.htm)). Não foi possível obter charts reproduzíveis diretamente: as páginas de cálculo do Astro.com exigem fluxo de perfil/sessão e o endpoint público do Astro-Seek respondeu HTTP 403 ao acesso automatizado. Por isso não registramos graus atribuídos a esses dois sites nem afirmamos comparação direta concluída. Obter e conferir esses charts com mesmos UTC/coordenadas e tropicalidade é pendência antes de certificação externa.
+
+Casos instrumentais desta etapa incluem latitude norte/sul/equador, longitudes leste/oeste, um ciclo que cobre os doze signos, mudança de Libra a Escorpião com avanço de quatro horas, coordenadas polares, UTC inválido e conversões civis em São Paulo no DST histórico de 2018 e após sua extinção em 2019. O resultado polar só é entregue se passar as checagens da interseção; aviso acompanha o valor.

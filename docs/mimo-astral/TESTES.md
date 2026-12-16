@@ -1,10 +1,20 @@
 # Testes
 
+## Implementação 06 — ascendente tropical
+
+Ambiente: Node v26.14.0, npm 11.21.3, Astronomy Engine 2.1.19.
+
+- `npm run test:astral`: 42 testes passaram; 9 cobrem diretamente o ascendente.
+- Casos: conjunto dos 12 signos em amostras de dez minutos no equador; latitudes norte/sul/equador; longitudes orientais/ocidentais; verificação de quadrantes contra forma escalar `atan2` publicada; mudança de signo com o tempo; polo e aviso polar; entrada UTC e coordenadas inválidas; horário desconhecido; conversão para UTC no DST brasileiro de 2018 e após seu fim em 2019.
+- Cinco combinações de localidade em `2024-06-21T12:00Z` comparam o produto vetorial à fórmula escalar e têm diferença inferior a `1e−10°`.
+- Astro.com publica fórmula técnica usada para verificação algébrica. Não foi obtido output de chart direto do Astro.com nem do Astro-Seek neste ambiente (fluxo de perfil/sessão e HTTP 403, respectivamente); nenhuma saída foi inventada. Comparação direta ainda pendente.
+- Não foram realizados testes de navegador ou integração da rota.
+
 ## Implementação 05 — motor de posições do Sol e da Lua
 
 Ambiente: Node v26.14.0, npm 11.21.3, Astronomy Engine 2.1.19.
 
-- `npm run test:astral`: 33 testes passaram; 11 cobrem diretamente posições/classificação zodiacal e 22 cobrem dependências, catálogo e fusos das etapas anteriores.
+- `npm run test:astral` após a etapa 05: 33 testes passaram; 11 cobrem diretamente posições/classificação zodiacal e 22 cobrem dependências, catálogo e fusos das etapas anteriores.
 - Cobertura nova: 12 signos, elementos/modalidades, limites exatos de 30°, longitude imediatamente inferior ao limite, normalização negativa/maior que 360°, longitudes Solar e lunar, comparação pontual com Horizons, cruzamento 359°→0°, ingresso solar, mudança lunar, horário desconhecido, bisseção e entradas UTC inválidas.
 - Comparação registrada em `CALCULOS.md`: JPL Horizons DE441, geocentro, quantidade 31, 2024-03-20T03:06:00Z. Diferenças observadas de aproximadamente 0,000014° Sol e 0,000442° Lua. Isso documenta dois pontos e não certifica precisão geral de 0,05°.
 - Serviços exigem Astronomy Engine local injetado, não fazem chamadas de rede. A transição do Sol foi localizada em torno de 2024-03-20T03:06:24Z, inclusive atravessando a descontinuidade numérica 360°/0°; a Lua mudou de Virgem para Libra em 2024-01-03.

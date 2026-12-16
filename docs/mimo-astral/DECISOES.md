@@ -71,3 +71,13 @@ Consumir os intervalos UTC reais do dia local produzidos pelo serviço de fuso. 
 ## D18 — Referência de precisão pontual
 
 Registrar comparação executada com JPL Horizons DE441, geocentro e longitude eclíptica aparente da data. Em 2024-03-20T03:06Z, diferença observada de cerca de 0,000014° para o Sol e 0,000442° para a Lua. Evidência pontual inferior a 0,05°, insuficiente para certificar a meta em geral; convenções de efeitos aparentes têm diferenças.
+
+## D19 — Ascendente por interseção vetorial e quadro da data
+
+Usar GAST de `Astronomy.SiderealTime` (horas) mais longitude geográfica leste (graus), e verdadeira obliquidade `e_tilt(...).tobl` (graus). Formar normais unitárias aos planos do horizonte local e da eclíptica no equatorial da data; a direção do produto vetorial fornece os dois cruzamentos. Selecionar o vetor com projeção positiva no eixo leste local e inverter a transformação equatorial/eclíptica da data para extrair longitude tropical. A formulação é testada contra a forma `atan2` publicada para o ascendente, com todos os quadrantes preservados.
+
+Rejeitar latitude |φ| ≥ 89,999° por ambiguidade do meridiano local polar; rejeitar planos paralelos/quase paralelos ou cruzamento sem lado oriental único. Acima de |66,56°|, retornar aviso sobre cruzamentos rápidos e comportamento polar. O módulo não aplica refração e não retorna ascendente sem horário conhecido.
+
+## D20 — Comparação externa do ascendente ainda não certificada
+
+Astro.com publica fórmula e resolução de quadrantes em tabela técnica de casas, permitindo comparação algébrica. Neste ambiente a página de cálculo do Astro.com não forneceu uma sessão/chart reproduzível e Astro-Seek respondeu HTTP 403 às URLs de cálculo; não fabricar saídas. A comparação direta com resultados de ambos os sites continua pendente e deve preceder a aprovação final de precisão.

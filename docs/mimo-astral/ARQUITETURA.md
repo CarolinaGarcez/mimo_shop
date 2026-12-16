@@ -8,6 +8,7 @@ A loja usa HTML, CSS e JavaScript estáticos, publicados pelo `scripts/build-pag
 - `js/astral/services/city-data.js`: normalização sem acentos/caixa, busca, validação manual, carregamento do índice e cache de um catálogo JSON por país; só busca caminhos locais.
 - `js/astral/services/timezone-conversion.js`: conversão de data/hora civil local para UTC e intervalos UTC de um dia local, usando uma instância Moment Timezone injetada.
 - `js/astral/services/celestial-positions.js`: longitudes zodiacais aparentes geocêntricas do Sol e da Lua e análise de signos possíveis em todos os intervalos UTC de um dia sem horário. Recebe Astronomy Engine por injeção.
+- `js/astral/services/ascendant.js`: ascendente tropical como interseção geométrica oriental entre horizonte local e eclíptica da data; exige UTC e coordenadas validadas.
 - `js/astral/ui/city-picker.js`: seletor acessível de país, consulta, sugestões, distinção de homônimos, seleção obrigatória, coordenadas/fuso e formulário manual.
 - `js/astral/services/`: demais adaptadores para dados e cálculos, sem APIs pagas.
 - `js/astral/ui/`: interface e páginas de signos.
@@ -22,6 +23,8 @@ A loja usa HTML, CSS e JavaScript estáticos, publicados pelo `scripts/build-pag
 O módulo de fuso não consulta `Date` no fuso do dispositivo. A página futura deve carregar primeiro o bundle local de Moment Timezone e criar o serviço com `createTimeZoneConverter(globalThis.moment)`. A rota ainda não o integra a um formulário.
 
 O serviço de posições deve ser criado após carregar o bundle local `vendor/astral/astronomy-engine-2.1.19.min.js`, usando `createCelestialPositionService(globalThis.Astronomy)` no navegador. Em Node, os testes injetam o pacote fixado. A API não usa `GeoMoon` como se fosse eclíptica da data: usa `SunPosition` e `EclipticGeoMoon`, conforme metodologia em `CALCULOS.md`.
+
+O serviço de ascendente usa a mesma biblioteca local injetada e combina `SiderealTime` (GAST em horas) com `e_tilt(...).tobl` (obliquidade verdadeira em graus). Constrói os planos no quadro equatorial da data, cruza suas normais, escolhe a interseção com componente leste positiva e transforma o vetor ao quadro eclíptico da data. Horário desconhecido, polos e interseções degeneradas não geram ascendente.
 
 O seletor é uma implementação modular disponível no build; a rota da calculadora segue protegida até integração da página futura.
 

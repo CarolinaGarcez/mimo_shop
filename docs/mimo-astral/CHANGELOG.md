@@ -1,5 +1,13 @@
 ﻿# Changelog
 
+## 1.0.5 — Implementação 06
+
+- Implementado `js/astral/services/ascendant.js`: GAST local, obliquidade verdadeira da data, cruzamento geométrico do horizonte/eclíptica e seleção da interseção oriental.
+- Classifica longitude tropical com signo, graus, elemento e modalidade; valida UTC/coordenadas, recusa hora desconhecida e coordenadas polares degeneradas, e avisa em latitudes polares.
+- Adicionados testes para doze signos, hemisférios, equador, longitudes leste/oeste, mudanças de signo, quadrantes, latitude extrema, UTC inválido e DST histórico.
+- Método comparado algebricamente com fórmula técnica do Astro.com e derivação independente; comparação direta de charts Astro.com/Astro-Seek permanece pendente por limitações de acesso, sem valores inventados.
+- Nenhuma integração de página, alteração comercial, merge ou deploy.
+
 ## 1.0.4 — Implementação 05
 
 - Implementado `js/astral/services/celestial-positions.js` com longitudes geocêntricas aparentes do Sol e da Lua na eclíptica da data, usando Astronomy Engine local injetado.

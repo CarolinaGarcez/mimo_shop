@@ -1,7 +1,8 @@
 ﻿# Pendências
 
 - Ampliar a validação da meta de 0,05° em múltiplas datas, épocas e faixas lunares; dois pontos JPL registrados ainda não comprovam precisão geral.
-- Definir método, faixa suportada e casos de referência para ascendente (não implementado).
+- Comparar charts diretos do ascendente com Astro.com e Astro-Seek usando os mesmos instantes UTC e coordenadas; o fluxo de cálculo do Astro.com não foi concluído e Astro-Seek respondeu 403 neste ambiente.
+- Ampliar verificações do ascendente em várias épocas e validar tolerância contra outputs externos; equivalência atual com a fórmula publicada não substitui essa comparação.
 - Avaliar casos de timezone anteriores a 1970 para localidades com dados históricos escassos.
 - A cobertura fora do Brasil usa GeoNames `cities5000`; adicionar recortes menores apenas com critérios de tamanho/desempenho e atribuição mantidos.
 - Revisar a qualidade e pertinência dos nomes alternativos automáticos; a lista multilíngue completa `alternateNamesV2.zip` não foi importada.
