@@ -594,11 +594,15 @@ if (robotsSitemaps.length !== 1 || robotsSitemaps[0] !== `${productionBase}/site
 }
 const sitemapCanonicalUrls = [
   ...[...canonicalPages.entries()]
+    .filter(([page]) => !page.startsWith('mimo-astral/signos/'))
     .filter(([page]) => !/\bnoindex\b/i.test(readSource(page).match(/<meta\b[^>]*name="robots"[^>]*content="([^"]+)"/i)?.[1] ?? ''))
     .map(([, canonical]) => canonical),
   ...dynamicCanonicalPages.map(([, canonical]) => canonical),
 ].sort();
 if (new Set(sitemapCanonicalUrls).size !== sitemapCanonicalUrls.length) fail('public canonical URLs must be unique before sitemap generation');
+if (sitemapCanonicalUrls.some((url) => new URL(url).pathname.startsWith('/mimo-astral/signos/'))) {
+  fail('Mimo Astral sign pages must remain out of the production sitemap until launch approval');
+}
 
 const notFound = readSource('404.html');
 if (!/<meta\b[^>]*name="robots"[^>]*content="noindex,follow"/i.test(notFound) || /<link\b[^>]*\brel="canonical"/i.test(notFound)) {

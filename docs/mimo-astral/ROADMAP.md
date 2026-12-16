@@ -1,3 +1,7 @@
+
+## Implementacao 10
+
+Paginas estaticas dos doze signos geradas da base central e integradas ao build. A inclusao dessas URLs no sitemap de producao fica para a aprovacao de lancamento.
 ﻿# Roadmap
 
 1. **Implementação 01 — preparação:** auditoria, branch, diretórios, documentação e proteção de arquivos internos. Concluída neste commit após revisão.

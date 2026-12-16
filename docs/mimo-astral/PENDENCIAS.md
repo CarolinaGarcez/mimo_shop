@@ -1,3 +1,6 @@
+
+- Incluir as URLs dos signos no sitemap somente apos aprovacao do lancamento.
+- Definir identidade visual e fornecer as ilustracoes, fundos, elementos graficos e artes sociais finais aprovados.
 ﻿# Pendências
 
 - Ampliar a validação da meta de 0,05° em múltiplas datas, épocas e faixas lunares; dois pontos JPL registrados ainda não comprovam precisão geral.

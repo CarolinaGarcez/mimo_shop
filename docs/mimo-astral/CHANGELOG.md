@@ -1,3 +1,11 @@
+## 1.0.10 — Implementacao 10
+
+- Aprimorado o gerador reutilizavel das paginas de signo com chamada a colecao apontando para o produto publicado existente no catalogo.
+- Adicionadas configuracoes visuais individuais preparatorias, sem definir paletas nem referenciar artes inexistentes.
+- Mantidas as 12 paginas estaticas e metadados SEO individuais; o build mantem paginas de signos fora do sitemap ate aprovacao do lancamento.
+- Ampliados testes da base, conteudo, navegacao, SEO, aviso, CTA e configuracao visual; loja e catalogo existentes nao foram alterados.
+- Nenhum merge ou deploy.
+
 ﻿# Changelog
 
 ## 1.0.6 — Implementação 07

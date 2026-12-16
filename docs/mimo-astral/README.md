@@ -1,3 +1,7 @@
+## Implementacao 10 — paginas de signos
+
+O gerador estatico `scripts/generate-astral-sign-pages.mjs` cria o indice e as 12 paginas individuais a partir da base central. Execute `node scripts/generate-astral-sign-pages.mjs` apos editar os conteudos. As paginas incluem links de navegacao, metadados SEO e chamada ao produto Universo Mistico do catalogo existente. O build publica os arquivos de rota, mas retira suas URLs do sitemap ate aprovacao do lancamento. Nenhuma arte ou paleta final e definida nesta etapa.
+
 ﻿# Mimo Astral
 
 **Mimo Astral — Seu universo nas estrelas** é uma ferramenta gratuita e permanente da Mimo Digital, criada e desenvolvida pelo Vira Mato — Estúdio Criativo. Esta pasta reúne a documentação interna da V1.0.
@@ -12,6 +16,7 @@
 - Implementação 06 implementou o ascendente por interseção geométrica oriental, com comparação algébrica publicada; validação direta com Astro.com/Astro-Seek ainda pendente.
 - Implementação 08 integrou a página funcional provisória em `/mimo-astral/`: apresentação, formulário, seleção local de cidade ou coordenadas, resultados do motor e estados de incerteza. A identidade visual definitiva permanece futura. Não há resultados astronômicos simulados.
 - Implementação 09 acrescentou conteúdo autoral estruturado para os 12 signos, 36 interpretações (Sol, Lua e ascendente), páginas estáticas individuais e apresentação personalizada que só interpreta posições confirmadas.
+- Implementação 10 completou template estático reutilizável, navegação, SEO e CTA de produto para as doze páginas; suas URLs ficam fora do sitemap até a aprovação do lançamento.
 - A chamada da coleção Universo Místico consulta o catálogo de produtos publicado e habilitado; atualmente identifica o Calendário Pôster 2027, sem copiar preço ou checkout para o Mimo Astral.
 
 ## Dados locais de cidades

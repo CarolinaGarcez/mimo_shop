@@ -5,6 +5,9 @@ import { fileURLToPath } from 'node:url';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const source = JSON.parse(readFileSync(path.join(root, 'data/astral/signs/signs.json'), 'utf8'));
 const signs = source.signs;
+const products = JSON.parse(readFileSync(path.join(root, 'data/products.json'), 'utf8'));
+const universeProduct = products.find((product) => product.id === 'calendario-poster-2027-universo-mistico' && product.status === 'published' && product.purchaseEnabled === true);
+if (!universeProduct) throw new Error('Published Universo Místico catalog item not found');
 const origin = 'https://mimo-shop.pages.dev';
 const escapeHtml = (value) => String(value ?? '').replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
 const titleFor = (sign) => `${sign.name}: significado simbólico do signo | Mimo Astral`;
@@ -90,6 +93,9 @@ function page(sign, position) {
       <a class="astral-button" href="/mimo-astral/">Calcular meu mapa</a>
       <a class="astral-button astral-button-secondary" href="/mimo-astral/signos/${next.slug}/">${escapeHtml(next.name)} →</a>
     </nav>
+    <section class="astral-results astral-sign-collection" aria-labelledby="universe-title">
+      <div class="astral-section-heading"><p class="astral-kicker">Da Mimo Digital</p><h2 id="universe-title">Coleção Universo Místico</h2><p>Leve um pouco desse universo para o seu espaço.</p><a class="astral-button" href="/produtos/${escapeHtml(universeProduct.id)}/">Conheça ${escapeHtml(universeProduct.name)}</a></div>
+    </section>
   </main>
   <footer class="astral-footer">
     <p class="astral-disclaimer">O Mimo Astral é uma ferramenta de entretenimento e exploração simbólica. Embora utilize cálculos astronômicos para determinar posições celestes, as interpretações astrológicas não possuem comprovação científica.</p>

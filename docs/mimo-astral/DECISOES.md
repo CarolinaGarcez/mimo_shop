@@ -1,3 +1,7 @@
+## D12 — paginas dos signos e aprovacao de lancamento
+
+As 12 paginas sao HTML estatico gerado por template reutilizavel a partir da base central. Configuracoes individuais de paleta/arte ficam como metadados neutros sem arquivos provisorios. O produto Universo Mistico e resolvido pelo ID existente no catalogo e nao replica preco nem checkout. As paginas fazem parte do build e das rotas locais, mas seus canonical URLs sao temporariamente excluidos do sitemap; inclusao futura exige aprovacao de lancamento.
+
 ﻿# Decisões técnicas
 
 ## D01 — Branch de implementação

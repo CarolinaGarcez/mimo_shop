@@ -1,3 +1,7 @@
+
+## Configuracoes individuais preparatorias
+
+Cada signo possui `visualSettings` na base: chaves de paleta vazias, caminho previsto da ilustracao (metadado apenas), fundo vazio, elementos graficos vazios e arte social futura vazia. Esses caminhos nao sao emitidos como imagem, CSS ou Open Graph ate existir um arquivo aprovado.
 ﻿# Assets
 
 Nenhuma arte nova foi criada nem referenciada. Os doze caminhos previstos de ilustração zodiacal são registrados em `data/astral/signs/signs.json` como metadados futuros; não devem ser usados em `<img>`, CSS ou Open Graph até a arte aprovada existir. As páginas atuais usam somente tipografia e símbolos textuais. Preservar os diretórios para materiais finais aprovados:

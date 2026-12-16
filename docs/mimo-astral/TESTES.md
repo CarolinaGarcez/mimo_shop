@@ -1,5 +1,15 @@
 # Testes
 
+## Implementação 10 — páginas individuais
+
+
+Execução nesta implementação: `npm run test:astral` passou (56/56); `node scripts/build-pages.mjs --out-dir backups/astral-impl10-review-v2` validou 390 arquivos allowlisted e gerou 10 páginas dinâmicas de produto. Foram confirmadas as 12 páginas individuais, zero URLs de signos no sitemap e zero documentos/testes/dependências internas no build. Chrome headless abriu `/mimo-astral/signos/aries/` em viewport 390×844; DOM mostrou o título/símbolo correto, CTA e aviso obrigatório. CSS inclui breakpoints em 720px e 420px. Não foi feita auditoria visual de todos os dispositivos nem teste nos headers reais do edge Cloudflare.
+
+Testes em `tests/astral/sign-content.test.js` cobrem os 12 registros, configurações visuais sem ativos ficticios, conteúdo/slug/símbolo, canonical e Open Graph individuais, interpretacoes e frase da base, aviso obrigatorio, links internos para slugs conhecidos, retorno a calculadora e CTA do produto real. `scripts/build-pages.mjs` valida allowlist e referencias e gera sitemap sem URLs de signos enquanto o lançamento nao for aprovado.
+
+Executar `npm run test:astral` e o build seguro `node scripts/build-pages.mjs --out-dir backups/<nome-novo>`. O build deve incluir as 12 paginas, preservar demais rotas e excluir documentacao, testes e dependencias de desenvolvimento. A responsividade usa CSS isolado `.astral-page`; nao se aplica identidade visual final.
+
+
 ## Implementação 09 — conteúdo, resultados e produto
 
 - `npm run test:astral`: 56/56 aprovados. Quatro novos casos verificam estrutura dos doze signos, 36 interpretações únicas, frases fornecidas, páginas estáticas/canonicals, filtro de produto e integração das posições reais com a interpretação correspondente.

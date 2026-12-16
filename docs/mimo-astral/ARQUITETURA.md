@@ -1,3 +1,9 @@
+## Implementacao 10 — paginas dos signos
+
+`data/astral/signs/signs.json` continua como fonte unica do conteudo e agora guarda `visualSettings` por signo: paleta, caminho previsto da ilustracao principal, fundo, elementos graficos e arte social futura. Campos sem arte/configuracao aprovada ficam vazios; o gerador nao os converte em referencias de arquivo. `scripts/generate-astral-sign-pages.mjs` produz as doze paginas e o indice estatico, reutilizando um template. A chamada comercial seleciona o item publicado e habilitado `calendario-poster-2027-universo-mistico` do catalogo e aponta para sua pagina interna.
+
+O build inclui as paginas e valida links/metadados, mas exclui `/mimo-astral/signos/` do sitemap gerado ate aprovacao explicita de lancamento. A navegacao direta/local e os links internos continuam disponiveis.
+
 ﻿# Arquitetura — Mimo Astral
 
 A loja usa HTML, CSS e JavaScript estáticos, publicados pelo `scripts/build-pages.mjs` por allowlist. Documentação, testes, fontes ZIP e `node_modules/` permanecem fora da saída pública.

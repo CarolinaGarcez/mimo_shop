@@ -45,6 +45,12 @@ test('contains the twelve tropical signs with unique slugs, expected metadata an
     assert.ok(Array.isArray(sign.potentialities) && sign.potentialities.length >= 3);
     assert.ok(Array.isArray(sign.challenges) && sign.challenges.length >= 3);
     assert.match(sign.illustrationPath, /^assets\/astral\/zodiac\/[a-z]+\.webp$/);
+    assert.deepEqual(Object.keys(sign.visualSettings), ['palette', 'principalIllustration', 'background', 'graphicElements', 'shareArt']);
+    assert.deepEqual(sign.visualSettings.palette, { primary: null, secondary: null, background: null });
+    assert.equal(sign.visualSettings.principalIllustration, sign.illustrationPath);
+    assert.equal(sign.visualSettings.background, null);
+    assert.deepEqual(sign.visualSettings.graphicElements, []);
+    assert.equal(sign.visualSettings.shareArt, null);
     assert.equal(sign.phrase, approvedPhrases.get(sign.name));
     assert.deepEqual(Object.keys(sign.interpretations).sort(), ['ascendant', 'moon', 'sun']);
   }
@@ -67,6 +73,13 @@ test('each generated public sign page is canonical, links to the sign list, and 
     assert.ok(html.includes(sign.interpretations.ascendant));
     assert.ok(html.includes(sign.phrase));
     assert.ok(html.includes('/mimo-astral/signos/'));
+    assert.match(html, new RegExp(`<link rel="canonical" href="https://mimo-shop\\.pages\\.dev/mimo-astral/signos/${sign.slug}/">`));
+    assert.ok(html.includes('property="og:title"') && html.includes('name="description"'));
+    assert.ok(html.includes('/produtos/calendario-poster-2027-universo-mistico/'));
+    assert.ok(html.includes('O Mimo Astral é uma ferramenta de entretenimento e exploração simbólica.'));
+    const internalSignLinks = [...html.matchAll(/href="\/mimo-astral\/signos\/([a-z]+)\/"/g)].map(([, slug]) => slug);
+    assert.ok(internalSignLinks.length >= 2);
+    assert.ok(internalSignLinks.every((slug) => signsData.signs.some((candidate) => candidate.slug === slug)));
     assert.doesNotMatch(html, /<img\b[^>]*assets\/astral\/zodiac\//i);
   }
 });
