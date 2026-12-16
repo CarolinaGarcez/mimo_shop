@@ -157,3 +157,33 @@ A implementação vetorial é comparada em teste com a forma escalar `atan2(cos 
 Essa tabela valida equivalência matemática, não é uma leitura direta dos outputs dos sites. A página técnica do Astro.com descreve a fórmula e a necessidade de corrigir quadrantes; a FAQ declara que o hemisfério sul não altera a definição física do ponto oriental ([FAQ Astro.com](https://www.astro.com/faq/fq_fh_calc_e.htm)). Não foi possível obter charts reproduzíveis diretamente: as páginas de cálculo do Astro.com exigem fluxo de perfil/sessão e o endpoint público do Astro-Seek respondeu HTTP 403 ao acesso automatizado. Por isso não registramos graus atribuídos a esses dois sites nem afirmamos comparação direta concluída. Obter e conferir esses charts com mesmos UTC/coordenadas e tropicalidade é pendência antes de certificação externa.
 
 Casos instrumentais desta etapa incluem latitude norte/sul/equador, longitudes leste/oeste, um ciclo que cobre os doze signos, mudança de Libra a Escorpião com avanço de quatro horas, coordenadas polares, UTC inválido e conversões civis em São Paulo no DST histórico de 2018 e após sua extinção em 2019. O resultado polar só é entregue se passar as checagens da interseção; aviso acompanha o valor.
+
+## Orquestração natal (Implementação 07)
+
+`js/astral/core/natal-calculation.js` exporta `createNatalCalculationService({ cityDataService, timeZoneConverter, celestialPositionService, ascendantService })`. A API pública é assíncrona porque a cidade oficial é carregada sob demanda pelo catálogo local: `await service.calculateNatalChart(input)`. Não depende de HTML/DOM nem de interface.
+
+Entrada documentada:
+
+```js
+{
+  date: '2024-05-15',
+  time: '10:30',                 // omitido quando timeUnknown: true
+  timeUnknown: false,
+  location: { source: 'catalog', countryCode: 'BR', cityId: 3449433 }
+  // ou: { source: 'manual', latitude: -23.96, longitude: -46.33,
+  //       timeZone: 'America/Sao_Paulo' }
+}
+```
+
+Uma cidade só é aceita se `cityId` existir no arquivo do `countryCode` escolhido; o serviço não confia em coordenadas de cidade recebidas arbitrariamente do HTML. Entrada manual reutiliza validação IANA e limites geográficos existente. Sequência: valida data/hora/local; carrega e resolve localização; converte o horário civil em UTC via TZDB; calcula posições geocêntricas solar/lunar e ascendente topocêntrico geométrico pelo local; retorna signos, graus, elementos e modalidades.
+
+### Estados e ausência de escolha arbitrária
+
+- `valid`: entrada resolvida e os três componentes foram calculados; `completeness: complete`.
+- `uncertain`: horário civil duplicado, horário desconhecido, ressalva histórica do fuso ou resultado parcial; cada componente indica seu próprio status e suas opções/signos possíveis.
+- `unavailable`: nenhuma solução astronômica pôde ser entregue com segurança, ou uma exceção interna foi convertida num erro genérico.
+- `invalid`: dado de entrada inválido ou horário local inexistente; erros enumerados por código em `errors`, sem normalização silenciosa.
+
+`valid` em cada corpo indica se existe um resultado único. Com horário desconhecido, Sol e Lua retornam `status: uncertain`, longitudes/graus `null` e `possibleSigns` calculados ao longo dos intervalos UTC reais; mesmo quando o signo não muda, não há grau único. Ascendente retorna `unavailable`. Horário duplicado retorna as opções UTC do conversor e posições separadas para cada instante; os campos singulares de longitude permanecem `null`, embora um signo comum possa ser indicado. Nenhuma opção é escolhida silenciosamente.
+
+O objeto também contém `location` resolvida, `time` (UTC, offset/DST ou opções/intervalos), `uncertainties`, `errors` e `limitations`. Campos de nascimento existem apenas na chamada e retorno em memória; o serviço não os guarda, registra em console/log, coloca em URL ou envia para rede. Catálogo é mesmo domínio; cálculos são executados localmente. Exceções são capturadas e substituídas por `CALCULATION_FAILURE` sem incluir mensagem/stack original.

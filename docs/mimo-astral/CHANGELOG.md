@@ -1,5 +1,14 @@
 ﻿# Changelog
 
+## 1.0.6 — Implementação 07
+
+- Criado `js/astral/core/natal-calculation.js`, serviço assíncrono e independente de HTML que integra catálogo GeoNames local, validação manual, fusos históricos, posições solar/lunar e ascendente.
+- Retorna estados gerais e por corpo (`valid`, `uncertain`, `unavailable`, `invalid`), UTC/offset, longitudes/graus, signos, elementos/modalidades, opções ambíguas, incertezas, erros e limitações.
+- Horários duplicados calculam todos os instantes possíveis; horários desconhecidos analisam o dia local sem inventar longitude/grau ou ascendente.
+- Sem persistência, logs com dados pessoais ou serviços externos; exceções são reduzidas a erro central genérico.
+- 10 testes integrados adicionados com cidades GeoNames locais, fusos, datas, DST, ambiguidade e entradas inválidas.
+- Nenhuma integração visual, alteração comercial, merge ou deploy.
+
 ## 1.0.5 — Implementação 06
 
 - Implementado `js/astral/services/ascendant.js`: GAST local, obliquidade verdadeira da data, cruzamento geométrico do horizonte/eclíptica e seleção da interseção oriental.

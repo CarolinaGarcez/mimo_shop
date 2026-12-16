@@ -1,10 +1,19 @@
 # Testes
 
+## Implementação 07 — integração do motor natal
+
+Ambiente: Node v26.14.0, npm 11.21.3. `tests/astral/natal-calculation.test.js` injeta os módulos reais e lê registros do snapshot GeoNames local; Fetch é substituído por adaptador de arquivos em memória.
+
+- 10 testes integrados cobrem Santos/Brasil, Nova York/EUA, local manual Kathmandu (UTC+05:45), horário de verão histórico brasileiro de 2018, horário desconhecido com possível transição Peixes/Áries, horário duplicado de Nova York com dois cálculos UTC, hora inexistente, data/hora inválidas, cidade inexistente, coordenadas manuais inválidas, determinismo e falha centralizada sem detalhe sensível.
+- Em horário desconhecido, os corpos Sol/Lua ficam incertos com longitude nula e signos possíveis; ascendente indisponível. Horário ambíguo retorna resultados por opção e não escolhe uma delas.
+- Teste de falha injeta exceção contendo texto privado; a resposta não expõe esse texto. Nenhum dado é enviado pela suíte a serviços externos.
+- Suíte cumulativa `npm run test:astral`: 52/52 testes aprovados após esta implementação.
+
 ## Implementação 06 — ascendente tropical
 
 Ambiente: Node v26.14.0, npm 11.21.3, Astronomy Engine 2.1.19.
 
-- `npm run test:astral`: 42 testes passaram; 9 cobrem diretamente o ascendente.
+- `npm run test:astral` após a etapa 06: 42 testes passaram; 9 cobrem diretamente o ascendente.
 - Casos: conjunto dos 12 signos em amostras de dez minutos no equador; latitudes norte/sul/equador; longitudes orientais/ocidentais; verificação de quadrantes contra forma escalar `atan2` publicada; mudança de signo com o tempo; polo e aviso polar; entrada UTC e coordenadas inválidas; horário desconhecido; conversão para UTC no DST brasileiro de 2018 e após seu fim em 2019.
 - Cinco combinações de localidade em `2024-06-21T12:00Z` comparam o produto vetorial à fórmula escalar e têm diferença inferior a `1e−10°`.
 - Astro.com publica fórmula técnica usada para verificação algébrica. Não foi obtido output de chart direto do Astro.com nem do Astro-Seek neste ambiente (fluxo de perfil/sessão e HTTP 403, respectivamente); nenhuma saída foi inventada. Comparação direta ainda pendente.

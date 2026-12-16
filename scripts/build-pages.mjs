@@ -55,6 +55,7 @@ const sourceFiles = [
   'js/astral/services/timezone-conversion.js',
   'js/astral/services/celestial-positions.js',
   'js/astral/services/ascendant.js',
+  'js/astral/core/natal-calculation.js',
   'js/astral/ui/city-picker.js',
   'vendor/astral/astronomy-engine-2.1.19.min.js',
   'vendor/astral/moment-timezone-0.6.6-with-data.min.js',
