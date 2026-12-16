@@ -1,5 +1,13 @@
 # Arquitetura — Mimo Astral
 
+## Implementação 16 — apresentação dos resultados
+
+`js/astral/ui/mimo-astral-page.js` mantém o fluxo de cálculo e monta a terceira seção a partir do resultado e do conteúdo local. O `createAstralContentService` associa cada registro de signo à ilustração validada pelo manifesto e disponibiliza os ícones locais de Sol/Lua; a UI não codifica caminhos de artes. `data/astral/signs/signs.json` também concentra cores de acento (paleta principal, secundária, terciária e fundo cósmico) reutilizáveis por páginas e futuras composições de compartilhamento.
+
+Resultados únicos exibem arte, nome/glifo, elemento, modalidade, graus, interpretação existente, frase e navegação do signo. Conteúdo editorial complementar é recolhível via `<details>`. Resultados incertos só exibem possíveis signos rotulados como possibilidades, sem grau nem interpretação pessoal confirmada; indisponibilidade do Ascendente usa a marcação tipográfica `ASC`. A composição usa atributos estáveis `data-position`, `data-sign` e `data-share-surface` como pontos de extensão para a futura Implementação 19, sem botões de compartilhamento falsos.
+
+O CSS adicional fica sob `.astral-home-page`, respeita `prefers-reduced-motion` e não altera formulários, cálculos, conteúdo editorial ou páginas individuais. A chamada comercial continua lendo apenas produtos publicados/habilitados da base existente.
+
 ## Implementação 12 — resolução temporal do Ascendente
 
 O formulário recebe hora no formato `HH:mm` e envia ao serviço natal `timeResolutionSeconds: 60`. O serviço avalia o ascendente a −30 e +30 segundos do instante convertido. Se os extremos estiverem em signos diferentes, devolve estado incerto e signos possíveis, sem signo/grau singular. Chamadas diretas da API mantêm a resolução padrão em zero até declararem sua precisão. A resolução é uma incerteza do input, separada da banda angular solar/lunar.

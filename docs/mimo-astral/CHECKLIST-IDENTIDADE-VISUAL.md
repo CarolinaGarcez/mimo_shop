@@ -1,5 +1,16 @@
 # Checklist da identidade visual — Mimo Astral
 
+## Implementação 16 — resultados
+
+- [x] Aplicar cards Sol/Lua/Ascendente com CSS isolado, fontes e tokens locais.
+- [x] Resolver imagens de signo e ícones de Sol/Lua pelo manifesto; usar `contain`, dimensões e alt text disponíveis.
+- [x] Apresentar interpretação e frase existentes; disponibilizar essência, características, potencialidades e reflexões em controles nativos expansíveis.
+- [x] Preservar incerteza: graus/interpretações/arte confirmada não são atribuídos a possibilidade; Ascendente indisponível mantém glifo tipográfico.
+- [x] Usar acentos cromáticos centralizados nos registros de signos sem afastar a paleta principal.
+- [x] Não acrescentar ação falsa para compartilhar; manter pontos de extensão sem funcionalidade anunciada.
+- [ ] Aprovação visual da composição responsiva pela responsável.
+- [ ] Revisão manual assistiva e validação externa obrigatória do Ascendente.
+
 ## Gate técnico
 
 - [x] Implementação 12 estabilizada e relatório registrado.

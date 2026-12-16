@@ -635,3 +635,102 @@
   .astral-home-page #calculadora .astral-location-fieldset { padding: 0.85rem; }
   .astral-home-page .astral-time-unknown-note { padding-left: 0.2rem; }
 }
+
+/* Implementação 16 — leitura visual dos resultados, isolada à página Astral. */
+.astral-home-page #resultados .astral-section-heading { max-width: 62rem; margin-bottom: 1.5rem; }
+.astral-home-page #resultados #titulo-resultados { color: var(--astral-cosmic); font-size: clamp(2.1rem, 5vw, 3.4rem); }
+.astral-home-page #resultados #results-introduction { max-width: 54rem; margin: 0.75rem 0 0; color: #4e4357; font-size: 1.05rem; line-height: 1.75; }
+.astral-home-page #results-content[hidden] { display: none; }
+.astral-home-page .astral-result-summary { position: relative; padding: 1.1rem 1.3rem; border: 1px solid #d8c8e5; border-left: 3px solid var(--astral-gold); border-radius: var(--astral-radius-md); background: linear-gradient(110deg, #f2eaf7, #fffaf5 72%); }
+.astral-home-page .astral-result-summary h3 { color: var(--astral-plum-dark); font: 1.3rem/1.35 var(--astral-font-display); }
+.astral-home-page .astral-result-summary p { margin: 0.35rem 0 0; }
+.astral-home-page .astral-result-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: stretch; gap: clamp(0.9rem, 1.8vw, 1.5rem); }
+.astral-home-page .astral-result-card {
+  --sign-accent: #604477;
+  --sign-accent-secondary: #dcc197;
+  display: flex;
+  flex-direction: column;
+  padding: 0.85rem;
+  overflow: hidden;
+  border: 1px solid rgb(220 193 151 / 84%);
+  border-radius: var(--astral-radius-lg);
+  background: linear-gradient(160deg, #21162f, #352342 57%, #21162f);
+  color: var(--astral-cream);
+  box-shadow: 0 0.9rem 2rem rgb(18 10 28 / 18%);
+}
+.astral-home-page .astral-result-card::before { width: 72%; height: 1px; margin: 0 auto 0.85rem; background: linear-gradient(90deg, transparent, var(--sign-accent-secondary), transparent); content: ""; }
+.astral-home-page .astral-result-card-heading { display: flex; align-items: center; gap: 0.75rem; min-height: 3.8rem; padding: 0.15rem 0.35rem 0.65rem; }
+.astral-home-page .astral-position-icon,
+.astral-home-page .astral-position-glyph { flex: 0 0 3.1rem; width: 3.1rem; height: 3.1rem; }
+.astral-home-page .astral-position-icon { object-fit: contain; }
+.astral-home-page .astral-position-glyph { display: grid; place-items: center; border: 1px solid var(--astral-gold); border-radius: 50%; color: var(--astral-gold); font-size: 0.67rem; letter-spacing: 0.09em; }
+.astral-home-page .astral-position-kicker { margin: 0; color: var(--astral-gold); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; }
+.astral-home-page .astral-result-card-heading h3 { margin: 0.05rem 0 0; color: var(--astral-cream); font: 1.45rem/1.2 var(--astral-font-display); }
+.astral-home-page .astral-result-status-row { min-height: 1.9rem; padding: 0 0.35rem; }
+.astral-home-page .astral-result-card .astral-result-status { padding: 0.22rem 0.65rem; border: 1px solid rgb(220 193 151 / 50%); background: rgb(220 193 151 / 12%); color: #f6dfb6; font-size: 0.74rem; letter-spacing: 0.025em; }
+.astral-home-page .astral-result-card .astral-result-status[data-state="uncertain"] { border-color: #e6c98e; background: #f4dfaf; color: #392c20; }
+.astral-home-page .astral-result-card .astral-result-status[data-state="unavailable"] { border-color: #c8bad4; background: #e9e1ef; color: #352541; }
+.astral-home-page .astral-result-artwork { display: grid; place-items: center; min-height: 13rem; margin: 0.5rem 0 0.8rem; padding: 0.45rem; overflow: hidden; border: 1px solid color-mix(in srgb, var(--sign-accent) 76%, #dcc197); border-radius: var(--astral-radius-md); background: radial-gradient(ellipse at 50% 45%, color-mix(in srgb, var(--sign-accent) 38%, #21162f), #21162f 74%); }
+.astral-home-page .astral-result-artwork img { display: block; width: min(100%, 13rem); max-height: 18.5rem; height: auto; object-fit: contain; border-radius: calc(var(--astral-radius-md) - 0.2rem); }
+.astral-home-page .astral-result-sign { margin: 0.2rem 0 0.5rem; color: var(--astral-cream); font: 1.8rem/1.2 var(--astral-font-display); }
+.astral-home-page .astral-result-facets { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0 0 0.45rem; }
+.astral-home-page .astral-result-facet { display: inline-flex; align-items: center; min-height: 1.8rem; padding: 0.2rem 0.6rem; border: 1px solid color-mix(in srgb, var(--sign-accent-secondary) 58%, transparent); border-radius: 99px; color: #f0e2ce; font-size: 0.75rem; }
+.astral-home-page .astral-result-facet:nth-child(even) { border-color: color-mix(in srgb, var(--sign-accent-tertiary, var(--sign-accent-secondary)) 58%, transparent); }
+.astral-home-page .astral-result-card .astral-result-detail { color: #ede3eb; line-height: 1.6; }
+.astral-home-page .astral-result-card .astral-result-subheading { margin: 1rem 0 0.35rem; color: #f1d8a8; font: 1.15rem/1.35 var(--astral-font-display); }
+.astral-home-page .astral-result-interpretation { margin: 0.25rem 0 0.65rem; color: #fcf6ef; line-height: 1.7; }
+.astral-home-page .astral-result-phrase { margin: 0.5rem 0 0.85rem; padding: 0.75rem 0.85rem; border: 1px solid color-mix(in srgb, var(--sign-accent-secondary) 52%, transparent); border-left: 2px solid var(--sign-accent-secondary); border-radius: 0 var(--astral-radius-sm) var(--astral-radius-sm) 0; color: #f8e7c7; font: italic 1rem/1.6 var(--astral-font-display); }
+.astral-home-page .astral-sign-details { margin: 0.2rem 0 0.8rem; border-top: 1px solid rgb(220 193 151 / 32%); border-bottom: 1px solid rgb(220 193 151 / 32%); }
+.astral-home-page .astral-sign-details summary { min-height: 44px; display: flex; align-items: center; color: #f4dfbd; font-size: 0.88rem; font-weight: 650; cursor: pointer; }
+.astral-home-page .astral-sign-details summary::marker { color: var(--sign-accent-secondary); }
+.astral-home-page .astral-sign-detail-group { padding: 0.35rem 0 0.55rem; }
+.astral-home-page .astral-sign-detail-group h5 { margin: 0.35rem 0; color: #f1d8a8; font-size: 0.85rem; }
+.astral-home-page .astral-sign-detail-group p,
+.astral-home-page .astral-sign-detail-group ul { margin: 0.2rem 0; padding-left: 1.15rem; color: #f1e9e2; font-size: 0.9rem; line-height: 1.65; }
+.astral-home-page .astral-result-card .astral-result-sign-link { align-self: flex-start; min-height: 44px; margin-top: auto; padding-top: 0.7rem; color: #f1d8a8; font-weight: 650; }
+.astral-home-page .astral-result-card .astral-result-sign-link:hover { color: #fff0d1; }
+.astral-home-page #resultados .astral-result-card .astral-result-sign-link { color: #f1d8a8; }
+.astral-home-page #resultados .astral-result-card .astral-result-sign-link:hover { color: #fff0d1; }
+.astral-home-page .astral-result-card .astral-result-sign-link:focus-visible,
+.astral-home-page .astral-sign-details summary:focus-visible { outline-color: var(--astral-gold); }
+.astral-home-page .astral-result-card .astral-result-notice,
+.astral-home-page .astral-uncertain-option { border-color: rgb(220 193 151 / 42%); }
+.astral-home-page .astral-possible-signs { display: grid; gap: 0.45rem; padding-left: 1.2rem; }
+.astral-home-page .astral-possible-signs li { padding-bottom: 0.5rem; color: #fcf6ef; }
+.astral-home-page .astral-possible-signs a { color: #f1d8a8; }
+.astral-home-page .astral-possible-artwork { width: min(7rem, 100%); margin: 0.45rem 0 0; padding: 0.2rem; border: 1px solid rgb(220 193 151 / 42%); border-radius: var(--astral-radius-sm); background: rgb(255 255 255 / 5%); }
+.astral-home-page .astral-possible-artwork img { display: block; width: 100%; height: auto; border-radius: 0.25rem; }
+.astral-home-page #resultados .astral-result-card .astral-possible-signs a { color: #f1d8a8; }
+.astral-home-page #resultados .astral-result-card .astral-possible-signs a:hover { color: #fff0d1; }
+.astral-home-page .astral-uncertain-possibilities { display: grid; grid-template-columns: repeat(auto-fit, minmax(6.5rem, 1fr)); gap: 0.6rem; margin-top: 0.8rem; }
+.astral-home-page .astral-uncertain-possibilities .astral-result-subheading { grid-column: 1 / -1; }
+.astral-home-page .astral-uncertain-option { padding: 0.5rem; border: 1px solid rgb(220 193 151 / 36%); border-radius: var(--astral-radius-sm); }
+.astral-home-page .astral-uncertain-option .astral-possible-artwork { width: min(100%, 7rem); }
+.astral-home-page .astral-result-notes { border-color: #b8a2c4; background: #f3edf5; }
+.astral-home-page .astral-result-notes h3 { color: var(--astral-plum-dark); font-family: var(--astral-font-display); }
+.astral-home-page .astral-collection-callout { margin-top: 1.6rem; padding: clamp(1.2rem, 3vw, 2rem); border-color: var(--astral-gold); border-radius: var(--astral-radius-lg); background: radial-gradient(ellipse at 100% 0%, rgb(201 175 233 / 20%), transparent 48%), linear-gradient(135deg, #21162f, #382445); color: var(--astral-cream); box-shadow: var(--astral-shadow); }
+.astral-home-page .astral-collection-callout .astral-kicker { margin-bottom: 0.3rem; color: var(--astral-gold); }
+.astral-home-page .astral-collection-callout h3 { max-width: 44rem; color: var(--astral-cream); font: clamp(1.5rem, 3vw, 2rem)/1.3 var(--astral-font-display); }
+.astral-home-page .astral-collection-callout > p:not(.astral-kicker) { color: #f1e9e2; line-height: 1.65; }
+.astral-home-page .astral-collection-callout ul { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1rem; padding: 0; list-style: none; }
+.astral-home-page .astral-collection-callout li { max-width: 32rem; padding: 0.8rem 1rem; border: 1px solid rgb(220 193 151 / 42%); border-radius: var(--astral-radius-md); background: rgb(255 255 255 / 5%); }
+.astral-home-page .astral-collection-callout a { color: #f5dfb7; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+.astral-home-page .astral-collection-callout a:hover { color: white; }
+.astral-home-page #resultados .astral-collection-callout a { color: #f5dfb7; }
+.astral-home-page #resultados .astral-collection-callout a:hover { color: #fff; }
+.astral-home-page #resultados #new-calculation-button { margin-top: 1rem; }
+@media (max-width: 1000px) {
+  .astral-home-page .astral-result-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .astral-home-page .astral-result-card:last-child { grid-column: 1 / -1; }
+}
+@media (max-width: 720px) {
+  .astral-home-page .astral-result-grid { grid-template-columns: minmax(0, 1fr); }
+  .astral-home-page .astral-result-card:last-child { grid-column: auto; }
+  .astral-home-page .astral-result-card { padding: 0.75rem; }
+  .astral-home-page .astral-result-artwork { min-height: 11rem; }
+  .astral-home-page .astral-result-artwork img { width: min(100%, 12rem); max-height: 17rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .astral-home-page .astral-result-card,
+  .astral-home-page .astral-result-artwork img { scroll-behavior: auto; transition: none; }
+}

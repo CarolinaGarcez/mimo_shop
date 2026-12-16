@@ -18,7 +18,7 @@
         "ascendant": "O ascendente em Áries pode colorir o primeiro contato com franqueza e iniciativa. Essa imagem de chegada é uma possibilidade de expressão, não uma definição de quem você é."
       },
       "illustrationPath": "assets/astral/zodiac/aries.webp",
-      "visualSettings": {"palette": {"primary": null, "secondary": null, "background": null}, "principalIllustration": "assets/astral/zodiac/aries.webp", "background": null, "graphicElements": [], "shareArt": null}
+      "visualSettings": {"palette": {"primary": "#A8473D", "secondary": "#B96A42", "tertiary": "#D9A95B", "background": "#21162F"}, "principalIllustration": "assets/astral/zodiac/aries.webp", "background": null, "graphicElements": [], "shareArt": null}
     },
     {
       "name": "Touro", "slug": "touro", "symbol": "♉", "element": "Terra", "modality": "Fixa",
@@ -36,7 +36,7 @@
         "ascendant": "O ascendente em Touro pode dar à presença um tom sereno e atento ao ambiente. Essa primeira impressão não resume sua identidade nem determina seu modo de agir."
       },
       "illustrationPath": "assets/astral/zodiac/touro.webp",
-      "visualSettings": {"palette": {"primary": null, "secondary": null, "background": null}, "principalIllustration": "assets/astral/zodiac/touro.webp", "background": null, "graphicElements": [], "shareArt": null}
+      "visualSettings": {"palette": {"primary": "#2F735E", "secondary": "#DCC197", "tertiary": "#4C8B6C", "background": "#21162F"}, "principalIllustration": "assets/astral/zodiac/touro.webp", "background": null, "graphicElements": [], "shareArt": null}
     },
     {
       "name": "Gêmeos", "slug": "gemeos", "symbol": "♊", "element": "Ar", "modality": "Mutável",
@@ -54,7 +54,7 @@
         "ascendant": "O ascendente em Gêmeos pode aparecer como uma presença observadora, comunicativa ou cheia de perguntas. É uma linguagem possível de chegada, não um rótulo fixo."
       },
       "illustrationPath": "assets/astral/zodiac/gemeos.webp",
-      "visualSettings": {"palette": {"primary": null, "secondary": null, "background": null}, "principalIllustration": "assets/astral/zodiac/gemeos.webp", "background": null, "graphicElements": [], "shareArt": null}
+      "visualSettings": {"palette": {"primary": "#D9B84A", "secondary": "#8264A6", "tertiary": "#527FA7", "background": "#21162F"}, "principalIllustration": "assets/astral/zodiac/gemeos.webp", "background": null, "graphicElements": [], "shareArt": null}
     },
     {
       "name": "Câncer", "slug": "cancer", "symbol": "♋", "element": "Água", "modality": "Cardinal",
@@ -72,7 +72,7 @@
         "ascendant": "O ascendente em Câncer pode transmitir uma aproximação cuidadosa e receptiva. Essa impressão inicial pode mudar conforme o contexto e não determina sua personalidade."
       },
       "illustrationPath": "assets/astral/zodiac/cancer.webp",
-      "visualSettings": {"palette": {"primary": null, "secondary": null, "background": null}, "principalIllustration": "assets/astral/zodiac/cancer.webp", "background": null, "graphicElements": [], "shareArt": null}
+      "visualSettings": {"palette": {"primary": "#54799B", "secondary": "#AEBCCB", "tertiary": "#E7DFD2", "background": "#21162F"}, "principalIllustration": "assets/astral/zodiac/cancer.webp", "background": null, "graphicElements": [], "shareArt": null}
     },
     {
       "name": "Leão", "slug": "leao", "symbol": "♌", "element": "Fogo", "modality": "Fixa",
@@ -90,7 +90,7 @@
         "ascendant": "O ascendente em Leão pode trazer uma presença calorosa, expressiva ou criativa ao primeiro encontro. Essa imagem é um símbolo de expressão, não uma promessa de comportamento."
       },
       "illustrationPath": "assets/astral/zodiac/leao.webp",
-      "visualSettings": {"palette": {"primary": null, "secondary": null, "background": null}, "principalIllustration": "assets/astral/zodiac/leao.webp", "background": null, "graphicElements": [], "shareArt": null}
+      "visualSettings": {"palette": {"primary": "#C79032", "secondary": "#E6AE55", "tertiary": "#F0D28E", "background": "#21162F"}, "principalIllustration": "assets/astral/zodiac/leao.webp", "background": null, "graphicElements": [], "shareArt": null}
     },
     {
       "name": "Virgem", "slug": "virgem", "symbol": "♍", "element": "Terra", "modality": "Mutável",
@@ -108,7 +108,7 @@
         "ascendant": "O ascendente em Virgem pode aparecer como uma presença atenta, reservada ou prestativa. É uma possibilidade simbólica de expressão, não uma descrição definitiva."
       },
       "illustrationPath": "assets/astral/zodiac/virgem.webp",
-      "visualSettings": {"palette": {"primary": null, "secondary": null, "background": null}, "principalIllustration": "assets/astral/zodiac/virgem.webp", "background": null, "graphicElements": [], "shareArt": null}
+      "visualSettings": {"palette": {"primary": "#72836A", "secondary": "#FCF6EF", "tertiary": "#D8C7A6", "background": "#21162F"}, "principalIllustration": "assets/astral/zodiac/virgem.webp", "background": null, "graphicElements": [], "shareArt": null}
     },
     {
       "name": "Libra", "slug": "libra", "symbol": "♎", "element": "Ar", "modality": "Cardinal",
@@ -126,7 +126,7 @@
         "ascendant": "O ascendente em Libra pode colorir a primeira impressão com cordialidade e atenção à troca. Isso não significa que você precise mediar ou agradar em toda situação."
       },
       "illustrationPath": "assets/astral/zodiac/libra.webp",
-      "visualSettings": {"palette": {"primary": null, "secondary": null, "background": null}, "principalIllustration": "assets/astral/zodiac/libra.webp", "background": null, "graphicElements": [], "shareArt": null}
+      "visualSettings": {"palette": {"primary": "#B77483", "secondary": "#8264A6", "tertiary": "#C98F9B", "background": "#21162F"}, "principalIllustration": "assets/astral/zodiac/libra.webp", "background": null, "graphicElements": [], "shareArt": null}
     },
     {
       "name": "Escorpião", "slug": "escorpiao", "symbol": "♏", "element": "Água", "modality": "Fixa",
@@ -144,7 +144,7 @@
         "ascendant": "O ascendente em Escorpião pode oferecer uma presença observadora e intensa à primeira vista. Essa leitura não determina suas intenções nem o modo como cada pessoa a percebe."
       },
       "illustrationPath": "assets/astral/zodiac/escorpiao.webp",
-      "visualSettings": {"palette": {"primary": null, "secondary": null, "background": null}, "principalIllustration": "assets/astral/zodiac/escorpiao.webp", "background": null, "graphicElements": [], "shareArt": null}
+      "visualSettings": {"palette": {"primary": "#792F50", "secondary": "#753F82", "tertiary": "#A34D68", "background": "#21162F"}, "principalIllustration": "assets/astral/zodiac/escorpiao.webp", "background": null, "graphicElements": [], "shareArt": null}
     },
     {
       "name": "Sagitário", "slug": "sagitario", "symbol": "♐", "element": "Fogo", "modality": "Mutável",
@@ -162,7 +162,7 @@
         "ascendant": "O ascendente em Sagitário pode colorir a chegada com espontaneidade ou entusiasmo por novas possibilidades. Essa impressão varia com o contexto e não define seu destino."
       },
       "illustrationPath": "assets/astral/zodiac/sagitario.webp",
-      "visualSettings": {"palette": {"primary": null, "secondary": null, "background": null}, "principalIllustration": "assets/astral/zodiac/sagitario.webp", "background": null, "graphicElements": [], "shareArt": null}
+      "visualSettings": {"palette": {"primary": "#514A9D", "secondary": "#4169E1", "tertiary": "#DCC197", "background": "#21162F"}, "principalIllustration": "assets/astral/zodiac/sagitario.webp", "background": null, "graphicElements": [], "shareArt": null}
     },
     {
       "name": "Capricórnio", "slug": "capricornio", "symbol": "♑", "element": "Terra", "modality": "Cardinal",
@@ -180,7 +180,7 @@
         "ascendant": "O ascendente em Capricórnio pode oferecer uma presença reservada, centrada ou cuidadosa com compromissos. Essa imagem não mede sua capacidade nem antecipa resultados."
       },
       "illustrationPath": "assets/astral/zodiac/capricornio.webp",
-      "visualSettings": {"palette": {"primary": null, "secondary": null, "background": null}, "principalIllustration": "assets/astral/zodiac/capricornio.webp", "background": null, "graphicElements": [], "shareArt": null}
+      "visualSettings": {"palette": {"primary": "#3E6656", "secondary": "#986F48", "tertiary": "#C29A6B", "background": "#21162F"}, "principalIllustration": "assets/astral/zodiac/capricornio.webp", "background": null, "graphicElements": [], "shareArt": null}
     },
     {
       "name": "Aquário", "slug": "aquario", "symbol": "♒", "element": "Ar", "modality": "Fixa",
@@ -198,7 +198,7 @@
         "ascendant": "O ascendente em Aquário pode aparecer como uma presença original, observadora ou aberta a ideias incomuns. A expressão concreta depende de muitas dimensões além deste símbolo."
       },
       "illustrationPath": "assets/astral/zodiac/aquario.webp",
-      "visualSettings": {"palette": {"primary": null, "secondary": null, "background": null}, "principalIllustration": "assets/astral/zodiac/aquario.webp", "background": null, "graphicElements": [], "shareArt": null}
+      "visualSettings": {"palette": {"primary": "#397BB1", "secondary": "#8C67A5", "tertiary": "#B6C1CF", "background": "#21162F"}, "principalIllustration": "assets/astral/zodiac/aquario.webp", "background": null, "graphicElements": [], "shareArt": null}
     },
     {
       "name": "Peixes", "slug": "peixes", "symbol": "♓", "element": "Água", "modality": "Mutável",
@@ -216,7 +216,7 @@
         "ascendant": "O ascendente em Peixes pode oferecer uma primeira impressão acolhedora, sonhadora ou difícil de definir. Essa imagem é apenas uma lente simbólica, nunca um diagnóstico."
       },
       "illustrationPath": "assets/astral/zodiac/peixes.webp",
-      "visualSettings": {"palette": {"primary": null, "secondary": null, "background": null}, "principalIllustration": "assets/astral/zodiac/peixes.webp", "background": null, "graphicElements": [], "shareArt": null}
+      "visualSettings": {"palette": {"primary": "#378D8A", "secondary": "#8E74AE", "tertiary": "#C3A9D4", "background": "#21162F"}, "principalIllustration": "assets/astral/zodiac/peixes.webp", "background": null, "graphicElements": [], "shareArt": null}
     }
   ]
 }

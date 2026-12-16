@@ -1,5 +1,13 @@
 # Pendências
 
+## Implementação 16
+
+- A prancha editorial disponível orienta hierarquia, mas não especifica uma página web responsiva; aprovação visual desta composição continua pendente.
+- A validação externa do Ascendente segue obrigatória antes do lançamento, inalterada por esta camada de apresentação.
+- Revisão manual com leitor de tela/contraste assistivo não foi substituída pelos testes de teclado e Chrome.
+- Artes de compartilhamento continuam reservadas à Implementação 19; os atributos nos cards apenas preparam a estrutura.
+- A apresentação de detalhes editoriais é expansível; os cartões individuais ainda não foram submetidos à revisão editorial final.
+
 ## Implementação 12 — estado atualizado
 
 - **Pendente/bloqueado:** comparar manualmente o Ascendente nos 32 casos de `ASCENDENTE-CASOS-REFERENCIA-MANUAL.md`. Astro-Seek respondeu HTTP 403 e Astro.com exigiu verificação de navegador; não existem valores externos fabricados. O motor segue com aprovação condicionada.

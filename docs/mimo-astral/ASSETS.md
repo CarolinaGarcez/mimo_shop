@@ -1,5 +1,12 @@
 # Catálogo de assets — Mimo Astral
 
+## Implementação 16 — uso na apresentação de resultados
+
+- Os doze assets com `sign` no manifesto são usados no cartão do signo somente quando há um resultado único confirmado. O serviço confere os registros pelo manifesto local; a imagem conserva proporção, não é recortada/recolorida e usa o alt text catalogado.
+- `sol` e `lua` do mesmo manifesto ilustram os cabeçalhos dos dois posicionamentos; o Ascendente conserva o glifo tipográfico `ASC`, sem arte criada.
+- Atributos `data-share-surface`/`data-position`/`data-sign` identificam a estrutura para uma futura implementação de imagens sociais, mas nenhuma imagem compartilhável é gerada nesta etapa.
+- A paleta (até três acentos) de cada signo fica na propriedade `visualSettings.palette` de `data/astral/signs/signs.json`, centralizada para reutilização. Não foi adicionado asset novo nem referência fora do manifesto.
+
 ## Implementação 13
 
 Os arquivos finais preparados estão em `assets/astral/`. O manifesto versionado `data/astral/assets/manifest.json` registra identificador, caminho público, finalidade, dimensões, formato, bytes, transparência real, texto alternativo e signo ou marca associado. A lista de imagens publicada é montada a partir desse manifesto pelo build.

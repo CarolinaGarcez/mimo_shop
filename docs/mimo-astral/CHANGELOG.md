@@ -129,3 +129,10 @@
 - Mantidos os módulos de cálculo, busca GeoNames, conversão histórica e conteúdo; sem dependências novas ou alterações comerciais.
 - Capturadas evidências das cidades BR/US, formulário, erros, desconhecido, horário ambíguo/inexistente e resultado próximo a divisa; detalhes no relatório da etapa.
 - Anotada ausência de mockup do formulário e de controle de escolha de instante ambíguo; aprovação visual ainda pendente.
+
+## Implementação 16 — resultados personalizados
+
+- Aplicada apresentação visual aos resultados com cartões ilustrados para posições confirmadas, elementos/modalidades, interpretações e conteúdo editorial expansível.
+- Signos e assets Sol/Lua são resolvidos pelo manifesto; as 12 paletas de acento estão centralizadas nos registros de conteúdo.
+- Estados incertos exibem possibilidades sem as declarar resultados; estados indisponíveis mantêm as mensagens e glifo tipográfico de Ascendente.
+- A chamada comercial usa apenas conteúdo e links de produtos já existentes. Sem alteração astronômica, comercial, dependência, geração de imagem social ou PDF.

@@ -16,6 +16,7 @@ const errorSummary = document.querySelector('#form-errors');
 const status = document.querySelector('#calculation-status');
 const resultsSection = document.querySelector('#resultados');
 const resultsTitle = document.querySelector('#titulo-resultados');
+const resultsIntroduction = document.querySelector('#results-introduction');
 const resultsContent = document.querySelector('#results-content');
 const resultsPlaceholder = document.querySelector('#results-placeholder');
 const newCalculationButton = document.querySelector('#new-calculation-button');
@@ -109,32 +110,100 @@ function list(items) {
 }
 
 const BODY_PRESENTATION = Object.freeze({
-  sun: { title: 'Seu Sol — Sua essência', interpretation: 'sun' },
-  moon: { title: 'Sua Lua — Seu universo emocional', interpretation: 'moon' },
-  ascendant: { title: 'Seu Ascendente — Sua expressão', interpretation: 'ascendant' },
+  sun: { interpretation: 'sun' },
+  moon: { interpretation: 'moon' },
+  ascendant: { interpretation: 'ascendant' },
 });
 
-function appendBody(parent, bodyName, body, signsByName) {
+function appendSignArtwork(parent, sign, { compact = false, label = '' } = {}) {
+  if (!sign?.illustrationAsset?.path) return;
+  const figure = node('figure', compact ? 'astral-possible-artwork' : 'astral-result-artwork');
+  const image = node('img');
+  image.src = sign.illustrationAsset.path;
+  image.alt = label ? `${label}: ${sign.illustrationAsset.altText}` : sign.illustrationAsset.altText;
+  image.width = sign.illustrationAsset.width;
+  image.height = sign.illustrationAsset.height;
+  image.loading = 'lazy';
+  image.decoding = 'async';
+  figure.append(image);
+  parent.append(figure);
+}
+
+function appendSignDetails(parent, sign) {
+  const details = node('details', 'astral-sign-details');
+  details.append(node('summary', '', `Essência e símbolos de ${sign.name}`));
+  const essence = node('section', 'astral-sign-detail-group');
+  essence.append(node('h5', '', 'Essência do signo'), node('p', '', sign.essence));
+  details.append(essence);
+  const characteristics = node('section', 'astral-sign-detail-group');
+  characteristics.append(node('h5', '', 'Características simbólicas'), list(sign.symbolicCharacteristics));
+  details.append(characteristics);
+  const potentials = node('section', 'astral-sign-detail-group');
+  potentials.append(node('h5', '', 'Potencialidades'), list(sign.potentialities));
+  details.append(potentials);
+  const reflections = node('section', 'astral-sign-detail-group');
+  reflections.append(node('h5', '', 'Pontos de reflexão'), list(sign.challenges));
+  details.append(reflections);
+  return details;
+}
+
+function appendBody(parent, bodyName, body, signsByName, positionAssets) {
   const presentation = BODY_PRESENTATION[bodyName];
   const card = node('article', 'astral-result-card');
-  card.append(node('h3', '', presentation.title));
+  card.dataset.position = bodyName;
+  card.dataset.shareSurface = `natal-${bodyName}`;
+  const heading = node('header', 'astral-result-card-heading');
+  const icon = bodyName === 'sun' ? positionAssets.sun : bodyName === 'moon' ? positionAssets.moon : null;
+  if (icon?.path) {
+    const iconImage = node('img', 'astral-position-icon');
+    iconImage.src = icon.path;
+    iconImage.alt = '';
+    iconImage.width = 80;
+    iconImage.height = 80;
+    iconImage.loading = 'lazy';
+    iconImage.decoding = 'async';
+    heading.append(iconImage);
+  } else {
+    const glyph = node('span', 'astral-position-glyph', 'ASC');
+    glyph.setAttribute('aria-hidden', 'true');
+    heading.append(glyph);
+  }
+  const headingCopy = node('div', 'astral-result-card-heading-copy');
+  headingCopy.append(node('p', 'astral-position-kicker', bodyName === 'sun' ? 'Sua essência' : bodyName === 'moon' ? 'Seu universo emocional' : 'Sua expressão'));
+  headingCopy.append(node('h3', '', bodyName === 'sun' ? 'Seu Sol' : bodyName === 'moon' ? 'Sua Lua' : 'Seu Ascendente'));
+  heading.append(headingCopy);
+  card.append(heading);
   const rawState = body?.status ?? 'unavailable';
   const state = rawState === 'uncertain-sign-boundary' ? 'uncertain' : rawState;
   const stateText = state === 'valid' ? 'Calculado' : state === 'uncertain' ? 'Incerto' : 'Indisponível';
   const badge = node('span', 'astral-result-status', stateText);
   badge.dataset.state = state;
-  card.append(badge);
+  const statusRow = node('div', 'astral-result-status-row');
+  statusRow.append(badge);
+  card.append(statusRow);
 
   if (state === 'valid' && body?.sign) {
     const sign = signsByName.get(body.sign);
-    card.append(node('p', 'astral-result-sign', body.sign));
-    if (Number.isFinite(body.degreesInSign)) card.append(node('p', 'astral-result-detail', `${body.degreesInSign.toFixed(4)}° dentro de ${body.sign}`));
-    if (body.element) card.append(node('p', 'astral-result-detail', `Elemento: ${body.element}`));
-    if (body.modality) card.append(node('p', 'astral-result-detail', `Modalidade: ${body.modality}`));
     if (sign) {
+      card.dataset.sign = sign.slug;
+      const accent = sign.visualSettings?.palette ?? {};
+      if (accent.primary) card.style.setProperty('--sign-accent', accent.primary);
+      if (accent.secondary) card.style.setProperty('--sign-accent-secondary', accent.secondary);
+      if (accent.tertiary) card.style.setProperty('--sign-accent-tertiary', accent.tertiary);
+      appendSignArtwork(card, sign);
+    }
+    const signTitle = node('h4', 'astral-result-sign', sign ? `${sign.symbol} ${sign.name}` : body.sign);
+    card.append(signTitle);
+    const facets = node('div', 'astral-result-facets');
+    if (body.element) facets.append(node('span', 'astral-result-facet', `Elemento · ${body.element}`));
+    if (body.modality) facets.append(node('span', 'astral-result-facet', `Modalidade · ${body.modality}`));
+    if (facets.childElementCount) card.append(facets);
+    if (Number.isFinite(body.degreesInSign)) card.append(node('p', 'astral-result-detail', `${body.degreesInSign.toFixed(4)}° dentro de ${body.sign}`));
+    if (sign) {
+      card.append(node('h4', 'astral-result-subheading', 'O que essa posição simboliza'));
       card.append(node('p', 'astral-result-interpretation', sign.interpretations[presentation.interpretation]));
-      card.append(node('p', 'astral-result-detail', 'Frase astral'));
       card.append(node('blockquote', 'astral-result-phrase', `“${sign.phrase}”`));
+      card.append(appendSignDetails(card, sign));
       const link = node('a', 'astral-result-sign-link', `Conheça o signo de ${sign.name}`);
       link.href = `/mimo-astral/signos/${sign.slug}/`;
       card.append(link);
@@ -152,6 +221,7 @@ function appendBody(parent, bodyName, body, signsByName) {
           ? 'A longitude está muito próxima da divisa entre dois signos e referências independentes podem classificá-la em lados diferentes.'
         : 'Os dados históricos trazem uma incerteza para esta posição.';
     card.append(node('p', 'astral-result-detail', reason));
+    const uncertainSigns = [...new Set([...(body?.possibleSigns ?? []), ...(body?.options ?? []).map((option) => option.sign).filter(Boolean)])];
     if (body?.possibleSigns?.length) {
       card.append(node('p', 'astral-result-detail', body.possibleSigns.length > 1
         ? 'Signos possíveis — não confirmados:'
@@ -164,6 +234,7 @@ function appendBody(parent, bodyName, body, signsByName) {
           const link = node('a', '', `${sign.symbol} ${sign.name} — conhecer o simbolismo`);
           link.href = `/mimo-astral/signos/${sign.slug}/`;
           item.append(link);
+          appendSignArtwork(item, sign, { compact: true, label: 'Signo possível' });
         } else item.textContent = name;
         possible.append(item);
       }
@@ -172,6 +243,19 @@ function appendBody(parent, bodyName, body, signsByName) {
     if (body?.options?.length) {
       card.append(node('p', 'astral-result-detail', 'Opções correspondentes aos instantes UTC possíveis:'));
       card.append(list(body.options.map((option) => `${option.utc}: ${option.sign ?? 'posição indisponível'}`)));
+    }
+    if (uncertainSigns.length && !body?.possibleSigns?.length) {
+      const possible = node('div', 'astral-uncertain-possibilities');
+      possible.append(node('h4', 'astral-result-subheading', 'Signos possíveis — não confirmados'));
+      for (const name of uncertainSigns) {
+        const sign = signsByName.get(name);
+        if (!sign) continue;
+        const option = node('article', 'astral-uncertain-option');
+        option.append(node('p', 'astral-result-detail', `${sign.symbol} ${sign.name}`));
+        appendSignArtwork(option, sign, { compact: true, label: 'Signo possível' });
+        possible.append(option);
+      }
+      if (possible.childElementCount > 1) card.append(possible);
     }
   } else {
     card.append(node('p', 'astral-result-detail', body?.reason === 'unknown-time'
@@ -187,10 +271,16 @@ function appendBody(parent, bodyName, body, signsByName) {
 async function renderResult(result) {
   let signs = [];
   let products = [];
+  let positionAssets = {};
   try { signs = await contentService.loadSigns(); } catch { /* Keep the astronomical result available if editorial data cannot load. */ }
+  try { positionAssets = await contentService.loadPositionAssets(); } catch { /* Keep results readable if local decorative assets cannot load. */ }
   try { products = await contentService.loadCollectionProducts(); } catch { /* Product promotion must never block calculation results. */ }
   const signsByName = new Map(signs.map((sign) => [sign.name, sign]));
   resultsContent.replaceChildren();
+  resultsTitle.textContent = 'O universo que existe em você';
+  resultsIntroduction.textContent = 'Na tradição astrológica, o Sol, a Lua e o Ascendente representam diferentes dimensões simbólicas da nossa existência. Descubra o que essas estrelas podem inspirar em sua jornada.';
+  resultsIntroduction.hidden = false;
+  resultsTitle.previousElementSibling.textContent = 'Mimo Astral · seu mapa em símbolos';
   const summary = node('div', 'astral-result-summary');
   summary.append(node('h3', '', result.status === 'valid' ? 'Cálculo concluído' : result.status === 'uncertain' ? 'Resultado com incertezas' : 'Resultado indisponível'));
   if (result.location) {
@@ -206,9 +296,9 @@ async function renderResult(result) {
   resultsContent.append(summary);
 
   const grid = node('div', 'astral-result-grid');
-  appendBody(grid, 'sun', result.sun, signsByName);
-  appendBody(grid, 'moon', result.moon, signsByName);
-  appendBody(grid, 'ascendant', result.ascendant, signsByName);
+  appendBody(grid, 'sun', result.sun, signsByName, positionAssets);
+  appendBody(grid, 'moon', result.moon, signsByName, positionAssets);
+  appendBody(grid, 'ascendant', result.ascendant, signsByName, positionAssets);
   resultsContent.append(grid);
 
   const notes = [...(result.uncertainties ?? []), ...(result.limitations ?? []), ...(result.errors ?? []).map((error) => error.message)];
@@ -220,9 +310,9 @@ async function renderResult(result) {
   }
   if (products.length) {
     const collection = node('section', 'astral-collection-callout');
-    collection.append(node('p', 'astral-kicker', 'Um universo para levar com você'));
-    collection.append(node('h3', '', 'Conheça a coleção Universo Místico'));
-    collection.append(node('p', '', 'Uma seleção da Mimo Digital para continuar sua exploração simbólica.'));
+    collection.append(node('p', 'astral-kicker', 'Continue explorando seu universo'));
+    collection.append(node('h3', '', 'Leve um pouco dessa magia para o seu cotidiano.'));
+    collection.append(node('p', '', 'Conheça a coleção Universo Místico da Mimo Digital.'));
     const productList = node('ul');
     for (const product of products) {
       const item = node('li');
@@ -311,6 +401,10 @@ function resetForm() {
   resultsContent.replaceChildren();
   resultsContent.hidden = true;
   resultsPlaceholder.hidden = false;
+  resultsTitle.textContent = 'Resultados';
+  resultsTitle.previousElementSibling.textContent = 'Seu céu de nascimento';
+  resultsIntroduction.hidden = true;
+  resultsIntroduction.textContent = '';
   newCalculationButton.hidden = true;
   dateInput.focus();
 }

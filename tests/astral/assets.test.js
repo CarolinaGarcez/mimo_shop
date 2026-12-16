@@ -38,6 +38,8 @@ test('all twelve sign records resolve to the matching published illustration', (
     assert.equal(sign.illustrationPath, asset.path.slice(1));
     assert.equal(sign.visualSettings.principalIllustration, asset.path.slice(1));
     assert.ok(asset.altText.length > 20);
+    for (const color of Object.values(sign.visualSettings.palette)) assert.match(color, /^#[\da-f]{6}$/i);
+    assert.equal(sign.visualSettings.palette.background.toLowerCase(), '#21162f');
   }
 });
 

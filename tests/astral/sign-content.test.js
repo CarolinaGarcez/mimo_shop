@@ -47,7 +47,9 @@ test('contains the twelve tropical signs with unique slugs, expected metadata an
     assert.ok(Array.isArray(sign.challenges) && sign.challenges.length >= 3);
     assert.match(sign.illustrationPath, /^assets\/astral\/zodiac\/[a-z]+\.webp$/);
     assert.deepEqual(Object.keys(sign.visualSettings), ['palette', 'principalIllustration', 'background', 'graphicElements', 'shareArt']);
-    assert.deepEqual(sign.visualSettings.palette, { primary: null, secondary: null, background: null });
+    assert.match(sign.visualSettings.palette.primary, /^#[\da-f]{6}$/i);
+    assert.match(sign.visualSettings.palette.secondary, /^#[\da-f]{6}$/i);
+    assert.equal(sign.visualSettings.palette.background, '#21162F');
     assert.equal(sign.visualSettings.principalIllustration, sign.illustrationPath);
     assert.equal(sign.visualSettings.background, null);
     assert.deepEqual(sign.visualSettings.graphicElements, []);
@@ -101,12 +103,16 @@ test('loads sign content and only the published Universo Místico products from 
       return { ok: Boolean(file), status: file ? 200 : 404, async json() { return file; } };
     },
   });
-  const [signs, collection] = await Promise.all([service.loadSigns(), service.loadCollectionProducts()]);
+  const [signs, collection, positions] = await Promise.all([
+    service.loadSigns(), service.loadCollectionProducts(), service.loadPositionAssets(),
+  ]);
   assert.equal(signs.length, 12);
   assert.ok(signs.every((sign) => sign.illustrationAsset?.sign === sign.slug));
   assert.deepEqual(collection.map((product) => product.id), ['calendario-poster-2027-universo-mistico']);
   assert.equal(collection[0].status, 'published');
   assert.equal(collection[0].purchaseEnabled, true);
+  assert.equal(positions.sun.id, 'sol');
+  assert.equal(positions.moon.id, 'lua');
   assert.deepEqual(requests.sort(), ['/data/astral/assets/manifest.json', '/data/astral/signs/signs.json', '/data/products.json']);
   assert.ok(requests.every((url) => url.startsWith('/data/')));
 });

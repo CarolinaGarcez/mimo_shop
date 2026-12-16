@@ -1,5 +1,21 @@
 # Testes
 
+## Implementação 16 — apresentação visual dos resultados
+
+O teste de navegador cobre: cálculo válido com três posições e ilustrações; checagem dos doze signos solares e vínculo de cada arte com o slug resolvido pelo manifesto; posições repetidas em cartões distintos; Sol/Lua possíveis sem Ascendente para hora desconhecida; incerteza solar/lunar/de ascendente com rótulos e sem grau/resultado confirmado; disclosure editorial; links de signos; imagem sem falha; chamada comercial com produto existente; reset; console, rede, storage e dimensões desktop/notebook/tablet/mobile. Dados são fictícios e nenhuma saída do teste altera o serviço astronômico.
+
+Evidências automáticas estão em `evidencias/implementacao-16/`, excluídas da publicação. Testes unitários também validam as doze paletas e carregamento de ícones no manifesto. A validação externa do Ascendente não é considerada concluída.
+
+### Resultado da execução
+
+- `npm run test:astral`: **114 aprovados, 0 falhas** (inclui catálogo de assets, 12 paletas e conteúdos).
+- `npm audit`: **0 vulnerabilidades**.
+- `node scripts/build-pages.mjs --out-dir backups/astral-implementation-16-verified`: **410 arquivos allowlisted**; documentos, evidências, QA e `node_modules` não foram publicados.
+- `node scripts/qa/capture-astral-implementation-16.mjs`: **aprovado** no Chrome headless. As 12 ilustrações solares corresponderam aos respectivos signos; 1440, 1280, 1024, 768, 390 e 320 px sem overflow; zero erros de console, imagens quebradas ou origens de rede externas. Confirmados hora desconhecida, três tipos de transição, signo repetido, expansão editorial, navegação e catálogo.
+- Privacidade: cookies, localStorage e sessionStorage vazios; recursos vieram do build local.
+- Regressão da loja `npm run qa:shop:campaign-browser -- http://127.0.0.1:8789/scripts/qa/campaign-browser-check.php`: repetiu a falha conhecida do fixture de uma campanha (`O carrossel não concluiu a renderização para 1 campanha(s)`), registrada anteriormente e reproduzida na `main`. Arquivos comerciais não foram tocados.
+- A checagem headless não substitui revisão manual por leitor de tela, validação no Cloudflare real nem validação externa obrigatória do Ascendente.
+
 ## Implementação 12 — estabilização
 
 - `npm run test:astral` passou **111/111** após incluir a incerteza do Ascendente na resolução de minuto e seu fluxo natal.

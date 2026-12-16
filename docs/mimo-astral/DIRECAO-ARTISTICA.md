@@ -1,5 +1,11 @@
 # Direção artística registrada — Mimo Astral
 
+## Implementação 16 — resultados personalizados
+
+Foi localizada a prancha `Relatório Mimo Astral_ Seu Universo nas Estrelas-4.png`, com páginas editoriais e cartões centrais de Sol/Lua/Ascendente. Ela é uma referência de hierarquia e vocabulário visual, não um mockup web responsivo; o PDF permanece fora do escopo. Os resultados adotam cards cósmicos escuros com moldura sutil dourada, artes oficiais sem corte, tipografia local e superfícies claras para o resumo. As cores dos signos entram como acentos subordinados à paleta Astral.
+
+Cada arte única fica em área própria com `object-fit: contain`; listas de signos possíveis recebem miniaturas explicitamente rotuladas como incertas. O Ascendente sem resultado não ganha ilustração substituta e mantém o glifo textual `ASC`. Detalhes simbólicos adicionais usam disclosure nativo de teclado. Não há controle de compartilhamento ainda; os cards têm marcadores estruturais para futura composição de artes, sem expor ações inativas. Aprovação da composição web e das capturas continua pendente.
+
 Este registro descreve a direção presente nos mockups fornecidos. Ele prepara a próxima etapa e não implementa o layout, componentes ou animações.
 
 ## Sistema visual aprovado
