@@ -38,6 +38,18 @@
 - [ ] Completar efeitos visuais na Implementação 18, respeitando `prefers-reduced-motion`.
 - [ ] Manter validação externa do Ascendente como gate obrigatório antes do lançamento.
 
+## Implementação 15 — calculadora
+
+- [x] Reutilizar paleta, fontes e tokens da capa com CSS isolado à rota Astral.
+- [x] Estilizar campos civil/local, seleção de país/cidade, localização manual, checkbox, estados de foco/seleção/erro/carregamento e ações.
+- [x] Exibir explicação do horário desconhecido, aviso de privacidade, estado incerto e erro sem depender só de cor.
+- [x] Preservar busca GeoNames local e testar sugestões brasileiras/internacionais, cidades homônimas via label região/país e falhas históricas.
+- [x] Confirmar data, hora, resultados conhecidos/indeterminados, ambiguidade, entrada manual, reset e fluxo de teclado no Chrome.
+- [x] Testar overflow em 1440, 1280, 768, 390 e 320 px; salvar capturas em pasta interna excluída do build.
+- [ ] Aprovação visual da calculadora, já que não existe mockup específico.
+- [ ] Revisão manual com leitor de tela e confirmação de contraste assistiva.
+- [ ] Qualquer controle futuro de escolha de instante ambíguo precisa de definição funcional; hoje ambas as opções são mostradas sem preferência automática.
+
 ## Acessibilidade, privacidade e regressão
 
 - [ ] Verificar contraste e texto alternativo com leitor de tela; foco/teclado e headings da rota foram inspecionados no navegador.

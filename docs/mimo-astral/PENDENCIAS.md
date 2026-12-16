@@ -56,3 +56,11 @@ A pendência anterior de criar doze ilustrações foi atendida pelas artes forne
 - Validação externa do Ascendente continua obrigatória antes do lançamento; nenhuma mudança funcional ou astronômica ocorreu nesta etapa.
 - Falha preexistente do fixture de campanha continua documentada na auditoria e não foi alterada.
 - Efeitos de cursor, rastro, cintilação, rotação da mandala, flutuação da Lua e transições entre seções estão reservados para Implementação 18.
+
+## Implementação 15 — pendências e limites
+
+- Não há mockup da calculadora; a composição usa a direção visual da capa e precisa de aprovação visual da proprietária.
+- O seletor funcional não oferece um botão para escolher um dos dois instantes de um horário ambíguo. Mantém e mostra ambas as opções, sem seleção arbitrária; qualquer novo fluxo de escolha exige decisão funcional própria.
+- Leitor de tela e revisão assistiva manual continuam pendentes; testes de teclado, foco, textos de estado e overflow foram automatizados no Chrome.
+- A seção de resultados não foi redesenhada. Para manter contraste no tema atual, somente os links da seção tiveram a cor escurecida.
+- A falha conhecida do teste de uma campanha permanece; validação externa do Ascendente ainda é obrigatória antes do lançamento.

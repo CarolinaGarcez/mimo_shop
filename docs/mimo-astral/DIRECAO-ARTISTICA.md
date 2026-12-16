@@ -47,3 +47,11 @@ O círculo zodiacal é um SVG geométrico criado nesta implementação com divis
 Foram aplicados os tokens aprovados e fontes locais Young Serif/Space Grotesk. A capa apresenta os textos de identificação aprovados, o aviso de privacidade e as descrições simbólicas de Sol, Lua e Ascendente. O rodapé usa as duas marcas oficiais sem recoloração, URLs públicas verificadas da loja e do estúdio, créditos e aviso obrigatório. As cores/tipografia são escopadas à página principal; páginas de signo ficam fora do redesenho desta etapa.
 
 As animações seguem reservadas para a Implementação 18. Nesta etapa há apenas rolagem suave e uma transição discreta no botão, desativadas via `prefers-reduced-motion`.
+
+## Implementação 15 — calculadora
+
+Não foi encontrado mockup da calculadora. A seção foi desenhada como continuação da identidade já aprovada: superfície creme de baixo contraste visual com o fundo roxo da capa, filetes dourados finos, acentos lilás, títulos Young Serif e campos Space Grotesk. Hierarquia direta: título/subtítulo, aviso de privacidade, data e hora em colunas, opção de hora desconhecida e localização. Campos de localização manual e cidade ficam em fluxo responsivo; no celular os controles se empilham.
+
+Os ornamentos se limitam a um filete e um pequeno glifo decorativo. Cor, texto, labels, foco, seleção, erros e estados de carregamento apoiam a leitura. Não foram adicionados ícones ilustrados ou animações de revelação. A busca local continua no seletor existente, e o aviso de hora desconhecida aparece junto à caixa marcada.
+
+A estilização preserva a estrutura da seção Resultados. Links de resultado receberam apenas cor escura para legibilidade sobre a superfície clara; não houve redesenho de cards ou mudança no conteúdo. Horários ambíguos seguem expostos em opções UTC independentes, sem escolha automática ou novo controle de seleção.

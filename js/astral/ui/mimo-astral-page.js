@@ -292,7 +292,7 @@ form.addEventListener('submit', async (event) => {
     calculating = false;
     calculateButton.disabled = false;
     resetButton.disabled = false;
-    calculateButton.textContent = 'Calcular meus signos';
+    calculateButton.textContent = 'Revelar meu universo astral';
   }
 });
 

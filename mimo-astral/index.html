@@ -77,9 +77,10 @@
     <section id="calculadora" class="astral-calculator" aria-labelledby="titulo-calculadora">
       <div class="astral-section-heading">
         <p class="astral-kicker">Seus dados</p>
-        <h2 id="titulo-calculadora">Calculadora astral</h2>
-        <p>Preencha as informações com cuidado. Se não souber o horário, ainda podemos verificar quais signos podem ocorrer naquele dia.</p>
+        <h2 id="titulo-calculadora">Descubra seu universo astral</h2>
+        <p>Toda história começa em algum lugar do universo. Informe seus dados de nascimento e descubra o simbolismo do seu Sol, da sua Lua e do seu Ascendente.</p>
       </div>
+      <p class="astral-calculator-privacy">Seu universo pertence a você. Seus dados de nascimento não são armazenados.</p>
 
       <form id="natal-form" novalidate>
         <div class="astral-form-grid">
@@ -96,7 +97,8 @@
 
         <div class="astral-checkbox-field">
           <input id="time-unknown" name="timeUnknown" type="checkbox">
-          <label for="time-unknown">Não sei o horário de nascimento</label>
+          <label for="time-unknown">Não sei meu horário de nascimento</label>
+          <p class="astral-time-unknown-note">Você ainda poderá descobrir informações sobre seu Sol e sua Lua. Sem o horário de nascimento, não será possível determinar seu Ascendente com segurança.</p>
         </div>
 
         <fieldset class="astral-location-fieldset">
@@ -108,7 +110,7 @@
         <div id="form-errors" class="astral-error-summary" role="alert" tabindex="-1" hidden></div>
         <p id="calculation-status" class="astral-form-status" role="status" aria-live="polite"></p>
         <div class="astral-form-actions">
-          <button id="calculate-button" class="astral-button" type="submit">Calcular meus signos</button>
+          <button id="calculate-button" class="astral-button" type="submit">Revelar meu universo astral</button>
           <button id="reset-button" class="astral-button astral-button-text" type="button">Limpar e começar de novo</button>
         </div>
       </form>

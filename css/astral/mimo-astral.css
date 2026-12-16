@@ -442,3 +442,196 @@
   .astral-home-page .astral-hero-art { width: min(100%, 35rem); margin-inline: auto; }
   .astral-home-page .astral-intro-underlay { position: relative; inset: auto; grid-column: 1; margin-top: 0.5rem; }
 }
+
+/* Implementação 15 — experiência do formulário, mantendo intacto o motor. */
+.astral-home-page #calculadora {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  margin: clamp(2rem, 5vw, 4.5rem) 0;
+  padding: clamp(1.35rem, 4vw, 3.5rem);
+  border: 1px solid rgb(220 193 151 / 72%);
+  border-radius: var(--astral-radius-lg);
+  background:
+    radial-gradient(ellipse at 100% 0%, rgb(201 175 233 / 28%), transparent 34%),
+    linear-gradient(145deg, #fcf6ef, #f8f0ea 72%, #f1e8f0);
+  box-shadow: 0 0.8rem 2rem rgb(15 8 25 / 16%);
+}
+.astral-home-page #calculadora::before {
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  right: clamp(1.4rem, 5vw, 4rem);
+  left: clamp(1.4rem, 5vw, 4rem);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--astral-gold), transparent);
+  content: "";
+}
+.astral-home-page #calculadora .astral-section-heading { max-width: 54rem; margin-bottom: 1.15rem; }
+.astral-home-page #calculadora .astral-kicker { display: flex; align-items: center; gap: 0.65rem; margin-bottom: 0.65rem; }
+.astral-home-page #calculadora .astral-kicker::before { width: 1.45rem; height: 1px; background: var(--astral-gold); content: ""; }
+.astral-home-page #calculadora .astral-section-heading h2 { color: var(--astral-cosmic); font-size: clamp(2rem, 4.6vw, 3rem); line-height: 1.12; }
+.astral-home-page #calculadora .astral-section-heading > p:last-child { max-width: 49rem; color: #4e4357; font-size: 1.05rem; line-height: 1.7; }
+.astral-home-page .astral-calculator-privacy {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  width: fit-content;
+  max-width: 100%;
+  margin: 1.25rem 0 1.6rem;
+  padding: 0.7rem 0.95rem;
+  border: 1px solid #d8c8e5;
+  border-radius: 99px;
+  background: #f2eaf7;
+  color: #382445;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+.astral-home-page .astral-calculator-privacy::before { color: #604477; content: "✧"; font-size: 1.1rem; }
+.astral-home-page #natal-form { display: grid; gap: 1.4rem; }
+.astral-home-page .astral-form-grid { gap: 1.2rem; }
+.astral-home-page .astral-field,
+.astral-home-page .astral-city-picker label { align-content: start; gap: 0.5rem; }
+.astral-home-page #calculadora .astral-field label,
+.astral-home-page #calculadora .astral-city-picker > label { color: #352541; font-size: 0.95rem; font-weight: 650; }
+.astral-home-page #birth-date,
+.astral-home-page #birth-time,
+.astral-home-page .astral-city-picker input:not([type="checkbox"]),
+.astral-home-page .astral-city-picker select {
+  min-height: 3.1rem;
+  padding: 0.7rem 0.85rem;
+  border: 1px solid #9b8ca1;
+  border-radius: var(--astral-radius-sm);
+  background-color: #fffdfa;
+  color: #21162f;
+  box-shadow: inset 0 1px 2px rgb(33 22 47 / 4%);
+  transition: border-color 160ms ease, box-shadow 160ms ease, background-color 160ms ease;
+}
+.astral-home-page #birth-date,
+.astral-home-page #birth-time { min-height: 3.25rem; }
+.astral-home-page #calculadora input::placeholder { color: #65596c; opacity: 1; }
+.astral-home-page #calculadora input:focus-visible,
+.astral-home-page #calculadora select:focus-visible,
+.astral-home-page #calculadora button:focus-visible,
+.astral-home-page #calculadora a:focus-visible {
+  outline: 3px solid #604477;
+  outline-offset: 3px;
+  border-color: #604477;
+  box-shadow: 0 0 0 5px rgb(201 175 233 / 42%);
+}
+.astral-home-page #calculadora input[aria-invalid="true"],
+.astral-home-page #calculadora select[aria-invalid="true"] { border-color: #a23b4d; background-color: #fff9f8; box-shadow: 0 0 0 2px rgb(162 59 77 / 12%); }
+.astral-home-page #calculadora input:disabled,
+.astral-home-page #calculadora select:disabled { border-color: #d1c8cf; background-color: #eee9ed; color: #665d69; box-shadow: none; opacity: 1; }
+.astral-home-page #calculadora .astral-field small,
+.astral-home-page #calculadora .astral-field-hint { color: #5d5366; line-height: 1.55; }
+.astral-home-page #calculadora .astral-checkbox-field {
+  display: grid;
+  grid-template: "check label" auto "help help" auto / 1.4rem minmax(0, 1fr);
+  align-items: center;
+  gap: 0.5rem 0.7rem;
+  margin: 0;
+  padding: 0.9rem 1rem;
+  border: 1px solid #d7c6e4;
+  border-radius: var(--astral-radius-md);
+  background: rgb(242 234 247 / 72%);
+  transition: border-color 160ms ease, background-color 160ms ease;
+}
+.astral-home-page #calculadora .astral-checkbox-field:has(#time-unknown:checked) { border-color: #9b7eb5; background: #eee4f4; }
+.astral-home-page #time-unknown,
+.astral-home-page .astral-city-picker input[type="checkbox"] { grid-area: check; width: 1.3rem; height: 1.3rem; margin: 0; accent-color: #604477; cursor: pointer; }
+.astral-home-page #calculadora .astral-checkbox-field > label { display: flex; grid-area: label; min-height: 44px; align-items: center; padding-block: 0.3rem; color: #352541; font-weight: 650; cursor: pointer; }
+.astral-home-page .astral-time-unknown-note { display: none; grid-area: help; margin: 0.25rem 0 0; padding: 0.7rem 0.8rem 0 2.1rem; border-top: 1px solid #d4c3e2; color: #493854; font-size: 0.92rem; line-height: 1.55; }
+.astral-home-page .astral-checkbox-field:has(#time-unknown:checked) .astral-time-unknown-note { display: block; }
+.astral-home-page #calculadora .astral-location-fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: clamp(1rem, 2.5vw, 1.55rem);
+  border: 1px solid #c8b3d6;
+  border-radius: var(--astral-radius-md);
+  background: rgb(255 253 250 / 73%);
+}
+.astral-home-page #calculadora .astral-location-fieldset legend { padding: 0 0.55rem; color: #352541; font: 1.25rem var(--astral-font-display); }
+.astral-home-page #calculadora .astral-field-hint { margin: 0 0 0.25rem; }
+.astral-home-page #calculadora .astral-city-picker { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); align-items: start; gap: 1.1rem; }
+.astral-home-page #calculadora .astral-city-picker > label:nth-child(1) { grid-column: 1; }
+.astral-home-page #calculadora .astral-city-picker > label:nth-child(2) { grid-column: 2; }
+.astral-home-page #calculadora .astral-city-picker > label:nth-child(3),
+.astral-home-page #calculadora .astral-city-picker > #astral-city-details,
+.astral-home-page #calculadora .astral-city-picker > [role="status"],
+.astral-home-page #calculadora .astral-city-picker > button,
+.astral-home-page #calculadora .astral-city-picker > p:last-child,
+.astral-home-page #calculadora .astral-city-picker > fieldset { grid-column: 1 / -1; }
+.astral-home-page #calculadora .astral-city-picker select[size] { min-height: 10rem; padding: 0.35rem; }
+.astral-home-page #calculadora .astral-city-picker select[size] option { min-height: 2.75rem; padding: 0.55rem; border-radius: 0.25rem; }
+.astral-home-page #calculadora .astral-city-picker select[size] option:checked { background: #604477 linear-gradient(#604477, #604477); color: #fcf6ef; }
+.astral-home-page #calculadora .astral-city-picker > #astral-city-details { color: #493854; font-size: 0.88rem; }
+.astral-home-page #calculadora .astral-city-picker [role="status"] { min-height: 0; padding: 0.55rem 0.7rem; border-radius: var(--astral-radius-sm); background: #f1eaf5; color: #493854; font-size: 0.9rem; line-height: 1.5; }
+.astral-home-page #calculadora .astral-city-picker [role="status"]:empty { display: none; }
+.astral-home-page #calculadora .astral-city-picker[aria-busy="true"] [role="status"] { border-left: 3px solid #604477; }
+.astral-home-page #calculadora .astral-city-picker:has(button:not([hidden])) [role="status"] { border-left: 3px solid #a23b4d; background: #fff0ee; color: #712a39; }
+.astral-home-page #calculadora .astral-city-picker > p:last-child { margin: 0; color: #5d5366; font-size: 0.78rem; }
+.astral-home-page #calculadora .astral-city-picker > p:last-child a { color: #493854; }
+.astral-home-page #calculadora .astral-city-picker > label:has(input[type="checkbox"]) { grid-template-columns: 1.3rem minmax(0, 1fr); min-height: 44px; align-content: center; }
+.astral-home-page #calculadora .astral-city-picker button {
+  justify-self: start;
+  min-width: 44px;
+  min-height: 2.8rem;
+  padding: 0.55rem 0.9rem;
+  border: 1px solid #604477;
+  border-radius: 99px;
+  background: transparent;
+  color: #382445;
+  font-weight: 650;
+  cursor: pointer;
+}
+.astral-home-page #calculadora .astral-city-picker button:hover { background: #eee4f4; }
+.astral-home-page #calculadora .astral-city-picker fieldset {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem 1rem;
+  padding: 1rem;
+  border: 1px solid #c8b3d6;
+  border-radius: var(--astral-radius-sm);
+  background: #f8f2f7;
+}
+.astral-home-page #calculadora .astral-city-picker fieldset legend { padding-inline: 0.4rem; color: #493854; font-size: 0.9rem; }
+.astral-home-page #calculadora .astral-city-picker fieldset > label { display: grid; grid-template-columns: 1fr; gap: 0.4rem; color: #352541; font-size: 0.85rem; }
+.astral-home-page #calculadora .astral-city-picker fieldset > label:last-child { grid-column: 1 / -1; }
+.astral-home-page #calculadora .astral-city-picker fieldset > label input { min-width: 0; }
+.astral-home-page #calculadora .astral-error-summary { padding: 1rem 1.1rem; border: 1px solid #d9a2aa; border-left: 4px solid #9d3347; border-radius: var(--astral-radius-sm); background: #fff0ee; color: #652634; }
+.astral-home-page #calculadora .astral-form-status { color: #493854; }
+.astral-home-page #calculadora .astral-form-actions { gap: 0.9rem; margin-top: 0; }
+.astral-home-page #calculadora #calculate-button { min-height: 3.35rem; padding-inline: 1.55rem; border-color: #dcc197; background: #dcc197; color: #21162f !important; font-size: 1rem; }
+.astral-home-page #calculadora #calculate-button:hover { border-color: #c5a972; background: #ead7b4; }
+.astral-home-page #calculadora #calculate-button:disabled { border-color: #bbaa8c; background: #e8ddc8; color: #504659 !important; opacity: 1; cursor: progress; box-shadow: none; }
+.astral-home-page #calculadora #reset-button { min-height: 44px; border-color: transparent; background: transparent; color: #493854 !important; text-decoration: underline; text-underline-offset: 0.18em; box-shadow: none; }
+.astral-home-page #calculadora #reset-button:hover { border-color: #d8c8e5; background: #f2eaf7; }
+.astral-home-page #calculadora #reset-button:disabled { opacity: 0.65; cursor: progress; }
+.astral-home-page #resultados .astral-time-options { padding: 0.8rem 0.9rem 0.8rem 2rem; border: 1px solid #d8c8e5; border-radius: var(--astral-radius-sm); background: #f2eaf7; color: #352541; }
+.astral-home-page #resultados a { color: #493854; text-decoration-thickness: 1px; text-underline-offset: 0.16em; }
+.astral-home-page #resultados a:hover { color: #21162f; text-decoration-thickness: 2px; }
+
+@media (max-width: 720px) {
+  .astral-home-page #calculadora { margin: 1.5rem 0; padding: 1.25rem; border-radius: 1rem; }
+  .astral-home-page #natal-form { gap: 1rem; }
+  .astral-home-page .astral-form-grid { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+  .astral-home-page .astral-calculator-privacy { align-items: flex-start; border-radius: var(--astral-radius-sm); font-size: 0.85rem; }
+  .astral-home-page #calculadora .astral-city-picker { grid-template-columns: minmax(0, 1fr); gap: 0.9rem; }
+  .astral-home-page #calculadora .astral-city-picker > label:nth-child(1),
+  .astral-home-page #calculadora .astral-city-picker > label:nth-child(2),
+  .astral-home-page #calculadora .astral-city-picker > label:nth-child(3),
+  .astral-home-page #calculadora .astral-city-picker > #astral-city-details,
+  .astral-home-page #calculadora .astral-city-picker > [role="status"],
+  .astral-home-page #calculadora .astral-city-picker > button,
+  .astral-home-page #calculadora .astral-city-picker > p:last-child,
+  .astral-home-page #calculadora .astral-city-picker > fieldset { grid-column: 1; }
+  .astral-home-page #calculadora .astral-city-picker fieldset { grid-template-columns: minmax(0, 1fr); }
+  .astral-home-page #calculadora .astral-city-picker fieldset > label:last-child { grid-column: 1; }
+  .astral-home-page #calculadora .astral-form-actions { align-items: stretch; }
+  .astral-home-page #calculadora .astral-form-actions .astral-button { width: 100%; }
+}
+@media (max-width: 360px) {
+  .astral-home-page #calculadora { padding: 1rem; }
+  .astral-home-page #calculadora .astral-location-fieldset { padding: 0.85rem; }
+  .astral-home-page .astral-time-unknown-note { padding-left: 0.2rem; }
+}

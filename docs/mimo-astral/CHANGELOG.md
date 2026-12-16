@@ -122,3 +122,10 @@
 - Criada mandala zodiacal geométrica vetorial local e registrada no manifesto/allowlist.
 - Preservados formulário, resultados e módulos astronômicos; sem dependência nova, API externa, merge ou deploy.
 - Mantidas pendências de revisão visual, acessibilidade assistiva, validação externa do Ascendente e efeitos da Implementação 18.
+# Implementação 15 — identidade visual da calculadora
+
+- Aplicada a identidade visual da capa ao formulário, campos de cidade/manual, mensagens, avisos, foco e estados de botão em CSS isolado.
+- Atualizados título/subtítulo, aviso de privacidade, ajuda contextual da hora desconhecida e texto persistente do botão de cálculo.
+- Mantidos os módulos de cálculo, busca GeoNames, conversão histórica e conteúdo; sem dependências novas ou alterações comerciais.
+- Capturadas evidências das cidades BR/US, formulário, erros, desconhecido, horário ambíguo/inexistente e resultado próximo a divisa; detalhes no relatório da etapa.
+- Anotada ausência de mockup do formulário e de controle de escolha de instante ambíguo; aprovação visual ainda pendente.

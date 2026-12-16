@@ -103,3 +103,13 @@ Chrome headless valida comportamento DOM, não contraste por leitor de tela nem 
 - No mesmo Chrome, foco do link de salto via teclado; CTA altera hash para `#calculadora`; formulário com dados fictícios (21/06/2000, 12:00, coordenadas manuais −23,55/−46,63, `America/Sao_Paulo`) completou e renderizou Sol, Lua e Ascendente.
 - `npm run qa:shop:campaign-browser -- http://127.0.0.1:8789/scripts/qa/campaign-browser-check.php`: **falhou** para fixture de uma campanha (“O carrossel não concluiu a renderização para 1 campanha(s)”), problema já reproduzido em `main` e documentado nas auditorias 11–13. Nenhum arquivo comercial foi modificado nesta etapa.
 - Sem revisão de leitor de tela, validação de headers no edge ou aprovação visual da responsável; nenhuma merge/deploy foi feita.
+
+## Implementação 15 — calculadora no Chrome
+
+- `node scripts/qa/capture-astral-implementation-15.mjs`: browser headless exercitou formulário vazio, erro de obrigatório, busca local Santos/Brasil, seleção da sugestão `Santos — São Paulo, Brasil`, cálculo conhecido, reset/novo cálculo, horário desconhecido, busca/resultado ambíguo em New York, horário inexistente de Santos em 2018, localização manual e incerteza solar perto de uma divisa.
+- Cálculo de referência já registrado para Santos, 15/06/1990 12:00: instância UTC `1990-06-15T15:00:00.000Z`; resultado visível Gêmeos, Peixes e Virgem, com graus internos 24,2489°, 17,0313° e 19,6343°. Mantém o baseline documentado da Implementação 08.
+- As duas opções do horário de New York em 07/11/2021 01:30 apareceram separadas (`05:30Z` e `06:30Z`); nenhuma foi selecionada. O caso inexistente BR foi interrompido com erro, sem resultado. No desconhecido, Sol/Lua aparecem incertos e Ascendente indisponível.
+- Entrada manual `−23,55`, `−46,63`, `America/Sao_Paulo` calculou a data sintética 20/06/2024 17:51 e apresentou a incerteza esperada para o Sol, com Gêmeos/Câncer possíveis.
+- Chrome confirmou labels/seções, sequência de foco via teclado, visibilidade da mensagem de hora desconhecida, reset, sem overflow em 1440×900, 1280×800, 768×1024, 390×844 e 320×844, zero erros JavaScript e somente recursos locais/ícones `data:` nativos.
+- Privacidade no browser: `document.cookie` vazio; `localStorage.length` e `sessionStorage.length` iguais a zero. A página não enviou requisições a terceiros.
+- Capturas e `validacao-browser.json` ficam em `evidencias/implementacao-15/`, fora do build público.
