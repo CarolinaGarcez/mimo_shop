@@ -45,11 +45,14 @@ const sourceFiles = [
   'data/products.json',
   'data/campaigns.json',
   'data/homepage.json',
+  'data/astral/cities/index.json',
   'templates/product-page.html',
   'js/catalog.js',
   'js/campaign-carousel.js',
   'js/main.js',
   'js/product-data.js',
+  'js/astral/services/city-data.js',
+  'js/astral/ui/city-picker.js',
   'vendor/astral/astronomy-engine-2.1.19.min.js',
   'vendor/astral/moment-timezone-0.6.6-with-data.min.js',
   'vendor/astral/LICENSE-astronomy-engine.txt',
@@ -141,7 +144,21 @@ const responsiveProductImages = [...new Set(productImageRecords.map((product) =>
     const base = image.replace(/^assets\/img\//, '').replace(/\.[^.]+$/, '');
     return responsiveWidths.map((width) => `assets/img/optimized/${base}-${width}.webp`);
   });
-const files = [...new Set([...sourceFiles, ...responsiveProductImages])]
+let cityCountryFiles = [];
+const cityIndexPath = path.join(root, 'data/astral/cities/index.json');
+if (existsSync(cityIndexPath)) {
+  let cityIndex;
+  try { cityIndex = JSON.parse(readFileSync(cityIndexPath, 'utf8')); }
+  catch { fail('data/astral/cities/index.json is not valid JSON'); }
+  if (!Array.isArray(cityIndex.countries)) fail('city index must contain a countries array');
+  cityCountryFiles = cityIndex.countries.map((country) => {
+    if (!/^[A-Z]{2}$/.test(country.code) || country.file !== `countries/${country.code}.json`) {
+      fail(`invalid city country file entry for ${country.code ?? 'unknown'}`);
+    }
+    return `data/astral/cities/${country.file}`;
+  });
+}
+const files = [...new Set([...sourceFiles, ...cityCountryFiles, ...responsiveProductImages])]
   .filter((file) => file !== 'templates/product-page.html');
 
 const canonicalPages = new Map();

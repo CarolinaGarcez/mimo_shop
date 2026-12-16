@@ -1,5 +1,15 @@
 ﻿# Changelog
 
+## 1.0.2 — Implementação 03
+
+- Adicionado importador reproduzível de GeoNames: dumps oficiais `BR.zip`, `cities5000.zip`, `countryInfo.txt`, `admin1CodesASCII.txt` e `readme.txt`.
+- Criado catálogo local particionado por país e índice com proveniência, data, hashes, tamanhos e contagens.
+- Incluídas 70.235 localidades em 245 códigos territoriais, sendo 4.423 no Brasil; inventário em `CIDADES.md`.
+- Implementados carregamento local sob demanda, pesquisa sem acentos/caixa, sugestões, diferenciação por região, seleção obrigatória e modo de coordenadas manual com validação IANA.
+- Incluída atribuição GeoNames CC BY 4.0 na UI; nenhum dado de nascimento ou termo de pesquisa é enviado a serviço externo.
+- Testes astral: 9/9 aprovados, incluindo integridade de todos os registros; build inclui dados e módulos locais, mantendo fontes, testes e documentação fora de `public/`.
+- Sem calculadora completa, mudança comercial ou deploy.
+
 ## 1.0.1 — Implementação 02
 
 - Criados `package.json` e `package-lock.json` com Astronomy Engine 2.1.19, Moment Timezone 0.6.6 e Moment 2.31.0 resolvido pelo lock.

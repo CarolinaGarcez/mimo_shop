@@ -1,19 +1,42 @@
 ﻿# Mimo Astral
 
-**Mimo Astral — Seu universo nas estrelas** é uma ferramenta gratuita e permanente da Mimo Digital, criada e desenvolvida pelo Vira Mato — Estúdio Criativo. Esta pasta reúne documentação e estrutura de desenvolvimento da V1.0.
+**Mimo Astral — Seu universo nas estrelas** é uma ferramenta gratuita e permanente da Mimo Digital, criada e desenvolvida pelo Vira Mato — Estúdio Criativo. Esta pasta reúne a documentação interna da V1.0.
 
-## Estado da implementação
+## Estado do desenvolvimento
 
-A Implementação 01 prepara repositório, arquitetura e documentação. Ainda não há calculadora, páginas HTML publicáveis, dados astronômicos ou artes. Nenhum resultado astrológico é simulado. A identidade visual aprovada será aplicada em etapa posterior.
+- Implementação 01 preparou arquitetura e documentação.
+- Implementação 02 fixou Astronomy Engine e Moment Timezone com dados TZDB completos.
+- Implementação 03 criou um catálogo local GeoNames, importador reproduzível, busca por país e validação de localização manual.
+- A calculadora completa, interpretação astrológica e interface/identidade visual final ainda não foram implementadas. Não há resultados astrológicos simulados.
+
+## Dados locais de cidades
+
+Fonte oficial GeoNames sob CC BY 4.0, com atribuição exibida no seletor. O snapshot de 16/12/2026 tem 70.235 localidades em 245 códigos de país/território, 4.423 no Brasil. Veja o inventário em [`CIDADES.md`](CIDADES.md) e a proveniência/checksums no `data/astral/cities/index.json`.
+
+O processamento pode ser repetido com:
+
+```powershell
+npm run data:astral:import
+```
+
+O comando baixa os dumps oficiais atualizados e regenera os arquivos. Para reprocessar a cópia de origem já baixada:
+
+```powershell
+npm run data:astral:import -- --offline
+```
+
+A atualização online requer acesso à Internet e `curl` (`curl.exe` no Windows) disponível no `PATH`; o modo offline usa os arquivos em cache e não requer rede.
+
+A cobertura internacional usa lugares povoados do `cities5000`; lugares menores podem não aparecer. Brasil utiliza o dump nacional completo de povoações. A busca por país carrega JSON local sob demanda, sem enviar consultas ou dados de nascimento a serviços externos. Alternativamente, pode-se informar coordenadas e fuso IANA manualmente.
 
 ## Convenções
 
-- Interface futura em `/mimo-astral/`; páginas individuais em `/mimo-astral/signos/`.
-- Código em `js/astral/`, estilos em `css/astral/`, dados em `data/astral/` e artes finais em `assets/astral/`.
-- Documentação neste diretório; testes em `tests/astral/`.
-- O site existente é estático e usa `node scripts/build-pages.mjs`, que publica somente arquivos de sua allowlist. Não adicione fontes, testes ou documentação à allowlist.
-- Nesta etapa, as rotas astral estão protegidas por `_redirects`. A inclusão na saída pública é uma decisão de implementação futura, acompanhada de validação do build.
+- Interface futura em `/mimo-astral/`; páginas de signos em `/mimo-astral/signos/`.
+- Código em `js/astral/`, estilos em `css/astral/`, dados em `data/astral/`, artes finais em `assets/astral/`.
+- Testes em `tests/astral/`; documentação interna neste diretório.
+- O site estático usa `node scripts/build-pages.mjs`, com allowlist. Fontes do GeoNames, documentação, testes e `node_modules/` não entram na publicação.
+- As rotas da ferramenta permanecem protegidas até integração da página completa. O mini livro personalizado em PDF está fora do escopo da V1.0.
 
-## Desenvolvimento
+## Testes
 
-Não há dependências novas nem comando de teste astral nesta etapa. Consulte `ARQUITETURA.md`, `DECISOES.md` e os documentos temáticos antes de implementar módulos. O mini livro personalizado em PDF está fora do escopo da V1.0.
+Execute `npm run test:astral` para os testes de dependências e catálogo. Consulte `TESTES.md` para resultados e limitações.

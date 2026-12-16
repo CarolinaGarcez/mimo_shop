@@ -1,27 +1,30 @@
 ﻿# Arquitetura — Mimo Astral
 
-A loja é um site estático HTML, CSS e JavaScript, publicado pelo build próprio em `scripts/build-pages.mjs`. A saída usa allowlist explícita. Documentação, testes, fontes e `node_modules/` são excluídos. Código novo permanece fora da saída até integração explícita.
+A loja usa HTML, CSS e JavaScript estáticos, publicados pelo `scripts/build-pages.mjs` por allowlist. Documentação, testes, fontes ZIP e `node_modules/` permanecem fora da saída pública.
 
-## Módulos e bibliotecas
+## Módulos
 
-- `js/astral/core/`: regras de domínio e coordenação dos cálculos, sem dependência da interface.
-- `js/astral/services/`: adaptadores locais para cálculos, fusos e dados; sem API paga/remota.
-- `js/astral/ui/`: apresentação, formulários, resultados e páginas de signos.
-- `js/astral/utils/`: funções genéricas pequenas, sem regras de domínio duplicadas.
-- `data/astral/cities/`: futuro catálogo de cidades derivado de fonte com proveniência/licença documentadas.
-- `data/astral/signs/`: metadados e conteúdo simbólico dos signos.
-- `css/astral/`: estilos isolados, aplicados com a identidade visual definitiva.
-- `mimo-astral/` e `mimo-astral/signos/`: rotas da ferramenta e páginas individuais.
-- `tests/astral/`: testes determinísticos e casos de referência.
-- `assets/astral/`: destinos de artes finais; não criar referências a arquivos ausentes.
-- `vendor/astral/`: bundles minificados locais permitidos no build e avisos de licença; `node_modules/` permanece desenvolvimento local, não publicado.
+- `js/astral/core/`: regras de domínio e coordenação de cálculos.
+- `js/astral/services/city-data.js`: normalização sem acentos/caixa, busca, validação manual, carregamento do índice e cache de um catálogo JSON por país; só busca caminhos locais.
+- `js/astral/ui/city-picker.js`: seletor acessível de país, consulta, sugestões, distinção de homônimos, seleção obrigatória, coordenadas/fuso e formulário manual.
+- `js/astral/services/`: demais adaptadores para dados e cálculos, sem APIs pagas.
+- `js/astral/ui/`: interface e páginas de signos.
+- `js/astral/utils/`: utilitários genéricos.
+- `data/astral/cities/index.json`: proveniência, snapshot, checksums, contagem e caminho por país.
+- `data/astral/cities/countries/<ISO>.json`: registros locais particionados por país.
+- `data/astral/source/`: cache local dos downloads; ignorado pelo Git e excluído da allowlist.
+- `data/astral/signs/`: conteúdo dos signos.
+- `tests/astral/`: testes determinísticos de catálogo, busca e validação.
+- `vendor/astral/`: bibliotecas locais e licenças.
 
-## Dependências astronômicas
+O seletor é uma implementação modular disponível no build; a rota da calculadora segue protegida até integração da página futura.
 
-`astronomy-engine` 2.1.19 fornece módulos para Node e um bundle browser sem dependências de runtime. `moment-timezone` 0.6.6 depende de `moment` 2.31.0; o bundle browser local inclui Moment e dados completos da TZDB 2026f. GeoNames será a origem de um catálogo local futuro, condicionado à definição de cobertura e atribuição. Versões, licenças, tamanho e limitações estão em `DEPENDENCIAS.md`.
+## Base Geográfica
 
-Os bundles locais estão allowlisted mas ainda não referenciados por páginas, pois esta implementação apenas prepara as dependências. O build não copia documentação, testes ou `node_modules/`.
+O importador `scripts/import-geonames-cities.mjs` utiliza GeoNames Gazetteer: `BR.zip`, `cities5000.zip`, `countryInfo.txt`, `admin1CodesASCII.txt` e `readme.txt`. O descompactador `fflate` é devDependency exclusiva do importador. Ele produz índice e arquivos por país. A pesquisa carrega o índice e busca somente o arquivo do país selecionado; não consulta serviços externos. O seletor exige que uma sugestão oficial carregada esteja selecionada, ou que a entrada manual passe validação.
 
-## Limites
+Na geração atual há 70.235 localidades em 245 códigos; Brasil tem 4.423. Detalhes, códigos e contagens constam em `CIDADES.md`. O build acrescenta os arquivos declarados pelo índice, verifica os caminhos esperados, e continua excluindo fontes, documentação, testes e `node_modules/`.
 
-Não alterar arquivos, catálogo, preços, checkout ou campanhas da loja. Nenhum cálculo ou resultado astrológico completo está implementado/aprovado. Antes de habilitar resultados, definir metodologia, intervalo e testes astronômicos independentes. Não persistir dados pessoais de nascimento.
+## Privacidade e limites
+
+Não persistir data/hora/local de nascimento, nem incluir esses valores em URL, log, cookie ou armazenamento. Busca é local ao catálogo publicado. A atribuição CC BY 4.0 da GeoNames aparece no seletor. Cobertura internacional limitada a `cities5000`; localidades menores podem faltar. A base GeoNames declara não garantir exatidão/completude. Nenhum cálculo astrológico completo foi implementado nesta etapa.

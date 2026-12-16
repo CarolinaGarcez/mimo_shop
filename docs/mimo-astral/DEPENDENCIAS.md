@@ -4,37 +4,39 @@
 
 | Pacote | Versão | Licença | Dependências de runtime | Uso |
 |---|---:|---|---|---|
-| `astronomy-engine` | 2.1.19 | MIT | Nenhuma | Cálculos astronômicos em JavaScript; pacote oferece módulos para Node e bundle de navegador. |
-| `moment-timezone` | 0.6.6 | MIT | `moment` | Conversão de horários locais com TZDB embutida. Projeto em manutenção; a documentação do Moment recomenda considerar alternativas em novos projetos, mas a escolha foi mantida para cumprir o requisito desta implementação. |
-| `moment` | 2.31.0 | MIT | Nenhuma | Dependência transitiva única de `moment-timezone`. |
+| `astronomy-engine` | 2.1.19 | MIT | Nenhuma | Cálculos astronômicos em JavaScript. |
+| `moment-timezone` | 0.6.6 | MIT | `moment` | Conversão de horários locais e validação da TZDB usada no importador. |
+| `moment` | 2.31.0 | MIT | Nenhuma | Dependência transitiva do Moment Timezone. |
+| `fflate` | 0.8.4 | MIT | Nenhuma | DevDependency para descompactar os arquivos ZIP oficiais durante a importação; não é enviado ao navegador. |
 
-As versões estão exatas em `package.json` e `package-lock.json` (lockfile v3). Nenhuma dependência de build ou da loja foi adicionada. Astronomy Engine não declara requisitos mínimos de Node; Moment Timezone declara `node: *`. Testes executados em Node v26.14.0/npm 11.21.3.
+Versões exatas em `package.json` e `package-lock.json`. Não foram alteradas outras dependências da loja.
 
-## Navegador e Cloudflare Pages
+## GeoNames e atualizações
 
-O Pages serve os arquivos estáticos locais `vendor/astral/astronomy-engine-2.1.19.min.js` e `vendor/astral/moment-timezone-0.6.6-with-data.min.js`. Não há CDN nem solicitação de dados de fusos em runtime. Os avisos MIT estão ao lado dos bundles em `vendor/astral/`. Esses arquivos foram adicionados à allowlist do build; `node_modules/`, fontes, documentação e testes não são copiados.
+O importador usa somente arquivos oficiais do [dump Gazetteer](https://download.geonames.org/export/dump/) e `readme.txt`, sob **Creative Commons Attribution 4.0 (CC BY 4.0)**. O uso comercial é permitido; a atribuição visível a [GeoNames](https://www.geonames.org/) é incluída no seletor de cidades. A fonte fornece dados “as is”, sem garantia de exatidão, atualidade ou completude.
 
-Tamanhos medidos (bytes, sem gzip / gzip): Astronomy Engine minificado 116.424 / 46.706; Moment Timezone minificado com Moment e todos os dados 735.209 / 40.302. O total transferido gzip desses dois scripts é aproximadamente 87 KB, sem contar HTML/CSS e cabeçalhos.
+Na geração de 16/12/2026 foram obtidos `BR.zip`, `cities5000.zip`, `countryInfo.txt`, `admin1CodesASCII.txt` e o `readme.txt` oficial do formato. O índice registra URLs, `Last-Modified`, bytes e SHA-256 de cada origem, além da data do snapshot. `scripts/import-geonames-cities.mjs` baixa as fontes oficiais e produz os JSONs; requer `curl` no `PATH` para buscar os arquivos. `npm run data:astral:import -- --offline` reproduz o processamento a partir do cache em `data/astral/source/` (ignorado pelo Git), sem rede. Para atualizar, rode `npm run data:astral:import` com rede disponível, revise a alteração dos dados e do inventário e faça commit somente dos arquivos derivados necessários.
 
-## Cobertura de fusos
+## Cobertura efetiva
 
-Foi selecionado o bundle completo `moment-timezone-with-data.min.js`; não são usados `10-year-range` nem `1970-2030`. O pacote reporta TZDB `2026f`; a distribuição completa cobre os anos disponíveis no pacote (a documentação informa dados ao menos desde 1900 e regras estendidas para além de 2400). A precisão de eventos locais antes de 1970 não é uniforme para todas as localidades, como ressalta a própria IANA; a versão da base não garante que cada história municipal seja exaustiva. Testes da implementação verificam um offset em 1900 e mudanças de horário de verão de Nova York em 2006/2007.
+O snapshot versionado contém **70.235 localidades em 245 códigos de país/território**, sendo **4.423 no Brasil**, distribuídas em JSON por país. O inventário completo, inclusive quantidade e códigos de todos os países, está em [`CIDADES.md`](CIDADES.md) e em `data/astral/cities/index.json`.
 
-A TZDB é de domínio público e está distribuída dentro do bundle do Moment Timezone. Não foi adicionada cópia independente da IANA. Registrar atualização de TZDB ao atualizar o pacote.
+Brasil usa o dump nacional completo filtrado para localidades povoadas (`feature class P`, códigos `PPL*`). Os demais países usam `cities5000.zip` com o mesmo filtro. Assim, a cobertura internacional prioriza localidades acima de 5.000 habitantes e capitais; localidades menores podem faltar fora do Brasil. São povoações cadastradas pelo GeoNames, não uma relação legal de municípios. O código `XK` do Kosovo é um código temporário do GeoNames, não ISO oficial.
 
-## GeoNames
+Nomes alternativos são os fornecidos no campo `alternatenames` das linhas e `asciiname` quando distinto. A lista pode conter transliterações/variantes automáticas sem rótulo de idioma. O arquivo separado `alternateNamesV2.zip` (196 MB compactado nesta data) não foi incluído.
 
-GeoNames é fonte de dados, não dependência npm. Dados são gratuitos e uso comercial é permitido sob CC BY; é obrigatória atribuição visível com link/referência a GeoNames. A fonte declara os dados “as is”, sem garantia de exatidão, atualização ou completude. Nenhum dump foi baixado ou incorporado nesta implementação: a cobertura e o tamanho do recorte local precisam ser escolhidos antes de gerar a base de cidades. A aplicação futura não deve chamar os web services GeoNames.
+## Carregamento e privacidade
 
-## Vulnerabilidades conhecidas
+A página carrega apenas o índice local e, após seleção do país, `data/astral/cities/countries/<ISO>.json`. Pesquisa, sugestões, desambiguação, seleção e entrada manual são executadas no navegador. Não se consulta GeoNames, Nominatim nem outro serviço em runtime e nenhum dado de nascimento é enviado. Os JSONs por país são compactados pelo servidor HTTP quando disponível; o maior arquivo desta geração é reportado individualmente no índice.
 
-`npm audit` (16/12/2026) reportou zero vulnerabilidades para a árvore instalada. Isso representa os avisos conhecidos pelo registry naquele momento, não uma garantia futura. As versões recentes do Moment e Moment Timezone corrigem avisos históricos publicados para versões antigas (<0.5.35 do timezone); manter auditorias em atualizações.
+## Fusos
 
-## Licenças e fontes
+A distribuição local Moment Timezone usa todos os dados da TZDB 2026f, e não os bundles de dez anos ou 1970–2030. Os registros GeoNames com fuso vazio ou desconhecido pela TZDB são excluídos (zero neste snapshot). A história pré-1970 pode ser incompleta em certas localidades; a ferramenta também permite coordenadas e fuso informados manualmente, validando limites e reconhecimento IANA.
 
-- Astronomy Engine: [MIT e README técnico](https://github.com/cosinekitty/astronomy/tree/v2.1.19).
-- Moment Timezone/Moment: [MIT do timezone](https://github.com/moment/moment-timezone/blob/0.6.6/LICENSE) e [MIT do Moment](https://github.com/moment/moment/blob/2.31.0/LICENSE).
-- IANA TZDB: [descrição da base e status de domínio público](https://data.iana.org/time-zones/tz-link.html).
-- GeoNames: [download e licença CC BY](https://www.geonames.org/export/zip/) e [termos de uso comercial/atribuição](https://www.geonames.org/export).
+## Tamanhos e segurança
 
-Swiss Ephemeris não foi instalada nem incorporada. Qualquer análise futura de seus termos deve ser específica antes de adoção.
+Os bundles minificados já preparados são Astronomy Engine 116.424 B (46.706 B gzip) e Moment Timezone com dados completos 735.209 B (40.302 B gzip). `fflate` só roda no importador. `npm audit` (16/12/2026) reportou zero vulnerabilidades conhecidas na árvore instalada; repetir após atualizações.
+
+## Swiss Ephemeris
+
+Não instalada nem incorporada. Qualquer adoção futura requer análise específica de suas condições de licenciamento.

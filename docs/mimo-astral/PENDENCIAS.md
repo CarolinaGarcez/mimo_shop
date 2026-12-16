@@ -1,13 +1,14 @@
 ﻿# Pendências
 
-- Definir critérios de precisão, fonte de efemérides e intervalo de datas suportado.
-- Definir cobertura de países/cidades e a fonte licenciada dos dados geográficos.
-- Escolher política de fuso histórico e horário de verão, inclusive locais sem identificador IANA confiável.
+- Definir critérios de precisão, intervalo suportado e método para Sol, Lua e ascendente.
+- Avaliar casos de timezone anteriores a 1970 para localidades com dados históricos escassos.
+- A cobertura fora do Brasil usa GeoNames `cities5000`; adicionar recortes menores apenas com critérios de tamanho/desempenho e atribuição mantidos.
+- Revisar a qualidade e pertinência dos nomes alternativos automáticos; a lista multilíngue completa `alternateNamesV2.zip` não foi importada.
+- Validar acessibilidade e erros/repetição de carregamento do seletor em navegador real.
 - Definir comportamento e limitações para horário de nascimento desconhecido.
-- Especificar sistema para ascendente, convenção de casas e apresentação de incerteza.
 - Aprovar casos de referência e tolerâncias dos testes astronômicos.
 - Fornecer conteúdo simbólico revisado para doze signos.
-- Definir apresentação da coleção Universo Místico e confirmar produtos relacionados sem editar o catálogo nesta fase.
+- Confirmar produtos e apresentação da coleção Universo Místico sem alterar o catálogo existente.
 - Fornecer identidade visual final e ativos com direitos/licenças documentados.
-- Na integração futura, permitir somente as rotas/arquivos públicos necessários na allowlist, CSP, redirects e sitemap; manter `docs/` e `tests/` fora da saída.
-- Revisar privacidade e confirmar processamento local antes de lançamento.
+- Na integração da calculadora, liberar a rota em redirects e incluir arquivos necessários no build; manter `docs/`, testes e fontes fora da saída.
+- Revisar privacidade e política pública antes do lançamento.

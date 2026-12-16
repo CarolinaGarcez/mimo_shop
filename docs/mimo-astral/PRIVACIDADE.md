@@ -1,5 +1,7 @@
 ﻿# Privacidade
 
-A ferramenta não deve armazenar dados pessoais de nascimento. Data, horário, local e coordenadas são dados de entrada sensíveis no contexto da experiência e devem ser processados no navegador sempre que tecnicamente viável, sem envio a terceiros e sem persistência em cookies, localStorage, sessionStorage ou logs.
+A pesquisa de cidades ocorre no navegador usando somente dados GeoNames empacotados no próprio site. Carrega-se um índice local pequeno; o arquivo estático do país escolhido é buscado no mesmo domínio. Consultas, sugestões e seleção não são enviadas à GeoNames, Nominatim, mecanismos de busca ou outros serviços.
 
-O desenho de implementação deve verificar que não haja telemetria contendo entradas, URLs com dados pessoais, formulários remotos ou cache de resultados. A opção de horário desconhecido deve funcionar sem induzir precisão inexistente. Revisar este documento e a política pública da loja antes de ativar a ferramenta; esta nota interna não substitui revisão jurídica.
+Data, horário e local de nascimento não são transmitidos nem persistidos por esta funcionalidade. O módulo não usa cookies, localStorage, sessionStorage nem logs para essas entradas. A entrada manual também é processada localmente. O link de atribuição para GeoNames abre apenas se a pessoa usuária clicar; não contém dados de nascimento.
+
+O seletor exibe atribuição CC BY 4.0 a GeoNames. Esta nota interna não substitui revisão da política pública antes do lançamento.

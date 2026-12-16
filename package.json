@@ -3,10 +3,16 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test:astral:dependencies": "node --test tests/astral/dependencies.test.js"
+    "test:astral": "node --test tests/astral",
+    "test:astral:dependencies": "node --test tests/astral/dependencies.test.js",
+    "test:astral:cities": "node --test tests/astral/cities.test.js",
+    "data:astral:import": "node scripts/import-geonames-cities.mjs"
   },
   "dependencies": {
     "astronomy-engine": "2.1.19",
     "moment-timezone": "0.6.6"
+  },
+  "devDependencies": {
+    "fflate": "0.8.4"
   }
 }
