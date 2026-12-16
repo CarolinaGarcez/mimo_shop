@@ -1,0 +1,234 @@
+{
+  "checks": [
+    {
+      "name": "celular-320x800",
+      "width": 320,
+      "height": 800,
+      "title": "Mimo Astral — Seu universo nas estrelas",
+      "viewport": [
+        320,
+        800
+      ],
+      "document": [
+        320,
+        4604
+      ],
+      "headerHeight": 158,
+      "heroSize": [
+        304,
+        1178
+      ],
+      "horizontalOverflow": false,
+      "brokenImages": [],
+      "fonts": {
+        "display": true,
+        "ui": true
+      },
+      "sections": [
+        true,
+        true,
+        true
+      ],
+      "buttonTarget": "#calculadora"
+    },
+    {
+      "name": "celular-360x800",
+      "width": 360,
+      "height": 800,
+      "title": "Mimo Astral — Seu universo nas estrelas",
+      "viewport": [
+        360,
+        800
+      ],
+      "document": [
+        360,
+        4402
+      ],
+      "headerHeight": 158,
+      "heroSize": [
+        344,
+        1050
+      ],
+      "horizontalOverflow": false,
+      "brokenImages": [],
+      "fonts": {
+        "display": true,
+        "ui": true
+      },
+      "sections": [
+        true,
+        true,
+        true
+      ],
+      "buttonTarget": "#calculadora"
+    },
+    {
+      "name": "desktop-1440x900",
+      "width": 1440,
+      "height": 900,
+      "title": "Mimo Astral — Seu universo nas estrelas",
+      "viewport": [
+        1440,
+        900
+      ],
+      "document": [
+        1425,
+        3727
+      ],
+      "headerHeight": 96,
+      "heroSize": [
+        1385,
+        765
+      ],
+      "horizontalOverflow": false,
+      "brokenImages": [],
+      "fonts": {
+        "display": true,
+        "ui": true
+      },
+      "sections": [
+        true,
+        true,
+        true
+      ],
+      "buttonTarget": "#calculadora"
+    },
+    {
+      "name": "notebook-1280x800",
+      "width": 1280,
+      "height": 800,
+      "title": "Mimo Astral — Seu universo nas estrelas",
+      "viewport": [
+        1280,
+        800
+      ],
+      "document": [
+        1265,
+        3685
+      ],
+      "headerHeight": 96,
+      "heroSize": [
+        1225,
+        723
+      ],
+      "horizontalOverflow": false,
+      "brokenImages": [],
+      "fonts": {
+        "display": true,
+        "ui": true
+      },
+      "sections": [
+        true,
+        true,
+        true
+      ],
+      "buttonTarget": "#calculadora"
+    },
+    {
+      "name": "wide-tablet-1024x768",
+      "width": 1024,
+      "height": 768,
+      "title": "Mimo Astral — Seu universo nas estrelas",
+      "viewport": [
+        1024,
+        768
+      ],
+      "document": [
+        1009,
+        3584
+      ],
+      "headerHeight": 96,
+      "heroSize": [
+        969,
+        640
+      ],
+      "horizontalOverflow": false,
+      "brokenImages": [],
+      "fonts": {
+        "display": true,
+        "ui": true
+      },
+      "sections": [
+        true,
+        true,
+        true
+      ],
+      "buttonTarget": "#calculadora"
+    },
+    {
+      "name": "tablet-768x1024",
+      "width": 768,
+      "height": 1024,
+      "title": "Mimo Astral — Seu universo nas estrelas",
+      "viewport": [
+        768,
+        1024
+      ],
+      "document": [
+        753,
+        4255
+      ],
+      "headerHeight": 118,
+      "heroSize": [
+        713,
+        1286
+      ],
+      "horizontalOverflow": false,
+      "brokenImages": [],
+      "fonts": {
+        "display": true,
+        "ui": true
+      },
+      "sections": [
+        true,
+        true,
+        true
+      ],
+      "buttonTarget": "#calculadora"
+    },
+    {
+      "name": "celular-390x844",
+      "width": 390,
+      "height": 844,
+      "title": "Mimo Astral — Seu universo nas estrelas",
+      "viewport": [
+        390,
+        844
+      ],
+      "document": [
+        390,
+        4360
+      ],
+      "headerHeight": 158,
+      "heroSize": [
+        374,
+        1083
+      ],
+      "horizontalOverflow": false,
+      "brokenImages": [],
+      "fonts": {
+        "display": true,
+        "ui": true
+      },
+      "sections": [
+        true,
+        true,
+        true
+      ],
+      "buttonTarget": "#calculadora"
+    }
+  ],
+  "keyboardAndCta": {
+    "keyboardFocus": true,
+    "ctaTargetsCalculator": true,
+    "calculationProducedResults": true,
+    "resultHeadings": [
+      "Cálculo concluído",
+      "Seu Sol — Sua essência",
+      "Sua Lua — Seu universo emocional",
+      "Seu Ascendente — Sua expressão",
+      "Conheça a coleção Universo Místico"
+    ]
+  },
+  "browserErrors": []
+}

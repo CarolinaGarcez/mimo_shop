@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 760" role="img" aria-labelledby="title description">
+  <title id="title">Mandala zodiacal</title>
+  <desc id="description">Composição geométrica com doze divisões e os símbolos dos signos do zodíaco tropical.</desc>
+  <defs>
+    <radialGradient id="halo"><stop offset="0" stop-color="#dcc197" stop-opacity=".16"/><stop offset=".72" stop-color="#21162f" stop-opacity=".02"/><stop offset="1" stop-color="#21162f" stop-opacity="0"/></radialGradient>
+  </defs>
+  <circle cx="380" cy="380" r="370" fill="url(#halo)"/>
+  <g fill="none" stroke="#dcc197" stroke-width="1.35">
+    <circle cx="380" cy="380" r="331" opacity=".52"/>
+    <circle cx="380" cy="380" r="312" opacity=".86"/>
+    <circle cx="380" cy="380" r="210" opacity=".8"/>
+    <circle cx="380" cy="380" r="183" opacity=".48"/>
+  </g>
+  <g stroke="#dcc197" stroke-width="1.15" opacity=".66">
+    <path d="M380 68V170 M380 590V692 M68 380H170 M590 380H692"/>
+    <path d="m224 109 51 88 M485 563l51 88 M109 224l88 51 M563 485l88 51"/>
+    <path d="m536 109-51 88 M275 563l-51 88 M651 224l-88 51 M197 485l-88 51"/>
+  </g>
+  <g fill="#fcf6ef" font-family="Georgia,serif" font-size="48" text-anchor="middle" dominant-baseline="central">
+    <text x="380" y="126">♈&#xfe0e;</text><text x="507" y="160">♉&#xfe0e;</text>
+    <text x="600" y="253">♊&#xfe0e;</text><text x="634" y="380">♋&#xfe0e;</text>
+    <text x="600" y="507">♌&#xfe0e;</text><text x="507" y="600">♍&#xfe0e;</text>
+    <text x="380" y="634">♎&#xfe0e;</text><text x="253" y="600">♏&#xfe0e;</text>
+    <text x="160" y="507">♐&#xfe0e;</text><text x="126" y="380">♑&#xfe0e;</text>
+    <text x="160" y="253">♒&#xfe0e;</text><text x="253" y="160">♓&#xfe0e;</text>
+  </g>
+  <g fill="#dcc197">
+    <circle cx="380" cy="68" r="4"/><circle cx="536" cy="109" r="3"/>
+    <circle cx="651" cy="224" r="4"/><circle cx="692" cy="380" r="3"/>
+    <circle cx="651" cy="536" r="4"/><circle cx="536" cy="651" r="3"/>
+    <circle cx="380" cy="692" r="4"/><circle cx="224" cy="651" r="3"/>
+    <circle cx="109" cy="536" r="4"/><circle cx="68" cy="380" r="3"/>
+    <circle cx="109" cy="224" r="4"/><circle cx="224" cy="109" r="3"/>
+  </g>
+</svg>

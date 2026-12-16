@@ -35,6 +35,17 @@
       "altText": "Ilustração ornamental dourada de uma Lua crescente com estrelas."
     },
     {
+      "id": "mandala-zodiacal",
+      "path": "/assets/astral/celestial/mandala-zodiacal.svg",
+      "purpose": "Composição geométrica zodiacal vetorial criada para a capa da apresentação.",
+      "width": 760,
+      "height": 760,
+      "format": "svg",
+      "bytes": 2227,
+      "hasTransparency": true,
+      "altText": "Mandala zodiacal vetorial com os doze símbolos dos signos tropicais."
+    },
+    {
       "id": "sign-aries",
       "path": "/assets/astral/zodiac/aries.webp",
       "purpose": "Ilustração fornecida para a página e os resultados do signo aries.",

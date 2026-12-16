@@ -24,3 +24,9 @@ Há 17 assets listados: 1 fundo, 2 ilustrações celestes, 12 ilustrações zodi
 Mockups, material fonte, testes, scripts e documentação continuam fora da saída do Cloudflare Pages. A saída de build contém apenas os arquivos aprovados por allowlist.
 
 Consulte [INVENTARIO-ASSETS.md](INVENTARIO-ASSETS.md), [DIRECAO-ARTISTICA.md](DIRECAO-ARTISTICA.md) e [RELATORIO-IMPLEMENTACAO-13.md](RELATORIO-IMPLEMENTACAO-13.md) para origem, inspeção, comparação de tamanhos e limitações.
+
+## Implementação 14 — assets em uso na capa
+
+A homepage utiliza `galaxia` como fundo; `mandala-zodiacal` é um SVG vetorial local criado para a composição, com Sol e Lua colocados como imagens locais independentes; os ícones oficiais de Sol/Lua acompanham os três conceitos introdutórios. `mimo-digital` está no cabeçalho e no rodapé; `vira-mato` aparece no rodapé. Os dois logos mantêm seus arquivos, proporções, cores e pixels originais. O selo Vira Mato escuro está sobre uma base creme para preservar legibilidade sem alterar a arte.
+
+O manifesto agora contém 18 assets. O SVG tem 760 × 760 e foi incluído na mesma validação de caminho/tamanho e allowlist do build. A mandala é uma construção vetorial da implementação, não um asset fornecido ou aprovação final de ilustração independente.

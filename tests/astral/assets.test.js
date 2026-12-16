@@ -11,11 +11,11 @@ const signs = JSON.parse(await readFile(path.join(root, 'data/astral/signs/signs
 
 test('local astral asset manifest has safe paths and complete file metadata', async () => {
   assert.equal(manifest.version, 1);
-  assert.equal(manifest.assets.length, 17);
+  assert.equal(manifest.assets.length, 18);
   assert.equal(new Set(manifest.assets.map((asset) => asset.id)).size, manifest.assets.length);
   const hashes = new Set();
   for (const asset of manifest.assets) {
-    assert.match(asset.path, /^\/assets\/astral\/[a-z0-9/-]+\.(?:webp|png)$/);
+    assert.match(asset.path, /^\/assets\/astral\/[a-z0-9/-]+\.(?:webp|png|svg)$/);
     assert.ok(asset.path.endsWith(`.${asset.format}`));
     assert.ok(asset.width > 0 && asset.height > 0 && asset.bytes > 0);
     assert.equal(typeof asset.hasTransparency, 'boolean');
@@ -49,4 +49,5 @@ test('isolated celestial elements preserve real transparency and photo backgroun
   assert.ok(manifest.assets.filter((asset) => asset.sign).every((asset) => !asset.hasTransparency));
   assert.equal(byId.get('mimo-digital').format, 'webp');
   assert.equal(byId.get('vira-mato').format, 'png');
+  assert.equal(byId.get('mandala-zodiacal').format, 'svg');
 });

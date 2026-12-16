@@ -25,26 +25,53 @@
   <script defer src="/vendor/astral/moment-timezone-0.6.6-with-data.min.js"></script>
   <script defer src="/js/astral/ui/mimo-astral-bootstrap.js"></script>
 </head>
-<body class="astral-page">
+<body class="astral-page astral-home-page">
   <a class="astral-skip-link" href="#conteudo-principal">Pular para o conteúdo</a>
   <header class="astral-header">
     <a class="astral-brand" href="#apresentacao" aria-label="Mimo Astral, início">
+      <img class="astral-brand-logo" src="/assets/astral/logos/mimo-digital.webp" width="1536" height="1024" alt="Mimo Digital">
+      <span class="astral-brand-divider" aria-hidden="true"></span>
       <span><strong>Mimo Astral</strong><small>Seu universo nas estrelas</small></span>
     </a>
     <nav aria-label="Navegação do Mimo Astral">
       <a href="#apresentacao">Apresentação</a>
       <a href="#calculadora">Calculadora</a>
-      <a href="#resultados">Resultados</a>
+      <a href="/mimo-astral/signos/">Universo dos signos</a>
     </nav>
+    <a class="astral-store-link" href="/">Voltar à Mimo Digital</a>
   </header>
 
   <main id="conteudo-principal" class="astral-main">
     <section id="apresentacao" class="astral-intro" aria-labelledby="titulo-principal">
-      <p class="astral-kicker">Mimo Digital apresenta</p>
-      <h1 id="titulo-principal">Mimo Astral</h1>
-      <p class="astral-lead">Uma exploração simbólica dos céus no momento do seu nascimento.</p>
-      <p>Informe a data, o horário e o local para conhecer suas posições solar, lunar e o ascendente. Os cálculos acontecem nesta página com dados astronômicos e fusos históricos locais.</p>
-      <a class="astral-button astral-button-secondary" href="#calculadora">Começar meu mapa</a>
+      <div class="astral-hero-copy">
+        <p class="astral-kicker">Uma experiência gratuita da Mimo Digital</p>
+        <h1 id="titulo-principal">Mimo Astral</h1>
+        <p class="astral-lead">Seu universo nas estrelas.</p>
+        <span class="astral-hero-rule" aria-hidden="true"></span>
+        <h2>Existe um universo inteiro dentro de você.</h2>
+        <p class="astral-hero-description">Descubra o simbolismo do seu Sol, da sua Lua e do seu Ascendente em uma experiência gratuita de exploração astrológica.</p>
+        <a class="astral-button astral-hero-button" href="#calculadora">Descobrir meu universo astral</a>
+        <p class="astral-privacy-note">Gratuito. Sem cadastro. Seus dados permanecem privados.</p>
+      </div>
+      <div class="astral-hero-art" aria-label="Mandala zodiacal com os doze signos, o Sol e a Lua">
+        <img class="astral-mandala" src="/assets/astral/celestial/mandala-zodiacal.svg" width="760" height="760" alt="Mandala zodiacal vetorial com os doze símbolos dos signos">
+        <img class="astral-mandala-sun" src="/assets/astral/celestial/sol.webp" width="1312" height="1199" alt="">
+        <img class="astral-mandala-moon" src="/assets/astral/celestial/lua.webp" width="1310" height="1200" alt="">
+      </div>
+      <div class="astral-intro-underlay" aria-label="Sol, Lua e Ascendente">
+        <article class="astral-concept">
+          <img src="/assets/astral/celestial/sol.webp" width="1312" height="1199" alt="" loading="lazy" decoding="async">
+          <div><h2>Sol <span>— Sua essência</span></h2><p>Na tradição astrológica, representa a identidade e a expressão pessoal.</p></div>
+        </article>
+        <article class="astral-concept">
+          <img src="/assets/astral/celestial/lua.webp" width="1310" height="1200" alt="" loading="lazy" decoding="async">
+          <div><h2>Lua <span>— Seu universo emocional</span></h2><p>Simboliza sentimentos, necessidades emocionais e formas de acolhimento.</p></div>
+        </article>
+        <article class="astral-concept">
+          <span class="astral-ascendant-glyph" aria-hidden="true">ASC</span>
+          <div><h2>Ascendente <span>— Sua expressão</span></h2><p>Representa simbolicamente a maneira de se apresentar ao mundo.</p></div>
+        </article>
+      </div>
     </section>
 
     <section id="calculadora" class="astral-calculator" aria-labelledby="titulo-calculadora">
@@ -100,7 +127,15 @@
 
   <footer class="astral-footer">
     <p class="astral-disclaimer">O Mimo Astral é uma ferramenta de entretenimento e exploração simbólica. Embora utilize cálculos astronômicos para determinar posições celestes, as interpretações astrológicas não possuem comprovação científica.</p>
-    <p>Uma criação da Mimo Digital, desenvolvida pelo Vira Mato — Estúdio Criativo.</p>
+    <div class="astral-footer-brands">
+      <a href="/" aria-label="Mimo Digital — retornar à loja"><img src="/assets/astral/logos/mimo-digital.webp" width="1536" height="1024" alt="Mimo Digital" loading="lazy" decoding="async"></a>
+      <span aria-hidden="true"></span>
+      <a href="https://carolinagarcez.github.io/estudioviramato/" target="_blank" rel="noopener noreferrer" aria-label="Vira Mato — Estúdio Criativo, site oficial"><img src="/assets/astral/logos/vira-mato.png" width="1287" height="1222" alt="Vira Mato — Estúdio Criativo" loading="lazy" decoding="async"></a>
+    </div>
+    <p>Uma experiência gratuita da Mimo Digital.</p>
+    <p>Criação, direção artística e desenvolvimento por Vira Mato — Estúdio Criativo.</p>
+    <p class="astral-footer-social"><a href="https://www.instagram.com/mimodigital.studio/" target="_blank" rel="noopener noreferrer">Instagram @mimodigital.studio</a><a href="https://www.instagram.com/viramato.estudio/" target="_blank" rel="noopener noreferrer">Instagram @viramato.estudio</a></p>
+    <a class="astral-footer-store" href="/">Voltar à loja Mimo Digital</a>
   </footer>
 </body>
 </html>

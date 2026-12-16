@@ -46,3 +46,13 @@
 - [ ] Manter pendente a referência externa do Ascendente e o teste de campanha preexistente apontados nas auditorias anteriores.
 
 A pendência anterior de criar doze ilustrações foi atendida pelas artes fornecidas e otimizadas nesta etapa; a tarefa atual é definir sua composição no layout futuro.
+
+## Implementação 14 — pendências visuais e gates preservados
+
+- A mandala geométrica SVG foi construída para esta capa, mas não substitui uma eventual arte zodiacal autoral independente; revisar a composição nas capturas e aprovar antes de chamar a apresentação de visualmente final.
+- O glifo `ASC` é tipográfico e deliberadamente simples porque não existe ícone oficial isolado de Ascendente.
+- A adaptação mobile/tablet é inicial: não há mockup mobile para comparação. Confirmar hierarquia, quebra e densidade visual após revisão da proprietária.
+- Teste manual com leitor de tela ainda pendente; contraste do conteúdo funcional deve ser revisto em ambiente assistivo.
+- Validação externa do Ascendente continua obrigatória antes do lançamento; nenhuma mudança funcional ou astronômica ocorreu nesta etapa.
+- Falha preexistente do fixture de campanha continua documentada na auditoria e não foi alterada.
+- Efeitos de cursor, rastro, cintilação, rotação da mandala, flutuação da Lua e transições entre seções estão reservados para Implementação 18.

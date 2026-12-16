@@ -83,3 +83,9 @@ Não persistir data/hora/local de nascimento, nem incluir esses valores em URL, 
 ### Estado atualizado após Implementação 13
 
 As observações anteriores que descreviam ilustrações como caminhos futuros referem-se ao estado anterior à entrega das artes. Agora os doze caminhos existem, são validados em `manifest.json` e são associados pelo catálogo de conteúdo. A interface ainda não os renderiza, pois esta implementação preparou os arquivos e não aplicou o layout visual.
+
+### Implementação 14 — capa e estilos
+
+`mimo-astral/index.html` mantém formulário, resultados e bootstrap existentes; apenas a seção de apresentação, cabeçalho e rodapé foram montados para a nova identidade. A classe exclusiva `astral-home-page` isola tokens, fontes e apresentação, e evita aplicar o tema visual às páginas individuais dos signos nesta etapa. `css/astral/mimo-astral.css` define variáveis de cor, família tipográfica, ritmo de espaçamento, bordas, sombra e brilho para esta rota. `mandala-zodiacal.svg` é desenho estático local publicado pelo manifesto; o centro solar/lunar usa assets oficiais em elementos HTML separados. Não há nova dependência JavaScript ou request de imagem externo.
+
+O menu aponta à âncora existente da calculadora e ao índice de signos já gerado; links de retorno usam `/`. O rodapé usa o Instagram da Mimo Digital confirmado em `index.html` e o perfil solicitado `viramato.estudio`; perfis e site do Vira Mato não são usados para enviar dados da calculadora. Efeitos mais elaborados continuam adiados à Implementação 18.

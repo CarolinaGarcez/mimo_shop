@@ -93,3 +93,13 @@ Chrome headless, servido por `scripts/serve-pages-local.mjs` contra a saída do 
 O build automatizado validou referências e allowlist; a sessão headless serviu o diretório estático local e não reproduziu os headers reais do edge Cloudflare. Breakpoints visuais foram revisados por CSS responsivo, sem captura de teste visual.
 
 Chrome headless valida comportamento DOM, não contraste por leitor de tela nem composição visual em dispositivos físicos.
+
+## Implementação 14 — capa, navegador e regressão
+
+- `npm run test:astral`: 114/114 aprovados, incluindo a validação do manifesto com SVG.
+- `npm audit`: 0 vulnerabilidades conhecidas reportadas.
+- `node scripts/build-pages.mjs --out-dir backups/astral-implementation-14-final-3`: 410 arquivos allowlisted aprovados; documentação, evidências, mockups, scripts, testes e `node_modules` permanecem fora do build.
+- `node scripts/qa/capture-astral-implementation-14.mjs`: Chrome headless em 320×800, 360×800, 390×844, 768×1024, 1024×768, 1280×800 e 1440×900. Sem overflow horizontal, imagens quebradas ou erros JavaScript/console; fontes locais carregadas. Capturas e JSON em `evidencias/implementacao-14/`.
+- No mesmo Chrome, foco do link de salto via teclado; CTA altera hash para `#calculadora`; formulário com dados fictícios (21/06/2000, 12:00, coordenadas manuais −23,55/−46,63, `America/Sao_Paulo`) completou e renderizou Sol, Lua e Ascendente.
+- `npm run qa:shop:campaign-browser -- http://127.0.0.1:8789/scripts/qa/campaign-browser-check.php`: **falhou** para fixture de uma campanha (“O carrossel não concluiu a renderização para 1 campanha(s)”), problema já reproduzido em `main` e documentado nas auditorias 11–13. Nenhum arquivo comercial foi modificado nesta etapa.
+- Sem revisão de leitor de tela, validação de headers no edge ou aprovação visual da responsável; nenhuma merge/deploy foi feita.

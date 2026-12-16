@@ -37,3 +37,13 @@ Estrelas e partículas, arcos orbitais, fases da Lua, linhas de constelação e 
 Não foi fornecido mockup mobile nem tela do formulário. O layout para telas estreitas deve ser validado com a proprietária na futura etapa, sem inferir dimensões a partir de imagens desktop.
 
 Os logos avulsos são preservados byte a byte: Mimo Digital em lótus e magenta/creme; selo do Vira Mato em folhas, verde-escuro. O mockup da homepage apresenta símbolo estelar e raposa, que não estão disponíveis como arquivos isolados. Confirmar a variante visual antes de posicionar marcas na página; não recortar os símbolos da captura.
+
+## Implementação 14 — capa aplicada
+
+A capa segue a composição horizontal do mockup desktop: identificação e chamada à esquerda, círculo zodiacal à direita, fundo galáctico e moldura dourada fina. O cabeçalho combina o logotipo oficial da Mimo Digital com nome/subtítulo Astral e navegação funcional. A versão responsiva estreita empilha texto, mandala e conceitos; é uma adaptação inicial, pois não há mockup mobile.
+
+O círculo zodiacal é um SVG geométrico criado nesta implementação com divisões, filetes, pontos e os doze glifos. Ele não foi extraído da prancha nem é uma arte independente entregue/aprovada pela direção artística; o centro recebe as artes locais oficiais do Sol e da Lua. A imagem mantém a mandala separada do fundo. O símbolo de Ascendente na breve apresentação é tipográfico (`ASC`) e não uma ilustração definitiva.
+
+Foram aplicados os tokens aprovados e fontes locais Young Serif/Space Grotesk. A capa apresenta os textos de identificação aprovados, o aviso de privacidade e as descrições simbólicas de Sol, Lua e Ascendente. O rodapé usa as duas marcas oficiais sem recoloração, URLs públicas verificadas da loja e do estúdio, créditos e aviso obrigatório. As cores/tipografia são escopadas à página principal; páginas de signo ficam fora do redesenho desta etapa.
+
+As animações seguem reservadas para a Implementação 18. Nesta etapa há apenas rolagem suave e uma transição discreta no botão, desativadas via `prefers-reduced-motion`.

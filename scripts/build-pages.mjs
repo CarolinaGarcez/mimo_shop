@@ -195,7 +195,7 @@ if (existsSync(astralManifestPath)) {
   const signAssets = new Map();
   astralAssetFiles = astralManifest.assets.map((asset) => {
     const relative = typeof asset.path === 'string' ? asset.path.replace(/^\//, '') : '';
-    if (!/^assets\/astral\/[a-z0-9/-]+\.(?:webp|png)$/.test(relative) ||
+    if (!/^assets\/astral\/[a-z0-9/-]+\.(?:webp|png|svg)$/.test(relative) ||
         asset.path !== `/${relative}` || asset.format !== path.extname(relative).slice(1) ||
         !Number.isInteger(asset.width) || !Number.isInteger(asset.height) ||
         !Number.isInteger(asset.bytes) || typeof asset.hasTransparency !== 'boolean' ||

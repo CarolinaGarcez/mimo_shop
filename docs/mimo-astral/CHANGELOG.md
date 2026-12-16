@@ -115,3 +115,10 @@
 - Corrigidos os caminhos das doze ilustrações em `signs.json` e adicionados testes de integridade, transparência, duplicatas e associação por signo.
 - O build Cloudflare agora publica somente os assets declarados no manifesto e verifica que referências, fontes, testes e arquivos internos permaneçam fora da saída.
 - Nenhuma dependência npm foi adicionada; as fontes Young Serif e Space Grotesk locais e suas licenças OFL foram reutilizadas. Nenhum cálculo, produto, preço, checkout ou layout da loja foi alterado.
+# Implementação 14 — capa e identidade visual
+
+- Aplicados paleta aprovada e fontes locais à apresentação Astral, sem afetar a loja ou as páginas individuais dos signos.
+- Reconstruídos cabeçalho, chamada principal, conceitos Sol/Lua/Ascendente e rodapé de créditos com as marcas oficiais existentes.
+- Criada mandala zodiacal geométrica vetorial local e registrada no manifesto/allowlist.
+- Preservados formulário, resultados e módulos astronômicos; sem dependência nova, API externa, merge ou deploy.
+- Mantidas pendências de revisão visual, acessibilidade assistiva, validação externa do Ascendente e efeitos da Implementação 18.

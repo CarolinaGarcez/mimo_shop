@@ -21,6 +21,6 @@ Paginas estaticas dos doze signos geradas da base central e integradas ao build.
 6. **Integração e lançamento:** identidade visual aprovada, allowlist, CSP, rotas, sitemap/robots, revisão de privacidade, QA e aprovação explícita antes de publicação.
 
 7. **Preparação visual (Implementação 13):** inventário visual, otimização local sem dependências novas, assets originais preservados, manifesto e validação de publicação. Concluída sem aplicar layout ou animações.
-8. **Identidade visual (Implementação 14):** aguardar aprovação desta preparação; confirmar variantes de marca e artes que faltam; aplicar tokens e composição responsiva isolada; validar acessibilidade e regressão da loja.
+8. **Identidade visual (Implementação 14):** capa aplicada com tokens e marcas fornecidas, composição vetorial zodiacal, responsividade inicial, descrições Sol/Lua/Ascendente e rodapé. Revisar capturas e aprovar visualmente antes de avançar. Animações ficam para a Implementação 18; comparação externa do Ascendente permanece gate de lançamento.
 
 Cada etapa depende de critérios de aceite registrados antes de começar. Este roadmap não autoriza merge ou deploy.
