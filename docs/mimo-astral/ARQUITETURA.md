@@ -6,6 +6,7 @@ A loja usa HTML, CSS e JavaScript estáticos, publicados pelo `scripts/build-pag
 
 - `js/astral/core/`: regras de domínio e coordenação de cálculos.
 - `js/astral/services/city-data.js`: normalização sem acentos/caixa, busca, validação manual, carregamento do índice e cache de um catálogo JSON por país; só busca caminhos locais.
+- `js/astral/services/timezone-conversion.js`: conversão de data/hora civil local para UTC e intervalos UTC de um dia local, usando uma instância Moment Timezone injetada.
 - `js/astral/ui/city-picker.js`: seletor acessível de país, consulta, sugestões, distinção de homônimos, seleção obrigatória, coordenadas/fuso e formulário manual.
 - `js/astral/services/`: demais adaptadores para dados e cálculos, sem APIs pagas.
 - `js/astral/ui/`: interface e páginas de signos.
@@ -16,6 +17,8 @@ A loja usa HTML, CSS e JavaScript estáticos, publicados pelo `scripts/build-pag
 - `data/astral/signs/`: conteúdo dos signos.
 - `tests/astral/`: testes determinísticos de catálogo, busca e validação.
 - `vendor/astral/`: bibliotecas locais e licenças.
+
+O módulo de fuso não consulta `Date` no fuso do dispositivo. A página futura deve carregar primeiro o bundle local de Moment Timezone e criar o serviço com `createTimeZoneConverter(globalThis.moment)`. A rota ainda não o integra a um formulário.
 
 O seletor é uma implementação modular disponível no build; a rota da calculadora segue protegida até integração da página futura.
 

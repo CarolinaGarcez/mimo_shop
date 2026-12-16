@@ -1,16 +1,25 @@
-﻿# Testes
+# Testes
 
-## Implementação 03 — executado
+## Implementação 04 — conversão histórica de fusos
 
-Ambiente: Node v26.14.0, npm 11.21.3. Dados obtidos em 16/12/2026 do dump oficial GeoNames.
+Ambiente: Node v26.14.0, npm 11.21.3; Moment Timezone 0.6.6 com TZDB 2026f.
 
-- Importação online oficial e reprodução offline: 70.235 localidades em 245 códigos, incluindo 4.423 no Brasil; zero descartes por coordenadas inválidas ou fuso ausente/desconhecido. A reprodução `npm run data:astral:import -- --offline` gerou os mesmos totais.
-- `npm run test:astral`: 9 testes passaram (7 de cidades e 2 das dependências astronômicas). Incluem Santos com registro e coordenadas oficiais, cidade internacional, acentos/maiúsculas, homônimos por estado, cidade inexistente, coordenadas e fuso válidos/inválidos, integridade de todos os 70.235 registros, carregamento sob demanda/cache e falhas HTTP.
-- `npm audit`: zero vulnerabilidades conhecidas reportadas.
-- `node scripts/build-pages.mjs`: validado após integração da base; a saída contém índice, 245 arquivos de país e módulos locais, sem `docs/`, `tests/`, fontes ZIP ou `node_modules/`.
+- `npm run test:astral`: 22 testes passaram no total (7 cidades, 2 dependências e 13 conversão de fuso).
+- Casos independentes: regras brasileiras de 2018 e o encerramento em 2019 conferidos com o Observatório Nacional/decreto; repetição da hora 01h nos EUA conferida com NIST.
+- Casos executados: Brasil em DST, Brasil após o fim do DST, offsets positivo/negativo, UTC+05:45, offset histórico com segundos, cruzamento de data/ano, horário inexistente, horário duplicado com duas opções, data inválida, ano bissexto, faixa 1900–2400, aviso pré-1970, dias locais de 23h/25h, data civil apagada, zona desconhecida e ausência do Moment.
+- Evidências de saída estão em `CALCULOS.md`; os asserts verificam instantes UTC e offsets exatos.
+- O serviço exige Moment Timezone injetado e o bundle local tem dados completos; nenhum teste depende do fuso atual do sistema.
 
-O teste cobre a lógica do serviço, não um navegador real. A interface modular ainda precisa ser integrada/testada em uma página da calculadora. A completude dos registros, nomes alternativos e coordenadas é limitada ao que o GeoNames disponibiliza; a cobertura internacional omite muitos lugares abaixo do corte de `cities5000`.
+Os casos de 1900 refletem o registro da TZDB incluída, não validação documental independente daquela localidade. Precisão histórica anterior a 1970 é limitada e avisada.
 
-## Próximos testes
+## Implementação 03 — base de cidades
 
-Validar integração visual do seletor, acessibilidade por teclado/leitor de tela e falhas/repetição de carregamento no navegador. Depois, testar timezone histórico com casos de referência e a metodologia astronômica independente. Verificar em cada build que conteúdo interno não entra em `public/`.
+Snapshot oficial GeoNames de 16/12/2026. Importação online e reprodução offline produziram 70.235 localidades em 245 códigos, incluindo 4.423 no Brasil; nenhum registro foi excluído por coordenada inválida ou fuso não reconhecido.
+
+A suíte abrangente inclui Santos com coordenadas oficiais, cidade internacional, acentos/maiúsculas, homônimos, busca sem resultado, validação de localização manual, integridade de todos os 70.235 registros, carregamento por país/cache e erro HTTP.
+
+## Verificações finais da implementação
+
+- `npm audit`: zero vulnerabilidades conhecidas reportadas na árvore instalada.
+- `node scripts/build-pages.mjs`: valida a allowlist e inclui o módulo de fusos local; documentação, testes, fontes e `node_modules/` seguem fora de `public/`.
+- A interface modular e o conversor ainda não foram integrados/testados em uma página real no navegador.

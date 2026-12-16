@@ -52,6 +52,7 @@ const sourceFiles = [
   'js/main.js',
   'js/product-data.js',
   'js/astral/services/city-data.js',
+  'js/astral/services/timezone-conversion.js',
   'js/astral/ui/city-picker.js',
   'vendor/astral/astronomy-engine-2.1.19.min.js',
   'vendor/astral/moment-timezone-0.6.6-with-data.min.js',

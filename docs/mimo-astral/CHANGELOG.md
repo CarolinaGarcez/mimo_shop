@@ -1,5 +1,14 @@
 ﻿# Changelog
 
+## 1.0.3 — Implementação 04
+
+- Implementado `js/astral/services/timezone-conversion.js`, independente e com Moment Timezone injetado.
+- Converte data/hora local em UTC com offsets históricos; detecta hora inexistente e retorna todas as opções em hora duplicada.
+- Adicionada resolução de dia local para intervalos UTC reais, incluindo durações de 23h/25h e datas civis puladas.
+- Fixada faixa do módulo em 1900–2400 e aviso para história anterior a 1970; preserva segundos em offsets históricos quando presentes.
+- Adicionados casos independentes para horário brasileiro e retorno do relógio dos EUA. `npm run test:astral`: 22/22 passaram.
+- Nenhuma calculadora completa, mudança comercial, merge ou deploy.
+
 ## 1.0.2 — Implementação 03
 
 - Adicionado importador reproduzível de GeoNames: dumps oficiais `BR.zip`, `cities5000.zip`, `countryInfo.txt`, `admin1CodesASCII.txt` e `readme.txt`.
