@@ -28,9 +28,15 @@ createServer(async (request, response) => {
     response.writeHead(403).end('Forbidden');
     return;
   }
-  if (pathname.endsWith('/')) filePath = path.join(filePath, 'index.html');
+  if (pathname.endsWith('/') && relative) filePath = path.join(filePath, 'index.html');
   try {
-    const contents = await readFile(filePath);
+    let contents;
+    try {
+      contents = await readFile(filePath);
+    } catch (error) {
+      if (path.extname(filePath)) throw error;
+      contents = await readFile(`${filePath}.html`);
+    }
     response.writeHead(200, { 'Content-Type': mimeTypes.get(path.extname(filePath).toLowerCase()) ?? 'application/octet-stream' });
     response.end(contents);
   } catch {
