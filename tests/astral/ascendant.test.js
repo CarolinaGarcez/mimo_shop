@@ -65,6 +65,19 @@ test('ascendant sign changes with time for a fixed place', () => {
   assert.equal(later.sign, 'Escorpião');
 });
 
+test('withholds a definite sign when the entered minute spans an ascendant ingress', () => {
+  const result = service.calculateAscendant({
+    instantUtc: '2024-01-08T04:51:00.000Z', latitude: 0, longitude: 0, timeResolutionSeconds: 60,
+  });
+  assert.equal(result.valid, false);
+  assert.equal(result.status, 'uncertain-sign-boundary');
+  assert.equal(result.reason, 'time-resolution-crosses-sign-boundary');
+  assert.equal(result.sign, null);
+  assert.equal(result.degreesInSign, null);
+  assert.deepEqual(result.possibleSigns, ['Sagit\u00e1rio', 'Capric\u00f3rnio']);
+  assert.ok(result.warnings.length);
+});
+
 test('handles extreme latitude explicitly and warns within the polar region', () => {
   for (const latitude of [-90, 90, 89.999, -89.999]) {
     assert.equal(service.calculateAscendant({ instantUtc: '2024-06-21T12:00:00Z', latitude, longitude: 0 }).status, 'polar-coordinate-degenerate');
@@ -95,6 +108,7 @@ test('rejects malformed UTC instants, dates and coordinate bounds', () => {
   assert.equal(service.calculateAscendant({ instantUtc: '2024-01-01T12:00:00Z', latitude: 90.1, longitude: 0 }).status, 'invalid-latitude');
   assert.equal(service.calculateAscendant({ instantUtc: '2024-01-01T12:00:00Z', latitude: 0, longitude: 180.1 }).status, 'invalid-longitude');
   assert.equal(service.calculateAscendant({ instantUtc: '2024-01-01T12:00:00Z', latitude: '0', longitude: 0 }).status, 'invalid-latitude');
+  assert.equal(service.calculateAscendant({ instantUtc: '2024-01-01T12:00:00Z', latitude: 0, longitude: 0, timeResolutionSeconds: -1 }).status, 'invalid-time-resolution');
 });
 
 test('requires Astronomy Engine sidereal-time and obliquity functions', () => {

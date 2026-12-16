@@ -68,13 +68,16 @@ export function createAscendantService(engine = globalThis.Astronomy) {
     throw new TypeError('Astronomy Engine sidereal-time and obliquity functions must be loaded before creating the ascendant service.');
   }
 
-  function calculateAscendant({ instantUtc, latitude, longitude, timeKnown = true } = {}) {
+  function calculateAscendant({ instantUtc, latitude, longitude, timeKnown = true, timeResolutionSeconds = 0 } = {}) {
     if (timeKnown === false) return invalid(instantUtc, 'unknown-time', 'O ascendente depende do instante exato e não é calculado quando o horário de nascimento é desconhecido.');
     if (typeof latitude !== 'number' || !Number.isFinite(latitude) || latitude < -90 || latitude > 90) {
       return invalid(instantUtc, 'invalid-latitude', 'Latitude deve ser um número entre -90° e +90°; norte é positivo e sul é negativo.');
     }
     if (typeof longitude !== 'number' || !Number.isFinite(longitude) || longitude < -180 || longitude > 180) {
       return invalid(instantUtc, 'invalid-longitude', 'Longitude deve ser um número entre -180° e +180°; leste é positivo e oeste é negativo.');
+    }
+    if (typeof timeResolutionSeconds !== 'number' || !Number.isFinite(timeResolutionSeconds) || timeResolutionSeconds < 0 || timeResolutionSeconds > 3600) {
+      return invalid(instantUtc, 'invalid-time-resolution', 'A resolução do horário deve estar entre 0 e 3600 segundos.');
     }
     const parsed = parseUtcInstant(instantUtc);
     if (!parsed) return invalid(instantUtc, 'invalid-utc-instant', 'Informe um instante ISO 8601 UTC válido, terminado em Z.');
@@ -121,6 +124,43 @@ export function createAscendantService(engine = globalThis.Astronomy) {
     const eclipticY = easternPoint[1] * Math.cos(epsilon) + easternPoint[2] * Math.sin(epsilon);
     const eclipticLongitude = normalizeDegrees(Math.atan2(eclipticY, eclipticX) * RAD2DEG);
     if (!Number.isFinite(eclipticLongitude)) return invalid(instantUtc, 'calculation-error', 'A geometrical intersection did not yield a finite ecliptic longitude.');
+
+    // The UI accepts HH:mm. Treat that value as minute-resolution: if the
+    // interval represented by the displayed minute crosses a sign boundary,
+    // do not present a single sign or its degree as certain.
+    if (timeResolutionSeconds > 0) {
+      const halfResolutionMs = timeResolutionSeconds * 500;
+      const edgeSigns = [-halfResolutionMs, halfResolutionMs].map((delta) => {
+        const edge = calculateAscendant({
+          instantUtc: new Date(parsed.timestamp + delta).toISOString(),
+          latitude,
+          longitude,
+        });
+        return edge.valid ? edge.sign : null;
+      });
+      const possibleSigns = [...new Set(edgeSigns.filter(Boolean))];
+      if (possibleSigns.length > 1) {
+        const base = zodiac(eclipticLongitude);
+        const orderedSigns = [edgeSigns[0], base.sign, edgeSigns[1]].filter((sign, index, values) => sign && values.indexOf(sign) === index);
+        return {
+          valid: false,
+          status: 'uncertain-sign-boundary',
+          reason: 'time-resolution-crosses-sign-boundary',
+          body: 'ascendant',
+          instantUtc: parsed.date.toISOString(),
+          coordinate: 'eastern-intersection-geocentric-tropical-ecliptic-of-date',
+          longitude: eclipticLongitude,
+          sign: null,
+          signIndex: null,
+          degreesInSign: null,
+          element: null,
+          modality: null,
+          possibleSigns: orderedSigns,
+          timeResolutionSeconds,
+          warnings: [`A resolução informada de ${timeResolutionSeconds} segundos atravessa uma divisa zodiacal do ascendente; nenhum signo ou grau único foi confirmado.`],
+        };
+      }
+    }
 
     const warnings = [];
     if (Math.abs(latitude) > 66.56) warnings.push('Latitude dentro da região polar: os signos podem ascender por períodos muito curtos, retrogradar ou mudar abruptamente; valide com cuidado.');

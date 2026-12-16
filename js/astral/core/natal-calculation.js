@@ -196,6 +196,7 @@ export function createNatalCalculationService({ cityDataService, timeZoneConvert
       instantUtc,
       latitude: location.latitude,
       longitude: location.longitude,
+      timeResolutionSeconds: 60,
     });
     return { sun, moon, ascendant };
   }
@@ -285,7 +286,7 @@ export function createNatalCalculationService({ cityDataService, timeZoneConvert
     const results = calculateAtUtc(converted.utc, location);
     base.sun = { ...results.sun, body: 'sun', possibleSigns: results.sun.valid ? [results.sun.sign] : (results.sun.possibleSigns ?? []), transitions: [] };
     base.moon = { ...results.moon, body: 'moon', possibleSigns: results.moon.valid ? [results.moon.sign] : (results.moon.possibleSigns ?? []), transitions: [] };
-    base.ascendant = { ...results.ascendant, body: 'ascendant', possibleSigns: results.ascendant.valid ? [results.ascendant.sign] : [], transitions: [] };
+    base.ascendant = { ...results.ascendant, body: 'ascendant', possibleSigns: results.ascendant.valid ? [results.ascendant.sign] : (results.ascendant.possibleSigns ?? []), transitions: [] };
     limitations.push(...(converted.warnings ?? []));
 
     const validCount = [base.sun, base.moon, base.ascendant].filter((body) => body.valid).length;
@@ -296,6 +297,9 @@ export function createNatalCalculationService({ cityDataService, timeZoneConvert
       base.completeness = validCount === 0 ? 'none' : 'partial';
       if ([base.sun, base.moon].some((body) => body.reason === 'near-sign-boundary')) {
         uncertainties.push('Sol ou Lua está perto de um limite entre signos; os signos vizinhos são apresentados como possibilidades sem escolher um deles.');
+      }
+      if (base.ascendant.reason === 'time-resolution-crosses-sign-boundary') {
+        uncertainties.push('A resolução de um minuto do horário de nascimento atravessa uma divisa do ascendente; os signos possíveis são apresentados sem escolher um deles.');
       }
       if (validCount > 0 && !uncertainties.length) uncertainties.push('Um ou mais componentes astronômicos estão indisponíveis para estes dados.');
       return base;

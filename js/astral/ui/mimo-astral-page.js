@@ -146,6 +146,8 @@ function appendBody(parent, bodyName, body, signsByName) {
       ? 'Sem o horário de nascimento, esta posição pode percorrer mais de um grau ou signo ao longo do dia local.'
       : body?.reason === 'ambiguous-local-time'
         ? 'O horário local ocorreu mais de uma vez; as possibilidades são exibidas separadamente e nenhuma foi escolhida.'
+        : body?.reason === 'time-resolution-crosses-sign-boundary'
+          ? 'O horário informado tem precisão de um minuto e esse intervalo atravessa uma divisa do ascendente. Os signos possíveis são mostrados sem confirmar grau.'
         : body?.reason === 'near-sign-boundary'
           ? 'A longitude está muito próxima da divisa entre dois signos e referências independentes podem classificá-la em lados diferentes.'
         : 'Os dados históricos trazem uma incerteza para esta posição.';
@@ -270,6 +272,16 @@ form.addEventListener('submit', async (event) => {
       timeUnknown: unknownTimeInput.checked,
       location: latestCity,
     });
+    if (result.status === 'invalid') {
+      const errors = (result.errors ?? []).map((error) => ({
+        field: error.field === 'date' ? dateInput : error.field === 'time' ? timeInput : null,
+        message: error.message,
+        location: error.field === 'location',
+      }));
+      showErrors(errors.length ? errors : [{ field: null, message: 'Os dados informados não puderam ser convertidos para um instante de nascimento válido.' }]);
+      status.textContent = 'O cálculo não foi iniciado. Corrija os dados indicados.';
+      return;
+    }
     await renderResult(result);
     status.textContent = result.status === 'valid' ? 'Cálculo concluído.' : result.status === 'uncertain' ? 'Cálculo concluído com incertezas indicadas nos resultados.' : 'Não foi possível obter todos os resultados.';
     resultsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });

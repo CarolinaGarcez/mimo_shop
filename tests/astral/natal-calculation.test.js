@@ -67,6 +67,20 @@ test('marks a natal solar sign uncertain within the independently observed model
   assert.equal(result.ascendant.valid, true);
 });
 
+test('propagates an ascendant ingress within the entered minute without degrees or a fixed sign', async () => {
+  const result = await service.calculateNatalChart({
+    date: '2024-01-08', time: '04:51',
+    location: { source: 'manual', latitude: 0, longitude: 0, timeZone: 'Etc/UTC' },
+  });
+  assert.equal(result.status, 'uncertain');
+  assert.equal(result.ascendant.status, 'uncertain-sign-boundary');
+  assert.equal(result.ascendant.reason, 'time-resolution-crosses-sign-boundary');
+  assert.equal(result.ascendant.sign, null);
+  assert.equal(result.ascendant.degreesInSign, null);
+  assert.deepEqual(result.ascendant.possibleSigns, ['Sagit\u00e1rio', 'Capric\u00f3rnio']);
+  assert.ok(result.uncertainties.some((message) => message.includes('resolução de um minuto')));
+});
+
 test('integrates an actual local city record across Brazil DST in 2018', async () => {
   const result = await service.calculateNatalChart({
     date: '2018-11-04', time: '01:30', location: selected('BR', 3449433),
