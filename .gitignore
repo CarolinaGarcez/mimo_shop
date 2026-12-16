@@ -23,6 +23,9 @@ Thumbs.db
 # Work materials: keep locally, exclude from the public repository/site snapshot
 /artifacts/
 /docs/
+!/docs/
+!/docs/mimo-astral/
+!/docs/mimo-astral/**
 /emails/
 /backups/
 /auditoria-mimo/

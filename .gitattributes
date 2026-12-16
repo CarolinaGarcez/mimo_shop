@@ -9,3 +9,4 @@
 *.txt text eol=lf
 _headers text eol=lf
 _redirects text eol=lf
+*.md text eol=lf

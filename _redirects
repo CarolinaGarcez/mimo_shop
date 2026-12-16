@@ -26,6 +26,12 @@
 /Mimo_Digital_Auditoria_Completa.zip /404.html 302
 /docs /404.html 302
 /docs/* /404.html 302
+/docs/mimo-astral /404.html 302
+/docs/mimo-astral/* /404.html 302
+/tests /404.html 302
+/tests/* /404.html 302
+/mimo-astral /404.html 302
+/mimo-astral/* /404.html 302
 /emails /404.html 302
 /emails/* /404.html 302
 /public /404.html 302
