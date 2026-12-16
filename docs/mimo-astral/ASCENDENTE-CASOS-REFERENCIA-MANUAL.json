@@ -1,0 +1,1097 @@
+{
+  "purpose": "Entradas fictícias para validação manual; expected permanece null até registrar a saída literal de uma calculadora externa.",
+  "source": "GeoNames local snapshot para cidade/coordenadas; timezone-conversion TZDB para UTC; Astronomy Engine atual apenas em calculated.",
+  "cases": [
+    {
+      "number": 1,
+      "case": "Signo Áries",
+      "birthDate": "1975-06-20",
+      "birthTime": "00:15",
+      "city": {
+        "name": "Santos",
+        "region": "São Paulo",
+        "country": "Brazil",
+        "countryCode": "BR",
+        "latitude": -23.96083,
+        "longitude": -46.33361,
+        "timeZone": "America/Sao_Paulo"
+      },
+      "utcInstants": [
+        "1975-06-20T03:15:00.000Z"
+      ],
+      "expected": {
+        "longitude": null,
+        "sign": null,
+        "source": "https://horoscopes.astro-seek.com/ascendant-rising-sign-calculator"
+      },
+      "calculated": [
+        {
+          "longitude": 0.1237429623355979,
+          "sign": "Áries",
+          "possibleSigns": [],
+          "status": "valid",
+          "warning": "A geometria usa GAST e obliquidade verdadeira da data fornecidos por Astronomy Engine; não aplica refração atmosférica."
+        }
+      ],
+      "angularDifferenceDegrees": null,
+      "comparisonStatus": "Aguardando comparação manual; nenhum valor externo foi obtido"
+    },
+    {
+      "number": 2,
+      "case": "Signo Touro",
+      "birthDate": "1983-06-20",
+      "birthTime": "02:28",
+      "city": {
+        "name": "São Paulo",
+        "region": "São Paulo",
+        "country": "Brazil",
+        "countryCode": "BR",
+        "latitude": -23.5475,
+        "longitude": -46.63611,
+        "timeZone": "America/Sao_Paulo"
+      },
+      "utcInstants": [
+        "1983-06-20T05:28:00.000Z"
+      ],
+      "expected": {
+        "longitude": null,
+        "sign": null,
+        "source": "https://horoscopes.astro-seek.com/ascendant-rising-sign-calculator"
+      },
+      "calculated": [
+        {
+          "longitude": 30.21759612813912,
+          "sign": "Touro",
+          "possibleSigns": [],
+          "status": "valid",
+          "warning": "A geometria usa GAST e obliquidade verdadeira da data fornecidos por Astronomy Engine; não aplica refração atmosférica."
+        }
+      ],
+      "angularDifferenceDegrees": null,
+      "comparisonStatus": "Aguardando comparação manual; nenhum valor externo foi obtido"
+    },
+    {
+      "number": 3,
+      "case": "Signo Gêmeos",
+      "birthDate": "1991-06-20",
+      "birthTime": "04:05",
+      "city": {
+        "name": "Manaus",
+        "region": "Amazonas",
+        "country": "Brazil",
+        "countryCode": "BR",
+        "latitude": -3.10194,
+        "longitude": -60.025,
+        "timeZone": "America/Manaus"
+      },
+      "utcInstants": [
+        "1991-06-20T08:05:00.000Z"
+      ],
+      "expected": {
+        "longitude": null,
+        "sign": null,
+        "source": "https://horoscopes.astro-seek.com/ascendant-rising-sign-calculator"
+      },
+      "calculated": [
+        {
+          "longitude": 60.292193331591136,
+          "sign": "Gêmeos",
+          "possibleSigns": [],
+          "status": "valid",
+          "warning": "A geometria usa GAST e obliquidade verdadeira da data fornecidos por Astronomy Engine; não aplica refração atmosférica."
+        }
+      ],
+      "angularDifferenceDegrees": null,
+      "comparisonStatus": "Aguardando comparação manual; nenhum valor externo foi obtido"
+    },
+    {
+      "number": 4,
+      "case": "Signo Câncer",
+      "birthDate": "1999-06-20",
+      "birthTime": "05:42",
+      "city": {
+        "name": "Recife",
+        "region": "Pernambuco",
+        "country": "Brazil",
+        "countryCode": "BR",
+        "latitude": -8.05389,
+        "longitude": -34.88111,
+        "timeZone": "America/Recife"
+      },
+      "utcInstants": [
+        "1999-06-20T08:42:00.000Z"
+      ],
+      "expected": {
+        "longitude": null,
+        "sign": null,
+        "source": "https://horoscopes.astro-seek.com/ascendant-rising-sign-calculator"
+      },
+      "calculated": [
+        {
+          "longitude": 90.20441533001707,
+          "sign": "Câncer",
+          "possibleSigns": [],
+          "status": "valid",
+          "warning": "A geometria usa GAST e obliquidade verdadeira da data fornecidos por Astronomy Engine; não aplica refração atmosférica."
+        }
+      ],
+      "angularDifferenceDegrees": null,
+      "comparisonStatus": "Aguardando comparação manual; nenhum valor externo foi obtido"
+    },
+    {
+      "number": 5,
+      "case": "Signo Leão",
+      "birthDate": "2007-06-20",
+      "birthTime": "08:02",
+      "city": {
+        "name": "Rio Branco",
+        "region": "Acre",
+        "country": "Brazil",
+        "countryCode": "BR",
+        "latitude": -9.97472,
+        "longitude": -67.81,
+        "timeZone": "America/Rio_Branco"
+      },
+      "utcInstants": [
+        "2007-06-20T13:02:00.000Z"
+      ],
+      "expected": {
+        "longitude": null,
+        "sign": null,
+        "source": "https://horoscopes.astro-seek.com/ascendant-rising-sign-calculator"
+      },
+      "calculated": [
+        {
+          "longitude": 120.17327959481611,
+          "sign": "Leão",
+          "possibleSigns": [],
+          "status": "valid",
+          "warning": "A geometria usa GAST e obliquidade verdadeira da data fornecidos por Astronomy Engine; não aplica refração atmosférica."
+        }
+      ],
+      "angularDifferenceDegrees": null,
+      "comparisonStatus": "Aguardando comparação manual; nenhum valor externo foi obtido"
+    },
+    {
+      "number": 6,
+      "case": "Signo Virgem",
+      "birthDate": "2018-06-20",
+      "birthTime": "11:06",
+      "city": {
+        "name": "Porto Alegre",
+        "region": "Rio Grande do Sul",
+        "country": "Brazil",
+        "countryCode": "BR",
+        "latitude": -30.03283,
+        "longitude": -51.23019,
+        "timeZone": "America/Sao_Paulo"
+      },
+      "utcInstants": [
+        "2018-06-20T14:06:00.000Z"
+      ],
+      "expected": {
+        "longitude": null,
+        "sign": null,
+        "source": "https://horoscopes.astro-seek.com/ascendant-rising-sign-calculator"
+      },
+      "calculated": [
+        {
+          "longitude": 150.24183749300596,
+          "sign": "Virgem",
+          "possibleSigns": [],
+          "status": "valid",
+          "warning": "A geometria usa GAST e obliquidade verdadeira da data fornecidos por Astronomy Engine; não aplica refração atmosférica."
+        }
+      ],
+      "angularDifferenceDegrees": null,
+      "comparisonStatus": "Aguardando comparação manual; nenhum valor externo foi obtido"
+    },
+    {
+      "number": 7,
+      "case": "Signo Libra",
+      "birthDate": "2024-06-20",
+      "birthTime": "13:05",
+      "city": {
+        "name": "London",
+        "region": "England",
+        "country": "United Kingdom",
+        "countryCode": "GB",
+        "latitude": 51.50853,
+        "longitude": -0.12574,
+        "timeZone": "Europe/London"
+      },
+      "utcInstants": [
+        "2024-06-20T12:05:00.000Z"
+      ],
+      "expected": {
+        "longitude": null,
+        "sign": null,
+        "source": "https://horoscopes.astro-seek.com/ascendant-rising-sign-calculator"
+      },
+      "calculated": [
+        {
+          "longitude": 180.22425033412875,
+          "sign": "Libra",
+          "possibleSigns": [],
+          "status": "valid",
+          "warning": "A geometria usa GAST e obliquidade verdadeira da data fornecidos por Astronomy Engine; não aplica refração atmosférica."
+        }
+      ],
+      "angularDifferenceDegrees": null,
+      "comparisonStatus": "Aguardando comparação manual; nenhum valor externo foi obtido"
+    },
+    {
+      "number": 8,
+      "case": "Signo Escorpião",
+      "birthDate": "1988-06-20",
+      "birthTime": "15:32",
+      "city": {
+        "name": "New York City",
+        "region": "New York",
+        "country": "United States",
+        "countryCode": "US",
+        "latitude": 40.71427,
+        "longitude": -74.00597,
+        "timeZone": "America/New_York"
+      },
+      "utcInstants": [
+        "1988-06-20T19:32:00.000Z"
+      ],
+      "expected": {
+        "longitude": null,
+        "sign": null,
+        "source": "https://horoscopes.astro-seek.com/ascendant-rising-sign-calculator"
+      },
+      "calculated": [
+        {
+          "longitude": 210.1950079091135,
+          "sign": "Escorpião",
+          "possibleSigns": [],
+          "status": "valid",
+          "warning": "A geometria usa GAST e obliquidade verdadeira da data fornecidos por Astronomy Engine; não aplica refração atmosférica."
+        }
+      ],
+      "angularDifferenceDegrees": null,
+      "comparisonStatus": "Aguardando comparação manual; nenhum valor externo foi obtido"
+    },
+    {
+      "number": 9,
+      "case": "Signo Sagitário",
+      "birthDate": "2001-06-19",
+      "birthTime": "17:49",
+      "city": {
+        "name": "Los Angeles",
+        "region": "California",
+        "country": "United States",
+        "countryCode": "US",
+        "latitude": 34.05223,
+        "longitude": -118.24368,
+        "timeZone": "America/Los_Angeles"
+      },
+      "utcInstants": [
+        "2001-06-20T00:49:00.000Z"
+      ],
+      "expected": {
+        "longitude": null,
+        "sign": null,
+        "source": "https://horoscopes.astro-seek.com/ascendant-rising-sign-calculator"
+      },
+      "calculated": [
+        {
+          "longitude": 240.10998676508206,
+          "sign": "Sagitário",
+          "possibleSigns": [],
+          "status": "valid",
+          "warning": "A geometria usa GAST e obliquidade verdadeira da data fornecidos por Astronomy Engine; não aplica refração atmosférica."
+        }
+      ],
+      "angularDifferenceDegrees": null,
+      "comparisonStatus": "Aguardando comparação manual; nenhum valor externo foi obtido"
+    },
+    {
+      "number": 10,
+      "case": "Signo Capricórnio",
+      "birthDate": "2012-06-20",
+      "birthTime": "18:59",
+      "city": {
+        "name": "Tokyo",
+        "region": "Tokyo",
+        "country": "Japan",
+        "countryCode": "JP",
+        "latitude": 35.6895,
+        "longitude": 139.69171,
+        "timeZone": "Asia/Tokyo"
+      },
+      "utcInstants": [
+        "2012-06-20T09:59:00.000Z"
+      ],
+      "expected": {
+        "longitude": null,
+        "sign": null,
+        "source": "https://horoscopes.astro-seek.com/ascendant-rising-sign-calculator"
+      },
+      "calculated": [
+        {
+          "longitude": 270.29339064095416,
+          "sign": "Capricórnio",
+          "possibleSigns": [],
+          "status": "valid",
+          "warning": "A geometria usa GAST e obliquidade verdadeira da data fornecidos por Astronomy Engine; não aplica refração atmosférica."
+        }
+      ],
+      "angularDifferenceDegrees": null,
+      "comparisonStatus": "Aguardando comparação manual; nenhum valor externo foi obtido"
+    },
+    {
+      "number": 11,
+      "case": "Signo Aquário",
+      "birthDate": "2020-06-20",
+      "birthTime": "19:12",
+      "city": {
+        "name": "Sydney",
+        "region": "New South Wales",
+        "country": "Australia",
+        "countryCode": "AU",
+        "latitude": -33.86785,
+        "longitude": 151.20732,
+        "timeZone": "Australia/Sydney"
+      },
+      "utcInstants": [
+        "2020-06-20T09:12:00.000Z"
+      ],
+      "expected": {
+        "longitude": null,
+        "sign": null,
+        "source": "https://horoscopes.astro-seek.com/ascendant-rising-sign-calculator"
+      },
+      "calculated": [
+        {
+          "longitude": 300.2675241706353,
+          "sign": "Aquário",
+          "possibleSigns": [],
+          "status": "valid",
+          "warning": "A geometria usa GAST e obliquidade verdadeira da data fornecidos por Astronomy Engine; não aplica refração atmosférica."
+        }
+      ],
+      "angularDifferenceDegrees": null,
+      "comparisonStatus": "Aguardando comparação manual; nenhum valor externo foi obtido"
+    },
+    {
+      "number": 12,
+      "case": "Signo Peixes",
+      "birthDate": "1995-06-21",
+      "birthTime": "00:50",
+      "city": {
+        "name": "Tromsø",
+        "region": "Troms",
+        "country": "Norway",
+        "countryCode": "NO",
+        "latitude": 69.6489,
+        "longitude": 18.95508,
+        "timeZone": "Europe/Oslo"
+      },
+      "utcInstants": [
+        "1995-06-20T22:50:00.000Z"
+      ],
+      "expected": {
+        "longitude": null,
+        "sign": null,
+        "source": "https://horoscopes.astro-seek.com/ascendant-rising-sign-calculator"
+      },
+      "calculated": [
+        {
+          "longitude": 359.1540706246722,
+          "sign": "Peixes",
+          "possibleSigns": [],
+          "status": "valid",
+          "warning": "Latitude dentro da região polar: os signos podem ascender por períodos muito curtos, retrogradar ou mudar abruptamente; valide com cuidado. A geometria usa GAST e obliquidade verdadeira da data fornecidos por Astronomy Engine; não aplica refração atmosférica."
+        }
+      ],
+      "angularDifferenceDegrees": null,
+      "comparisonStatus": "Aguardando comparação manual; nenhum valor externo foi obtido"
+    },
+    {
+      "number": 13,
+      "case": "Horário de verão brasileiro histórico",
+      "birthDate": "2018-11-04",
+      "birthTime": "01:30",
+      "city": {
+        "name": "Santos",
+        "region": "São Paulo",
+        "country": "Brazil",
+        "countryCode": "BR",
+        "latitude": -23.96083,
+        "longitude": -46.33361,
+        "timeZone": "America/Sao_Paulo"
+      },
+      "utcInstants": [
+        "2018-11-04T03:30:00.000Z"
+      ],
+      "expected": {
+        "longitude": null,
+        "sign": null,
+        "source": "https://horoscopes.astro-seek.com/ascendant-rising-sign-calculator"
+      },
+      "calculated": [
+        {
+          "longitude": 128.732240897765,
+          "sign": "Leão",
+          "possibleSigns": [],
+          "status": "valid",
+          "warning": "A geometria usa GAST e obliquidade verdadeira da data fornecidos por Astronomy Engine; não aplica refração atmosférica."
+        }
+      ],
+      "angularDifferenceDegrees": null,
+      "comparisonStatus": "Aguardando comparação manual; nenhum valor externo foi obtido"
+    },
+    {
+      "number": 14,
+      "case": "Brasil após extinção do horário de verão",
+      "birthDate": "2020-02-15",
+      "birthTime": "12:00",
+      "city": {
+        "name": "São Paulo",
+        "region": "São Paulo",
+        "country": "Brazil",
+        "countryCode": "BR",
+        "latitude": -23.5475,
+        "longitude": -46.63611,
+        "timeZone": "America/Sao_Paulo"
+      },
+      "utcInstants": [
+        "2020-02-15T15:00:00.000Z"
+      ],
+      "expected": {
+        "longitude": null,
+        "sign": null,
+        "source": "https://horoscopes.astro-seek.com/ascendant-rising-sign-calculator"
+      },
+      "calculated": [
+        {
+          "longitude": 48.143785225207694,
+          "sign": "Touro",
+          "possibleSigns": [],
+          "status": "valid",
+          "warning": "A geometria usa GAST e obliquidade verdadeira da data fornecidos por Astronomy Engine; não aplica refração atmosférica."
+        }
+      ],
+      "angularDifferenceDegrees": null,
+      "comparisonStatus": "Aguardando comparação manual; nenhum valor externo foi obtido"
+    },
+    {
+      "number": 15,
+      "case": "Brasil fuso amazônico",
+      "birthDate": "1998-08-14",
+      "birthTime": "06:20",
+      "city": {
+        "name": "Manaus",
+        "region": "Amazonas",
+        "country": "Brazil",
+        "countryCode": "BR",
+        "latitude": -3.10194,
+        "longitude": -60.025,
+        "timeZone": "America/Manaus"
+      },
+      "utcInstants": [
+        "1998-08-14T10:20:00.000Z"
+      ],
+      "expected": {
+        "longitude": null,
+        "sign": null,
+        "source": "https://horoscopes.astro-seek.com/ascendant-rising-sign-calculator"
+      },
+      "calculated": [
+        {
+          "longitude": 144.5829034789901,
+          "sign": "Leão",
+          "possibleSigns": [],
+          "status": "valid",
+          "warning": "A geometria usa GAST e obliquidade verdadeira da data fornecidos por Astronomy Engine; não aplica refração atmosférica."
+        }
+      ],
+      "angularDifferenceDegrees": null,
+      "comparisonStatus": "Aguardando comparação manual; nenhum valor externo foi obtido"
+    },
+    {
+      "number": 16,
+      "case": "Brasil região nordeste",
+      "birthDate": "2004-04-10",
+      "birthTime": "16:40",
+      "city": {
+        "name": "Recife",
+        "region": "Pernambuco",
+        "country": "Brazil",
+        "countryCode": "BR",
+        "latitude": -8.05389,
+        "longitude": -34.88111,
+        "timeZone": "America/Recife"
+      },
+      "utcInstants": [
+        "2004-04-10T19:40:00.000Z"
+      ],
+      "expected": {
+        "longitude": null,
+        "sign": null,
+        "source": "https://horoscopes.astro-seek.com/ascendant-rising-sign-calculator"
+      },
+      "calculated": [
+        {
+          "longitude": 190.99108094695387,
+          "sign": "Libra",
+          "possibleSigns": [],
+          "status": "valid",
+          "warning": "A geometria usa GAST e obliquidade verdadeira da data fornecidos por Astronomy Engine; não aplica refração atmosférica."
+        }
+      ],
+      "angularDifferenceDegrees": null,
+      "comparisonStatus": "Aguardando comparação manual; nenhum valor externo foi obtido"
+    },
+    {
+      "number": 17,
+      "case": "Brasil extremo oeste",
+      "birthDate": "1986-09-18",
+      "birthTime": "21:10",
+      "city": {
+        "name": "Rio Branco",
+        "region": "Acre",
+        "country": "Brazil",
+        "countryCode": "BR",
+        "latitude": -9.97472,
+        "longitude": -67.81,
+        "timeZone": "America/Rio_Branco"
+      },
+      "utcInstants": [
+        "1986-09-19T02:10:00.000Z"
+      ],
+      "expected": {
+        "longitude": null,
+        "sign": null,
+        "source": "https://horoscopes.astro-seek.com/ascendant-rising-sign-calculator"
+      },
+      "calculated": [
+        {
+          "longitude": 51.505821962648554,
+          "sign": "Touro",
+          "possibleSigns": [],
+          "status": "valid",
+          "warning": "A geometria usa GAST e obliquidade verdadeira da data fornecidos por Astronomy Engine; não aplica refração atmosférica."
+        }
+      ],
+      "angularDifferenceDegrees": null,
+      "comparisonStatus": "Aguardando comparação manual; nenhum valor externo foi obtido"
+    },
+    {
+      "number": 18,
+      "case": "Hemisfério sul",
+      "birthDate": "1978-12-03",
+      "birthTime": "09:15",
+      "city": {
+        "name": "Porto Alegre",
+        "region": "Rio Grande do Sul",
+        "country": "Brazil",
+        "countryCode": "BR",
+        "latitude": -30.03283,
+        "longitude": -51.23019,
+        "timeZone": "America/Sao_Paulo"
+      },
+      "utcInstants": [
+        "1978-12-03T12:15:00.000Z"
+      ],
+      "expected": {
+        "longitude": null,
+        "sign": null,
+        "source": "https://horoscopes.astro-seek.com/ascendant-rising-sign-calculator"
+      },
+      "calculated": [
+        {
+          "longitude": 303.8474581708532,
+          "sign": "Aquário",
+          "possibleSigns": [],
+          "status": "valid",
+          "warning": "A geometria usa GAST e obliquidade verdadeira da data fornecidos por Astronomy Engine; não aplica refração atmosférica."
+        }
+      ],
+      "angularDifferenceDegrees": null,
+      "comparisonStatus": "Aguardando comparação manual; nenhum valor externo foi obtido"
+    },
+    {
+      "number": 19,
+      "case": "Reino Unido",
+      "birthDate": "1989-01-25",
+      "birthTime": "18:05",
+      "city": {
+        "name": "London",
+        "region": "England",
+        "country": "United Kingdom",
+        "countryCode": "GB",
+        "latitude": 51.50853,
+        "longitude": -0.12574,
+        "timeZone": "Europe/London"
+      },
+      "utcInstants": [
+        "1989-01-25T18:05:00.000Z"
+      ],
+      "expected": {
+        "longitude": null,
+        "sign": null,
+        "source": "https://horoscopes.astro-seek.com/ascendant-rising-sign-calculator"
+      },
+      "calculated": [
+        {
+          "longitude": 142.2116537106035,
+          "sign": "Leão",
+          "possibleSigns": [],
+          "status": "valid",
+          "warning": "A geometria usa GAST e obliquidade verdadeira da data fornecidos por Astronomy Engine; não aplica refração atmosférica."
+        }
+      ],
+      "angularDifferenceDegrees": null,
+      "comparisonStatus": "Aguardando comparação manual; nenhum valor externo foi obtido"
+    },
+    {
+      "number": 20,
+      "case": "Estados Unidos costa leste",
+      "birthDate": "2005-11-12",
+      "birthTime": "07:40",
+      "city": {
+        "name": "New York City",
+        "region": "New York",
+        "country": "United States",
+        "countryCode": "US",
+        "latitude": 40.71427,
+        "longitude": -74.00597,
+        "timeZone": "America/New_York"
+      },
+      "utcInstants": [
+        "2005-11-12T12:40:00.000Z"
+      ],
+      "expected": {
+        "longitude": null,
+        "sign": null,
+        "source": "https://horoscopes.astro-seek.com/ascendant-rising-sign-calculator"
+      },
+      "calculated": [
+        {
+          "longitude": 241.20048745782537,
+          "sign": "Sagitário",
+          "possibleSigns": [],
+          "status": "valid",
+          "warning": "A geometria usa GAST e obliquidade verdadeira da data fornecidos por Astronomy Engine; não aplica refração atmosférica."
+        }
+      ],
+      "angularDifferenceDegrees": null,
+      "comparisonStatus": "Aguardando comparação manual; nenhum valor externo foi obtido"
+    },
+    {
+      "number": 21,
+      "case": "Estados Unidos costa oeste",
+      "birthDate": "1995-03-21",
+      "birthTime": "15:25",
+      "city": {
+        "name": "Los Angeles",
+        "region": "California",
+        "country": "United States",
+        "countryCode": "US",
+        "latitude": 34.05223,
+        "longitude": -118.24368,
+        "timeZone": "America/Los_Angeles"
+      },
+      "utcInstants": [
+        "1995-03-21T23:25:00.000Z"
+      ],
+      "expected": {
+        "longitude": null,
+        "sign": null,
+        "source": "https://horoscopes.astro-seek.com/ascendant-rising-sign-calculator"
+      },
+      "calculated": [
+        {
+          "longitude": 148.18070482477629,
+          "sign": "Leão",
+          "possibleSigns": [],
+          "status": "valid",
+          "warning": "A geometria usa GAST e obliquidade verdadeira da data fornecidos por Astronomy Engine; não aplica refração atmosférica."
+        }
+      ],
+      "angularDifferenceDegrees": null,
+      "comparisonStatus": "Aguardando comparação manual; nenhum valor externo foi obtido"
+    },
+    {
+      "number": 22,
+      "case": "Japão fuso positivo",
+      "birthDate": "1990-06-07",
+      "birthTime": "23:10",
+      "city": {
+        "name": "Tokyo",
+        "region": "Tokyo",
+        "country": "Japan",
+        "countryCode": "JP",
+        "latitude": 35.6895,
+        "longitude": 139.69171,
+        "timeZone": "Asia/Tokyo"
+      },
+      "utcInstants": [
+        "1990-06-07T14:10:00.000Z"
+      ],
+      "expected": {
+        "longitude": null,
+        "sign": null,
+        "source": "https://horoscopes.astro-seek.com/ascendant-rising-sign-calculator"
+      },
+      "calculated": [
+        {
+          "longitude": 326.31816534171253,
+          "sign": "Aquário",
+          "possibleSigns": [],
+          "status": "valid",
+          "warning": "A geometria usa GAST e obliquidade verdadeira da data fornecidos por Astronomy Engine; não aplica refração atmosférica."
+        }
+      ],
+      "angularDifferenceDegrees": null,
+      "comparisonStatus": "Aguardando comparação manual; nenhum valor externo foi obtido"
+    },
+    {
+      "number": 23,
+      "case": "Austrália horário de verão",
+      "birthDate": "2016-10-02",
+      "birthTime": "03:30",
+      "city": {
+        "name": "Sydney",
+        "region": "New South Wales",
+        "country": "Australia",
+        "countryCode": "AU",
+        "latitude": -33.86785,
+        "longitude": 151.20732,
+        "timeZone": "Australia/Sydney"
+      },
+      "utcInstants": [
+        "2016-10-01T16:30:00.000Z"
+      ],
+      "expected": {
+        "longitude": null,
+        "sign": null,
+        "source": "https://horoscopes.astro-seek.com/ascendant-rising-sign-calculator"
+      },
+      "calculated": [
+        {
+          "longitude": 123.6041558742325,
+          "sign": "Leão",
+          "possibleSigns": [],
+          "status": "valid",
+          "warning": "A geometria usa GAST e obliquidade verdadeira da data fornecidos por Astronomy Engine; não aplica refração atmosférica."
+        }
+      ],
+      "angularDifferenceDegrees": null,
+      "comparisonStatus": "Aguardando comparação manual; nenhum valor externo foi obtido"
+    },
+    {
+      "number": 24,
+      "case": "Latitude elevada norte",
+      "birthDate": "2022-02-13",
+      "birthTime": "11:25",
+      "city": {
+        "name": "Tromsø",
+        "region": "Troms",
+        "country": "Norway",
+        "countryCode": "NO",
+        "latitude": 69.6489,
+        "longitude": 18.95508,
+        "timeZone": "Europe/Oslo"
+      },
+      "utcInstants": [
+        "2022-02-13T10:25:00.000Z"
+      ],
+      "expected": {
+        "longitude": null,
+        "sign": null,
+        "source": "https://horoscopes.astro-seek.com/ascendant-rising-sign-calculator"
+      },
+      "calculated": [
+        {
+          "longitude": 121.83842672121,
+          "sign": "Leão",
+          "possibleSigns": [],
+          "status": "valid",
+          "warning": "Latitude dentro da região polar: os signos podem ascender por períodos muito curtos, retrogradar ou mudar abruptamente; valide com cuidado. A geometria usa GAST e obliquidade verdadeira da data fornecidos por Astronomy Engine; não aplica refração atmosférica."
+        }
+      ],
+      "angularDifferenceDegrees": null,
+      "comparisonStatus": "Aguardando comparação manual; nenhum valor externo foi obtido"
+    },
+    {
+      "number": 25,
+      "case": "Nova Zelândia",
+      "birthDate": "2001-07-20",
+      "birthTime": "05:50",
+      "city": {
+        "name": "Auckland",
+        "region": "Auckland",
+        "country": "New Zealand",
+        "countryCode": "NZ",
+        "latitude": -36.84853,
+        "longitude": 174.76349,
+        "timeZone": "Pacific/Auckland"
+      },
+      "utcInstants": [
+        "2001-07-19T17:50:00.000Z"
+      ],
+      "expected": {
+        "longitude": null,
+        "sign": null,
+        "source": "https://horoscopes.astro-seek.com/ascendant-rising-sign-calculator"
+      },
+      "calculated": [
+        {
+          "longitude": 90.81931937577576,
+          "sign": "Câncer",
+          "possibleSigns": [],
+          "status": "valid",
+          "warning": "A geometria usa GAST e obliquidade verdadeira da data fornecidos por Astronomy Engine; não aplica refração atmosférica."
+        }
+      ],
+      "angularDifferenceDegrees": null,
+      "comparisonStatus": "Aguardando comparação manual; nenhum valor externo foi obtido"
+    },
+    {
+      "number": 26,
+      "case": "Argentina",
+      "birthDate": "1977-08-19",
+      "birthTime": "20:40",
+      "city": {
+        "name": "Buenos Aires",
+        "region": "Buenos Aires F.D.",
+        "country": "Argentina",
+        "countryCode": "AR",
+        "latitude": -34.61315,
+        "longitude": -58.37723,
+        "timeZone": "America/Argentina/Buenos_Aires"
+      },
+      "utcInstants": [
+        "1977-08-19T23:40:00.000Z"
+      ],
+      "expected": {
+        "longitude": null,
+        "sign": null,
+        "source": "https://horoscopes.astro-seek.com/ascendant-rising-sign-calculator"
+      },
+      "calculated": [
+        {
+          "longitude": 355.6593689367003,
+          "sign": "Peixes",
+          "possibleSigns": [],
+          "status": "valid",
+          "warning": "A geometria usa GAST e obliquidade verdadeira da data fornecidos por Astronomy Engine; não aplica refração atmosférica."
+        }
+      ],
+      "angularDifferenceDegrees": null,
+      "comparisonStatus": "Aguardando comparação manual; nenhum valor externo foi obtido"
+    },
+    {
+      "number": 27,
+      "case": "Época década 1960",
+      "birthDate": "1965-06-15",
+      "birthTime": "10:00",
+      "city": {
+        "name": "London",
+        "region": "England",
+        "country": "United Kingdom",
+        "countryCode": "GB",
+        "latitude": 51.50853,
+        "longitude": -0.12574,
+        "timeZone": "Europe/London"
+      },
+      "utcInstants": [
+        "1965-06-15T09:00:00.000Z"
+      ],
+      "expected": {
+        "longitude": null,
+        "sign": null,
+        "source": "https://horoscopes.astro-seek.com/ascendant-rising-sign-calculator"
+      },
+      "calculated": [
+        {
+          "longitude": 143.72167281633313,
+          "sign": "Leão",
+          "possibleSigns": [],
+          "status": "valid",
+          "warning": "A geometria usa GAST e obliquidade verdadeira da data fornecidos por Astronomy Engine; não aplica refração atmosférica."
+        }
+      ],
+      "angularDifferenceDegrees": null,
+      "comparisonStatus": "Aguardando comparação manual; nenhum valor externo foi obtido"
+    },
+    {
+      "number": 28,
+      "case": "Época década 1970",
+      "birthDate": "1976-09-11",
+      "birthTime": "14:10",
+      "city": {
+        "name": "New York City",
+        "region": "New York",
+        "country": "United States",
+        "countryCode": "US",
+        "latitude": 40.71427,
+        "longitude": -74.00597,
+        "timeZone": "America/New_York"
+      },
+      "utcInstants": [
+        "1976-09-11T18:10:00.000Z"
+      ],
+      "expected": {
+        "longitude": null,
+        "sign": null,
+        "source": "https://horoscopes.astro-seek.com/ascendant-rising-sign-calculator"
+      },
+      "calculated": [
+        {
+          "longitude": 258.9432600988266,
+          "sign": "Sagitário",
+          "possibleSigns": [],
+          "status": "valid",
+          "warning": "A geometria usa GAST e obliquidade verdadeira da data fornecidos por Astronomy Engine; não aplica refração atmosférica."
+        }
+      ],
+      "angularDifferenceDegrees": null,
+      "comparisonStatus": "Aguardando comparação manual; nenhum valor externo foi obtido"
+    },
+    {
+      "number": 29,
+      "case": "Época década 1980",
+      "birthDate": "1984-01-08",
+      "birthTime": "08:00",
+      "city": {
+        "name": "Tokyo",
+        "region": "Tokyo",
+        "country": "Japan",
+        "countryCode": "JP",
+        "latitude": 35.6895,
+        "longitude": 139.69171,
+        "timeZone": "Asia/Tokyo"
+      },
+      "utcInstants": [
+        "1984-01-07T23:00:00.000Z"
+      ],
+      "expected": {
+        "longitude": null,
+        "sign": null,
+        "source": "https://horoscopes.astro-seek.com/ascendant-rising-sign-calculator"
+      },
+      "calculated": [
+        {
+          "longitude": 304.6435586512123,
+          "sign": "Aquário",
+          "possibleSigns": [],
+          "status": "valid",
+          "warning": "A geometria usa GAST e obliquidade verdadeira da data fornecidos por Astronomy Engine; não aplica refração atmosférica."
+        }
+      ],
+      "angularDifferenceDegrees": null,
+      "comparisonStatus": "Aguardando comparação manual; nenhum valor externo foi obtido"
+    },
+    {
+      "number": 30,
+      "case": "Época década 1990",
+      "birthDate": "1997-04-17",
+      "birthTime": "19:30",
+      "city": {
+        "name": "Sydney",
+        "region": "New South Wales",
+        "country": "Australia",
+        "countryCode": "AU",
+        "latitude": -33.86785,
+        "longitude": 151.20732,
+        "timeZone": "Australia/Sydney"
+      },
+      "utcInstants": [
+        "1997-04-17T09:30:00.000Z"
+      ],
+      "expected": {
+        "longitude": null,
+        "sign": null,
+        "source": "https://horoscopes.astro-seek.com/ascendant-rising-sign-calculator"
+      },
+      "calculated": [
+        {
+          "longitude": 246.34798666196326,
+          "sign": "Sagitário",
+          "possibleSigns": [],
+          "status": "valid",
+          "warning": "A geometria usa GAST e obliquidade verdadeira da data fornecidos por Astronomy Engine; não aplica refração atmosférica."
+        }
+      ],
+      "angularDifferenceDegrees": null,
+      "comparisonStatus": "Aguardando comparação manual; nenhum valor externo foi obtido"
+    },
+    {
+      "number": 31,
+      "case": "Transição do ascendente em minuto de entrada",
+      "birthDate": "2024-01-08",
+      "birthTime": "04:51",
+      "city": {
+        "name": "Referência geográfica em coordenadas",
+        "region": "Equador",
+        "country": "—",
+        "countryCode": "ZZ",
+        "latitude": 0,
+        "longitude": 0,
+        "timeZone": "Etc/UTC"
+      },
+      "utcInstants": [
+        "2024-01-08T04:51:00.000Z"
+      ],
+      "expected": {
+        "longitude": null,
+        "sign": null,
+        "source": "https://horoscopes.astro-seek.com/ascendant-rising-sign-calculator"
+      },
+      "calculated": [
+        {
+          "longitude": 269.99998805871553,
+          "sign": null,
+          "possibleSigns": [
+            "Sagitário",
+            "Capricórnio"
+          ],
+          "status": "uncertain-sign-boundary",
+          "warning": "A resolução informada de 60 segundos atravessa uma divisa zodiacal do ascendente; nenhum signo ou grau único foi confirmado."
+        }
+      ],
+      "angularDifferenceDegrees": null,
+      "comparisonStatus": "Aguardando comparação manual; nenhum valor externo foi obtido"
+    },
+    {
+      "number": 32,
+      "case": "Proximidade de transição com resolução de minuto",
+      "birthDate": "2024-06-20",
+      "birthTime": "17:51",
+      "city": {
+        "name": "Santos",
+        "region": "São Paulo",
+        "country": "Brazil",
+        "countryCode": "BR",
+        "latitude": -23.96083,
+        "longitude": -46.33361,
+        "timeZone": "America/Sao_Paulo"
+      },
+      "utcInstants": [
+        "2024-06-20T20:51:00.000Z"
+      ],
+      "expected": {
+        "longitude": null,
+        "sign": null,
+        "source": "https://horoscopes.astro-seek.com/ascendant-rising-sign-calculator"
+      },
+      "calculated": [
+        {
+          "longitude": 276.42272326387797,
+          "sign": "Capricórnio",
+          "possibleSigns": [],
+          "status": "valid",
+          "warning": "A geometria usa GAST e obliquidade verdadeira da data fornecidos por Astronomy Engine; não aplica refração atmosférica."
+        }
+      ],
+      "angularDifferenceDegrees": null,
+      "comparisonStatus": "Aguardando comparação manual; nenhum valor externo foi obtido"
+    }
+  ]
+}

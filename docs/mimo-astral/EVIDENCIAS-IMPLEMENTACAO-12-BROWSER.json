@@ -1,0 +1,212 @@
+{
+  "date": "2026-12-16",
+  "browser": "Chrome/159.0.8154.59",
+  "viewport": {
+    "width": 764,
+    "height": 485
+  },
+  "formAccessibility": {
+    "controlCount": 10,
+    "unlabeled": [],
+    "alertRole": "alert",
+    "statusRole": "polite",
+    "resultsHeadingTabIndex": -1,
+    "citySearchLabels": 1,
+    "cityOptionsRole": "SELECT"
+  },
+  "keyboardFocus": [
+    {
+      "tag": "A",
+      "id": "",
+      "label": "Mimo Astral, início"
+    },
+    {
+      "tag": "A",
+      "id": "",
+      "label": "Apresentação"
+    },
+    {
+      "tag": "A",
+      "id": "",
+      "label": "Calculadora"
+    },
+    {
+      "tag": "A",
+      "id": "",
+      "label": "Resultados"
+    },
+    {
+      "tag": "A",
+      "id": "",
+      "label": "Começar meu mapa"
+    },
+    {
+      "tag": "INPUT",
+      "id": "birth-date",
+      "label": ""
+    }
+  ],
+  "uncertaintyScenarios": [
+    {
+      "scenario": "solar-ingress",
+      "status": "Resultado com incertezas",
+      "cards": [
+        {
+          "title": "Seu Sol — Sua essência",
+          "state": "uncertain",
+          "hasDegree": false,
+          "hasInterpretation": false,
+          "possibleSigns": true
+        },
+        {
+          "title": "Sua Lua — Seu universo emocional",
+          "state": "valid",
+          "hasDegree": true,
+          "hasInterpretation": true,
+          "possibleSigns": false
+        },
+        {
+          "title": "Seu Ascendente — Sua expressão",
+          "state": "valid",
+          "hasDegree": true,
+          "hasInterpretation": true,
+          "possibleSigns": false
+        }
+      ],
+      "focusedElement": "titulo-resultados"
+    },
+    {
+      "scenario": "lunar-ingress",
+      "status": "Resultado com incertezas",
+      "cards": [
+        {
+          "title": "Seu Sol — Sua essência",
+          "state": "valid",
+          "hasDegree": true,
+          "hasInterpretation": true,
+          "possibleSigns": false
+        },
+        {
+          "title": "Sua Lua — Seu universo emocional",
+          "state": "uncertain",
+          "hasDegree": false,
+          "hasInterpretation": false,
+          "possibleSigns": true
+        },
+        {
+          "title": "Seu Ascendente — Sua expressão",
+          "state": "valid",
+          "hasDegree": true,
+          "hasInterpretation": true,
+          "possibleSigns": false
+        }
+      ],
+      "focusedElement": "titulo-resultados"
+    },
+    {
+      "scenario": "ascendant-ingress",
+      "status": "Resultado com incertezas",
+      "cards": [
+        {
+          "title": "Seu Sol — Sua essência",
+          "state": "valid",
+          "hasDegree": true,
+          "hasInterpretation": true,
+          "possibleSigns": false
+        },
+        {
+          "title": "Sua Lua — Seu universo emocional",
+          "state": "valid",
+          "hasDegree": true,
+          "hasInterpretation": true,
+          "possibleSigns": false
+        },
+        {
+          "title": "Seu Ascendente — Sua expressão",
+          "state": "uncertain",
+          "hasDegree": false,
+          "hasInterpretation": false,
+          "possibleSigns": true
+        }
+      ],
+      "focusedElement": "titulo-resultados"
+    },
+    {
+      "scenario": "unknown-time",
+      "status": "Resultado com incertezas",
+      "cards": [
+        {
+          "title": "Seu Sol — Sua essência",
+          "state": "uncertain",
+          "hasDegree": false,
+          "hasInterpretation": false,
+          "possibleSigns": true
+        },
+        {
+          "title": "Sua Lua — Seu universo emocional",
+          "state": "uncertain",
+          "hasDegree": false,
+          "hasInterpretation": false,
+          "possibleSigns": true
+        },
+        {
+          "title": "Seu Ascendente — Sua expressão",
+          "state": "unavailable",
+          "hasDegree": false,
+          "hasInterpretation": false,
+          "possibleSigns": false
+        }
+      ],
+      "focusedElement": "titulo-resultados"
+    },
+    {
+      "scenario": "ambiguous-time",
+      "status": "Resultado com incertezas",
+      "cards": [
+        {
+          "title": "Seu Sol — Sua essência",
+          "state": "uncertain",
+          "hasDegree": false,
+          "hasInterpretation": false,
+          "possibleSigns": true
+        },
+        {
+          "title": "Sua Lua — Seu universo emocional",
+          "state": "uncertain",
+          "hasDegree": false,
+          "hasInterpretation": false,
+          "possibleSigns": true
+        },
+        {
+          "title": "Seu Ascendente — Sua expressão",
+          "state": "uncertain",
+          "hasDegree": false,
+          "hasInterpretation": false,
+          "possibleSigns": true
+        }
+      ],
+      "focusedElement": "titulo-resultados"
+    }
+  ],
+  "nonexistentTime": {
+    "alertRole": "alert",
+    "resultsHidden": true,
+    "focusedElement": "birth-time",
+    "errorPresented": true
+  },
+  "citySelection": {
+    "selected": "Santos — São Paulo, Brasil",
+    "location": "Santos — São Paulo — Brasil",
+    "calculation": "Cálculo concluído"
+  },
+  "privacy": {
+    "urlHasQuery": false,
+    "cookiePresent": false,
+    "localStorageCount": 0,
+    "sessionStorageCount": 0,
+    "networkOrigins": [
+      "http://127.0.0.1:8800"
+    ],
+    "javascriptExceptions": 0
+  }
+}
