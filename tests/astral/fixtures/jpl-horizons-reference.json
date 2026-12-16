@@ -1,0 +1,266 @@
+{
+    "source":  "NASA/JPL Horizons API",
+    "api":  "https://ssd.jpl.nasa.gov/api/horizons.api",
+    "fetchedAt":  "2026-12-16",
+    "query":  {
+                  "quantity":  "31 observer ecliptic longitude/latitude",
+                  "ephemeris":  "DE441",
+                  "ecliptic":  "IAU 1976/1980 ecliptic and equinox of date",
+                  "type":  "OBSERVER",
+                  "apparent":  "airless apparent position",
+                  "timeScale":  "UT",
+                  "center":  "500@399 geocenter"
+              },
+    "points":  [
+                   {
+                       "body":  "sun",
+                       "utc":  "1972-03-20T03:00:00.000Z",
+                       "jplLongitude":  359.6126629
+                   },
+                   {
+                       "body":  "sun",
+                       "utc":  "1976-06-21T12:00:00.000Z",
+                       "jplLongitude":  90.2225207
+                   },
+                   {
+                       "body":  "sun",
+                       "utc":  "1980-09-22T15:00:00.000Z",
+                       "jplLongitude":  179.74947
+                   },
+                   {
+                       "body":  "sun",
+                       "utc":  "1984-02-29T12:00:00.000Z",
+                       "jplLongitude":  340.0933367
+                   },
+                   {
+                       "body":  "sun",
+                       "utc":  "1988-12-21T00:00:00.000Z",
+                       "jplLongitude":  269.3439557
+                   },
+                   {
+                       "body":  "sun",
+                       "utc":  "1992-03-20T08:00:00.000Z",
+                       "jplLongitude":  359.9668563
+                   },
+                   {
+                       "body":  "sun",
+                       "utc":  "1996-09-22T20:00:00.000Z",
+                       "jplLongitude":  180.0814669
+                   },
+                   {
+                       "body":  "sun",
+                       "utc":  "2000-01-01T00:00:00.000Z",
+                       "jplLongitude":  279.8592049
+                   },
+                   {
+                       "body":  "sun",
+                       "utc":  "2000-06-21T01:00:00.000Z",
+                       "jplLongitude":  89.9683858
+                   },
+                   {
+                       "body":  "sun",
+                       "utc":  "2004-02-29T12:00:00.000Z",
+                       "jplLongitude":  340.2407743
+                   },
+                   {
+                       "body":  "sun",
+                       "utc":  "2008-12-21T12:00:00.000Z",
+                       "jplLongitude":  269.9973278
+                   },
+                   {
+                       "body":  "sun",
+                       "utc":  "2012-03-20T05:14:00.000Z",
+                       "jplLongitude":  359.9996916
+                   },
+                   {
+                       "body":  "sun",
+                       "utc":  "2016-06-20T22:34:00.000Z",
+                       "jplLongitude":  89.9998652
+                   },
+                   {
+                       "body":  "sun",
+                       "utc":  "2018-11-04T03:30:00.000Z",
+                       "jplLongitude":  221.6554902
+                   },
+                   {
+                       "body":  "sun",
+                       "utc":  "2019-12-22T04:19:00.000Z",
+                       "jplLongitude":  269.9996793
+                   },
+                   {
+                       "body":  "sun",
+                       "utc":  "2020-02-29T12:00:00.000Z",
+                       "jplLongitude":  340.3636757
+                   },
+                   {
+                       "body":  "sun",
+                       "utc":  "2021-11-07T05:30:00.000Z",
+                       "jplLongitude":  225.0217627
+                   },
+                   {
+                       "body":  "sun",
+                       "utc":  "2022-06-21T09:14:00.000Z",
+                       "jplLongitude":  90.0000855
+                   },
+                   {
+                       "body":  "sun",
+                       "utc":  "2023-03-20T21:24:00.000Z",
+                       "jplLongitude":  359.999682
+                   },
+                   {
+                       "body":  "sun",
+                       "utc":  "2024-03-20T03:06:00.000Z",
+                       "jplLongitude":  359.9997093
+                   },
+                   {
+                       "body":  "sun",
+                       "utc":  "2024-06-20T20:51:00.000Z",
+                       "jplLongitude":  89.9999893
+                   },
+                   {
+                       "body":  "sun",
+                       "utc":  "2024-12-21T09:21:00.000Z",
+                       "jplLongitude":  270.0002913
+                   },
+                   {
+                       "body":  "sun",
+                       "utc":  "2025-03-20T09:01:00.000Z",
+                       "jplLongitude":  359.9996543
+                   },
+                   {
+                       "body":  "sun",
+                       "utc":  "2025-09-22T18:19:00.000Z",
+                       "jplLongitude":  179.9997547
+                   },
+                   {
+                       "body":  "sun",
+                       "utc":  "2026-12-16T12:00:00.000Z",
+                       "jplLongitude":  264.5366032
+                   },
+                   {
+                       "body":  "moon",
+                       "utc":  "1972-03-20T03:00:00.000Z",
+                       "jplLongitude":  64.0786133
+                   },
+                   {
+                       "body":  "moon",
+                       "utc":  "1976-06-21T12:00:00.000Z",
+                       "jplLongitude":  21.4658525
+                   },
+                   {
+                       "body":  "moon",
+                       "utc":  "1980-09-22T15:00:00.000Z",
+                       "jplLongitude":  333.3873859
+                   },
+                   {
+                       "body":  "moon",
+                       "utc":  "1984-02-29T12:00:00.000Z",
+                       "jplLongitude":  315.4034536
+                   },
+                   {
+                       "body":  "moon",
+                       "utc":  "1988-12-21T00:00:00.000Z",
+                       "jplLongitude":  61.3198742
+                   },
+                   {
+                       "body":  "moon",
+                       "utc":  "1992-03-20T08:00:00.000Z",
+                       "jplLongitude":  201.0561355
+                   },
+                   {
+                       "body":  "moon",
+                       "utc":  "1996-09-22T20:00:00.000Z",
+                       "jplLongitude":  301.4201421
+                   },
+                   {
+                       "body":  "moon",
+                       "utc":  "2000-01-01T00:00:00.000Z",
+                       "jplLongitude":  217.2933209
+                   },
+                   {
+                       "body":  "moon",
+                       "utc":  "2000-06-21T01:00:00.000Z",
+                       "jplLongitude":  314.5893565
+                   },
+                   {
+                       "body":  "moon",
+                       "utc":  "2004-02-29T12:00:00.000Z",
+                       "jplLongitude":  84.941263
+                   },
+                   {
+                       "body":  "moon",
+                       "utc":  "2008-12-21T12:00:00.000Z",
+                       "jplLongitude":  204.0358319
+                   },
+                   {
+                       "body":  "moon",
+                       "utc":  "2012-03-20T05:14:00.000Z",
+                       "jplLongitude":  332.7103501
+                   },
+                   {
+                       "body":  "moon",
+                       "utc":  "2016-06-20T22:34:00.000Z",
+                       "jplLongitude":  275.6017788
+                   },
+                   {
+                       "body":  "moon",
+                       "utc":  "2018-11-04T03:30:00.000Z",
+                       "jplLongitude":  176.7824842
+                   },
+                   {
+                       "body":  "moon",
+                       "utc":  "2019-12-22T04:19:00.000Z",
+                       "jplLongitude":  218.9938761
+                   },
+                   {
+                       "body":  "moon",
+                       "utc":  "2020-02-29T12:00:00.000Z",
+                       "jplLongitude":  44.1761911
+                   },
+                   {
+                       "body":  "moon",
+                       "utc":  "2021-11-07T05:30:00.000Z",
+                       "jplLongitude":  257.9087492
+                   },
+                   {
+                       "body":  "moon",
+                       "utc":  "2022-06-21T09:14:00.000Z",
+                       "jplLongitude":  3.0794171
+                   },
+                   {
+                       "body":  "moon",
+                       "utc":  "2023-03-20T21:24:00.000Z",
+                       "jplLongitude":  348.6318679
+                   },
+                   {
+                       "body":  "moon",
+                       "utc":  "2024-03-20T03:06:00.000Z",
+                       "jplLongitude":  123.8151802
+                   },
+                   {
+                       "body":  "moon",
+                       "utc":  "2024-06-20T20:51:00.000Z",
+                       "jplLongitude":  255.3452804
+                   },
+                   {
+                       "body":  "moon",
+                       "utc":  "2024-12-21T09:21:00.000Z",
+                       "jplLongitude":  163.151829
+                   },
+                   {
+                       "body":  "moon",
+                       "utc":  "2025-03-20T09:01:00.000Z",
+                       "jplLongitude":  246.3528602
+                   },
+                   {
+                       "body":  "moon",
+                       "utc":  "2025-09-22T18:19:00.000Z",
+                       "jplLongitude":  190.5414284
+                   },
+                   {
+                       "body":  "moon",
+                       "utc":  "2026-12-16T12:00:00.000Z",
+                       "jplLongitude":  346.0215277
+                   }
+               ]
+}
