@@ -1,5 +1,13 @@
 ﻿# Changelog
 
+## 1.0.4 — Implementação 05
+
+- Implementado `js/astral/services/celestial-positions.js` com longitudes geocêntricas aparentes do Sol e da Lua na eclíptica da data, usando Astronomy Engine local injetado.
+- Adicionada classificação tropical sem arredondamento, com 12 signos, elementos e modalidades.
+- Horário desconhecido analisa todos os intervalos UTC reais, trata passagens 359°→0° e localiza cruzamentos zodiacais; retorna signos possíveis e transições.
+- Comparação de dois instantes com JPL Horizons DE441 registrada: diferenças de 0,000014° para o Sol e 0,000442° para a Lua, sem alegação de precisão geral comprovada.
+- 33/33 testes astral aprovados; módulo incluído na allowlist do build. Nenhuma integração de página, alteração comercial, merge ou deploy.
+
 ## 1.0.3 — Implementação 04
 
 - Implementado `js/astral/services/timezone-conversion.js`, independente e com Moment Timezone injetado.

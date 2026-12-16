@@ -1,25 +1,25 @@
 # Testes
 
+## Implementação 05 — motor de posições do Sol e da Lua
+
+Ambiente: Node v26.14.0, npm 11.21.3, Astronomy Engine 2.1.19.
+
+- `npm run test:astral`: 33 testes passaram; 11 cobrem diretamente posições/classificação zodiacal e 22 cobrem dependências, catálogo e fusos das etapas anteriores.
+- Cobertura nova: 12 signos, elementos/modalidades, limites exatos de 30°, longitude imediatamente inferior ao limite, normalização negativa/maior que 360°, longitudes Solar e lunar, comparação pontual com Horizons, cruzamento 359°→0°, ingresso solar, mudança lunar, horário desconhecido, bisseção e entradas UTC inválidas.
+- Comparação registrada em `CALCULOS.md`: JPL Horizons DE441, geocentro, quantidade 31, 2024-03-20T03:06:00Z. Diferenças observadas de aproximadamente 0,000014° Sol e 0,000442° Lua. Isso documenta dois pontos e não certifica precisão geral de 0,05°.
+- Serviços exigem Astronomy Engine local injetado, não fazem chamadas de rede. A transição do Sol foi localizada em torno de 2024-03-20T03:06:24Z, inclusive atravessando a descontinuidade numérica 360°/0°; a Lua mudou de Virgem para Libra em 2024-01-03.
+- Nenhum teste de navegador ou integração de página foi executado; este incremento entrega módulo independente e o inclui na allowlist do build.
+
 ## Implementação 04 — conversão histórica de fusos
 
-Ambiente: Node v26.14.0, npm 11.21.3; Moment Timezone 0.6.6 com TZDB 2026f.
+Moment Timezone 0.6.6, TZDB 2026f. Os testes cobrem Brasil em horário de verão de 2018 e após o encerramento em 2019, offsets positivos/negativos e fracionários, offset histórico com segundos, cruzamento de data/ano, horários inexistente e ambíguo, datas inválidas, bissexto, faixa 1900–2400, aviso pré-1970, dias de 23h/25h, data civil apagada, zona inválida e ausência da biblioteca injetada.
 
-- `npm run test:astral`: 22 testes passaram no total (7 cidades, 2 dependências e 13 conversão de fuso).
-- Casos independentes: regras brasileiras de 2018 e o encerramento em 2019 conferidos com o Observatório Nacional/decreto; repetição da hora 01h nos EUA conferida com NIST.
-- Casos executados: Brasil em DST, Brasil após o fim do DST, offsets positivo/negativo, UTC+05:45, offset histórico com segundos, cruzamento de data/ano, horário inexistente, horário duplicado com duas opções, data inválida, ano bissexto, faixa 1900–2400, aviso pré-1970, dias locais de 23h/25h, data civil apagada, zona desconhecida e ausência do Moment.
-- Evidências de saída estão em `CALCULOS.md`; os asserts verificam instantes UTC e offsets exatos.
-- O serviço exige Moment Timezone injetado e o bundle local tem dados completos; nenhum teste depende do fuso atual do sistema.
+## Implementação 03 — catálogo de cidades
 
-Os casos de 1900 refletem o registro da TZDB incluída, não validação documental independente daquela localidade. Precisão histórica anterior a 1970 é limitada e avisada.
+Snapshot GeoNames de 16/12/2026: 70.235 localidades em 245 códigos territoriais, incluindo 4.423 no Brasil. Testes incluem Santos, cidade internacional, acentos, caixa, homônimos, busca sem resultado, validação manual, integridade de todos os registros, cache/carregamento por país e falha HTTP.
 
-## Implementação 03 — base de cidades
+## Verificações anteriores
 
-Snapshot oficial GeoNames de 16/12/2026. Importação online e reprodução offline produziram 70.235 localidades em 245 códigos, incluindo 4.423 no Brasil; nenhum registro foi excluído por coordenada inválida ou fuso não reconhecido.
-
-A suíte abrangente inclui Santos com coordenadas oficiais, cidade internacional, acentos/maiúsculas, homônimos, busca sem resultado, validação de localização manual, integridade de todos os 70.235 registros, carregamento por país/cache e erro HTTP.
-
-## Verificações finais da implementação
-
-- `npm audit`: zero vulnerabilidades conhecidas reportadas na árvore instalada.
-- `node scripts/build-pages.mjs`: valida a allowlist e inclui o módulo de fusos local; documentação, testes, fontes e `node_modules/` seguem fora de `public/`.
-- A interface modular e o conversor ainda não foram integrados/testados em uma página real no navegador.
+- `npm audit` reportou zero vulnerabilidades conhecidas na árvore instalada na etapa anterior.
+- O build usa allowlist e exclui documentação, testes, fontes e `node_modules/` da saída publicada.
+- Ainda não há página funcional integrada nem validação em navegador real.

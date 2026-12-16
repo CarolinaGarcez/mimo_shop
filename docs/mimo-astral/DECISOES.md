@@ -55,3 +55,19 @@ Para horário desconhecido, cruzar cada segmento UTC de offset constante com o d
 ## D14 — Faixa explícita e cautela pré-1970
 
 API aceita anos de 1900 a 2400; fora da faixa retorna unsupported sem candidatos. Antes de 1970 avisa que registros históricos da TZDB podem ser incompletos/representativos. DST é o indicador heurístico de Moment, não uma afirmação documental universal.
+
+## D15 — Coordenadas aparentes geocêntricas da data
+
+Para o zodíaco tropical usar `Astronomy.SunPosition` e `Astronomy.EclipticGeoMoon` do Astronomy Engine 2.1.19. Ambos entregam longitudes eclípticas geocêntricas referidas à data; não classificar vetor J2000/EQJ diretamente. Sol tem correção de tempo de luz/aberração conforme biblioteca; a Lua converte sua teoria geocêntrica para eclíptica verdadeira da data com nutação. Registrar a diferença para Horizons, que aplica também efeitos aparentes adicionais.
+
+## D16 — Classificação angular sem arredondamento
+
+Normalizar longitude no intervalo `[0, 360)` e classificar por `floor(longitude/30)`. Graus dentro do signo derivam da longitude integral em precisão dupla. Os nomes, elementos e modalidades são metadados estáticos, não resultados simulados.
+
+## D17 — Signos possíveis com hora desconhecida
+
+Consumir os intervalos UTC reais do dia local produzidos pelo serviço de fuso. Amostragem de 30 minutos para Sol e 20 para Lua; desembrulhar diferenças angulares para atravessar 0° e localizar limites de 30° por bisseção até cerca de 1 s. Retornar todos os signos amostrados e transições; nunca assumir meio-dia. A precisão temporal de busca é resolução do algoritmo, não alegação sobre precisão absoluta da efeméride.
+
+## D18 — Referência de precisão pontual
+
+Registrar comparação executada com JPL Horizons DE441, geocentro e longitude eclíptica aparente da data. Em 2024-03-20T03:06Z, diferença observada de cerca de 0,000014° para o Sol e 0,000442° para a Lua. Evidência pontual inferior a 0,05°, insuficiente para certificar a meta em geral; convenções de efeitos aparentes têm diferenças.
