@@ -1,3 +1,11 @@
+# Metodologia de cálculos
+
+## Implementação 12 — incerteza da hora e das divisas
+
+A entrada `HH:mm` representa resolução de minuto no formulário. Para o Ascendente, calculamos a geometria a −30 s e +30 s do UTC central. Signos diferentes nas extremidades significam que o minuto cruza um ingresso; nessa condição não se escolhe signo/grau e ambos ficam em `possibleSigns`. Isso modela a precisão oferecida pelo controle, não uma margem geral de erro da efeméride. A API aceita declarar `timeResolutionSeconds` entre 0 e 3600; o serviço natal usa 60 segundos.
+
+A banda Sol/Lua de 0,0011° foi mantida por ser ligeiramente maior que a máxima diferença angular observada (0,001022893°) no conjunto anterior de 50 comparações JPL. A banda é empírica, não um limite certificado, e as amostras lunares próximas a ingressos ainda são escassas. Não confundir essa banda observacional com a incerteza temporal do Ascendente.
+
 ## Auditoria independente — Implementacao 11
 
 Foram comparados 25 instantes UTC sintéticos (1972–2026) para cada corpo, Sol e Lua, com 50 respostas NASA/JPL Horizons DE441, geocêntricas, quantity 31, longitude aparente eclíptica da data. Maior diferença observada: Sol 0,000287983 graus; Lua 0,001022893 graus. Todas ficaram abaixo da meta amostral de 0,05 grau. A amostra não comprova precisão geral. Fixture, parâmetros, longitudes, diferenças e classificações estão no relatório de auditoria.
@@ -7,7 +15,6 @@ O ponto Solar 2024-06-20 20:51 UTC mostrou os motores em lados opostos do limite
 Ascendente: cinco valores foram comparados à fórmula escalar quadrantal publicada pela Astrodienst/Astro.com, com divergência inferior a 1e-10 graus frente à solução vetorial. Ainda faltam saídas independentes diretas de charts Astro.com/Astro-Seek; a validação externa completa segue pendente.
 
 
-# Metodologia de cálculos
 
 ## Conversão civil para UTC (Implementação 04)
 

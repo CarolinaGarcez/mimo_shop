@@ -1,8 +1,13 @@
+# Inventário da base local de cidades
+
+## Verificação da Implementação 12
+
+Chrome headless carregou sob demanda o índice/arquivo brasileiro, pesquisou “Santos”, apresentou a sugestão “Santos — São Paulo, Brasil”, selecionou o registro GeoNames e completou o fluxo de cálculo. Dados de cidade foram atendidos pelo servidor local, sem chamada externa.
+
 ## Auditoria da Implementacao 11
 
 A cobertura atual segue o snapshot e os critérios descritos acima. O navegador confirmou pesquisa local de Santos e carregamento sob demanda do JSON brasileiro; não houve requests a GeoNames/Nominatim com termos ou dados de nascimento. O relatório registra cobertura e tamanhos.
 
-# Inventário da base local de cidades
 
 - Snapshot GeoNames: **2026-12-16** (obtido em 2026-12-16T13:06:13.732Z).
 - Licença: **CC BY 4.0**; atribuição: [GeoNames](https://www.geonames.org/).

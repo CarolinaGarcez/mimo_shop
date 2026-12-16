@@ -1,9 +1,14 @@
+# Publicação no Cloudflare Pages
+
+## Implementação 12 — saída de revisão local
+
+A saída isolada validada foi `backups/mimo-astral-impl12-audit-browser` (390 arquivos allowlisted e páginas de produto geradas). Documentação, testes, fixtures e `node_modules/` foram excluídos. Essa validação é local e não confirma os headers efetivos do edge. Não houve deploy; consulte `docs/mimo-astral/RELATORIO-ESTABILIZACAO-IMPLEMENTACAO-12.md`.
+
 ## Prévia local do Mimo Astral
 
 Para gerar e servir uma revisão sem publicar, siga os comandos em `docs/mimo-astral/README.md`. O `scripts/serve-pages-local.mjs` agora resolve `/` e rotas `.html` sem extensão. Essa prévia não reproduz os headers/redirects do edge; faça a validação Cloudflare somente em um preview autorizado.
 
 
-# Publicação no Cloudflare Pages
 
 Este documento descreve como preparo, confiro e publico a Mimo Digital. Nenhuma alteração no Git ou na pasta local deve ser entendida como publicação concluída: o estado efetivo só é confirmado no deployment do Cloudflare Pages e na URL pública.
 

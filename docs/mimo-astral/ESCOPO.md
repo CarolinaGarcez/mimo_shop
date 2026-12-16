@@ -1,3 +1,9 @@
+# Escopo — Mimo Astral V1.0
+
+## Implementação 12
+
+O escopo funcional permaneceu sem expansão: foram corrigidos apenas os estados de erro/certeza da calculadora. Sem identidade visual, PDFs, imagens, produtos, checkout ou custo adicional. A validação externa incompleta do Ascendente segue documentada e não é considerada concluída.
+
 ## Implementacao 11 — auditoria
 
 A auditoria técnica/funcional, validação astronômica independente e correções dentro do escopo foram concluídas e documentadas no relatório dedicado. Nenhuma identidade visual, merge ou deploy foi iniciado.
@@ -6,7 +12,6 @@ A auditoria técnica/funcional, validação astronômica independente e correç�
 ## Implementacao 10
 
 Concluida a estrutura estatica com 12 paginas individuais, navegacao, SEO, CTA do produto existente, configuracoes visuais preparatorias e exclusao temporaria das URLs de signos do sitemap ate aprovacao do lancamento. Identidade visual e artes finais permanecem fora desta etapa.
-﻿# Escopo — Mimo Astral V1.0
 
 ## Aprovado
 

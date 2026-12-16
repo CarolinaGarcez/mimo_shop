@@ -1,3 +1,9 @@
+# Roadmap
+
+## Gate antes da identidade visual — Implementação 12
+
+A etapa técnica foi estabilizada, mas a validação externa do Ascendente segue em ressalva. Próximo passo técnico: preencher os 32 casos manuais com saídas visíveis Astro.com/Astro-Seek, investigar diferenças e expandir referências JPL perto de ingressos lunares. A fase visual somente começa após aprovação explícita; contrastes e leitores de tela deverão ser repetidos após as artes aprovadas. Preview de Cloudflare também depende de autorização.
+
 ## Implementacao 11 — auditoria e aprovacao visual
 
 Auditoria técnica concluída com ressalvas registradas em `RELATORIO-AUDITORIA-IMPLEMENTACAO-11.md`. Próxima etapa visual só começa após aprovação explícita; o checklist de assets, acessibilidade, regressão e gates está em `CHECKLIST-IDENTIDADE-VISUAL.md`. A comparação externa direta de ascendente e pontos de auditoria de acessibilidade/edge permanecem pendentes.
@@ -6,7 +12,6 @@ Auditoria técnica concluída com ressalvas registradas em `RELATORIO-AUDITORIA-
 ## Implementacao 10
 
 Paginas estaticas dos doze signos geradas da base central e integradas ao build. A inclusao dessas URLs no sitemap de producao fica para a aprovacao de lancamento.
-﻿# Roadmap
 
 1. **Implementação 01 — preparação:** auditoria, branch, diretórios, documentação e proteção de arquivos internos. Concluída neste commit após revisão.
 2. **Metodologia e dados:** método definido para fusos, GeoNames, Sol/Lua e ascendente tropical; validação ampliada de precisão e comparação direta do ascendente com sites externos pendentes.

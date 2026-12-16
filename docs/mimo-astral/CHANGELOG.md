@@ -1,3 +1,14 @@
+# Changelog
+
+## 1.0.12 — estabilização técnica
+
+- Ascendente agora retorna signos possíveis e nenhum grau/signo único quando a resolução de um minuto cruza uma divisa.
+- UI transforma horários inexistentes em erro acessível do formulário e interrompe a apresentação dos resultados.
+- Preparados 32 casos para comparação manual externa do Ascendente, sem referências inventadas.
+- QA do fixture de campanha reproduzido na branch e em `main`; categorizado como falha preexistente do cenário/helper.
+- Navegador validou estados solares/lunares/ascendentes, desconhecido, ambíguo e inexistente; privacidade, busca e seleção de Santos.
+- 111/111 testes; zero vulnerabilidades; build de 390 arquivos; sem mudança visual/comercial, merge ou deploy.
+
 ## 1.0.11 — auditoria tecnica e funcional
 
 - Comparadas 50 longitudes solares/lunares com NASA/JPL Horizons DE441; todas dentro de 0,05 grau.
@@ -15,7 +26,6 @@
 - Ampliados testes da base, conteudo, navegacao, SEO, aviso, CTA e configuracao visual; loja e catalogo existentes nao foram alterados.
 - Nenhum merge ou deploy.
 
-﻿# Changelog
 
 ## 1.0.6 — Implementação 07
 

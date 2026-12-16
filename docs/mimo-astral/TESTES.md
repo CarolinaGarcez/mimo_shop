@@ -1,3 +1,17 @@
+# Testes
+
+## Implementação 12 — estabilização
+
+- `npm run test:astral` passou **111/111** após incluir a incerteza do Ascendente na resolução de minuto e seu fluxo natal.
+- Chrome headless testou transições limítrofes solar (2024-06-20 20:51 UTC), lunar (2024-12-05 04:21 UTC) e ascendente (2024-01-08 04:51 UTC). Os cartões incertos não mostraram graus nem interpretações do corpo incerto.
+- Horário desconhecido mostrou possibilidades de Sol/Lua e Ascendente indisponível; Nova York 2021-11-07 01:30 mostrou UTC 05:30Z/06:30Z; horário inexistente Nova York 2021-03-14 02:30 acionou alerta e não mostrou resultados.
+- Chrome identificou 10 controles do formulário, nenhum sem label; ordem de Tab do skip link ao formulário; erro `role=alert`, status `aria-live=polite`, sugestões em elemento select nativo e foco final no heading de resultados.
+- Pesquisa local de Brasil/Santos gerou sugestão e seleção correta, seguindo para cálculo real.
+- A página não foi testada com leitor de tela; não se declara validação manual nesse recurso. Contraste fica para a identidade visual.
+- 32 entradas externas de Ascendente estão preparadas com referência/diferença vazias; são aguardadas as saídas Astro-Seek/Astro.com.
+- Build local: 390 arquivos allowlisted; documentos, fixtures, testes e `node_modules` ausentes da saída; nenhuma página zodiacal no sitemap.
+- QA do carrossel falha igual no fixture de uma campanha em `feature/calculadora-astral` e numa worktree limpa de `main`.
+
 ## Implementacao 11 — suite e auditoria
 
 - `npm run test:astral`: 109/109 aprovados, incluindo 50 subtestes com longitudes JPL Horizons fixadas em fixture local.
@@ -8,7 +22,6 @@
 - Teste original de campanha (`php -S ...` + `scripts/qa/campaign-browser-check.php`) falhou apenas no fixture de uma campanha; homepage real mostrou a campanha comercial e dez produtos. Registrar como ressalva, não esconder a falha.
 - Relatório completo com 50 entradas, resultados, diferenças, matriz de status e riscos: `RELATORIO-AUDITORIA-IMPLEMENTACAO-11.md`.
 
-# Testes
 
 ## Implementação 10 — páginas individuais
 

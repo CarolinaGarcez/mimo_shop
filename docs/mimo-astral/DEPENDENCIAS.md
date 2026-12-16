@@ -1,8 +1,13 @@
+# Dependências
+
+## Auditoria da Implementação 12
+
+Nenhuma dependência foi adicionada/atualizada e o lockfile permanece intacto. `npm audit` no ambiente da auditoria reportou zero vulnerabilidades. Os motores e TZDB continuam servidos dos arquivos locais versionados; nenhuma CDN foi introduzida.
+
 ## Auditoria de dependencias — Implementacao 11
 
 No ambiente Node v26.14.0/npm 11.21.3, `npm ls --depth=0` mostrou as versões fixadas Astronomy Engine 2.1.19, Moment Timezone 0.6.6 e fflate 0.8.4. `npm audit` reportou zero vulnerabilidades na árvore instalada nesta data. Isso é um retrato da verificação de 16/12/2026, não garantia futura; repetir após atualizar o lock. Avisos/licenças permanecem distribuídos e documentados acima.
 
-﻿# Dependências
 
 ## Pacotes fixados
 

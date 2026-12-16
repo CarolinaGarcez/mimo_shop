@@ -1,5 +1,9 @@
 # Checklist — futura identidade visual do Mimo Astral
 
+## Gate t?cnico atualizado ? Implementa??o 12
+
+Antes de iniciar a fase visual, revise `RELATORIO-ESTABILIZACAO-IMPLEMENTACAO-12.md`. A compara??o direta do Ascendente segue pendente; use `ASCENDENTE-CASOS-REFERENCIA-MANUAL.md` e registre somente sa?das externas observadas. N?o marque esse gate como conclu?do com os valores do pr?prio motor. O teste do fixture de campanha foi reproduzido em `main` e est? identificado como preexistente. A identidade visual aguarda aprova??o expl?cita.
+
 A identidade visual não faz parte da Implementação 11. Iniciar esta lista somente após aprovação da auditoria e entrega dos assets/brand guide aprovados.
 
 ## Aprovação e materiais

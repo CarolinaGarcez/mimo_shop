@@ -1,3 +1,13 @@
+# Decisões técnicas
+
+## D15 — minuto de nascimento pode cruzar o ingresso do Ascendente
+
+O input web tem passo de um minuto e não solicita segundos. O serviço natal calcula o Ascendente nos extremos ±30 s. Quando os signos diferem, omite classificação singular, grau e interpretação; retorna os signos possíveis e estado incerto. O serviço de baixo nível mantém `timeResolutionSeconds: 0` como padrão para não presumir precisão não declarada. Teste de regressão: 2024-01-08 04:51 UTC, latitude/longitude 0°, cruza Sagitário/Capricórnio.
+
+## D16 — horário inexistente é erro de formulário
+
+O conversor continua recusando o horário histórico/local inexistente. A UI apresenta o erro em `role=alert`, foca o controle de hora e mantém a área de resultados oculta; não trata entradas inválidas como um resultado astral indisponível.
+
 ## D13 — incerteza próxima a divisa zodiacal
 
 Uma referência JPL e Astronomy Engine classificaram o Sol em lados opostos de 90 graus num caso de ingresso, com diferença de 0,0000288 graus. A partir da Implementacao 11, posições até 0,0011 graus de um limite são retornadas como incertas e sem grau/signo único. A faixa é empírica, relativa à amostra fixa de 50 referências, e não representa limite certificado do motor. Expandir a amostra em auditorias futuras.
@@ -10,7 +20,6 @@ Longitudes foram confrontadas com JPL Horizons; ascendente foi confrontado algeb
 
 As 12 paginas sao HTML estatico gerado por template reutilizavel a partir da base central. Configuracoes individuais de paleta/arte ficam como metadados neutros sem arquivos provisorios. O produto Universo Mistico e resolvido pelo ID existente no catalogo e nao replica preco nem checkout. As paginas fazem parte do build e das rotas locais, mas seus canonical URLs sao temporariamente excluidos do sitemap; inclusao futura exige aprovacao de lancamento.
 
-﻿# Decisões técnicas
 
 ## D01 — Branch de implementação
 

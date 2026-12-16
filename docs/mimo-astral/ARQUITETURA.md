@@ -1,3 +1,11 @@
+# Arquitetura — Mimo Astral
+
+## Implementação 12 — resolução temporal do Ascendente
+
+O formulário recebe hora no formato `HH:mm` e envia ao serviço natal `timeResolutionSeconds: 60`. O serviço avalia o ascendente a −30 e +30 segundos do instante convertido. Se os extremos estiverem em signos diferentes, devolve estado incerto e signos possíveis, sem signo/grau singular. Chamadas diretas da API mantêm a resolução padrão em zero até declararem sua precisão. A resolução é uma incerteza do input, separada da banda angular solar/lunar.
+
+Horários locais inexistentes são invalidados pelo serviço. A UI agora encaminha esses erros ao resumo de formulário acessível e não renderiza cartões astrais.
+
 ## Implementacao 11 — auditoria
 
 O servico de posicoes compara suas longitudes com um fixture reproduzivel NASA/JPL Horizons em `tests/astral/fixtures/jpl-horizons-reference.json`. `celestial-positions.js` inclui uma faixa cautelar empirica de 0,0011 graus: perto de limite, mantem a longitude numerica, omite signo/grau/interpretacao confirmados e lista os dois signos. Esse numero nao e um limite formal de precisao. O relatorio completo e `RELATORIO-AUDITORIA-IMPLEMENTACAO-11.md`.
@@ -11,7 +19,6 @@ O servico de posicoes compara suas longitudes com um fixture reproduzivel NASA/J
 
 O build inclui as paginas e valida links/metadados, mas exclui `/mimo-astral/signos/` do sitemap gerado ate aprovacao explicita de lancamento. A navegacao direta/local e os links internos continuam disponiveis.
 
-﻿# Arquitetura — Mimo Astral
 
 A loja usa HTML, CSS e JavaScript estáticos, publicados pelo `scripts/build-pages.mjs` por allowlist. Documentação, testes, fontes ZIP e `node_modules/` permanecem fora da saída pública.
 

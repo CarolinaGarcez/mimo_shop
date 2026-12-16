@@ -1,3 +1,13 @@
+# Pendências
+
+## Implementação 12 — estado atualizado
+
+- **Pendente/bloqueado:** comparar manualmente o Ascendente nos 32 casos de `ASCENDENTE-CASOS-REFERENCIA-MANUAL.md`. Astro-Seek respondeu HTTP 403 e Astro.com exigiu verificação de navegador; não existem valores externos fabricados. O motor segue com aprovação condicionada.
+- **Pendente:** ampliar amostras JPL próximas a ingressos lunares e solares; 0,0011° é banda empírica, não erro máximo garantido.
+- **Pendente, preexistente:** isolar a falha do fixture de uma campanha no helper. A mesma falha ocorre em `main`; homepage comercial real renderiza.
+- **Pendente:** teste manual com leitor de tela; contraste após identidade visual; headers/redirects reais Cloudflare após preview autorizado.
+- **Concluído nesta etapa:** incerteza do Ascendente por resolução de minuto; erro UI de horário inexistente; browser checks de estados incertos, pesquisa e seleção de cidade.
+
 ## Pendencias da auditoria — Implementacao 11
 
 - Capturar e comparar charts diretos Astro.com/Astro-Seek com inputs e convenções idênticos para validar ascendente externamente.
@@ -9,7 +19,6 @@
 
 - Incluir as URLs dos signos no sitemap somente apos aprovacao do lancamento.
 - Definir identidade visual e fornecer as ilustracoes, fundos, elementos graficos e artes sociais finais aprovados.
-﻿# Pendências
 
 - Ampliar a validação da meta de 0,05° em múltiplas datas, épocas e faixas lunares; dois pontos JPL registrados ainda não comprovam precisão geral.
 - Comparar charts diretos do ascendente com Astro.com e Astro-Seek usando os mesmos instantes UTC e coordenadas; o fluxo de cálculo do Astro.com não foi concluído e Astro-Seek respondeu 403 neste ambiente.
