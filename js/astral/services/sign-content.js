@@ -65,12 +65,13 @@ export function createAstralContentService({ fetchImpl = globalThis.fetch?.bind(
   }
 
   async function loadPositionAssets() {
-    const [sun, moon] = await Promise.all([
-      assetCatalog.getById('sol'),
-      assetCatalog.getById('lua'),
+    const [sun, moon, ascendant] = await Promise.all([
+      assetCatalog.getById('sun-ornamental'),
+      assetCatalog.getById('moon-ornamental'),
+      assetCatalog.getById('ascendant-ornamental'),
     ]);
-    if (!sun || !moon) throw new Error('Missing approved local celestial assets.');
-    return Object.freeze({ sun, moon });
+    if (!sun || !moon || !ascendant) throw new Error('Missing approved local celestial assets.');
+    return Object.freeze({ sun, moon, ascendant });
   }
 
   return Object.freeze({ loadSigns, loadCollectionProducts, loadPositionAssets });

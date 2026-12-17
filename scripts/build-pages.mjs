@@ -10,6 +10,7 @@ if (outputArgumentIndex !== -1 && !process.argv[outputArgumentIndex + 1]) {
   process.exit(1);
 }
 const customOutput = outputArgumentIndex !== -1;
+const replaceAstralPreview = process.argv.includes('--replace-existing');
 const output = customOutput
   ? path.resolve(process.argv[outputArgumentIndex + 1])
   : path.join(root, 'public');
@@ -20,8 +21,8 @@ if (customOutput) {
     console.error('Pages build failed: --out-dir must point to a new directory inside backups/');
     process.exit(1);
   }
-  if (existsSync(output)) {
-    console.error('Pages build failed: safe --out-dir already exists; choose a new destination');
+  if (existsSync(output) && (!replaceAstralPreview || output !== path.join(root, 'backups/mimo-astral-preview-16b'))) {
+    console.error('Pages build failed: existing output can only be refreshed at the explicit Astral preview path with --replace-existing');
     process.exit(1);
   }
 }
@@ -120,6 +121,12 @@ const sourceFiles = [
   'assets/img/produtos/colorir/natal-pequenas-coisas-preview.png',
   'assets/fonts/young-serif-latin.woff2',
   'assets/fonts/space-grotesk-latin.woff2',
+  'assets/fonts/henny-penny-latin.woff2',
+  'assets/fonts/princess-sofia-latin.woff2',
+  'assets/fonts/bellefair-latin.woff2',
+  'assets/fonts/OFL-henny-penny.txt',
+  'assets/fonts/OFL-princess-sofia.txt',
+  'assets/fonts/OFL-bellefair.txt',
   'assets/img/optimized/bg/banner-1600.webp',
   'assets/img/optimized/bg/banner-640.webp',
   'assets/img/optimized/bg/banner-960.webp',
@@ -190,7 +197,7 @@ if (existsSync(astralManifestPath)) {
   let astralManifest;
   try { astralManifest = JSON.parse(readFileSync(astralManifestPath, 'utf8')); }
   catch { fail('data/astral/assets/manifest.json is not valid JSON'); }
-  if (astralManifest.version !== 1 || !Array.isArray(astralManifest.assets)) fail('astral asset manifest must contain version 1 and an assets array');
+  if (astralManifest.version !== 2 || !Array.isArray(astralManifest.assets)) fail('astral asset manifest must contain version 2 and an assets array');
   const manifestPaths = new Set();
   const signAssets = new Map();
   astralAssetFiles = astralManifest.assets.map((asset) => {
@@ -207,7 +214,7 @@ if (existsSync(astralManifestPath)) {
       fail(`Mimo Astral asset is missing or has a stale byte size: ${relative}`);
     }
     manifestPaths.add(relative);
-    if (asset.sign) {
+    if (asset.category === 'sign-illustration' && asset.sign) {
       if (signAssets.has(asset.sign)) fail(`duplicate Mimo Astral illustration for sign ${asset.sign}`);
       signAssets.set(asset.sign, `/${relative}`);
     }
@@ -285,7 +292,19 @@ for (const sign of astralSignData.signs) {
   if (!pageHtml.includes(sign.phrase) || !Object.values(sign.interpretations ?? {}).every((text) => pageHtml.includes(text))) {
     fail(`${pagePath} is stale; run node scripts/generate-astral-sign-pages.mjs`);
   }
-  if (/<img\b[^>]*assets\/astral\/zodiac\//i.test(pageHtml)) fail(`${pagePath} references a zodiac illustration that is not part of this implementation`);
+  const officialIllustration = `/${sign.visualSettings.principalIllustration}`;
+  if (!astralAssetFiles.includes(sign.visualSettings.principalIllustration) ||
+      !pageHtml.includes(`src="${officialIllustration}"`) ||
+      !pageHtml.includes(`alt="Ilustração oficial de ${sign.name}"`)) {
+    fail(`${pagePath} must use its matching official illustration from the validated asset manifest`);
+  }
+}
+const signIndexHtml = readSource('mimo-astral/signos/index.html');
+for (const sign of astralSignData.signs) {
+  const officialIllustration = `/${sign.visualSettings.principalIllustration}`;
+  if (!astralAssetFiles.includes(sign.visualSettings.principalIllustration) || !signIndexHtml.includes(`src="${officialIllustration}"`)) {
+    fail(`mimo-astral/signos/index.html must use the official illustration for ${sign.slug}`);
+  }
 }
 
 for (const page of files.filter((file) => file.endsWith('.html') && file !== '404.html')) {
@@ -792,7 +811,9 @@ for (const [, target] of redirectRules) {
 }
 
 if (!customOutput && output !== path.join(root, 'public')) fail('refusing to clean an unexpected output directory');
-if (!customOutput) rmSync(output, { recursive: true, force: true });
+if (!customOutput || (replaceAstralPreview && output === path.join(root, 'backups/mimo-astral-preview-16b'))) {
+  rmSync(output, { recursive: true, force: true });
+}
 mkdirSync(output, { recursive: true });
 for (const relativePath of files) {
   const destination = path.join(output, relativePath);
@@ -815,7 +836,7 @@ writeFileSync(path.join(output, 'sitemap.xml'), generatedSitemap);
 const actualOutput = listFiles(output);
 const expectedOutput = [...files, ...productPageDocuments.keys()].sort();
 if (actualOutput.length !== expectedOutput.length || actualOutput.some((file, index) => file !== expectedOutput[index])) {
-  fail('generated output does not match the publication allowlist');
+  fail(`generated output does not match the publication allowlist (missing: ${expectedOutput.filter((file) => !actualOutput.includes(file)).join(', ') || 'none'}; extra: ${actualOutput.filter((file) => !expectedOutput.includes(file)).join(', ') || 'none'})`);
 }
 
 const internalFiles = actualOutput.filter((file) =>

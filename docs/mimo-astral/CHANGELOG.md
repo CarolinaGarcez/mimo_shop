@@ -1,5 +1,22 @@
 # Changelog
 
+## Refinamento final 03 — footer, navegação e UTF-8
+
+- Uniformizados cabeçalho e footer no fluxo de quatro etapas, biblioteca zodiacal e páginas individuais dos signos.
+- Simplificado o footer Astral com logos douradas, links oficiais do Instagram, divisor ornamental, aviso científico completo e créditos fixos.
+- Corrigida a codificação de “Política de Privacidade” nas páginas geradas e revisados contraste do breadcrumb e nota da regência.
+- A política principal foi conferida e não contempla o processamento local da ferramenta; pendência registrada, link mantido e aviso local junto à calculadora preservado.
+- Build local reconstruído; screenshots desktop/mobile capturados, incluindo a biblioteca e as doze páginas individuais. Sem merge ou deploy.
+
+## 1.0.16b — arquitetura visual em quatro etapas
+
+- Implementado controlador central de etapa, conteúdo oculto via `hidden`, foco e histórico sem dados pessoais.
+- Redesenhadas capa, calculadora editorial compacta, cartas de resultados, capítulos do Grimório e footer responsivo.
+- Substituída lista persistente de cidades por combobox acessível com sugestões recolhidas.
+- Build Pages local: 410 arquivos; 114 testes astronômicos; npm audit sem vulnerabilidades.
+- Capturas novas de desktop/mobile e fluxo validado no Chrome headless. QA comercial aguarda servidor PHP.
+- Nenhum arquivo comercial foi modificado; sem merge, deploy ou commit enquanto aguarda aprovação visual.
+
 ## 1.0.12 — estabilização técnica
 
 - Ascendente agora retorna signos possíveis e nenhum grau/signo único quando a resolução de um minuto cruza uma divisa.
@@ -136,3 +153,32 @@
 - Signos e assets Sol/Lua são resolvidos pelo manifesto; as 12 paletas de acento estão centralizadas nos registros de conteúdo.
 - Estados incertos exibem possibilidades sem as declarar resultados; estados indisponíveis mantêm as mensagens e glifo tipográfico de Ascendente.
 - A chamada comercial usa apenas conteúdo e links de produtos já existentes. Sem alteração astronômica, comercial, dependência, geração de imagem social ou PDF.
+
+## Implementação 16B.2 — refinamento visual e interface
+
+- Refinados estados independentes, reposicionamento/foco, cartão editorial e limites dimensionais da calculadora; autocomplete permanece baseado nos dados GeoNames locais.
+- Simplificados os resultados principais e organizados os detalhes técnicos em área recolhível; o Grimório ganhou páginas editoriais por capítulo.
+- Unificadas biblioteca zodiacal, páginas individuais, logos e footer, preservando aviso científico, privacidade e rotas.
+- Corrigidos os validadores de artes oficiais e capturas obsoletas; QA principal passou em desktop/mobile. 114 testes astronômicos passaram. Preview `backups/mimo-astral-preview-16b`; aguardando aprovação visual, sem merge/deploy.
+
+## Implementação 16C — identidade tipográfica local
+
+- Adicionadas Henny Penny, Princess Sofia e Bellefair em WOFF2 local, com as três licenças OFL 1.1 correspondentes; arquivos e licenças entram na allowlist do build.
+- Substituída a tipografia display anterior e aplicadas as funções solicitadas aos títulos, frases, textos editoriais e controles de todas as páginas Astral.
+- Atualizada a hierarquia tipográfica em `DIRECAO-ARTISTICA.md`. Layout, logos, cálculo astronômico, navegação e identidade da loja preservados.
+- Preview e screenshots para aprovação visual serão registrados após QA responsivo; sem merge ou deploy.
+
+## Correção visual 07 — auditoria final
+
+- Corrigidos contrastes de texto dourado sobre creme, ordem semântica de headings e reflow do cabeçalho em telas muito estreitas.
+- Corrigido estado inicial do histórico e validada navegação Voltar/Avançar entre etapas.
+- Escape, ArrowDown e Enter verificados nos autocompletes de país/cidade; GeoNames, geografia e cálculo preservados.
+- Auditoria axe-core: 422 varreduras, nenhuma violação; sem erro de console ou overflow horizontal nas medições. 124 screenshots e relatório detalhado em `RELATORIO-CORRECAO-VISUAL-07.md`.
+- Testes astronômicos: 114/114 passaram. Preview reconstruído em `backups/mimo-astral-preview-16b`; sem merge ou deploy, aguardando aprovação visual.
+## Refinamento artístico 01 — leitura tipográfica
+
+- Henny Penny mantida apenas no título Mimo Astral da capa; Princess Sofia permanece no subtítulo poético e detalhes decorativos.
+- Aplicada Young Serif aos títulos internos, calculadora, Revelação, nomes e páginas zodiacais e Grimório.
+- Frases autorais das cartas, Grimório e páginas de signo usam Bellefair itálico. Ampliados ritmo de linha e respiro, com ações principal e secundárias diferenciadas.
+- Fontes WOFF2 e licenças OFL permanecem locais. Screenshots antes/depois em `evidencias/refinamento-artistico-01/`; branch `feature/calculadora-astral`, sem merge/deploy.
+- Refinamento artístico 01 implementado; evidências e auditoria em RELATORIO-REFINAMENTO-ARTISTICO-01.md.

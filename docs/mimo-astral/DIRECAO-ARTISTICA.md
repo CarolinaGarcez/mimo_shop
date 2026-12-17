@@ -61,3 +61,58 @@ Não foi encontrado mockup da calculadora. A seção foi desenhada como continua
 Os ornamentos se limitam a um filete e um pequeno glifo decorativo. Cor, texto, labels, foco, seleção, erros e estados de carregamento apoiam a leitura. Não foram adicionados ícones ilustrados ou animações de revelação. A busca local continua no seletor existente, e o aviso de hora desconhecida aparece junto à caixa marcada.
 
 A estilização preserva a estrutura da seção Resultados. Links de resultado receberam apenas cor escura para legibilidade sobre a superfície clara; não houve redesenho de cards ou mudança no conteúdo. Horários ambíguos seguem expostos em opções UTC independentes, sem escolha automática ou novo controle de seleção.
+
+## Implementação 16C — hierarquia tipográfica atualizada
+
+Esta seção substitui as escolhas tipográficas anteriores das etapas 14–16 para a identidade atual do Mimo Astral. A hierarquia de aplicação é:
+
+| Família local | Uso |
+|---|---|
+| Henny Penny | Títulos principais, títulos de capítulos e nomes dos signos |
+| Princess Sofia | Subtítulos poéticos, frases autorais e citações |
+| Bellefair | Textos editoriais, apresentações e interpretações astrais |
+| Space Grotesk | Formulários, botões, navegação, informação técnica e footer |
+
+Os arquivos WOFF2 latin e cópias integrais das licenças SIL Open Font License 1.1 estão em `assets/fonts/`. Henny Penny e Princess Sofia declaram nomes reservados; os arquivos são distribuídos originais, sem modificação, mantendo os nomes e avisos. A OFL autoriza embedding e redistribuição com o software, desde que o aviso e a licença acompanhem cada cópia. O build local inclui as fontes e licenças na allowlist. Referências oficiais: Google Fonts [`hennypenny/OFL.txt`](https://github.com/google/fonts/blob/main/ofl/hennypenny/OFL.txt), [`princesssofia/OFL.txt`](https://github.com/google/fonts/blob/main/ofl/princesssofia/OFL.txt) e [`bellefair/OFL.txt`](https://github.com/google/fonts/blob/main/ofl/bellefair/OFL.txt).
+
+Os tokens CSS da experiência definem famílias com fallbacks serifados ou cursivos adequados. Tamanhos de títulos, subtítulos e nomes dos signos usam `clamp()`; formulários, navegação e footer mantêm Space Grotesk. A aplicação abrange capa, calculadora, resultados, Grimório, índice zodiacal e doze páginas de signos. Todos os seletores permanecem restritos às páginas Astral; nenhuma regra tipográfica é aplicada à loja principal. As logos oficiais permanecem como imagens locais sem alterações.
+
+## Auditoria de legibilidade e responsividade — Correção visual 07
+
+A hierarquia 16C foi preservada. A revisão CV07 calibra as regras da calculadora, da Revelação e do Grimório dentro da paleta aprovada: dourado sobre creme usa `#70552E` (6,46:1) e texto corrido sobre creme usa `#33283D` (12,94:1). Para fundos escuros, textos informativos permanecem creme; o dourado claro `#DCC197` (1,61:1 sobre creme) não é usado como texto informativo sobre superfícies claras. Formulários usam Space Grotesk com labels/controles de pelo menos 16px, textos auxiliares de 14px e foco visível. O capítulo dinâmico do Grimório possui heading nível 2 subordinado ao heading da etapa; ao alternar etapas, o heading ativo recebe nível 1.
+
+Telas estreitas refluem a identificação do cabeçalho, navegação, capas e controles sem depender de zoom artificial. Títulos internos mantêm Young Serif e os textos de leitura Bellefair/Princess Sofia segundo a hierarquia revisada no Refinamento Artístico 01. A tela equivalente a 320px com viewport CSS de 160px é limitada pelo ajuste mínimo de viewport do Chrome headless e deve ser validada também no navegador de aprovação.
+
+## Refinamento artístico 01 — hierarquia tipográfica revisada
+
+| Fonte | Uso aprovado |
+|---|---|
+| Henny Penny | Exclusivamente o título principal **Mimo Astral** na capa |
+| Princess Sofia | Subtítulo poético da capa e pequenos detalhes decorativos |
+| Young Serif | Títulos internos, calculadora, resultados, nomes dos signos, biblioteca zodiacal e Grimório |
+| Bellefair | Textos editoriais, interpretações e frases autorais em itálico |
+| Space Grotesk | Formulários, botões, navegação, dados técnicos e footer |
+
+A composição do título e do subtítulo da capa permanece preservada. Os títulos da calculadora, Revelação e Grimório usam Young Serif em roxo profundo, pesos regulares e quebra equilibrada; frases das cartas, do Grimório e das páginas zodiacais usam Bellefair itálico em tamanho editorial e altura de linha confortável. Não comprimir textos nem forçar uma linha para encaixe. A ação principal utiliza preenchimento dourado e texto escuro; ações secundárias permanecem contornadas ou textuais, preservando o foco visível e o contraste AA da CV07. Fontes são servidas localmente em WOFF2 com licenças OFL preservadas.
+
+## Refinamento final 02 — recursos gráficos oficiais integrados
+
+O pacote fornecido foi inventariado por arquivo, dimensão, formato e SHA-256. As 115 imagens ocupam 106,5 MiB. O acervo contém fundos de etapa, elementos ornamentais, ícones independentes, símbolos e constelações, doze ilustrações zodiacais, logos e referências rasterizadas. Quatro grupos foram identificados como duplicatas exatas; as cópias continuam preservadas nas referências e não são duplicadas na saída pública.
+
+A capa utiliza o fundo oficial Nebulosa Violeta, sua variante mobile, a mandala zodiacal original, a estrela celestial e o divisor radiante. A calculadora troca para Noite Mística por estado de navegação, com variante mobile, cantoneira, Lua dourada, calendário, horário, localização e informação. A Revelação e o Grimório usam Céu Azul com imagens responsivas próprias. O Grimório apresenta a ilustração, símbolo, constelação e divisor do signo somente quando a posição está confirmada; não apresenta a arte de outro signo como substituta.
+
+Os resultados mostram os ícones oficiais de Sol, Lua e Ascendente, além dos símbolos zodiacais, elementos, modalidades, compartilhar e novo cálculo. A biblioteca zodiacal e as doze páginas individuais recebem ilustração, símbolo, constelação, elemento e modalidade. As páginas de signos também exibem o ícone da regência tradicional documentada, identificado como referência simbólica e explicitamente separado de posições planetárias calculadas.
+
+O footer das páginas Astral usa os logos oficiais dourados de Mimo Digital e Vira Mato sobre roxo profundo, com o selo dourado do Instagram no link Mimo Digital. A logo Vira Mato mantém o link para o perfil oficial. O favicon oficial dourado foi integrado. Os arquivos de referência, mockups e pranchas não são publicados. A loja principal e seus logos/footer não foram alterados.
+
+As cópias de produção são otimizadas localmente em WebP qualidade 0,92, com transparência preservada quando presente; o favicon permanece PNG. Os originais continuam intactos na área de referência. O manifesto v2 registra origem, finalidade, categoria, dimensões, formato, tamanho, hash, transparência, alternativa textual e associações por signo, etapa, ícone, ornamento e marca. O build aceita apenas os caminhos explicitamente catalogados no manifesto.
+
+Os fundos são aplicados ao elemento body conforme a etapa ativa e o breakpoint; etapas ocultas não recebem URLs de fundo. Ilustrações secundárias usam carregamento lazy. O aviso de privacidade e o aviso científico completo foram preservados em todos os footers Astral.
+
+A lista completa dos 115 originais, suas finalidades, dimensões, destino/ausência de uso e cópias otimizadas está em INVENTARIO-ASSETS.md. Capturas locais do estado anterior e das telas atualizadas acompanham docs/mimo-astral/evidencias/refinamento-final-02/. Não foi realizado merge nem deploy.
+
+## Refinamento final 03 — consistência institucional e acabamento
+
+O cabeçalho e o rodapé usam a mesma estrutura visual na capa, calculadora, resultados, Grimório, biblioteca zodiacal e páginas individuais. O cabeçalho mantém a identificação Mimo Astral, contexto da página, acesso à biblioteca e retorno à loja. O rodapé usa fundo `#21162F`, logos oficiais douradas, links oficiais do Instagram das duas marcas e o divisor ornamental dourado em escala discreta. Links e créditos usam Space Grotesk em 14–16 px; os créditos permanecem exatamente `© 2026 Carolina Garcez | Desenvolvido por Vira Mato — Estúdio Criativo.`. O aviso científico completo foi mantido.
+
+A política principal `/privacidade` não contempla o processamento local do Mimo Astral. O link permanece acessível no footer enquanto essa cobertura é uma pendência registrada em ARQUITETURA.md. A nota de processamento local está junto à calculadora; não é repetida no rodapé.

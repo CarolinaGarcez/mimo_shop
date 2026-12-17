@@ -3,12 +3,30 @@
   "contentNotice": "Conteúdo autoral para exploração simbólica, inspirado na tradição astrológica ocidental. Não descreve diagnósticos nem fatos científicos sobre personalidade.",
   "signs": [
     {
-      "name": "Áries", "slug": "aries", "symbol": "♈", "element": "Fogo", "modality": "Cardinal",
-      "traditionalRuler": "Marte", "modernRuler": null, "archetype": "A centelha pioneira",
+      "name": "Áries",
+      "slug": "aries",
+      "symbol": "♈",
+      "element": "Fogo",
+      "modality": "Cardinal",
+      "traditionalRuler": "Marte",
+      "modernRuler": null,
+      "archetype": "A centelha pioneira",
       "essence": "Áries representa o impulso de iniciar, experimentar e abrir passagem. Sua imagem é a primeira chama que anuncia movimento.",
-      "symbolicCharacteristics": ["iniciativa", "franqueza", "coragem de começar"],
-      "potentialities": ["dar o primeiro passo", "agir com espontaneidade", "mobilizar novos projetos"],
-      "challenges": ["cultivar paciência", "considerar o tempo de outras pessoas", "sustentar o que foi iniciado"],
+      "symbolicCharacteristics": [
+        "iniciativa",
+        "franqueza",
+        "coragem de começar"
+      ],
+      "potentialities": [
+        "dar o primeiro passo",
+        "agir com espontaneidade",
+        "mobilizar novos projetos"
+      ],
+      "challenges": [
+        "cultivar paciência",
+        "considerar o tempo de outras pessoas",
+        "sustentar o que foi iniciado"
+      ],
       "relationships": "Nos vínculos, a tradição associa Áries a encontros diretos e cheios de presença. A escuta pode ajudar o entusiasmo a virar troca duradoura.",
       "curiosities": "Áries abre a sequência zodiacal tropical e é associado ao começo da primavera no hemisfério norte.",
       "phrase": "Carrego o fogo dos começos e a coragem de abrir meus próprios caminhos.",
@@ -18,15 +36,50 @@
         "ascendant": "O ascendente em Áries pode colorir o primeiro contato com franqueza e iniciativa. Essa imagem de chegada é uma possibilidade de expressão, não uma definição de quem você é."
       },
       "illustrationPath": "assets/astral/zodiac/aries.webp",
-      "visualSettings": {"palette": {"primary": "#A8473D", "secondary": "#B96A42", "tertiary": "#D9A95B", "background": "#21162F"}, "principalIllustration": "assets/astral/zodiac/aries.webp", "background": null, "graphicElements": [], "shareArt": null}
+      "visualSettings": {
+        "palette": {
+          "primary": "#A8473D",
+          "secondary": "#B96A42",
+          "tertiary": "#D9A95B",
+          "background": "#21162F"
+        },
+        "principalIllustration": "assets/astral/zodiac/aries.webp",
+        "background": null,
+        "graphicElements": [
+          "assets/astral/constellations/aries.webp",
+          "assets/astral/symbols/aries.webp"
+        ],
+        "shareArt": null,
+        "elementIcon": "assets/astral/symbols/element-fogo.webp",
+        "modalityIcon": "assets/astral/symbols/modality-cardinal.webp",
+        "rulerIcon": "assets/astral/icons/planet-marte.webp"
+      }
     },
     {
-      "name": "Touro", "slug": "touro", "symbol": "♉", "element": "Terra", "modality": "Fixa",
-      "traditionalRuler": "Vênus", "modernRuler": null, "archetype": "A guardiã do jardim",
+      "name": "Touro",
+      "slug": "touro",
+      "symbol": "♉",
+      "element": "Terra",
+      "modality": "Fixa",
+      "traditionalRuler": "Vênus",
+      "modernRuler": null,
+      "archetype": "A guardiã do jardim",
       "essence": "Touro fala de presença, continuidade e prazer em cuidar do que ganha forma. Seu símbolo lembra que o corpo e a natureza também são caminhos de contemplação.",
-      "symbolicCharacteristics": ["constância", "sensibilidade aos sentidos", "apreço pelo que é duradouro"],
-      "potentialities": ["cultivar projetos com paciência", "perceber beleza no cotidiano", "oferecer estabilidade"],
-      "challenges": ["abrir espaço para mudanças", "distinguir segurança de apego", "flexibilizar o próprio ritmo"],
+      "symbolicCharacteristics": [
+        "constância",
+        "sensibilidade aos sentidos",
+        "apreço pelo que é duradouro"
+      ],
+      "potentialities": [
+        "cultivar projetos com paciência",
+        "perceber beleza no cotidiano",
+        "oferecer estabilidade"
+      ],
+      "challenges": [
+        "abrir espaço para mudanças",
+        "distinguir segurança de apego",
+        "flexibilizar o próprio ritmo"
+      ],
       "relationships": "A tradição aproxima Touro de gestos de cuidado, lealdade e conforto compartilhado. Conversar sobre mudanças pode tornar a segurança mais viva e menos rígida.",
       "curiosities": "Touro é um signo fixo de Terra e, na astrologia tradicional, tem Vênus como regente.",
       "phrase": "Tenho raízes na terra e encontro magia na beleza das coisas simples.",
@@ -36,15 +89,50 @@
         "ascendant": "O ascendente em Touro pode dar à presença um tom sereno e atento ao ambiente. Essa primeira impressão não resume sua identidade nem determina seu modo de agir."
       },
       "illustrationPath": "assets/astral/zodiac/touro.webp",
-      "visualSettings": {"palette": {"primary": "#2F735E", "secondary": "#DCC197", "tertiary": "#4C8B6C", "background": "#21162F"}, "principalIllustration": "assets/astral/zodiac/touro.webp", "background": null, "graphicElements": [], "shareArt": null}
+      "visualSettings": {
+        "palette": {
+          "primary": "#2F735E",
+          "secondary": "#DCC197",
+          "tertiary": "#4C8B6C",
+          "background": "#21162F"
+        },
+        "principalIllustration": "assets/astral/zodiac/touro.webp",
+        "background": null,
+        "graphicElements": [
+          "assets/astral/constellations/touro.webp",
+          "assets/astral/symbols/touro.webp"
+        ],
+        "shareArt": null,
+        "elementIcon": "assets/astral/symbols/element-terra.webp",
+        "modalityIcon": "assets/astral/symbols/modality-fixa.webp",
+        "rulerIcon": "assets/astral/icons/planet-venus.webp"
+      }
     },
     {
-      "name": "Gêmeos", "slug": "gemeos", "symbol": "♊", "element": "Ar", "modality": "Mutável",
-      "traditionalRuler": "Mercúrio", "modernRuler": null, "archetype": "A mensageira curiosa",
+      "name": "Gêmeos",
+      "slug": "gemeos",
+      "symbol": "♊",
+      "element": "Ar",
+      "modality": "Mutável",
+      "traditionalRuler": "Mercúrio",
+      "modernRuler": null,
+      "archetype": "A mensageira curiosa",
       "essence": "Gêmeos simboliza circulação de ideias, perguntas e encontros. Seu arquétipo transforma curiosidade em pontes entre perspectivas.",
-      "symbolicCharacteristics": ["curiosidade", "versatilidade", "facilidade de conectar assuntos"],
-      "potentialities": ["aprender por caminhos diversos", "compartilhar ideias", "traduzir assuntos complexos"],
-      "challenges": ["reservar tempo para aprofundar", "reduzir dispersões", "escutar sem preparar a próxima resposta"],
+      "symbolicCharacteristics": [
+        "curiosidade",
+        "versatilidade",
+        "facilidade de conectar assuntos"
+      ],
+      "potentialities": [
+        "aprender por caminhos diversos",
+        "compartilhar ideias",
+        "traduzir assuntos complexos"
+      ],
+      "challenges": [
+        "reservar tempo para aprofundar",
+        "reduzir dispersões",
+        "escutar sem preparar a próxima resposta"
+      ],
       "relationships": "Nos relacionamentos, a tradição associa Gêmeos à conversa e à descoberta mútua. Presença e escuta ajudam a curiosidade a criar intimidade.",
       "curiosities": "O glifo de Gêmeos representa os gêmeos; Mercúrio é seu regente na tradição ocidental.",
       "phrase": "Minha mente é uma constelação de ideias, perguntas e possibilidades.",
@@ -54,15 +142,50 @@
         "ascendant": "O ascendente em Gêmeos pode aparecer como uma presença observadora, comunicativa ou cheia de perguntas. É uma linguagem possível de chegada, não um rótulo fixo."
       },
       "illustrationPath": "assets/astral/zodiac/gemeos.webp",
-      "visualSettings": {"palette": {"primary": "#D9B84A", "secondary": "#8264A6", "tertiary": "#527FA7", "background": "#21162F"}, "principalIllustration": "assets/astral/zodiac/gemeos.webp", "background": null, "graphicElements": [], "shareArt": null}
+      "visualSettings": {
+        "palette": {
+          "primary": "#D9B84A",
+          "secondary": "#8264A6",
+          "tertiary": "#527FA7",
+          "background": "#21162F"
+        },
+        "principalIllustration": "assets/astral/zodiac/gemeos.webp",
+        "background": null,
+        "graphicElements": [
+          "assets/astral/constellations/gemeos.webp",
+          "assets/astral/symbols/gemeos.webp"
+        ],
+        "shareArt": null,
+        "elementIcon": "assets/astral/symbols/element-ar.webp",
+        "modalityIcon": "assets/astral/symbols/modality-mutavel.webp",
+        "rulerIcon": "assets/astral/icons/planet-mercurio.webp"
+      }
     },
     {
-      "name": "Câncer", "slug": "cancer", "symbol": "♋", "element": "Água", "modality": "Cardinal",
-      "traditionalRuler": "Lua", "modernRuler": null, "archetype": "A guardiã da maré",
+      "name": "Câncer",
+      "slug": "cancer",
+      "symbol": "♋",
+      "element": "Água",
+      "modality": "Cardinal",
+      "traditionalRuler": "Lua",
+      "modernRuler": null,
+      "archetype": "A guardiã da maré",
       "essence": "Câncer simboliza memória, pertencimento e cuidado. Como a maré, lembra que acolher também envolve reconhecer ciclos e limites.",
-      "symbolicCharacteristics": ["imaginação sensível", "apego às memórias", "atenção ao clima emocional"],
-      "potentialities": ["criar espaços de acolhimento", "honrar histórias", "cuidar com ternura"],
-      "challenges": ["proteger limites sem erguer muros", "dar lugar ao presente", "expressar necessidades com clareza"],
+      "symbolicCharacteristics": [
+        "imaginação sensível",
+        "apego às memórias",
+        "atenção ao clima emocional"
+      ],
+      "potentialities": [
+        "criar espaços de acolhimento",
+        "honrar histórias",
+        "cuidar com ternura"
+      ],
+      "challenges": [
+        "proteger limites sem erguer muros",
+        "dar lugar ao presente",
+        "expressar necessidades com clareza"
+      ],
       "relationships": "A tradição relaciona Câncer à intimidade e aos gestos de cuidado. Vínculos podem florescer quando acolhimento e autonomia encontram espaço juntos.",
       "curiosities": "Câncer é cardinal e de Água; na astrologia tradicional, a Lua é sua regente.",
       "phrase": "Assim como a Lua, tenho fases, profundidades e um universo de sentimentos.",
@@ -72,15 +195,50 @@
         "ascendant": "O ascendente em Câncer pode transmitir uma aproximação cuidadosa e receptiva. Essa impressão inicial pode mudar conforme o contexto e não determina sua personalidade."
       },
       "illustrationPath": "assets/astral/zodiac/cancer.webp",
-      "visualSettings": {"palette": {"primary": "#54799B", "secondary": "#AEBCCB", "tertiary": "#E7DFD2", "background": "#21162F"}, "principalIllustration": "assets/astral/zodiac/cancer.webp", "background": null, "graphicElements": [], "shareArt": null}
+      "visualSettings": {
+        "palette": {
+          "primary": "#54799B",
+          "secondary": "#AEBCCB",
+          "tertiary": "#E7DFD2",
+          "background": "#21162F"
+        },
+        "principalIllustration": "assets/astral/zodiac/cancer.webp",
+        "background": null,
+        "graphicElements": [
+          "assets/astral/constellations/cancer.webp",
+          "assets/astral/symbols/cancer.webp"
+        ],
+        "shareArt": null,
+        "elementIcon": "assets/astral/symbols/element-agua.webp",
+        "modalityIcon": "assets/astral/symbols/modality-cardinal.webp",
+        "rulerIcon": "assets/astral/icons/planet-lua.webp"
+      }
     },
     {
-      "name": "Leão", "slug": "leao", "symbol": "♌", "element": "Fogo", "modality": "Fixa",
-      "traditionalRuler": "Sol", "modernRuler": null, "archetype": "A artista solar",
+      "name": "Leão",
+      "slug": "leao",
+      "symbol": "♌",
+      "element": "Fogo",
+      "modality": "Fixa",
+      "traditionalRuler": "Sol",
+      "modernRuler": null,
+      "archetype": "A artista solar",
       "essence": "Leão representa criação, generosidade e a busca por expressar algo próprio. Sua imagem solar fala de brilho compartilhado, não de obrigação de estar sempre no centro.",
-      "symbolicCharacteristics": ["expressividade", "calor generoso", "orgulho do que cria"],
-      "potentialities": ["dar vida a ideias criativas", "encorajar outras pessoas", "celebrar conquistas coletivas"],
-      "challenges": ["acolher críticas com curiosidade", "dividir o palco", "descansar sem precisar provar valor"],
+      "symbolicCharacteristics": [
+        "expressividade",
+        "calor generoso",
+        "orgulho do que cria"
+      ],
+      "potentialities": [
+        "dar vida a ideias criativas",
+        "encorajar outras pessoas",
+        "celebrar conquistas coletivas"
+      ],
+      "challenges": [
+        "acolher críticas com curiosidade",
+        "dividir o palco",
+        "descansar sem precisar provar valor"
+      ],
       "relationships": "A tradição associa Leão a demonstrações calorosas de afeto e reconhecimento. Reciprocidade e espaço para a individualidade de cada pessoa mantêm a troca luminosa.",
       "curiosities": "Leão é um signo fixo de Fogo regido pelo Sol na astrologia tradicional.",
       "phrase": "Carrego o Sol dentro de mim e floresço quando permito que minha luz brilhe.",
@@ -90,15 +248,50 @@
         "ascendant": "O ascendente em Leão pode trazer uma presença calorosa, expressiva ou criativa ao primeiro encontro. Essa imagem é um símbolo de expressão, não uma promessa de comportamento."
       },
       "illustrationPath": "assets/astral/zodiac/leao.webp",
-      "visualSettings": {"palette": {"primary": "#C79032", "secondary": "#E6AE55", "tertiary": "#F0D28E", "background": "#21162F"}, "principalIllustration": "assets/astral/zodiac/leao.webp", "background": null, "graphicElements": [], "shareArt": null}
+      "visualSettings": {
+        "palette": {
+          "primary": "#C79032",
+          "secondary": "#E6AE55",
+          "tertiary": "#F0D28E",
+          "background": "#21162F"
+        },
+        "principalIllustration": "assets/astral/zodiac/leao.webp",
+        "background": null,
+        "graphicElements": [
+          "assets/astral/constellations/leao.webp",
+          "assets/astral/symbols/leao.webp"
+        ],
+        "shareArt": null,
+        "elementIcon": "assets/astral/symbols/element-fogo.webp",
+        "modalityIcon": "assets/astral/symbols/modality-fixa.webp",
+        "rulerIcon": "assets/astral/icons/planet-sol.webp"
+      }
     },
     {
-      "name": "Virgem", "slug": "virgem", "symbol": "♍", "element": "Terra", "modality": "Mutável",
-      "traditionalRuler": "Mercúrio", "modernRuler": null, "archetype": "A artesã dos detalhes",
+      "name": "Virgem",
+      "slug": "virgem",
+      "symbol": "♍",
+      "element": "Terra",
+      "modality": "Mutável",
+      "traditionalRuler": "Mercúrio",
+      "modernRuler": null,
+      "archetype": "A artesã dos detalhes",
       "essence": "Virgem simboliza discernimento, atenção e cuidado colocado em prática. Seu olhar procura maneiras concretas de tornar o cotidiano mais habitável.",
-      "symbolicCharacteristics": ["observação minuciosa", "senso de utilidade", "apreço por processos"],
-      "potentialities": ["organizar com propósito", "aperfeiçoar habilidades", "perceber necessidades sutis"],
-      "challenges": ["aceitar o que não pode ser controlado", "descansar da autocrítica", "ver o conjunto além das partes"],
+      "symbolicCharacteristics": [
+        "observação minuciosa",
+        "senso de utilidade",
+        "apreço por processos"
+      ],
+      "potentialities": [
+        "organizar com propósito",
+        "aperfeiçoar habilidades",
+        "perceber necessidades sutis"
+      ],
+      "challenges": [
+        "aceitar o que não pode ser controlado",
+        "descansar da autocrítica",
+        "ver o conjunto além das partes"
+      ],
       "relationships": "Na tradição, Virgem expressa cuidado por meio da atenção e de ações práticas. Nomear também as necessidades emocionais pode equilibrar o fazer com o sentir.",
       "curiosities": "Virgem é mutável e de Terra, com Mercúrio como regente tradicional.",
       "phrase": "Encontro o extraordinário nos detalhes que o mundo costuma esquecer.",
@@ -108,15 +301,50 @@
         "ascendant": "O ascendente em Virgem pode aparecer como uma presença atenta, reservada ou prestativa. É uma possibilidade simbólica de expressão, não uma descrição definitiva."
       },
       "illustrationPath": "assets/astral/zodiac/virgem.webp",
-      "visualSettings": {"palette": {"primary": "#72836A", "secondary": "#FCF6EF", "tertiary": "#D8C7A6", "background": "#21162F"}, "principalIllustration": "assets/astral/zodiac/virgem.webp", "background": null, "graphicElements": [], "shareArt": null}
+      "visualSettings": {
+        "palette": {
+          "primary": "#72836A",
+          "secondary": "#FCF6EF",
+          "tertiary": "#D8C7A6",
+          "background": "#21162F"
+        },
+        "principalIllustration": "assets/astral/zodiac/virgem.webp",
+        "background": null,
+        "graphicElements": [
+          "assets/astral/constellations/virgem.webp",
+          "assets/astral/symbols/virgem.webp"
+        ],
+        "shareArt": null,
+        "elementIcon": "assets/astral/symbols/element-terra.webp",
+        "modalityIcon": "assets/astral/symbols/modality-mutavel.webp",
+        "rulerIcon": "assets/astral/icons/planet-mercurio.webp"
+      }
     },
     {
-      "name": "Libra", "slug": "libra", "symbol": "♎", "element": "Ar", "modality": "Cardinal",
-      "traditionalRuler": "Vênus", "modernRuler": null, "archetype": "A tecelã de encontros",
+      "name": "Libra",
+      "slug": "libra",
+      "symbol": "♎",
+      "element": "Ar",
+      "modality": "Cardinal",
+      "traditionalRuler": "Vênus",
+      "modernRuler": null,
+      "archetype": "A tecelã de encontros",
       "essence": "Libra representa a arte de considerar perspectivas e compor relações. Equilíbrio aqui é um movimento de ajuste, não uma exigência de agradar a todos.",
-      "symbolicCharacteristics": ["senso de proporção", "diplomacia", "sensibilidade estética"],
-      "potentialities": ["mediar conversas", "buscar acordos justos", "criar beleza em parceria"],
-      "challenges": ["sustentar decisões próprias", "tolerar desacordos", "não adiar escolhas em nome da harmonia"],
+      "symbolicCharacteristics": [
+        "senso de proporção",
+        "diplomacia",
+        "sensibilidade estética"
+      ],
+      "potentialities": [
+        "mediar conversas",
+        "buscar acordos justos",
+        "criar beleza em parceria"
+      ],
+      "challenges": [
+        "sustentar decisões próprias",
+        "tolerar desacordos",
+        "não adiar escolhas em nome da harmonia"
+      ],
       "relationships": "A tradição liga Libra à reciprocidade e à construção de acordos. Relações equilibradas também deixam cada pessoa existir com suas diferenças.",
       "curiosities": "Libra é um signo cardinal de Ar e o único cujo símbolo tradicional é um objeto: a balança.",
       "phrase": "Entre a razão e o coração, busco a beleza de existir em equilíbrio.",
@@ -126,15 +354,50 @@
         "ascendant": "O ascendente em Libra pode colorir a primeira impressão com cordialidade e atenção à troca. Isso não significa que você precise mediar ou agradar em toda situação."
       },
       "illustrationPath": "assets/astral/zodiac/libra.webp",
-      "visualSettings": {"palette": {"primary": "#B77483", "secondary": "#8264A6", "tertiary": "#C98F9B", "background": "#21162F"}, "principalIllustration": "assets/astral/zodiac/libra.webp", "background": null, "graphicElements": [], "shareArt": null}
+      "visualSettings": {
+        "palette": {
+          "primary": "#B77483",
+          "secondary": "#8264A6",
+          "tertiary": "#C98F9B",
+          "background": "#21162F"
+        },
+        "principalIllustration": "assets/astral/zodiac/libra.webp",
+        "background": null,
+        "graphicElements": [
+          "assets/astral/constellations/libra.webp",
+          "assets/astral/symbols/libra.webp"
+        ],
+        "shareArt": null,
+        "elementIcon": "assets/astral/symbols/element-ar.webp",
+        "modalityIcon": "assets/astral/symbols/modality-cardinal.webp",
+        "rulerIcon": "assets/astral/icons/planet-venus.webp"
+      }
     },
     {
-      "name": "Escorpião", "slug": "escorpiao", "symbol": "♏", "element": "Água", "modality": "Fixa",
-      "traditionalRuler": "Marte", "modernRuler": "Plutão", "archetype": "A alquimista das profundezas",
+      "name": "Escorpião",
+      "slug": "escorpiao",
+      "symbol": "♏",
+      "element": "Água",
+      "modality": "Fixa",
+      "traditionalRuler": "Marte",
+      "modernRuler": "Plutão",
+      "archetype": "A alquimista das profundezas",
       "essence": "Escorpião simboliza profundidade, intimidade e transformação. Seu arquétipo visita o que está oculto com respeito pelo tempo necessário para mudar.",
-      "symbolicCharacteristics": ["intensidade", "percepção de camadas", "compromisso com a verdade íntima"],
-      "potentialities": ["atravessar mudanças com consciência", "cultivar confiança profunda", "investigar o que pede renovação"],
-      "challenges": ["abrir mão do controle", "compartilhar vulnerabilidades com cuidado", "permitir que algo termine"],
+      "symbolicCharacteristics": [
+        "intensidade",
+        "percepção de camadas",
+        "compromisso com a verdade íntima"
+      ],
+      "potentialities": [
+        "atravessar mudanças com consciência",
+        "cultivar confiança profunda",
+        "investigar o que pede renovação"
+      ],
+      "challenges": [
+        "abrir mão do controle",
+        "compartilhar vulnerabilidades com cuidado",
+        "permitir que algo termine"
+      ],
       "relationships": "A tradição associa Escorpião a laços intensos e à confiança construída ao longo do tempo. Transparência e limites combinados podem sustentar a intimidade.",
       "curiosities": "Na tradição, Marte rege Escorpião; algumas correntes modernas também associam Plutão a este signo.",
       "phrase": "Sou feita de mistérios, transformações e da coragem de renascer.",
@@ -144,15 +407,50 @@
         "ascendant": "O ascendente em Escorpião pode oferecer uma presença observadora e intensa à primeira vista. Essa leitura não determina suas intenções nem o modo como cada pessoa a percebe."
       },
       "illustrationPath": "assets/astral/zodiac/escorpiao.webp",
-      "visualSettings": {"palette": {"primary": "#792F50", "secondary": "#753F82", "tertiary": "#A34D68", "background": "#21162F"}, "principalIllustration": "assets/astral/zodiac/escorpiao.webp", "background": null, "graphicElements": [], "shareArt": null}
+      "visualSettings": {
+        "palette": {
+          "primary": "#792F50",
+          "secondary": "#753F82",
+          "tertiary": "#A34D68",
+          "background": "#21162F"
+        },
+        "principalIllustration": "assets/astral/zodiac/escorpiao.webp",
+        "background": null,
+        "graphicElements": [
+          "assets/astral/constellations/escorpiao.webp",
+          "assets/astral/symbols/escorpiao.webp"
+        ],
+        "shareArt": null,
+        "elementIcon": "assets/astral/symbols/element-agua.webp",
+        "modalityIcon": "assets/astral/symbols/modality-fixa.webp",
+        "rulerIcon": "assets/astral/icons/planet-marte.webp"
+      }
     },
     {
-      "name": "Sagitário", "slug": "sagitario", "symbol": "♐", "element": "Fogo", "modality": "Mutável",
-      "traditionalRuler": "Júpiter", "modernRuler": null, "archetype": "A viajante do horizonte",
+      "name": "Sagitário",
+      "slug": "sagitario",
+      "symbol": "♐",
+      "element": "Fogo",
+      "modality": "Mutável",
+      "traditionalRuler": "Júpiter",
+      "modernRuler": null,
+      "archetype": "A viajante do horizonte",
       "essence": "Sagitário representa busca de sentido, amplitude e movimento. Seu horizonte simbólico convida a explorar sem esquecer que cada caminho também passa pelo presente.",
-      "symbolicCharacteristics": ["entusiasmo explorador", "franqueza", "interesse por sentido"],
-      "potentialities": ["ampliar repertórios", "compartilhar aprendizados", "encontrar possibilidades em mudanças"],
-      "challenges": ["reparar no impacto das palavras", "honrar compromissos cotidianos", "distinguir liberdade de fuga"],
+      "symbolicCharacteristics": [
+        "entusiasmo explorador",
+        "franqueza",
+        "interesse por sentido"
+      ],
+      "potentialities": [
+        "ampliar repertórios",
+        "compartilhar aprendizados",
+        "encontrar possibilidades em mudanças"
+      ],
+      "challenges": [
+        "reparar no impacto das palavras",
+        "honrar compromissos cotidianos",
+        "distinguir liberdade de fuga"
+      ],
       "relationships": "A tradição vincula Sagitário a relações que valorizam franqueza e descoberta. Curiosidade pelo mundo da outra pessoa pode aproximar liberdade e compromisso.",
       "curiosities": "Sagitário é mutável e de Fogo, regido por Júpiter na astrologia tradicional.",
       "phrase": "Minha alma aponta para o infinito e meu coração pertence à liberdade.",
@@ -162,15 +460,50 @@
         "ascendant": "O ascendente em Sagitário pode colorir a chegada com espontaneidade ou entusiasmo por novas possibilidades. Essa impressão varia com o contexto e não define seu destino."
       },
       "illustrationPath": "assets/astral/zodiac/sagitario.webp",
-      "visualSettings": {"palette": {"primary": "#514A9D", "secondary": "#4169E1", "tertiary": "#DCC197", "background": "#21162F"}, "principalIllustration": "assets/astral/zodiac/sagitario.webp", "background": null, "graphicElements": [], "shareArt": null}
+      "visualSettings": {
+        "palette": {
+          "primary": "#514A9D",
+          "secondary": "#4169E1",
+          "tertiary": "#DCC197",
+          "background": "#21162F"
+        },
+        "principalIllustration": "assets/astral/zodiac/sagitario.webp",
+        "background": null,
+        "graphicElements": [
+          "assets/astral/constellations/sagitario.webp",
+          "assets/astral/symbols/sagitario.webp"
+        ],
+        "shareArt": null,
+        "elementIcon": "assets/astral/symbols/element-fogo.webp",
+        "modalityIcon": "assets/astral/symbols/modality-mutavel.webp",
+        "rulerIcon": "assets/astral/icons/planet-jupiter.webp"
+      }
     },
     {
-      "name": "Capricórnio", "slug": "capricornio", "symbol": "♑", "element": "Terra", "modality": "Cardinal",
-      "traditionalRuler": "Saturno", "modernRuler": null, "archetype": "A arquiteta do tempo",
+      "name": "Capricórnio",
+      "slug": "capricornio",
+      "symbol": "♑",
+      "element": "Terra",
+      "modality": "Cardinal",
+      "traditionalRuler": "Saturno",
+      "modernRuler": null,
+      "archetype": "A arquiteta do tempo",
       "essence": "Capricórnio fala de estrutura, responsabilidade e construção ao longo do tempo. Seu símbolo lembra que ambição pode caminhar junto de descanso, vínculo e imaginação.",
-      "symbolicCharacteristics": ["persistência", "visão estratégica", "respeito por processos"],
-      "potentialities": ["transformar planos em etapas", "assumir responsabilidades com clareza", "construir algo duradouro"],
-      "challenges": ["não medir valor apenas por resultados", "permitir-se pedir apoio", "celebrar o percurso"],
+      "symbolicCharacteristics": [
+        "persistência",
+        "visão estratégica",
+        "respeito por processos"
+      ],
+      "potentialities": [
+        "transformar planos em etapas",
+        "assumir responsabilidades com clareza",
+        "construir algo duradouro"
+      ],
+      "challenges": [
+        "não medir valor apenas por resultados",
+        "permitir-se pedir apoio",
+        "celebrar o percurso"
+      ],
       "relationships": "A tradição associa Capricórnio a compromisso e confiança demonstrada no tempo. Afeto também pode aparecer em palavras, leveza e vulnerabilidade compartilhada.",
       "curiosities": "Capricórnio é cardinal e de Terra, tradicionalmente regido por Saturno.",
       "phrase": "Com os pés na terra e os olhos nas estrelas, construo meu próprio destino.",
@@ -180,15 +513,50 @@
         "ascendant": "O ascendente em Capricórnio pode oferecer uma presença reservada, centrada ou cuidadosa com compromissos. Essa imagem não mede sua capacidade nem antecipa resultados."
       },
       "illustrationPath": "assets/astral/zodiac/capricornio.webp",
-      "visualSettings": {"palette": {"primary": "#3E6656", "secondary": "#986F48", "tertiary": "#C29A6B", "background": "#21162F"}, "principalIllustration": "assets/astral/zodiac/capricornio.webp", "background": null, "graphicElements": [], "shareArt": null}
+      "visualSettings": {
+        "palette": {
+          "primary": "#3E6656",
+          "secondary": "#986F48",
+          "tertiary": "#C29A6B",
+          "background": "#21162F"
+        },
+        "principalIllustration": "assets/astral/zodiac/capricornio.webp",
+        "background": null,
+        "graphicElements": [
+          "assets/astral/constellations/capricornio.webp",
+          "assets/astral/symbols/capricornio.webp"
+        ],
+        "shareArt": null,
+        "elementIcon": "assets/astral/symbols/element-terra.webp",
+        "modalityIcon": "assets/astral/symbols/modality-cardinal.webp",
+        "rulerIcon": "assets/astral/icons/planet-saturno.webp"
+      }
     },
     {
-      "name": "Aquário", "slug": "aquario", "symbol": "♒", "element": "Ar", "modality": "Fixa",
-      "traditionalRuler": "Saturno", "modernRuler": "Urano", "archetype": "A inventora de futuros",
+      "name": "Aquário",
+      "slug": "aquario",
+      "symbol": "♒",
+      "element": "Ar",
+      "modality": "Fixa",
+      "traditionalRuler": "Saturno",
+      "modernRuler": "Urano",
+      "archetype": "A inventora de futuros",
       "essence": "Aquário simboliza ideias que circulam entre pessoas e a imaginação de formas diferentes de viver. Sua originalidade pode se expressar em comunidade, não apenas à distância.",
-      "symbolicCharacteristics": ["independência de pensamento", "imaginação coletiva", "interesse por novas ideias"],
-      "potentialities": ["questionar convenções com propósito", "colaborar em projetos coletivos", "imaginar alternativas"],
-      "challenges": ["dar atenção às necessidades próximas", "manter contato com as próprias emoções", "construir pontes entre ideia e prática"],
+      "symbolicCharacteristics": [
+        "independência de pensamento",
+        "imaginação coletiva",
+        "interesse por novas ideias"
+      ],
+      "potentialities": [
+        "questionar convenções com propósito",
+        "colaborar em projetos coletivos",
+        "imaginar alternativas"
+      ],
+      "challenges": [
+        "dar atenção às necessidades próximas",
+        "manter contato com as próprias emoções",
+        "construir pontes entre ideia e prática"
+      ],
       "relationships": "A tradição relaciona Aquário à amizade, à troca de ideias e ao respeito pela singularidade. Proximidade pode conviver com autonomia quando há presença e comunicação.",
       "curiosities": "Na tradição, Saturno rege Aquário; correntes modernas também associam Urano ao signo.",
       "phrase": "Minha essência é liberdade. Nasci para imaginar universos que ainda não existem.",
@@ -198,15 +566,50 @@
         "ascendant": "O ascendente em Aquário pode aparecer como uma presença original, observadora ou aberta a ideias incomuns. A expressão concreta depende de muitas dimensões além deste símbolo."
       },
       "illustrationPath": "assets/astral/zodiac/aquario.webp",
-      "visualSettings": {"palette": {"primary": "#397BB1", "secondary": "#8C67A5", "tertiary": "#B6C1CF", "background": "#21162F"}, "principalIllustration": "assets/astral/zodiac/aquario.webp", "background": null, "graphicElements": [], "shareArt": null}
+      "visualSettings": {
+        "palette": {
+          "primary": "#397BB1",
+          "secondary": "#8C67A5",
+          "tertiary": "#B6C1CF",
+          "background": "#21162F"
+        },
+        "principalIllustration": "assets/astral/zodiac/aquario.webp",
+        "background": null,
+        "graphicElements": [
+          "assets/astral/constellations/aquario.webp",
+          "assets/astral/symbols/aquario.webp"
+        ],
+        "shareArt": null,
+        "elementIcon": "assets/astral/symbols/element-ar.webp",
+        "modalityIcon": "assets/astral/symbols/modality-fixa.webp",
+        "rulerIcon": "assets/astral/icons/planet-saturno.webp"
+      }
     },
     {
-      "name": "Peixes", "slug": "peixes", "symbol": "♓", "element": "Água", "modality": "Mutável",
-      "traditionalRuler": "Júpiter", "modernRuler": "Netuno", "archetype": "A sonhadora das marés",
+      "name": "Peixes",
+      "slug": "peixes",
+      "symbol": "♓",
+      "element": "Água",
+      "modality": "Mutável",
+      "traditionalRuler": "Júpiter",
+      "modernRuler": "Netuno",
+      "archetype": "A sonhadora das marés",
       "essence": "Peixes representa imaginação, permeabilidade e compaixão. Seu universo simbólico aproxima sonho e realidade, lembrando que sensibilidade também precisa de contornos cuidadosos.",
-      "symbolicCharacteristics": ["imaginação fértil", "empatia", "afinidade com linguagens simbólicas"],
-      "potentialities": ["criar a partir de imagens e sentimentos", "oferecer escuta compassiva", "perceber nuances"],
-      "challenges": ["proteger limites pessoais", "distinguir desejo de realidade", "transformar inspiração em pequenos passos"],
+      "symbolicCharacteristics": [
+        "imaginação fértil",
+        "empatia",
+        "afinidade com linguagens simbólicas"
+      ],
+      "potentialities": [
+        "criar a partir de imagens e sentimentos",
+        "oferecer escuta compassiva",
+        "perceber nuances"
+      ],
+      "challenges": [
+        "proteger limites pessoais",
+        "distinguir desejo de realidade",
+        "transformar inspiração em pequenos passos"
+      ],
       "relationships": "A tradição associa Peixes à ternura e à imaginação compartilhada. Limites claros podem preservar a compaixão sem apagar as necessidades de cada pessoa.",
       "curiosities": "Peixes é mutável e de Água; Júpiter é seu regente tradicional e Netuno aparece em correntes modernas.",
       "phrase": "Entre sonhos e marés, encontro universos que os olhos não conseguem enxergar.",
@@ -216,7 +619,24 @@
         "ascendant": "O ascendente em Peixes pode oferecer uma primeira impressão acolhedora, sonhadora ou difícil de definir. Essa imagem é apenas uma lente simbólica, nunca um diagnóstico."
       },
       "illustrationPath": "assets/astral/zodiac/peixes.webp",
-      "visualSettings": {"palette": {"primary": "#378D8A", "secondary": "#8E74AE", "tertiary": "#C3A9D4", "background": "#21162F"}, "principalIllustration": "assets/astral/zodiac/peixes.webp", "background": null, "graphicElements": [], "shareArt": null}
+      "visualSettings": {
+        "palette": {
+          "primary": "#378D8A",
+          "secondary": "#8E74AE",
+          "tertiary": "#C3A9D4",
+          "background": "#21162F"
+        },
+        "principalIllustration": "assets/astral/zodiac/peixes.webp",
+        "background": null,
+        "graphicElements": [
+          "assets/astral/constellations/peixes.webp",
+          "assets/astral/symbols/peixes.webp"
+        ],
+        "shareArt": null,
+        "elementIcon": "assets/astral/symbols/element-agua.webp",
+        "modalityIcon": "assets/astral/symbols/modality-mutavel.webp",
+        "rulerIcon": "assets/astral/icons/planet-jupiter.webp"
+      }
     }
   ]
 }

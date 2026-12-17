@@ -12,7 +12,7 @@ export function createAstralAssetCatalog({ fetchImpl = globalThis.fetch?.bind(gl
           return response.json();
         })
         .then((manifest) => {
-          if (manifest.version !== 1 || !Array.isArray(manifest.assets)) throw new Error('Invalid local Mimo Astral asset manifest.');
+          if (manifest.version !== 2 || !Array.isArray(manifest.assets)) throw new Error('Invalid local Mimo Astral asset manifest.');
           const ids = new Set();
           for (const asset of manifest.assets) {
             if (!asset || typeof asset.id !== 'string' || ids.has(asset.id) ||
@@ -43,5 +43,11 @@ export function createAstralAssetCatalog({ fetchImpl = globalThis.fetch?.bind(gl
     return assets.find((asset) => asset.sign === slug) ?? null;
   }
 
-  return Object.freeze({ loadManifest, getById, getSignIllustration });
+  async function getNamedAsset(group, key) {
+    const manifest = await loadManifest();
+    const id = manifest[group]?.[key];
+    return typeof id === 'string' ? getById(id) : null;
+  }
+
+  return Object.freeze({ loadManifest, getById, getSignIllustration, getNamedAsset });
 }

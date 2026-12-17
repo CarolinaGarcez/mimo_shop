@@ -23,6 +23,10 @@ Paginas estaticas dos doze signos geradas da base central e integradas ao build.
 7. **Preparação visual (Implementação 13):** inventário visual, otimização local sem dependências novas, assets originais preservados, manifesto e validação de publicação. Concluída sem aplicar layout ou animações.
 8. **Identidade visual (Implementação 14):** capa aplicada com tokens e marcas fornecidas, composição vetorial zodiacal, responsividade inicial, descrições Sol/Lua/Ascendente e rodapé. Revisar capturas e aprovar visualmente antes de avançar. Animações ficam para a Implementação 18; comparação externa do Ascendente permanece gate de lançamento.
 9. **Calculadora (Implementação 15):** experiência de formulário estilizada com a identidade da capa; aguardando aprovação visual.
-10. **Resultados (Implementação 16):** cartões personalizados com ativos locais, estados incertos explícitos, conteúdo recolhível e integração de produto existente. Aguardar aprovação visual antes da Implementação 17.
+10. **Resultados (Implementação 16):** cartões personalizados com ativos locais, estados incertos explícitos, conteúdo recolhível e integração de produto existente. O fluxo visual foi corrigido na Implementação 16B para quatro etapas exclusivas, calculadora editorial compacta, autocomplete e Grimório por capítulos. Aguardar aprovação visual antes da Implementação 17.
 
 Cada etapa depende de critérios de aceite registrados antes de começar. Este roadmap não autoriza merge ou deploy.
+
+11. **Revisão 16B.2:** refinamento da interface e das páginas dos signos concluído em preview local, com regressões astronômicas aprovadas. Aguardando análise visual humana; não realizar merge ou deploy sem autorização.
+
+12. **Identidade tipográfica 16C:** incorporar Henny Penny, Princess Sofia e Bellefair localmente com licenças, aplicar a hierarquia Astral e apresentar preview/capturas para aprovação. Sem alteração comercial, merge ou deploy.

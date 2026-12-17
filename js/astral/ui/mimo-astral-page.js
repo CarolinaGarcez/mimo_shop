@@ -15,11 +15,37 @@ const resetButton = document.querySelector('#reset-button');
 const errorSummary = document.querySelector('#form-errors');
 const status = document.querySelector('#calculation-status');
 const resultsSection = document.querySelector('#resultados');
-const resultsTitle = document.querySelector('#titulo-resultados');
+let resultsTitle = document.querySelector('#titulo-resultados');
 const resultsIntroduction = document.querySelector('#results-introduction');
 const resultsContent = document.querySelector('#results-content');
 const resultsPlaceholder = document.querySelector('#results-placeholder');
 const newCalculationButton = document.querySelector('#new-calculation-button');
+const startButton = document.querySelector('#start-astral-button');
+const calculatorSection = document.querySelector('#calculadora');
+const introSection = document.querySelector('#apresentacao');
+const grimoireSection = document.querySelector('#grimorio');
+const stepIndicator = document.querySelector('#astral-step-indicator');
+const grimoireContent = document.querySelector('#grimoire-content');
+const chapterLabel = document.querySelector('#grimoire-chapter-label');
+let pageNumber = null;
+const grimoireAnnouncement = document.querySelector('#grimoire-announcement');
+const turningPage = document.querySelector('#grimoire-turning-page');
+const turningPageFront = turningPage.querySelector('.astral-page-turn-front');
+const turningPageBack = turningPage.querySelector('.astral-page-turn-back');
+const previousChapterButton = document.querySelector('#previous-chapter-button');
+const nextChapterButton = document.querySelector('#next-chapter-button');
+const chapterNavigation = document.querySelector('.astral-chapter-navigation');
+const openGrimoireButton = document.querySelector('#open-grimoire-button');
+const shareResultButton = document.querySelector('#share-result-button');
+let activeStage = 'intro';
+const stageStack = ['intro'];
+let latestResult = null;
+let grimoireChapters = [];
+let activeChapter = 0;
+let turningChapter = false;
+let turnTimeout = 0;
+let touchStart = null;
+const stageCopy = { intro: 'Etapa 1 de 4 · O Portal', calculator: 'Etapa 2 de 4 · Sua Origem', results: 'Etapa 3 de 4 · A Revelação', grimoire: 'Etapa 4 de 4 · Seu Grimório Astral' };
 const MIN_YEAR = 1900;
 const MAX_YEAR = 2400;
 let calculating = false;
@@ -38,6 +64,122 @@ const cityPicker = await createCityPicker(document.querySelector('#city-picker')
   service: cityService,
   onChange(value) { latestCity = value; },
 });
+
+function decorateButton(button, iconName) {
+  if (!button || button.querySelector('.astral-button-icon')) return;
+  const icon = node('img', 'astral-button-icon');
+  icon.src = `/assets/astral/icons/${iconName}.webp`;
+  icon.alt = '';
+  icon.width = 22;
+  icon.height = 22;
+  icon.decoding = 'async';
+  button.prepend(icon);
+}
+
+decorateButton(calculateButton, 'calendar');
+decorateButton(newCalculationButton, 'new-calculation');
+decorateButton(shareResultButton, 'share');
+for (const input of document.querySelectorAll('.astral-city-picker input[name="birth-country-search"], .astral-city-picker input[name="birth-city-search"]')) {
+  const label = input.closest('label');
+  if (!label || label.querySelector('.astral-field-icon')) continue;
+  const icon = node('img', 'astral-field-icon');
+  icon.src = '/assets/astral/icons/location.webp';
+  icon.alt = '';
+  icon.width = 24;
+  icon.height = 24;
+  icon.decoding = 'async';
+  label.prepend(icon);
+}
+
+function updateStageHeading(stage) {
+  const stageHeadings = [['intro', 'titulo-principal'], ['calculator', 'titulo-calculadora'], ['results', 'titulo-resultados'], ['grimoire', 'titulo-grimorio']];
+  for (const [name, id] of stageHeadings) {
+    const current = document.getElementById(id);
+    const tagName = name === stage ? 'H1' : 'H2';
+    if (!current || current.tagName === tagName) continue;
+    const replacement = document.createElement(tagName.toLowerCase());
+    for (const attribute of current.attributes) replacement.setAttribute(attribute.name, attribute.value);
+    replacement.replaceChildren(...current.childNodes);
+    current.replaceWith(replacement);
+    if (id === 'titulo-resultados') resultsTitle = replacement;
+  }
+}
+
+function setStage(stage, { focus = true, history = true } = {}) {
+  if (!Object.hasOwn(stageCopy, stage) || (['results', 'grimoire'].includes(stage) && !latestResult)) return;
+  activeStage = stage;
+  document.body.dataset.astralStage = stage;
+  updateStageHeading(stage);
+  if (stageStack.at(-1) !== stage) stageStack.push(stage);
+  for (const [name, section] of [['intro', introSection], ['calculator', calculatorSection], ['results', resultsSection], ['grimoire', grimoireSection]]) {
+    section.hidden = name !== stage;
+  }
+  stepIndicator.textContent = stageCopy[stage];
+  if (history) window.history.pushState({ astralStage: stage, stageStack: [...stageStack] }, '', window.location.pathname);
+  const heading = stage === 'intro' ? document.querySelector('#titulo-principal') : stage === 'calculator' ? document.querySelector('#titulo-calculadora') : stage === 'results' ? resultsTitle : document.querySelector('#titulo-grimorio');
+  if (focus) heading?.focus({ preventScroll: true });
+  const contentTop = document.querySelector('.astral-header').getBoundingClientRect().bottom + window.scrollY;
+  window.scrollTo({ top: Math.max(0, contentTop - 12), left: 0, behavior: 'instant' });
+  requestAnimationFrame(() => {
+    const correctedTop = document.querySelector('.astral-header').getBoundingClientRect().bottom + window.scrollY;
+    window.scrollTo({ top: Math.max(0, correctedTop - 12), left: 0, behavior: 'instant' });
+  });
+}
+
+window.addEventListener('popstate', (event) => {
+  const requested = event.state?.astralStage ?? 'intro';
+  latestResult = event.state?.hasResult ? latestResult : latestResult;
+  if (!['results', 'grimoire'].includes(requested) || latestResult) {
+    activeStage = requested;
+    document.body.dataset.astralStage = requested;
+    updateStageHeading(requested);
+    stageStack.splice(0, stageStack.length, ...(event.state?.stageStack ?? [requested]));
+    for (const [name, section] of [['intro', introSection], ['calculator', calculatorSection], ['results', resultsSection], ['grimoire', grimoireSection]]) section.hidden = name !== requested;
+    stepIndicator.textContent = stageCopy[requested];
+    const heading = requested === 'intro' ? document.querySelector('#titulo-principal') : requested === 'calculator' ? document.querySelector('#titulo-calculadora') : requested === 'results' ? resultsTitle : document.querySelector('#titulo-grimorio');
+    heading?.focus({ preventScroll: true });
+    const contentTop = document.querySelector('.astral-header').getBoundingClientRect().bottom + window.scrollY;
+    window.scrollTo({ top: Math.max(0, contentTop - 12), left: 0, behavior: 'instant' });
+  }
+});
+window.history.replaceState({ astralStage: 'intro', stageStack: ['intro'] }, '', window.location.pathname);
+startButton.addEventListener('click', () => setStage('calculator'));
+document.querySelector('#back-to-portal-button').addEventListener('click', () => setStage('intro'));
+document.querySelector('#edit-data-button').addEventListener('click', () => setStage('calculator'));
+document.querySelector('#back-to-results-button').addEventListener('click', () => setStage('results'));
+document.querySelector('#open-grimoire-button').addEventListener('click', () => setStage('grimoire'));
+shareResultButton.addEventListener('click', async () => {
+  const positions = [['Sol', latestResult?.sun], ['Lua', latestResult?.moon], ['Ascendente', latestResult?.ascendant]];
+  const summary = positions.filter(([, body]) => body?.status === 'valid' && body.sign).map(([position, body]) => `${position}: ${body.sign}`);
+  const message = `Meu céu no Mimo Astral: ${summary.join(' · ')}`;
+  try {
+    if (navigator.share) await navigator.share({ title: 'Meu Mimo Astral', text: message, url: `${location.origin}/mimo-astral/` });
+    else { await navigator.clipboard.writeText(message); status.textContent = 'Resumo dos signos copiado para compartilhar.'; }
+  } catch (error) {
+    if (error?.name !== 'AbortError') status.textContent = 'Não foi possível compartilhar agora. Tente novamente.';
+  }
+});
+previousChapterButton.addEventListener('click', () => turnToChapter(activeChapter - 1));
+nextChapterButton.addEventListener('click', () => turnToChapter(activeChapter + 1));
+grimoireSection.addEventListener('keydown', (event) => {
+  if (activeStage !== 'grimoire' || event.altKey || event.ctrlKey || event.metaKey) return;
+  if (!['ArrowLeft', 'ArrowRight', 'PageUp', 'PageDown'].includes(event.key)) return;
+  event.preventDefault();
+  turnToChapter(activeChapter + (event.key === 'ArrowRight' || event.key === 'PageDown' ? 1 : -1));
+});
+grimoireSection.addEventListener('pointerdown', (event) => {
+  if (event.pointerType !== 'touch' || turningChapter) return;
+  touchStart = { x: event.clientX, y: event.clientY };
+});
+grimoireSection.addEventListener('pointerup', (event) => {
+  if (!touchStart || event.pointerType !== 'touch') return;
+  const deltaX = event.clientX - touchStart.x;
+  const deltaY = event.clientY - touchStart.y;
+  touchStart = null;
+  if (Math.abs(deltaX) < 52 || Math.abs(deltaX) < Math.abs(deltaY) * 1.25) return;
+  turnToChapter(activeChapter + (deltaX < 0 ? 1 : -1));
+});
+grimoireSection.addEventListener('pointercancel', () => { touchStart = null; });
 
 function node(tag, className, text) {
   const item = document.createElement(tag);
@@ -99,7 +241,10 @@ function showErrors(errors) {
   errorSummary.hidden = false;
   const first = errors[0];
   if (first.field) first.field.focus();
-  else if (first.location) cityPicker.focus();
+  else if (first.location) {
+    if (/coordenada|fuso|latitude|longitude|manual/i.test(first.message)) cityPicker.expandAdvanced();
+    else cityPicker.focus();
+  }
   else errorSummary.focus();
 }
 
@@ -109,11 +254,166 @@ function list(items) {
   return ul;
 }
 
-const BODY_PRESENTATION = Object.freeze({
-  sun: { interpretation: 'sun' },
-  moon: { interpretation: 'moon' },
-  ascendant: { interpretation: 'ascendant' },
-});
+function buildChapterPages(index) {
+  const chapter = grimoireChapters[index];
+  const title = node('h2', '', chapter.confirmedSign ? `${chapter.position} · ${chapter.sign.name}` : `${chapter.position} · posição não confirmada`);
+  const chapterKicker = node('p', 'astral-kicker astral-book-chapter-index', `Capítulo ${['I', 'II', 'III'][index]}`);
+  const topic = node('p', 'astral-book-topic', chapter.topic);
+  const phrase = chapter.confirmedSign ? node('blockquote', 'astral-result-phrase', `“${chapter.sign.phrase}”`) : null;
+  const interpretation = node('p', 'astral-grimoire-interpretation', chapter.confirmedSign ? chapter.sign.interpretations[chapter.key] : 'Esta posição não foi confirmada neste cálculo. Revise os avisos apresentados na Revelação para entender as possibilidades.');
+  const details = node('p', 'astral-grimoire-essence', chapter.confirmedSign ? chapter.sign.essence : '');
+  const illustrationPage = node('div', 'astral-book-illustration-page');
+  const textPage = node('article', 'astral-book-text-page');
+  if (chapter.confirmedSign) {
+    const img = node('img', 'astral-grimoire-art');
+    img.src = chapter.sign.illustrationAsset.path;
+    img.alt = chapter.sign.illustrationAsset.altText;
+    img.width = chapter.sign.illustrationAsset.width;
+    img.height = chapter.sign.illustrationAsset.height;
+    img.loading = 'lazy';
+    img.decoding = 'async';
+    const constellation = node('img', 'astral-grimoire-constellation');
+    constellation.src = `/assets/astral/constellations/${chapter.sign.slug}.webp`;
+    constellation.alt = '';
+    constellation.width = 220;
+    constellation.height = 120;
+    constellation.loading = 'lazy';
+    constellation.decoding = 'async';
+    const symbol = node('img', 'astral-sign-symbol');
+    symbol.src = `/assets/astral/symbols/${chapter.sign.slug}.webp`;
+    symbol.alt = '';
+    symbol.width = 48;
+    symbol.height = 48;
+    symbol.loading = 'lazy';
+    symbol.decoding = 'async';
+    const signName = node('p', 'astral-book-sign-name', chapter.sign.name);
+    signName.prepend(symbol);
+    illustrationPage.append(img, constellation, signName);
+    const mobileArt = node('img', 'astral-mobile-book-art');
+    mobileArt.src = chapter.sign.illustrationAsset.path;
+    mobileArt.alt = chapter.sign.illustrationAsset.altText;
+    mobileArt.width = chapter.sign.illustrationAsset.width;
+    mobileArt.height = chapter.sign.illustrationAsset.height;
+    mobileArt.loading = 'lazy';
+    mobileArt.decoding = 'async';
+    const mobileConstellation = constellation.cloneNode();
+    mobileConstellation.className = 'astral-mobile-book-constellation';
+    const mobileSign = node('p', 'astral-book-sign-name astral-mobile-book-sign', chapter.sign.name);
+    const mobileSymbol = symbol.cloneNode();
+    mobileSymbol.className = 'astral-sign-symbol';
+    mobileSign.prepend(mobileSymbol);
+    textPage.append(mobileArt, mobileConstellation, mobileSign);
+  } else {
+    illustrationPage.append(node('p', 'astral-book-sign-name', 'Não foi possível confirmar esta posição'));
+  }
+  const divider = node('img', 'astral-grimoire-divider');
+  divider.src = '/assets/astral/ornaments/divider-diamond.webp';
+  divider.alt = '';
+  divider.width = 560;
+  divider.height = 120;
+  divider.loading = 'lazy';
+  divider.decoding = 'async';
+  textPage.append(chapterKicker, title, topic, details, divider, interpretation);
+  if (phrase) textPage.append(phrase);
+  const number = node('p', 'astral-book-page-number', `Página ${index + 1} de ${grimoireChapters.length}`);
+  number.id = 'grimoire-page-number';
+  textPage.append(number);
+  return { illustrationPage, textPage, chapter };
+}
+
+function announceChapter(index) {
+  const chapter = grimoireChapters[index];
+  chapterLabel.textContent = `Capítulo ${['I', 'II', 'III'][index]} — ${chapter.position}: ${chapter.topic}`;
+  grimoireAnnouncement.textContent = `${chapterLabel.textContent}. Página ${index + 1} de ${grimoireChapters.length}.`;
+}
+
+function showChapter(index, { announce = true } = {}) {
+  if (!grimoireChapters.length || index < 0 || index >= grimoireChapters.length) return;
+  activeChapter = index;
+  const { illustrationPage, textPage } = buildChapterPages(index);
+  grimoireContent.replaceChildren(illustrationPage, textPage);
+  pageNumber = document.querySelector('#grimoire-page-number');
+  pageNumber.textContent = `Página ${activeChapter + 1} de ${grimoireChapters.length}`;
+  pageNumber.setAttribute('aria-label', `Página ${activeChapter + 1} de ${grimoireChapters.length}`);
+  previousChapterButton.disabled = activeChapter === 0 || turningChapter;
+  nextChapterButton.disabled = activeChapter === grimoireChapters.length - 1 || turningChapter;
+  if (announce) announceChapter(activeChapter);
+}
+
+function removeCloneIds(element) {
+  element.removeAttribute('id');
+  element.querySelectorAll('[id]').forEach((child) => child.removeAttribute('id'));
+}
+
+function turnToChapter(index) {
+  if (turningChapter || index < 0 || index >= grimoireChapters.length || index === activeChapter) return;
+  const preserveFocus = chapterNavigation.contains(document.activeElement);
+  const direction = index > activeChapter ? 'forward' : 'backward';
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const restoreFocus = () => {
+    if (!preserveFocus) return;
+    const preferred = direction === 'forward' ? nextChapterButton : previousChapterButton;
+    const fallback = direction === 'forward' ? previousChapterButton : nextChapterButton;
+    (preferred.disabled ? fallback : preferred).focus({ preventScroll: true });
+  };
+  if (reducedMotion) {
+    showChapter(index);
+    restoreFocus();
+    return;
+  }
+
+  const currentTextPage = grimoireContent.querySelector('.astral-book-text-page');
+  const targetTextPage = buildChapterPages(index).textPage;
+  const front = currentTextPage.cloneNode(true);
+  const back = targetTextPage.cloneNode(true);
+  removeCloneIds(front);
+  removeCloneIds(back);
+  turningPageFront.replaceChildren(front);
+  turningPageBack.replaceChildren(back);
+  turningPage.dataset.direction = direction;
+  turningPage.hidden = false;
+  turningChapter = true;
+  previousChapterButton.disabled = true;
+  nextChapterButton.disabled = true;
+
+  const finish = () => {
+    clearTimeout(turnTimeout);
+    turningPage.removeEventListener('transitionend', onTransitionEnd);
+    showChapter(index);
+    turningPage.classList.remove('is-turning');
+    turningPage.hidden = true;
+    turningPageFront.replaceChildren();
+    turningPageBack.replaceChildren();
+    delete turningPage.dataset.direction;
+    turningChapter = false;
+    previousChapterButton.disabled = activeChapter === 0;
+    nextChapterButton.disabled = activeChapter === grimoireChapters.length - 1;
+    restoreFocus();
+  };
+  const onTransitionEnd = (event) => {
+    if (event.target === turningPage && event.propertyName === 'transform') finish();
+  };
+  turningPage.addEventListener('transitionend', onTransitionEnd);
+  requestAnimationFrame(() => turningPage.classList.add('is-turning'));
+  turnTimeout = window.setTimeout(finish, 1000);
+}
+
+function prepareGrimoire(result, signs) {
+  const positions = [
+    ['sun', 'sun', 'O Sol', 'sua essência'],
+    ['moon', 'moon', 'A Lua', 'seu universo emocional'],
+    ['ascendant', 'ascendant', 'O Ascendente', 'sua expressão'],
+  ];
+  grimoireChapters = positions.flatMap(([key, interpretation, position, topic]) => {
+    const body = result[key];
+    const confirmedSign = body?.status === 'valid' && body.sign ? signs.find((item) => item.name === body.sign) : null;
+    const sign = confirmedSign ?? signs[0];
+    return [{ key: interpretation, position, topic, sign, confirmedSign }];
+  });
+  activeChapter = 0;
+  if (grimoireChapters.length) showChapter(0, { announce: false });
+  else grimoireContent.textContent = 'Não há interpretações confirmadas para este cálculo.';
+}
 
 function appendSignArtwork(parent, sign, { compact = false, label = '' } = {}) {
   if (!sign?.illustrationAsset?.path) return;
@@ -129,58 +429,44 @@ function appendSignArtwork(parent, sign, { compact = false, label = '' } = {}) {
   parent.append(figure);
 }
 
-function appendSignDetails(parent, sign) {
-  const details = node('details', 'astral-sign-details');
-  details.append(node('summary', '', `Essência e símbolos de ${sign.name}`));
-  const essence = node('section', 'astral-sign-detail-group');
-  essence.append(node('h5', '', 'Essência do signo'), node('p', '', sign.essence));
-  details.append(essence);
-  const characteristics = node('section', 'astral-sign-detail-group');
-  characteristics.append(node('h5', '', 'Características simbólicas'), list(sign.symbolicCharacteristics));
-  details.append(characteristics);
-  const potentials = node('section', 'astral-sign-detail-group');
-  potentials.append(node('h5', '', 'Potencialidades'), list(sign.potentialities));
-  details.append(potentials);
-  const reflections = node('section', 'astral-sign-detail-group');
-  reflections.append(node('h5', '', 'Pontos de reflexão'), list(sign.challenges));
-  details.append(reflections);
-  return details;
+function appendPositionArtwork(parent, bodyName, positionAssets) {
+  const figure = node('figure', 'astral-result-artwork astral-position-artwork');
+  const image = node('img');
+  const asset = positionAssets[bodyName];
+  if (!asset) return;
+  image.src = asset.path;
+  image.alt = asset.altText;
+  image.width = asset.width;
+  image.height = asset.height;
+  image.loading = 'lazy';
+  image.decoding = 'async';
+  figure.append(image);
+  parent.append(figure);
 }
 
 function appendBody(parent, bodyName, body, signsByName, positionAssets) {
-  const presentation = BODY_PRESENTATION[bodyName];
   const card = node('article', 'astral-result-card');
   card.dataset.position = bodyName;
   card.dataset.shareSurface = `natal-${bodyName}`;
-  const heading = node('header', 'astral-result-card-heading');
-  const icon = bodyName === 'sun' ? positionAssets.sun : bodyName === 'moon' ? positionAssets.moon : null;
-  if (icon?.path) {
-    const iconImage = node('img', 'astral-position-icon');
-    iconImage.src = icon.path;
-    iconImage.alt = '';
-    iconImage.width = 80;
-    iconImage.height = 80;
-    iconImage.loading = 'lazy';
-    iconImage.decoding = 'async';
-    heading.append(iconImage);
-  } else {
-    const glyph = node('span', 'astral-position-glyph', 'ASC');
-    glyph.setAttribute('aria-hidden', 'true');
-    heading.append(glyph);
-  }
-  const headingCopy = node('div', 'astral-result-card-heading-copy');
-  headingCopy.append(node('p', 'astral-position-kicker', bodyName === 'sun' ? 'Sua essência' : bodyName === 'moon' ? 'Seu universo emocional' : 'Sua expressão'));
-  headingCopy.append(node('h3', '', bodyName === 'sun' ? 'Seu Sol' : bodyName === 'moon' ? 'Sua Lua' : 'Seu Ascendente'));
-  heading.append(headingCopy);
-  card.append(heading);
   const rawState = body?.status ?? 'unavailable';
   const state = rawState === 'uncertain-sign-boundary' ? 'uncertain' : rawState;
+  const heading = node('header', 'astral-result-card-heading');
+  const positionIcon = node('img', 'astral-position-icon');
+  positionIcon.src = `/assets/astral/icons/${bodyName}.webp`;
+  positionIcon.alt = '';
+  positionIcon.width = 36;
+  positionIcon.height = 36;
+  positionIcon.decoding = 'async';
+  heading.append(positionIcon, node('h2', '', bodyName === 'sun' ? 'Sol' : bodyName === 'moon' ? 'Lua' : 'Ascendente'));
+  card.append(heading);
   const stateText = state === 'valid' ? 'Calculado' : state === 'uncertain' ? 'Incerto' : 'Indisponível';
   const badge = node('span', 'astral-result-status', stateText);
   badge.dataset.state = state;
-  const statusRow = node('div', 'astral-result-status-row');
-  statusRow.append(badge);
-  card.append(statusRow);
+  if (state !== 'valid') {
+    const statusRow = node('div', 'astral-result-status-row');
+    statusRow.append(badge);
+    card.append(statusRow);
+  }
 
   if (state === 'valid' && body?.sign) {
     const sign = signsByName.get(body.sign);
@@ -192,25 +478,57 @@ function appendBody(parent, bodyName, body, signsByName, positionAssets) {
       if (accent.tertiary) card.style.setProperty('--sign-accent-tertiary', accent.tertiary);
       appendSignArtwork(card, sign);
     }
-    const signTitle = node('h4', 'astral-result-sign', sign ? `${sign.symbol} ${sign.name}` : body.sign);
+    const signTitle = node('h3', 'astral-result-sign', sign ? sign.name : body.sign);
+    if (sign) {
+      const mark = node('img', 'astral-sign-symbol');
+      mark.src = `/assets/astral/symbols/${sign.slug}.webp`;
+      mark.alt = '';
+      mark.width = 34;
+      mark.height = 34;
+      mark.loading = 'lazy';
+      mark.decoding = 'async';
+      signTitle.prepend(mark);
+    }
     card.append(signTitle);
     const facets = node('div', 'astral-result-facets');
-    if (body.element) facets.append(node('span', 'astral-result-facet', `Elemento · ${body.element}`));
-    if (body.modality) facets.append(node('span', 'astral-result-facet', `Modalidade · ${body.modality}`));
+    if (body.element) {
+      const facet = node('span', 'astral-result-facet');
+      const elementIcon = node('img');
+      elementIcon.src = `/assets/astral/symbols/element-${({ Fogo: 'fogo', Terra: 'terra', Ar: 'ar', Água: 'agua' })[body.element]}.webp`;
+      elementIcon.alt = '';
+      elementIcon.width = 24;
+      elementIcon.height = 24;
+      elementIcon.loading = 'lazy';
+      facet.append(elementIcon, document.createTextNode(`Elemento · ${body.element}`));
+      facets.append(facet);
+    }
+    if (body.modality) {
+      const facet = node('span', 'astral-result-facet');
+      const modalityIcon = node('img');
+      modalityIcon.src = `/assets/astral/symbols/modality-${({ Cardinal: 'cardinal', Fixa: 'fixa', Mutável: 'mutavel' })[body.modality]}.webp`;
+      modalityIcon.alt = '';
+      modalityIcon.width = 24;
+      modalityIcon.height = 24;
+      modalityIcon.loading = 'lazy';
+      facet.append(modalityIcon, document.createTextNode(`Modalidade · ${body.modality}`));
+      facets.append(facet);
+    }
     if (facets.childElementCount) card.append(facets);
-    if (Number.isFinite(body.degreesInSign)) card.append(node('p', 'astral-result-detail', `${body.degreesInSign.toFixed(4)}° dentro de ${body.sign}`));
     if (sign) {
-      card.append(node('h4', 'astral-result-subheading', 'O que essa posição simboliza'));
-      card.append(node('p', 'astral-result-interpretation', sign.interpretations[presentation.interpretation]));
+      const briefDescription = sign.essence.split(/(?<=[.!?])\s+/u)[0];
+      card.append(node('p', 'astral-result-interpretation', briefDescription));
       card.append(node('blockquote', 'astral-result-phrase', `“${sign.phrase}”`));
-      card.append(appendSignDetails(card, sign));
-      const link = node('a', 'astral-result-sign-link', `Conheça o signo de ${sign.name}`);
-      link.href = `/mimo-astral/signos/${sign.slug}/`;
-      card.append(link);
+      const technical = node('details', 'astral-technical-details');
+      technical.append(node('summary', '', 'Detalhes técnicos do cálculo'));
+      if (Number.isFinite(body.degreesInSign)) technical.append(node('p', '', `${body.degreesInSign.toFixed(4)}° dentro de ${body.sign}`));
+      if (body.longitude != null) technical.append(node('p', '', `Longitude eclíptica: ${body.longitude}°`));
+      if (technical.childElementCount > 1) card.append(technical);
     } else {
+      appendPositionArtwork(card, bodyName, positionAssets);
       card.append(node('p', 'astral-result-detail', 'A interpretação deste signo não está disponível no conteúdo local.'));
     }
   } else if (state === 'uncertain') {
+    appendPositionArtwork(card, bodyName, positionAssets);
     const reason = body?.reason === 'unknown-time'
       ? 'Sem o horário de nascimento, esta posição pode percorrer mais de um grau ou signo ao longo do dia local.'
       : body?.reason === 'ambiguous-local-time'
@@ -221,7 +539,6 @@ function appendBody(parent, bodyName, body, signsByName, positionAssets) {
           ? 'A longitude está muito próxima da divisa entre dois signos e referências independentes podem classificá-la em lados diferentes.'
         : 'Os dados históricos trazem uma incerteza para esta posição.';
     card.append(node('p', 'astral-result-detail', reason));
-    const uncertainSigns = [...new Set([...(body?.possibleSigns ?? []), ...(body?.options ?? []).map((option) => option.sign).filter(Boolean)])];
     if (body?.possibleSigns?.length) {
       card.append(node('p', 'astral-result-detail', body.possibleSigns.length > 1
         ? 'Signos possíveis — não confirmados:'
@@ -229,42 +546,44 @@ function appendBody(parent, bodyName, body, signsByName, positionAssets) {
       const possible = node('ul', 'astral-possible-signs');
       for (const name of body.possibleSigns) {
         const sign = signsByName.get(name);
-        const item = node('li');
-        if (sign) {
-          const link = node('a', '', `${sign.symbol} ${sign.name} — conhecer o simbolismo`);
-          link.href = `/mimo-astral/signos/${sign.slug}/`;
-          item.append(link);
-          appendSignArtwork(item, sign, { compact: true, label: 'Signo possível' });
-        } else item.textContent = name;
-        possible.append(item);
+        possible.append(node('li', '', sign ? `${sign.symbol} ${sign.name}` : name));
       }
       card.append(possible);
     }
+    const technical = node('details', 'astral-technical-details');
+    technical.append(node('summary', '', 'Detalhes técnicos das possibilidades'));
+    if (body?.reason) technical.append(node('p', 'astral-result-detail', `Código do aviso: ${body.reason}`));
     if (body?.options?.length) {
-      card.append(node('p', 'astral-result-detail', 'Opções correspondentes aos instantes UTC possíveis:'));
-      card.append(list(body.options.map((option) => `${option.utc}: ${option.sign ?? 'posição indisponível'}`)));
+      technical.append(node('p', 'astral-result-detail', 'Opções correspondentes aos instantes UTC possíveis:'));
+      technical.append(list(body.options.map((option) => `${option.utc}: ${option.sign ?? 'posição indisponível'}`)));
     }
-    if (uncertainSigns.length && !body?.possibleSigns?.length) {
-      const possible = node('div', 'astral-uncertain-possibilities');
-      possible.append(node('h4', 'astral-result-subheading', 'Signos possíveis — não confirmados'));
-      for (const name of uncertainSigns) {
-        const sign = signsByName.get(name);
-        if (!sign) continue;
-        const option = node('article', 'astral-uncertain-option');
-        option.append(node('p', 'astral-result-detail', `${sign.symbol} ${sign.name}`));
-        appendSignArtwork(option, sign, { compact: true, label: 'Signo possível' });
-        possible.append(option);
-      }
-      if (possible.childElementCount > 1) card.append(possible);
-    }
+    card.append(technical);
   } else {
+    appendPositionArtwork(card, bodyName, positionAssets);
     card.append(node('p', 'astral-result-detail', body?.reason === 'unknown-time'
       ? 'O ascendente não é calculado sem um horário de nascimento conhecido.'
       : 'Esta posição não está disponível para os dados informados.'));
+    if (body?.reason) {
+      const technical = node('details', 'astral-technical-details');
+      technical.append(node('summary', '', 'Detalhes técnicos da disponibilidade'));
+      technical.append(node('p', 'astral-result-detail', `Código do aviso: ${body.reason}`));
+      card.append(technical);
+    }
   }
 
-  if (body?.warnings?.length) card.append(list(body.warnings));
-  if (body?.reason && !body?.warnings?.length) card.append(node('p', 'astral-result-detail', `Motivo: ${body.reason}`));
+  const directMessages = new Set([...card.querySelectorAll(':scope > .astral-result-detail')].map((item) => item.textContent));
+  const technicalWarnings = (body?.warnings ?? []).filter((warning) => /\bGAST\b|obliquidade verdadeira|refração atmosférica/i.test(warning));
+  const visibleWarnings = (body?.warnings ?? []).filter((warning) => !technicalWarnings.includes(warning) && !directMessages.has(warning));
+  if (visibleWarnings.length) card.append(list(visibleWarnings));
+  if (technicalWarnings.length) {
+    let technical = card.querySelector(':scope > .astral-technical-details');
+    if (!technical) {
+      technical = node('details', 'astral-technical-details');
+      technical.append(node('summary', '', 'Notas técnicas do cálculo'));
+      card.append(technical);
+    }
+    for (const warning of technicalWarnings) technical.append(node('p', 'astral-result-detail', warning));
+  }
   parent.append(card);
 }
 
@@ -276,23 +595,27 @@ async function renderResult(result) {
   try { positionAssets = await contentService.loadPositionAssets(); } catch { /* Keep results readable if local decorative assets cannot load. */ }
   try { products = await contentService.loadCollectionProducts(); } catch { /* Product promotion must never block calculation results. */ }
   const signsByName = new Map(signs.map((sign) => [sign.name, sign]));
+  latestResult = result;
+  prepareGrimoire(result, signs);
   resultsContent.replaceChildren();
-  resultsTitle.textContent = 'O universo que existe em você';
-  resultsIntroduction.textContent = 'Na tradição astrológica, o Sol, a Lua e o Ascendente representam diferentes dimensões simbólicas da nossa existência. Descubra o que essas estrelas podem inspirar em sua jornada.';
+  resultsTitle.textContent = 'A Revelação';
+  resultsIntroduction.textContent = 'Três cartas para explorar os símbolos do seu céu de nascimento.';
   resultsIntroduction.hidden = false;
-  resultsTitle.previousElementSibling.textContent = 'Mimo Astral · seu mapa em símbolos';
-  const summary = node('div', 'astral-result-summary');
-  summary.append(node('h3', '', result.status === 'valid' ? 'Cálculo concluído' : result.status === 'uncertain' ? 'Resultado com incertezas' : 'Resultado indisponível'));
+  resultsTitle.previousElementSibling.textContent = 'Etapa 3 · A Revelação';
+  const summary = node('details', 'astral-result-summary');
+  summary.append(node('summary', '', 'Local e horário do cálculo'));
+  const summaryBody = node('div', 'astral-result-summary-body');
   if (result.location) {
     const countryName = result.location.countryCode === 'BR' ? 'Brasil' : result.location.country;
     const locationText = result.location.city
       ? [result.location.city, result.location.region, countryName].filter(Boolean).join(' — ')
       : `Coordenadas informadas: ${result.location.latitude}, ${result.location.longitude}`;
-    summary.append(node('p', 'astral-result-location', locationText));
+    summaryBody.append(node('p', 'astral-result-location', locationText));
   }
-  if (result.time?.utc) summary.append(node('p', '', `Instante UTC: ${result.time.utc} · Offset aplicado: ${result.time.offset} · Fuso: ${result.location?.timeZone ?? ''}${result.time.isDaylightSaving ? ' · horário de verão' : ''}`));
-  if (result.time?.options?.length) summary.append(node('p', '', 'O horário local é ambíguo. As opções abaixo permanecem separadas; nenhuma foi escolhida automaticamente.'));
-  if (Number.isFinite(result.time?.durationHours)) summary.append(node('p', '', `O dia local considerado teve ${result.time.durationHours} horas.`));
+  if (result.time?.utc) summaryBody.append(node('p', '', `Instante UTC: ${result.time.utc} · Offset aplicado: ${result.time.offset} · Fuso: ${result.location?.timeZone ?? ''}${result.time.isDaylightSaving ? ' · horário de verão' : ''}`));
+  if (result.time?.options?.length) summaryBody.append(node('p', '', 'O horário local é ambíguo. As opções abaixo permanecem separadas; nenhuma foi escolhida automaticamente.'));
+  if (Number.isFinite(result.time?.durationHours)) summaryBody.append(node('p', '', `O dia local considerado teve ${result.time.durationHours} horas.`));
+  summary.append(summaryBody);
   resultsContent.append(summary);
 
   const grid = node('div', 'astral-result-grid');
@@ -310,16 +633,13 @@ async function renderResult(result) {
   }
   if (products.length) {
     const collection = node('section', 'astral-collection-callout');
-    collection.append(node('p', 'astral-kicker', 'Continue explorando seu universo'));
-    collection.append(node('h3', '', 'Leve um pouco dessa magia para o seu cotidiano.'));
-    collection.append(node('p', '', 'Conheça a coleção Universo Místico da Mimo Digital.'));
+    collection.append(node('p', 'astral-kicker', 'Continue explorando · Coleção Universo Místico'));
     const productList = node('ul');
     for (const product of products) {
       const item = node('li');
       const link = node('a', '', product.name);
       link.href = `/produtos/${encodeURIComponent(product.id)}/`;
       item.append(link);
-      if (product.shortDescription) item.append(node('p', '', product.shortDescription));
       productList.append(item);
     }
     collection.append(productList);
@@ -328,6 +648,8 @@ async function renderResult(result) {
   resultsPlaceholder.hidden = true;
   resultsContent.hidden = false;
   newCalculationButton.hidden = false;
+  openGrimoireButton.hidden = false;
+  shareResultButton.hidden = false;
 }
 
 unknownTimeInput.addEventListener('change', () => {
@@ -374,8 +696,7 @@ form.addEventListener('submit', async (event) => {
     }
     await renderResult(result);
     status.textContent = result.status === 'valid' ? 'Cálculo concluído.' : result.status === 'uncertain' ? 'Cálculo concluído com incertezas indicadas nos resultados.' : 'Não foi possível obter todos os resultados.';
-    resultsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    resultsTitle.focus({ preventScroll: true });
+    setStage('results');
   } catch {
     status.textContent = 'O cálculo não foi concluído. Confira os dados e tente novamente.';
   } finally {
@@ -402,15 +723,37 @@ function resetForm() {
   resultsContent.hidden = true;
   resultsPlaceholder.hidden = false;
   resultsTitle.textContent = 'Resultados';
+  document.querySelector('.astral-results-subtitle')?.remove();
   resultsTitle.previousElementSibling.textContent = 'Seu céu de nascimento';
   resultsIntroduction.hidden = true;
   resultsIntroduction.textContent = '';
   newCalculationButton.hidden = true;
+  openGrimoireButton.hidden = true;
+  shareResultButton.hidden = true;
+  latestResult = null;
+  grimoireChapters = [];
+  setStage('calculator');
   dateInput.focus();
 }
 
 resetButton.addEventListener('click', resetForm);
 newCalculationButton.addEventListener('click', () => {
-  document.querySelector('#calculadora').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  latestResult = null;
+  resultsContent.replaceChildren();
+  resultsContent.hidden = true;
+  newCalculationButton.hidden = true;
+  openGrimoireButton.hidden = true;
+  setStage('calculator');
   dateInput.focus({ preventScroll: true });
+});
+
+document.querySelector('#natal-form').addEventListener('input', () => {
+  if (latestResult) {
+    latestResult = null;
+    resultsContent.replaceChildren();
+    resultsContent.hidden = true;
+    newCalculationButton.hidden = true;
+    openGrimoireButton.hidden = true;
+    shareResultButton.hidden = true;
+  }
 });

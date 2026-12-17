@@ -1,0 +1,1191 @@
+{
+  "version": "CV01-before",
+  "localUrl": "http://127.0.0.1:8793/mimo-astral/",
+  "viewports": {
+    "desktop": {
+      "width": 1440,
+      "scrollWidth": 1425,
+      "activeStages": [
+        "apresentacao"
+      ],
+      "hiddenSectionsHaveNoRect": true
+    },
+    "mobile": {
+      "width": 390,
+      "scrollWidth": 390,
+      "activeStages": [
+        "apresentacao"
+      ],
+      "hiddenSectionsHaveNoRect": true
+    }
+  },
+  "typography": {
+    "desktop-capa": [
+      {
+        "selector": ".astral-hero-copy h1",
+        "fontFamily": "\"Henny Penny\", \"Palatino Linotype\", Georgia, serif",
+        "fontSize": "96px",
+        "lineHeight": "100.8px",
+        "color": "rgb(252, 246, 239)",
+        "opacity": "1",
+        "transform": "none",
+        "zoom": "1",
+        "width": 608,
+        "height": 101,
+        "maxWidth": "none"
+      },
+      {
+        "selector": ".astral-hero-copy .astral-lead",
+        "fontFamily": "Bellefair, \"Palatino Linotype\", Georgia, serif",
+        "fontSize": "18px",
+        "lineHeight": "30.6px",
+        "color": "rgb(220, 193, 151)",
+        "opacity": "1",
+        "transform": "none",
+        "zoom": "1",
+        "width": 608,
+        "height": 31,
+        "maxWidth": "640px"
+      },
+      {
+        "selector": ".astral-hero-description",
+        "fontFamily": "Bellefair, \"Palatino Linotype\", Georgia, serif",
+        "fontSize": "18px",
+        "lineHeight": "30.6px",
+        "color": "rgb(241, 233, 226)",
+        "opacity": "1",
+        "transform": "none",
+        "zoom": "1",
+        "width": 544,
+        "height": 61,
+        "maxWidth": "544px"
+      },
+      {
+        "selector": ".astral-hero-button",
+        "fontFamily": "\"Astral Space Grotesk\", \"Segoe UI\", sans-serif",
+        "fontSize": "16px",
+        "lineHeight": "25.6px",
+        "color": "rgb(33, 22, 47)",
+        "opacity": "1",
+        "transform": "none",
+        "zoom": "1",
+        "width": 287,
+        "height": 56,
+        "maxWidth": "none"
+      },
+      {
+        "selector": ".astral-privacy-note",
+        "fontFamily": "Bellefair, \"Palatino Linotype\", Georgia, serif",
+        "fontSize": "18px",
+        "lineHeight": "30.6px",
+        "color": "rgb(229, 214, 200)",
+        "opacity": "1",
+        "transform": "none",
+        "zoom": "1",
+        "width": 608,
+        "height": 31,
+        "maxWidth": "none"
+      },
+      {
+        "selector": ".astral-header nav a",
+        "fontFamily": "\"Astral Space Grotesk\", \"Segoe UI\", sans-serif",
+        "fontSize": "14.08px",
+        "lineHeight": "22.528px",
+        "color": "rgb(252, 246, 239)",
+        "opacity": "1",
+        "transform": "none",
+        "zoom": "1",
+        "width": 136,
+        "height": 23,
+        "maxWidth": "none"
+      },
+      {
+        "selector": ".astral-footer-credits",
+        "fontFamily": "\"Astral Space Grotesk\", \"Segoe UI\", sans-serif",
+        "fontSize": "14.08px",
+        "lineHeight": "21.12px",
+        "color": "rgb(240, 223, 194)",
+        "opacity": "1",
+        "transform": "none",
+        "zoom": "1",
+        "width": 482,
+        "height": 21,
+        "maxWidth": "100%"
+      },
+      {
+        "selector": ".astral-footer-privacy",
+        "fontFamily": "\"Astral Space Grotesk\", \"Segoe UI\", sans-serif",
+        "fontSize": "13.12px",
+        "lineHeight": "20.992px",
+        "color": "rgb(230, 216, 195)",
+        "opacity": "1",
+        "transform": "none",
+        "zoom": "1",
+        "width": 1377,
+        "height": 21,
+        "maxWidth": "none"
+      }
+    ],
+    "desktop-calculadora": [
+      {
+        "selector": "#titulo-calculadora",
+        "fontFamily": "\"Henny Penny\", \"Palatino Linotype\", Georgia, serif",
+        "fontSize": "37.6px",
+        "lineHeight": "42.112px",
+        "color": "rgb(33, 22, 47)",
+        "opacity": "1",
+        "transform": "none",
+        "zoom": "1",
+        "width": 325,
+        "height": 84,
+        "maxWidth": "none"
+      },
+      {
+        "selector": "#titulo-calculadora + p",
+        "fontFamily": "\"Astral Space Grotesk\", \"Segoe UI\", sans-serif",
+        "fontSize": "16px",
+        "lineHeight": "27.2px",
+        "color": "rgb(78, 67, 87)",
+        "opacity": "1",
+        "transform": "none",
+        "zoom": "1",
+        "width": 325,
+        "height": 54,
+        "maxWidth": "784px"
+      },
+      {
+        "selector": "#birth-date-label",
+        "missing": true
+      },
+      {
+        "selector": "#birth-date",
+        "fontFamily": "\"Astral Space Grotesk\", \"Segoe UI\", sans-serif",
+        "fontSize": "16px",
+        "lineHeight": "25.6px",
+        "color": "rgb(33, 22, 47)",
+        "opacity": "1",
+        "transform": "none",
+        "zoom": "1",
+        "width": 191,
+        "height": 52,
+        "maxWidth": "none"
+      },
+      {
+        "selector": "#birth-date-hint",
+        "fontFamily": "\"Astral Space Grotesk\", \"Segoe UI\", sans-serif",
+        "fontSize": "14.08px",
+        "lineHeight": "21.824px",
+        "color": "rgb(93, 83, 102)",
+        "opacity": "1",
+        "transform": "none",
+        "zoom": "1",
+        "width": 191,
+        "height": 65,
+        "maxWidth": "none"
+      },
+      {
+        "selector": "#city-picker label",
+        "fontFamily": "\"Astral Space Grotesk\", \"Segoe UI\", sans-serif",
+        "fontSize": "15.04px",
+        "lineHeight": "24.064px",
+        "color": "rgb(33, 22, 47)",
+        "opacity": "1",
+        "transform": "none",
+        "zoom": "1",
+        "width": 346,
+        "height": 83,
+        "maxWidth": "none"
+      },
+      {
+        "selector": ".astral-location-fieldset legend",
+        "fontFamily": "\"Astral Space Grotesk\", \"Segoe UI\", sans-serif",
+        "fontSize": "20px",
+        "lineHeight": "normal",
+        "color": "rgb(53, 37, 65)",
+        "opacity": "1",
+        "transform": "none",
+        "zoom": "1",
+        "width": 217,
+        "height": 26,
+        "maxWidth": "none"
+      },
+      {
+        "selector": "#calculate-button",
+        "fontFamily": "\"Astral Space Grotesk\", \"Segoe UI\", sans-serif",
+        "fontSize": "16px",
+        "lineHeight": "25.6px",
+        "color": "rgb(33, 22, 47)",
+        "opacity": "1",
+        "transform": "none",
+        "zoom": "1",
+        "width": 398,
+        "height": 54,
+        "maxWidth": "none"
+      },
+      {
+        "selector": ".astral-calculator-privacy",
+        "fontFamily": "\"Astral Space Grotesk\", \"Segoe UI\", sans-serif",
+        "fontSize": "13.12px",
+        "lineHeight": "20.992px",
+        "color": "rgb(98, 86, 106)",
+        "opacity": "1",
+        "transform": "none",
+        "zoom": "1",
+        "width": 398,
+        "height": 42,
+        "maxWidth": "100%"
+      }
+    ],
+    "desktop-resultados": [
+      {
+        "selector": "#titulo-resultados",
+        "fontFamily": "\"Henny Penny\", \"Palatino Linotype\", Georgia, serif",
+        "fontSize": "54.4px",
+        "lineHeight": "65.28px",
+        "color": "rgb(33, 22, 47)",
+        "opacity": "1",
+        "transform": "none",
+        "zoom": "1",
+        "width": 992,
+        "height": 65,
+        "maxWidth": "none"
+      },
+      {
+        "selector": ".astral-result-card-heading h3",
+        "fontFamily": "\"Henny Penny\", \"Palatino Linotype\", Georgia, serif",
+        "fontSize": "28.8px",
+        "lineHeight": "36px",
+        "color": "rgb(252, 246, 239)",
+        "opacity": "1",
+        "transform": "none",
+        "zoom": "1",
+        "width": 140,
+        "height": 36,
+        "maxWidth": "none"
+      },
+      {
+        "selector": ".astral-result-sign",
+        "fontFamily": "\"Henny Penny\", \"Palatino Linotype\", Georgia, serif",
+        "fontSize": "28.8px",
+        "lineHeight": "36px",
+        "color": "rgb(252, 246, 239)",
+        "opacity": "1",
+        "transform": "none",
+        "zoom": "1",
+        "width": 379,
+        "height": 36,
+        "maxWidth": "none"
+      },
+      {
+        "selector": ".astral-result-phrase",
+        "fontFamily": "\"Princess Sofia\", \"Segoe Print\", cursive",
+        "fontSize": "15.2px",
+        "lineHeight": "23.56px",
+        "color": "rgb(248, 231, 199)",
+        "opacity": "1",
+        "transform": "none",
+        "zoom": "1",
+        "width": 379,
+        "height": 73,
+        "maxWidth": "none"
+      },
+      {
+        "selector": ".astral-result-card > p",
+        "fontFamily": "Bellefair, \"Palatino Linotype\", Georgia, serif",
+        "fontSize": "18px",
+        "lineHeight": "30.6px",
+        "color": "rgb(252, 246, 239)",
+        "opacity": "1",
+        "transform": "none",
+        "zoom": "1",
+        "width": 379,
+        "height": 61,
+        "maxWidth": "none"
+      }
+    ],
+    "desktop-grimorio": [
+      {
+        "selector": "#titulo-grimorio",
+        "fontFamily": "\"Henny Penny\", \"Palatino Linotype\", Georgia, serif",
+        "fontSize": "41.6px",
+        "lineHeight": "49.92px",
+        "color": "rgb(33, 22, 47)",
+        "opacity": "1",
+        "transform": "none",
+        "zoom": "1",
+        "width": 1006,
+        "height": 50,
+        "maxWidth": "none"
+      },
+      {
+        "selector": "#grimoire-chapter-label",
+        "fontFamily": "\"Astral Space Grotesk\", \"Segoe UI\", sans-serif",
+        "fontSize": "11.52px",
+        "lineHeight": "18.432px",
+        "color": "rgb(220, 193, 151)",
+        "opacity": "1",
+        "transform": "none",
+        "zoom": "1",
+        "width": 1006,
+        "height": 18,
+        "maxWidth": "none"
+      },
+      {
+        "selector": ".astral-book-text-page h3",
+        "fontFamily": "\"Henny Penny\", \"Palatino Linotype\", Georgia, serif",
+        "fontSize": "41.6px",
+        "lineHeight": "49.92px",
+        "color": "rgb(33, 22, 47)",
+        "opacity": "1",
+        "transform": "none",
+        "zoom": "1",
+        "width": 422,
+        "height": 50,
+        "maxWidth": "none"
+      },
+      {
+        "selector": ".astral-grimoire-interpretation",
+        "fontFamily": "Bellefair, \"Palatino Linotype\", Georgia, serif",
+        "fontSize": "18px",
+        "lineHeight": "30.6px",
+        "color": "rgb(33, 22, 47)",
+        "opacity": "1",
+        "transform": "none",
+        "zoom": "1",
+        "width": 422,
+        "height": 92,
+        "maxWidth": "544px"
+      },
+      {
+        "selector": ".astral-book-text-page .astral-result-phrase",
+        "fontFamily": "\"Princess Sofia\", \"Segoe Print\", cursive",
+        "fontSize": "20.8px",
+        "lineHeight": "32.24px",
+        "color": "rgb(73, 56, 84)",
+        "opacity": "1",
+        "transform": "none",
+        "zoom": "1",
+        "width": 422,
+        "height": 88,
+        "maxWidth": "none"
+      }
+    ],
+    "mobile-capa": [
+      {
+        "selector": ".astral-hero-copy h1",
+        "fontFamily": "\"Henny Penny\", \"Palatino Linotype\", Georgia, serif",
+        "fontSize": "62.4px",
+        "lineHeight": "65.52px",
+        "color": "rgb(252, 246, 239)",
+        "opacity": "1",
+        "transform": "none",
+        "zoom": "1",
+        "width": 354,
+        "height": 131,
+        "maxWidth": "none"
+      },
+      {
+        "selector": ".astral-hero-copy .astral-lead",
+        "fontFamily": "Bellefair, \"Palatino Linotype\", Georgia, serif",
+        "fontSize": "16.8px",
+        "lineHeight": "28.56px",
+        "color": "rgb(220, 193, 151)",
+        "opacity": "1",
+        "transform": "none",
+        "zoom": "1",
+        "width": 354,
+        "height": 29,
+        "maxWidth": "640px"
+      },
+      {
+        "selector": ".astral-hero-description",
+        "fontFamily": "Bellefair, \"Palatino Linotype\", Georgia, serif",
+        "fontSize": "16.8px",
+        "lineHeight": "28.56px",
+        "color": "rgb(241, 233, 226)",
+        "opacity": "1",
+        "transform": "none",
+        "zoom": "1",
+        "width": 354,
+        "height": 86,
+        "maxWidth": "544px"
+      },
+      {
+        "selector": ".astral-hero-button",
+        "fontFamily": "\"Astral Space Grotesk\", \"Segoe UI\", sans-serif",
+        "fontSize": "15.2px",
+        "lineHeight": "24.32px",
+        "color": "rgb(33, 22, 47)",
+        "opacity": "1",
+        "transform": "none",
+        "zoom": "1",
+        "width": 354,
+        "height": 56,
+        "maxWidth": "none"
+      },
+      {
+        "selector": ".astral-privacy-note",
+        "fontFamily": "Bellefair, \"Palatino Linotype\", Georgia, serif",
+        "fontSize": "16.8px",
+        "lineHeight": "28.56px",
+        "color": "rgb(229, 214, 200)",
+        "opacity": "1",
+        "transform": "none",
+        "zoom": "1",
+        "width": 354,
+        "height": 57,
+        "maxWidth": "none"
+      },
+      {
+        "selector": ".astral-header nav a",
+        "fontFamily": "\"Astral Space Grotesk\", \"Segoe UI\", sans-serif",
+        "fontSize": "11.52px",
+        "lineHeight": "18.432px",
+        "color": "rgb(252, 246, 239)",
+        "opacity": "1",
+        "transform": "none",
+        "zoom": "1",
+        "width": 111,
+        "height": 19,
+        "maxWidth": "none"
+      },
+      {
+        "selector": ".astral-footer-credits",
+        "fontFamily": "\"Astral Space Grotesk\", \"Segoe UI\", sans-serif",
+        "fontSize": "14.08px",
+        "lineHeight": "21.12px",
+        "color": "rgb(240, 223, 194)",
+        "opacity": "1",
+        "transform": "none",
+        "zoom": "1",
+        "width": 370,
+        "height": 42,
+        "maxWidth": "100%"
+      },
+      {
+        "selector": ".astral-footer-privacy",
+        "fontFamily": "\"Astral Space Grotesk\", \"Segoe UI\", sans-serif",
+        "fontSize": "13.12px",
+        "lineHeight": "20.992px",
+        "color": "rgb(230, 216, 195)",
+        "opacity": "1",
+        "transform": "none",
+        "zoom": "1",
+        "width": 370,
+        "height": 63,
+        "maxWidth": "none"
+      }
+    ],
+    "mobile-calculadora": [
+      {
+        "selector": "#titulo-calculadora",
+        "fontFamily": "\"Henny Penny\", \"Palatino Linotype\", Georgia, serif",
+        "fontSize": "28.8px",
+        "lineHeight": "32.256px",
+        "color": "rgb(33, 22, 47)",
+        "opacity": "1",
+        "transform": "none",
+        "zoom": "1",
+        "width": 328,
+        "height": 32,
+        "maxWidth": "none"
+      },
+      {
+        "selector": "#titulo-calculadora + p",
+        "fontFamily": "\"Astral Space Grotesk\", \"Segoe UI\", sans-serif",
+        "fontSize": "16px",
+        "lineHeight": "27.2px",
+        "color": "rgb(78, 67, 87)",
+        "opacity": "1",
+        "transform": "none",
+        "zoom": "1",
+        "width": 328,
+        "height": 54,
+        "maxWidth": "784px"
+      },
+      {
+        "selector": "#birth-date-label",
+        "missing": true
+      },
+      {
+        "selector": "#birth-date",
+        "fontFamily": "\"Astral Space Grotesk\", \"Segoe UI\", sans-serif",
+        "fontSize": "16px",
+        "lineHeight": "25.6px",
+        "color": "rgb(33, 22, 47)",
+        "opacity": "1",
+        "transform": "none",
+        "zoom": "1",
+        "width": 328,
+        "height": 52,
+        "maxWidth": "none"
+      },
+      {
+        "selector": "#birth-date-hint",
+        "fontFamily": "\"Astral Space Grotesk\", \"Segoe UI\", sans-serif",
+        "fontSize": "14.08px",
+        "lineHeight": "21.824px",
+        "color": "rgb(93, 83, 102)",
+        "opacity": "1",
+        "transform": "none",
+        "zoom": "1",
+        "width": 328,
+        "height": 44,
+        "maxWidth": "none"
+      },
+      {
+        "selector": "#city-picker label",
+        "fontFamily": "\"Astral Space Grotesk\", \"Segoe UI\", sans-serif",
+        "fontSize": "15.04px",
+        "lineHeight": "24.064px",
+        "color": "rgb(33, 22, 47)",
+        "opacity": "1",
+        "transform": "none",
+        "zoom": "1",
+        "width": 294,
+        "height": 83,
+        "maxWidth": "none"
+      },
+      {
+        "selector": ".astral-location-fieldset legend",
+        "fontFamily": "\"Astral Space Grotesk\", \"Segoe UI\", sans-serif",
+        "fontSize": "20px",
+        "lineHeight": "normal",
+        "color": "rgb(53, 37, 65)",
+        "opacity": "1",
+        "transform": "none",
+        "zoom": "1",
+        "width": 217,
+        "height": 26,
+        "maxWidth": "none"
+      },
+      {
+        "selector": "#calculate-button",
+        "fontFamily": "\"Astral Space Grotesk\", \"Segoe UI\", sans-serif",
+        "fontSize": "16px",
+        "lineHeight": "25.6px",
+        "color": "rgb(33, 22, 47)",
+        "opacity": "1",
+        "transform": "none",
+        "zoom": "1",
+        "width": 328,
+        "height": 54,
+        "maxWidth": "none"
+      },
+      {
+        "selector": ".astral-calculator-privacy",
+        "fontFamily": "\"Astral Space Grotesk\", \"Segoe UI\", sans-serif",
+        "fontSize": "13.12px",
+        "lineHeight": "20.992px",
+        "color": "rgb(98, 86, 106)",
+        "opacity": "1",
+        "transform": "none",
+        "zoom": "1",
+        "width": 328,
+        "height": 42,
+        "maxWidth": "100%"
+      }
+    ],
+    "mobile-resultados": [
+      {
+        "selector": "#titulo-resultados",
+        "fontFamily": "\"Henny Penny\", \"Palatino Linotype\", Georgia, serif",
+        "fontSize": "33.6px",
+        "lineHeight": "40.32px",
+        "color": "rgb(33, 22, 47)",
+        "opacity": "1",
+        "transform": "none",
+        "zoom": "1",
+        "width": 320,
+        "height": 40,
+        "maxWidth": "none"
+      },
+      {
+        "selector": ".astral-result-card-heading h3",
+        "fontFamily": "\"Henny Penny\", \"Palatino Linotype\", Georgia, serif",
+        "fontSize": "20.8px",
+        "lineHeight": "26px",
+        "color": "rgb(252, 246, 239)",
+        "opacity": "1",
+        "transform": "none",
+        "zoom": "1",
+        "width": 130,
+        "height": 26,
+        "maxWidth": "none"
+      },
+      {
+        "selector": ".astral-result-sign",
+        "fontFamily": "\"Henny Penny\", \"Palatino Linotype\", Georgia, serif",
+        "fontSize": "20.8px",
+        "lineHeight": "26px",
+        "color": "rgb(252, 246, 239)",
+        "opacity": "1",
+        "transform": "none",
+        "zoom": "1",
+        "width": 294,
+        "height": 26,
+        "maxWidth": "none"
+      },
+      {
+        "selector": ".astral-result-phrase",
+        "fontFamily": "\"Princess Sofia\", \"Segoe Print\", cursive",
+        "fontSize": "15.2px",
+        "lineHeight": "23.56px",
+        "color": "rgb(248, 231, 199)",
+        "opacity": "1",
+        "transform": "none",
+        "zoom": "1",
+        "width": 294,
+        "height": 73,
+        "maxWidth": "none"
+      },
+      {
+        "selector": ".astral-result-card > p",
+        "fontFamily": "Bellefair, \"Palatino Linotype\", Georgia, serif",
+        "fontSize": "16.8px",
+        "lineHeight": "28.56px",
+        "color": "rgb(252, 246, 239)",
+        "opacity": "1",
+        "transform": "none",
+        "zoom": "1",
+        "width": 294,
+        "height": 57,
+        "maxWidth": "none"
+      }
+    ],
+    "mobile-grimorio": [
+      {
+        "selector": "#titulo-grimorio",
+        "fontFamily": "\"Henny Penny\", \"Palatino Linotype\", Georgia, serif",
+        "fontSize": "26.4px",
+        "lineHeight": "31.68px",
+        "color": "rgb(33, 22, 47)",
+        "opacity": "1",
+        "transform": "none",
+        "zoom": "1",
+        "width": 320,
+        "height": 32,
+        "maxWidth": "none"
+      },
+      {
+        "selector": "#grimoire-chapter-label",
+        "fontFamily": "\"Astral Space Grotesk\", \"Segoe UI\", sans-serif",
+        "fontSize": "11.52px",
+        "lineHeight": "18.432px",
+        "color": "rgb(220, 193, 151)",
+        "opacity": "1",
+        "transform": "none",
+        "zoom": "1",
+        "width": 320,
+        "height": 18,
+        "maxWidth": "none"
+      },
+      {
+        "selector": ".astral-book-text-page h3",
+        "fontFamily": "\"Henny Penny\", \"Palatino Linotype\", Georgia, serif",
+        "fontSize": "26.4px",
+        "lineHeight": "31.68px",
+        "color": "rgb(33, 22, 47)",
+        "opacity": "1",
+        "transform": "none",
+        "zoom": "1",
+        "width": 286,
+        "height": 32,
+        "maxWidth": "none"
+      },
+      {
+        "selector": ".astral-grimoire-interpretation",
+        "fontFamily": "Bellefair, \"Palatino Linotype\", Georgia, serif",
+        "fontSize": "16.8px",
+        "lineHeight": "28.56px",
+        "color": "rgb(33, 22, 47)",
+        "opacity": "1",
+        "transform": "none",
+        "zoom": "1",
+        "width": 286,
+        "height": 114,
+        "maxWidth": "544px"
+      },
+      {
+        "selector": ".astral-book-text-page .astral-result-phrase",
+        "fontFamily": "\"Princess Sofia\", \"Segoe Print\", cursive",
+        "fontSize": "16px",
+        "lineHeight": "24.8px",
+        "color": "rgb(73, 56, 84)",
+        "opacity": "1",
+        "transform": "none",
+        "zoom": "1",
+        "width": 286,
+        "height": 74,
+        "maxWidth": "none"
+      }
+    ],
+    "desktop-biblioteca-signos": [
+      {
+        "selector": "main h1",
+        "fontFamily": "\"Henny Penny\", \"Palatino Linotype\", Georgia, serif",
+        "fontSize": "80px",
+        "lineHeight": "92px",
+        "color": "rgb(33, 22, 47)",
+        "opacity": "1",
+        "transform": "none",
+        "zoom": "1",
+        "width": 774,
+        "height": 92,
+        "maxWidth": "none"
+      },
+      {
+        "selector": "main h2",
+        "fontFamily": "\"Henny Penny\", \"Palatino Linotype\", Georgia, serif",
+        "fontSize": "41.6px",
+        "lineHeight": "49.92px",
+        "color": "rgb(33, 22, 47)",
+        "opacity": "1",
+        "transform": "none",
+        "zoom": "1",
+        "width": 720,
+        "height": 50,
+        "maxWidth": "none"
+      },
+      {
+        "selector": ".astral-sign-hero .astral-lead",
+        "fontFamily": "Bellefair, \"Palatino Linotype\", Georgia, serif",
+        "fontSize": "18px",
+        "lineHeight": "30.6px",
+        "color": "rgb(33, 22, 47)",
+        "opacity": "1",
+        "transform": "none",
+        "zoom": "1",
+        "width": 640,
+        "height": 31,
+        "maxWidth": "640px"
+      },
+      {
+        "selector": ".astral-sign-phrase",
+        "missing": true
+      },
+      {
+        "selector": ".astral-sign-content-section p",
+        "missing": true
+      },
+      {
+        "selector": ".astral-sign-list-item strong",
+        "fontFamily": "\"Henny Penny\", \"Palatino Linotype\", Georgia, serif",
+        "fontSize": "28.8px",
+        "lineHeight": "36px",
+        "color": "rgb(252, 246, 239)",
+        "opacity": "1",
+        "transform": "none",
+        "zoom": "1",
+        "width": 279,
+        "height": 42,
+        "maxWidth": "none"
+      },
+      {
+        "selector": ".astral-sign-list-item small",
+        "fontFamily": "\"Astral Space Grotesk\", \"Segoe UI\", sans-serif",
+        "fontSize": "13.76px",
+        "lineHeight": "22.016px",
+        "color": "rgb(232, 220, 203)",
+        "opacity": "1",
+        "transform": "none",
+        "zoom": "1",
+        "width": 279,
+        "height": 28,
+        "maxWidth": "none"
+      },
+      {
+        "selector": ".astral-footer-credits",
+        "fontFamily": "\"Astral Space Grotesk\", \"Segoe UI\", sans-serif",
+        "fontSize": "14.4px",
+        "lineHeight": "21.6px",
+        "color": "rgb(240, 223, 194)",
+        "opacity": "1",
+        "transform": "none",
+        "zoom": "1",
+        "width": 582,
+        "height": 22,
+        "maxWidth": "100%"
+      },
+      {
+        "selector": ".astral-footer-disclaimer",
+        "missing": true
+      }
+    ],
+    "mobile-biblioteca-signos": [
+      {
+        "selector": "main h1",
+        "fontFamily": "\"Henny Penny\", \"Palatino Linotype\", Georgia, serif",
+        "fontSize": "44.8px",
+        "lineHeight": "51.52px",
+        "color": "rgb(33, 22, 47)",
+        "opacity": "1",
+        "transform": "none",
+        "zoom": "1",
+        "width": 328,
+        "height": 52,
+        "maxWidth": "none"
+      },
+      {
+        "selector": "main h2",
+        "fontFamily": "\"Henny Penny\", \"Palatino Linotype\", Georgia, serif",
+        "fontSize": "26.4px",
+        "lineHeight": "31.68px",
+        "color": "rgb(33, 22, 47)",
+        "opacity": "1",
+        "transform": "none",
+        "zoom": "1",
+        "width": 328,
+        "height": 32,
+        "maxWidth": "none"
+      },
+      {
+        "selector": ".astral-sign-hero .astral-lead",
+        "fontFamily": "Bellefair, \"Palatino Linotype\", Georgia, serif",
+        "fontSize": "16.8px",
+        "lineHeight": "28.56px",
+        "color": "rgb(33, 22, 47)",
+        "opacity": "1",
+        "transform": "none",
+        "zoom": "1",
+        "width": 328,
+        "height": 57,
+        "maxWidth": "640px"
+      },
+      {
+        "selector": ".astral-sign-phrase",
+        "missing": true
+      },
+      {
+        "selector": ".astral-sign-content-section p",
+        "missing": true
+      },
+      {
+        "selector": ".astral-sign-list-item strong",
+        "fontFamily": "\"Henny Penny\", \"Palatino Linotype\", Georgia, serif",
+        "fontSize": "20.8px",
+        "lineHeight": "26px",
+        "color": "rgb(252, 246, 239)",
+        "opacity": "1",
+        "transform": "none",
+        "zoom": "1",
+        "width": 299,
+        "height": 36,
+        "maxWidth": "none"
+      },
+      {
+        "selector": ".astral-sign-list-item small",
+        "fontFamily": "\"Astral Space Grotesk\", \"Segoe UI\", sans-serif",
+        "fontSize": "13.76px",
+        "lineHeight": "22.016px",
+        "color": "rgb(232, 220, 203)",
+        "opacity": "1",
+        "transform": "none",
+        "zoom": "1",
+        "width": 299,
+        "height": 32,
+        "maxWidth": "none"
+      },
+      {
+        "selector": ".astral-footer-credits",
+        "fontFamily": "\"Astral Space Grotesk\", \"Segoe UI\", sans-serif",
+        "fontSize": "14.4px",
+        "lineHeight": "21.6px",
+        "color": "rgb(240, 223, 194)",
+        "opacity": "1",
+        "transform": "none",
+        "zoom": "1",
+        "width": 322,
+        "height": 288,
+        "maxWidth": "100%"
+      },
+      {
+        "selector": ".astral-footer-disclaimer",
+        "missing": true
+      }
+    ],
+    "desktop-pagina-signo-touro": [
+      {
+        "selector": "main h1",
+        "fontFamily": "\"Henny Penny\", \"Palatino Linotype\", Georgia, serif",
+        "fontSize": "80px",
+        "lineHeight": "92px",
+        "color": "rgb(33, 22, 47)",
+        "opacity": "1",
+        "transform": "none",
+        "zoom": "1",
+        "width": 774,
+        "height": 92,
+        "maxWidth": "none"
+      },
+      {
+        "selector": "main h2",
+        "fontFamily": "\"Henny Penny\", \"Palatino Linotype\", Georgia, serif",
+        "fontSize": "41.6px",
+        "lineHeight": "49.92px",
+        "color": "rgb(33, 22, 47)",
+        "opacity": "1",
+        "transform": "none",
+        "zoom": "1",
+        "width": 720,
+        "height": 50,
+        "maxWidth": "none"
+      },
+      {
+        "selector": ".astral-sign-hero .astral-lead",
+        "fontFamily": "Bellefair, \"Palatino Linotype\", Georgia, serif",
+        "fontSize": "18px",
+        "lineHeight": "30.6px",
+        "color": "rgb(33, 22, 47)",
+        "opacity": "1",
+        "transform": "none",
+        "zoom": "1",
+        "width": 640,
+        "height": 61,
+        "maxWidth": "640px"
+      },
+      {
+        "selector": ".astral-sign-phrase",
+        "fontFamily": "\"Princess Sofia\", \"Segoe Print\", cursive",
+        "fontSize": "19.2px",
+        "lineHeight": "30.72px",
+        "color": "rgb(73, 56, 84)",
+        "opacity": "1",
+        "transform": "none",
+        "zoom": "1",
+        "width": 774,
+        "height": 37,
+        "maxWidth": "800px"
+      },
+      {
+        "selector": ".astral-sign-content-section p",
+        "fontFamily": "Bellefair, \"Palatino Linotype\", Georgia, serif",
+        "fontSize": "18px",
+        "lineHeight": "30.6px",
+        "color": "rgb(54, 43, 62)",
+        "opacity": "1",
+        "transform": "none",
+        "zoom": "1",
+        "width": 594,
+        "height": 61,
+        "maxWidth": "none"
+      },
+      {
+        "selector": ".astral-sign-list-item strong",
+        "missing": true
+      },
+      {
+        "selector": ".astral-sign-list-item small",
+        "missing": true
+      },
+      {
+        "selector": ".astral-footer-credits",
+        "fontFamily": "\"Astral Space Grotesk\", \"Segoe UI\", sans-serif",
+        "fontSize": "14.4px",
+        "lineHeight": "21.6px",
+        "color": "rgb(240, 223, 194)",
+        "opacity": "1",
+        "transform": "none",
+        "zoom": "1",
+        "width": 582,
+        "height": 22,
+        "maxWidth": "100%"
+      },
+      {
+        "selector": ".astral-footer-disclaimer",
+        "missing": true
+      }
+    ],
+    "mobile-pagina-signo-touro": [
+      {
+        "selector": "main h1",
+        "fontFamily": "\"Henny Penny\", \"Palatino Linotype\", Georgia, serif",
+        "fontSize": "44.8px",
+        "lineHeight": "51.52px",
+        "color": "rgb(33, 22, 47)",
+        "opacity": "1",
+        "transform": "none",
+        "zoom": "1",
+        "width": 328,
+        "height": 52,
+        "maxWidth": "none"
+      },
+      {
+        "selector": "main h2",
+        "fontFamily": "\"Henny Penny\", \"Palatino Linotype\", Georgia, serif",
+        "fontSize": "26.4px",
+        "lineHeight": "31.68px",
+        "color": "rgb(33, 22, 47)",
+        "opacity": "1",
+        "transform": "none",
+        "zoom": "1",
+        "width": 328,
+        "height": 32,
+        "maxWidth": "none"
+      },
+      {
+        "selector": ".astral-sign-hero .astral-lead",
+        "fontFamily": "Bellefair, \"Palatino Linotype\", Georgia, serif",
+        "fontSize": "16.8px",
+        "lineHeight": "28.56px",
+        "color": "rgb(33, 22, 47)",
+        "opacity": "1",
+        "transform": "none",
+        "zoom": "1",
+        "width": 328,
+        "height": 114,
+        "maxWidth": "640px"
+      },
+      {
+        "selector": ".astral-sign-phrase",
+        "fontFamily": "\"Princess Sofia\", \"Segoe Print\", cursive",
+        "fontSize": "19.2px",
+        "lineHeight": "30.72px",
+        "color": "rgb(73, 56, 84)",
+        "opacity": "1",
+        "transform": "none",
+        "zoom": "1",
+        "width": 328,
+        "height": 68,
+        "maxWidth": "800px"
+      },
+      {
+        "selector": ".astral-sign-content-section p",
+        "fontFamily": "Bellefair, \"Palatino Linotype\", Georgia, serif",
+        "fontSize": "16.8px",
+        "lineHeight": "28.56px",
+        "color": "rgb(54, 43, 62)",
+        "opacity": "1",
+        "transform": "none",
+        "zoom": "1",
+        "width": 291,
+        "height": 114,
+        "maxWidth": "none"
+      },
+      {
+        "selector": ".astral-sign-list-item strong",
+        "missing": true
+      },
+      {
+        "selector": ".astral-sign-list-item small",
+        "missing": true
+      },
+      {
+        "selector": ".astral-footer-credits",
+        "fontFamily": "\"Astral Space Grotesk\", \"Segoe UI\", sans-serif",
+        "fontSize": "14.4px",
+        "lineHeight": "21.6px",
+        "color": "rgb(240, 223, 194)",
+        "opacity": "1",
+        "transform": "none",
+        "zoom": "1",
+        "width": 322,
+        "height": 288,
+        "maxWidth": "100%"
+      },
+      {
+        "selector": ".astral-footer-disclaimer",
+        "missing": true
+      }
+    ]
+  },
+  "contrast": {
+    "#dcc197": {
+      "onCream": 1.61,
+      "onCosmic": 9.93
+    },
+    "#9b7a43": {
+      "onCream": 3.72,
+      "onCosmic": 4.31
+    },
+    "#8e7140": {
+      "onCream": 4.27,
+      "onCosmic": 3.76
+    },
+    "#82663c": {
+      "onCream": 5,
+      "onCosmic": 3.21
+    },
+    "#70552e": {
+      "onCream": 6.46,
+      "onCosmic": 2.48
+    },
+    "#33283d": {
+      "onCream": 12.94,
+      "onCosmic": 1.24
+    },
+    "#21162f": {
+      "onCream": 16.03,
+      "onCosmic": 1
+    }
+  },
+  "screenshots": [
+    "desktop-capa.png",
+    "desktop-calculadora.png",
+    "desktop-resultados.png",
+    "desktop-grimorio.png",
+    "desktop-footer.png",
+    "mobile-capa.png",
+    "mobile-calculadora.png",
+    "mobile-resultados.png",
+    "mobile-grimorio.png",
+    "mobile-footer.png",
+    "desktop-biblioteca-signos.png",
+    "desktop-biblioteca-signos-footer.png",
+    "mobile-biblioteca-signos.png",
+    "mobile-biblioteca-signos-footer.png",
+    "desktop-pagina-signo-touro.png",
+    "desktop-pagina-signo-touro-footer.png",
+    "mobile-pagina-signo-touro.png",
+    "mobile-pagina-signo-touro-footer.png"
+  ],
+  "browserErrors": [],
+  "desktop-biblioteca-signos": {
+    "width": 1440,
+    "scrollWidth": 1425,
+    "credits": 1,
+    "logos": [
+      1536,
+      1287
+    ],
+    "broken": 0,
+    "signCards": 12,
+    "headingFont": "\"Henny Penny\", \"Palatino Linotype\", Georgia, serif"
+  },
+  "mobile-biblioteca-signos": {
+    "width": 390,
+    "scrollWidth": 390,
+    "credits": 1,
+    "logos": [
+      1536,
+      1287
+    ],
+    "broken": 0,
+    "signCards": 12,
+    "headingFont": "\"Henny Penny\", \"Palatino Linotype\", Georgia, serif"
+  },
+  "desktop-pagina-signo-touro": {
+    "width": 1440,
+    "scrollWidth": 1425,
+    "credits": 1,
+    "logos": [
+      1536,
+      1287
+    ],
+    "broken": 0,
+    "signCards": 0,
+    "headingFont": "\"Henny Penny\", \"Palatino Linotype\", Georgia, serif"
+  },
+  "mobile-pagina-signo-touro": {
+    "width": 390,
+    "scrollWidth": 390,
+    "credits": 1,
+    "logos": [
+      1536,
+      1287
+    ],
+    "broken": 0,
+    "signCards": 0,
+    "headingFont": "\"Henny Penny\", \"Palatino Linotype\", Georgia, serif"
+  }
+}

@@ -64,9 +64,10 @@ test('contains the twelve tropical signs with unique slugs, expected metadata an
   assert.match(signsData.contentNotice, /simbólica/i);
 });
 
-test('each generated public sign page is canonical, links to the sign list, and avoids missing illustration files', async () => {
+test('each generated sign page and the zodiac library use the official illustration assets', async () => {
   const listPage = await readFile(resolve(repositoryRoot, 'mimo-astral/signos/index.html'), 'utf8');
   assert.match(listPage, /canonical" href="https:\/\/mimo-shop\.pages\.dev\/mimo-astral\/signos\//);
+  assert.equal((listPage.match(/class="astral-sign-list-item"/g) ?? []).length, 12);
   for (const sign of signsData.signs) {
     const html = await readFile(resolve(repositoryRoot, `mimo-astral/signos/${sign.slug}/index.html`), 'utf8');
     assert.ok(html.includes(`https://mimo-shop.pages.dev/mimo-astral/signos/${sign.slug}/`));
@@ -76,6 +77,7 @@ test('each generated public sign page is canonical, links to the sign list, and 
     assert.ok(html.includes(sign.interpretations.ascendant));
     assert.ok(html.includes(sign.phrase));
     assert.ok(html.includes('/mimo-astral/signos/'));
+    assert.ok(html.includes(`/assets/astral/zodiac/${sign.slug}.webp`));
     assert.match(html, new RegExp(`<link rel="canonical" href="https://mimo-shop\\.pages\\.dev/mimo-astral/signos/${sign.slug}/">`));
     assert.ok(html.includes('property="og:title"') && html.includes('name="description"'));
     assert.ok(html.includes('/produtos/calendario-poster-2027-universo-mistico/'));
@@ -83,7 +85,7 @@ test('each generated public sign page is canonical, links to the sign list, and 
     const internalSignLinks = [...html.matchAll(/href="\/mimo-astral\/signos\/([a-z]+)\/"/g)].map(([, slug]) => slug);
     assert.ok(internalSignLinks.length >= 2);
     assert.ok(internalSignLinks.every((slug) => signsData.signs.some((candidate) => candidate.slug === slug)));
-    assert.doesNotMatch(html, /<img\b[^>]*assets\/astral\/zodiac\//i);
+    assert.match(listPage, new RegExp(`/assets/astral/zodiac/${sign.slug}\\.webp`));
   }
 });
 

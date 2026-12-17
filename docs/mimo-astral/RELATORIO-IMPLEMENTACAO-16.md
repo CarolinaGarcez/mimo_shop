@@ -6,6 +6,10 @@
 
 ## Direção e decisões visuais
 
+### Atualização dos créditos autorais do footer — Implementação 16A
+
+Créditos aplicados em um único ponto de assinatura nas quatro etapas da experiência principal, no índice de signos e nas 12 páginas individuais. O texto permanece exatamente `© 2026 Carolina Garcez | Desenvolvido por Vira Mato — Estúdio Criativo.`; o nome Vira Mato é o link para o Instagram oficial. As logos oficiais da Mimo Digital e do Vira Mato acompanham a assinatura, sem molduras circulares. Space Grotesk local, dourado suave com contraste adequado em cada fundo, alinhamento central e espaçamento compacto compõem o rodapé responsivo. Foram mantidos os links sociais, retorno à loja, a informação de privacidade da experiência e o aviso científico integral. O footer comercial da loja principal não integra os seletores nem os arquivos alterados. Não houve merge ou deploy.
+
 Foi inspecionada a referência local `mimo-astral/referencias_mimo_astral/mockups referencia/Relatório Mimo Astral_ Seu Universo nas Estrelas-4.png`. Ela reúne cartões de Sol, Lua e Ascendente e conteúdo editorial, mas é uma prancha de relatório, não uma especificação de página web responsiva. A implementação aproveita hierarquia, cartões, filetes dourados e contraste entre roxo e creme sem reconstruir o PDF, reutilizar recortes ou afirmar fidelidade pixel a pixel.
 
 O cabeçalho dos resultados agora usa o texto aprovado “O universo que existe em você” e o parágrafo explicativo. As posições aparecem em cartões cósmicos, com ícone oficial de Sol/Lua, ilustração zodiacal oficial, signo/glifo, elemento, modalidade, graus, interpretação existente, frase e link. A arte fica inteira em `object-fit: contain`. Até três cores complementares de cada signo aparecem apenas como acentos; as doze configurações estão centralizadas em `visualSettings.palette` nos dados já existentes. Conteúdo editorial complementar (essência, características, potencialidades e pontos de reflexão) pode ser aberto em `<details>` acessíveis por teclado.

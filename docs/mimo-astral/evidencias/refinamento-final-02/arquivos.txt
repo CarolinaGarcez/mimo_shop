@@ -1,0 +1,115 @@
+﻿bg\01-nebulosa-violeta-desktop.webp|126026
+bg\02-nebulosa-violeta-mobile.webp|120152
+bg\03-ceu-azul-desktop.webp|115634
+bg\04-ceu-azul-mobile.webp|58990
+bg\05-noite-mistica-desktop.webp|81392
+bg\06-noite-mistica-mobile.webp|34038
+bg\bg.png|2465876
+elementos\01-divisor-estrela-radiante.png|204148
+elementos\01-estrela-celestial.png|158364
+elementos\01-fogo.png|332266
+elementos\02-divisor-fases-lunares.png|206516
+elementos\02-lua-crescente.png|189433
+elementos\02-terra.png|327281
+elementos\03-ar.png|348563
+elementos\03-divisor-estrela-e-filigrana (1).png|132032
+elementos\03-divisor-estrela-e-filigrana.png|132032
+elementos\03-sol-celestial.png|252128
+elementos\04-agua.png|411123
+elementos\04-divisor-estrela.png|35228
+elementos\04-divisor-losango-e-arabescos.png|133284
+elementos\05-calendario.png|94786
+elementos\05-fases-lunares.png|60004
+elementos\06-divisor-botanico.png|53953
+elementos\06-localizacao.png|77611
+elementos\07-cantoneira-celestial.png|132450
+elementos\08-informacao (1).png|66962
+elementos\08-informacao.png|66962
+elementos\08-ramo-dourado.png|164743
+elementos\09-compartilhar.png|86945
+elementos\09-constelacao.png|62965
+elementos\Lua Crescente Dourada Celestial.png|1785194
+elementos\mandala zodiacal.png|2654352
+elementos\Ramo dourado art nouveau etéreo.png|1855011
+elementos\Ícone dourado do ascendente astral.png|1555747
+elementos\Ícone Solar Dourado Ornamental.png|1833519
+icones\01-aries.png|60900
+icones\01-cardinal.png|511658
+icones\01-constelacao-aries.png|73662
+icones\01-gratuito.png|61551
+icones\01-mercurio.png|419908
+icones\01-sol.png|184392
+icones\02-constelacao-touro.png|142226
+icones\02-fixa.png|426485
+icones\02-lua.png|85073
+icones\02-sem-cadastro.png|44076
+icones\02-touro.png|75529
+icones\02-venus.png|439155
+icones\03-ascendente-asc.png|146762
+icones\03-constelacao-gemeos.png|161071
+icones\03-gemeos.png|59512
+icones\03-marte.png|455570
+icones\03-mutavel.png|447019
+icones\03-resultado-personalizado.png|56725
+icones\04-cancer.png|92172
+icones\04-constelacao-cancer.png|104821
+icones\04-jupiter.png|464733
+icones\05-constelacao-leao.png|103123
+icones\05-leao.png|74917
+icones\05-saturno.png|364407
+icones\06-constelacao-virgem.png|118763
+icones\06-urano.png|538738
+icones\06-virgem.png|83552
+icones\07-constelacao-libra.png|107602
+icones\07-horario.png|65829
+icones\07-libra.png|59674
+icones\07-netuno.png|529262
+icones\08-constelacao-escorpiao.png|136476
+icones\08-escorpiao.png|72269
+icones\08-plutao.png|381146
+icones\09-constelacao-sagitario.png|247806
+icones\09-sagitario.png|54863
+icones\10-baixar-pdf.png|78453
+icones\10-capricornio.png|70765
+icones\10-constelacao-capricornio.png|154798
+icones\11-aquario.png|78638
+icones\11-constelacao-aquario.png|147151
+icones\11-copiar-resultado.png|77563
+icones\12-constelacao-peixes.png|131094
+icones\12-novo-calculo.png|80597
+icones\12-peixes.png|65243
+icones\13-instagram.png|78942
+icones\14-loja.png|66080
+icones\15-favoritos.png|79441
+icones\16-menu-mobile.png|102327
+icones\favicon.png|4810
+icones\Lua crescente dourada com estrelas.png|494703
+ilustrações signos\01-estrela-celestial.png|3061994
+ilustrações signos\Aquário derramando águas cósmicas-3.png|4466091
+ilustrações signos\Arqueira Celestial sob a Lua Dourada-3.png|3729298
+ilustrações signos\Astrologia Celestial com Trigo Dourado-2.png|3632010
+ilustrações signos\Balança Celestial em Ouro e Flores-2.png|3837683
+ilustrações signos\Capricórnio Celestial em Ouro e Teal-3.png|3585630
+ilustrações signos\Caranguejo Celestial em Azul Lunar-1.png|3876250
+ilustrações signos\Carneiro Cósmico em Ouro e Carmesim-1.png|3378159
+ilustrações signos\Escorpião Dourado no Cosmos Místico-2.png|3558059
+ilustrações signos\Gêmeos Celestial em Simetria Dourada-1.png|4387007
+ilustrações signos\Leão Celestial em Ouro e Estrelas-2.png|3411811
+ilustrações signos\Painel místico de sol, lua e cristais.png|3834835
+ilustrações signos\Peixes Celestiais em Dança Cósmica-3.png|3865408
+ilustrações signos\Quatro painéis celestiais de calendário místico.png|4059894
+ilustrações signos\Quatro visões místicas sob o luar.png|3729017
+ilustrações signos\Touro Dourado entre Flores Celestiais-1.png|3306839
+logos\logo1.webp|90904
+logos\mimo-digital-dourado.png|363056
+logos\selo_viramato.png|348522
+logos\vira-mato-dourado.png|255511
+mockups referencia\Aquário_ O Universo Fora da Caixa-2.png|2429913
+mockups referencia\Homepage cósmica Mimo Astral-1.png|2240628
+mockups referencia\Inferno Astral_ caos cósmico elegante.png|2386112
+mockups referencia\Kit de Elementos Gráficos Mimo Astral.png|2534591
+mockups referencia\O universo que lute.png|2810138
+mockups referencia\Peixes Celestiais em Dança Cósmica-3.png|3865408
+mockups referencia\Pôster Astrológico de Aquário Celestial-3.png|2695807
+mockups referencia\Relatório Mimo Astral_ Seu Universo nas Estrelas-4.png|3078658
+mockups referencia\Touro Dourado entre Flores Celestiais-1.png|3306839

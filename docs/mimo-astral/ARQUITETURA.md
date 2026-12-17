@@ -66,6 +66,14 @@ O orquestrador recebe por injeção `CityDataService`, conversor Moment Timezone
 
 O seletor é integrado à rota `/mimo-astral/`. O build publica apenas HTML, CSS e módulos da página e os serviços/bibliotecas necessários. A rota base sem barra redireciona à rota canônica; o índice dos signos e as páginas individuais são publicados pela allowlist.
 
+## Implementação 16A — créditos autorais
+
+O footer do fluxo principal contém uma única assinatura de créditos e logos oficiais, reutilizada visualmente nas quatro etapas por estar fora do conteúdo alternado. `scripts/generate-astral-sign-pages.mjs` emite o mesmo bloco para o índice e as 12 rotas estáticas de signo. A folha astral escopa fontes, cores e espaçamentos por `.astral-page`/`.astral-sign-page`; o site comercial não recebe esses estilos. Os avisos de privacidade e científico permanecem separados dos créditos.
+
+## Implementação 16B — etapas da experiência
+
+`js/astral/ui/mimo-astral-page.js` mantém o estado corrente em memória e controla as seções Portal, Sua Origem, Revelação e Grimório pelo atributo `hidden`, título focado e histórico sem dados de nascimento. Resultados e Grimório exigem resultado válido em memória. `city-picker.js` apresenta até oito sugestões num listbox recolhido inicialmente e mantém a busca/resolução da base GeoNames. Coordenadas e fuso manuais ficam dentro da disclosure “Opções avançadas de localização”. Os tokens de capa, cálculo e footer em `mimo-astral.css` são escopados ao Mimo Astral.
+
 ## Implementação 13 — catálogo de artes
 
 `data/astral/assets/manifest.json` é o catálogo único dos 17 assets aprovados para distribuição. O manifesto contém identificador, caminho público, finalidade, dimensões, formato, bytes, transparência, texto alternativo e signo/marca associado. `js/astral/services/asset-catalog.js` valida e carrega esse catálogo localmente; `sign-content.js` associa cada signo ao arquivo correspondente, sem renderizar nem mudar o layout nesta etapa.
@@ -88,6 +96,10 @@ Na geração atual há 70.235 localidades em 245 códigos; Brasil tem 4.423. Det
 
 Não persistir data/hora/local de nascimento, nem incluir esses valores em URL, log, cookie ou armazenamento. Busca é local ao catálogo publicado. A atribuição CC BY 4.0 da GeoNames aparece no seletor. Cobertura internacional limitada a `cities5000`; localidades menores podem faltar. A base GeoNames declara não garantir exatidão/completude. O conteúdo astrológico é autoral e simbólico; não é diagnóstico, previsão ou evidência científica de personalidade. Identidade visual final continua futura.
 
+### Pendência de política de privacidade — Refinamento final 03
+
+A política principal em `/privacidade` foi conferida e não descreve o Mimo Astral nem informa que os dados de nascimento são processados localmente durante a sessão. O link para a política permanece no footer Astral até que essa página cubra a ferramenta; não foi criada uma política separada para ela. A nota de processamento local permanece junto ao formulário da calculadora. Revisar a política principal para incluir a ferramenta antes de remover esse link.
+
 ### Estado atualizado após Implementação 13
 
 As observações anteriores que descreviam ilustrações como caminhos futuros referem-se ao estado anterior à entrega das artes. Agora os doze caminhos existem, são validados em `manifest.json` e são associados pelo catálogo de conteúdo. A interface ainda não os renderiza, pois esta implementação preparou os arquivos e não aplicou o layout visual.
@@ -103,3 +115,15 @@ O menu aponta à âncora existente da calculadora e ao índice de signos já ger
 `mimo-astral/index.html` contém os textos, nota de privacidade e explicação condicional do horário desconhecido. `css/astral/mimo-astral.css` usa os tokens existentes e mantém as regras da calculadora escopadas em `.astral-home-page #calculadora`; breakpoints organizam datas/horas e país/pesquisa em colunas quando há espaço, e empilham os grupos no celular. Os controles, labels, `aria-live`, erros, foco e estados `disabled` existentes são mantidos. A única mudança em `mimo-astral-page.js` troca o texto restaurado no botão após cálculo, sem alterar o fluxo de cálculo.
 
 O módulo de cidades, buscas, formatação `nome — região, país`, carregamento local sob demanda e seleção estrita não foi modificado. A apresentação visual de uma hora ambígua permanece na interface de resultados existente; não há uma escolha entre instantes, conforme o comportamento já aprovado para não selecionar automaticamente um instante UTC.
+
+### Implementação 16B.2 — refinamento visual
+
+A rota `/mimo-astral/` usa o controlador de etapas em `js/astral/ui/mimo-astral-page.js`; `hidden` remove totalmente etapas inativas e o controlador atualiza foco e scroll em interação, histórico e capítulos. A calculadora é limitada a 55rem no desktop e vira uma coluna em viewport estreita. Os resultados organizam três cartas e recolhem fatos do cálculo; o Grimório monta duas páginas editoriais por capítulo. O seletor de país/cidade preserva catálogo local, homônimos, validações e localização manual recolhida.
+
+`mimo-astral/signos/index.html` e as doze rotas individuais compartilham fundo e footer Astral; cartas e páginas usam as ilustrações verificadas por `manifest.json`. O footer mostra as logos locais, crédito 2026, Instagram oficial Vira Mato, privacidade e aviso científico. O gerador/validador permite somente arte correspondente ao signo. O relatório B.2 e as capturas documentam o limite de cobertura browser mobile nas páginas individuais; nenhuma etapa é considerada visualmente aprovada antes de revisão humana.
+
+## Auditoria CV07 — etapas, títulos e histórico
+
+O controlador central em `js/astral/ui/mimo-astral-page.js` registra uma entrada-base para o Portal, cria estado por etapa e trata `popstate` para Voltar/Avançar. Só a etapa ativa permanece visível (`hidden`), recebe heading de nível 1 e foco programático; títulos das etapas inativas usam nível 2. O capítulo gerado do Grimório começa em nível 2, subordinado ao título da etapa. `city-picker.js` fecha autocompletes por Escape e preserva seleção e navegação por teclado.
+
+A revisão CV07 verificou 14 combinações de dimensões/escala, as quatro etapas, biblioteca e doze páginas zodiacais com axe-core. O relatório e as evidências ficam em `RELATORIO-CORRECAO-VISUAL-07.md` e `evidencias/correcao-visual-07/`.
