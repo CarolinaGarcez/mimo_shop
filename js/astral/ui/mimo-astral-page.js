@@ -5,6 +5,7 @@ import { createAscendantService } from '../services/ascendant.js';
 import { createNatalCalculationService } from '../core/natal-calculation.js';
 import { createAstralContentService } from '../services/sign-content.js';
 import { createCityPicker } from './city-picker.js';
+import { renderShareArt, SHARE_ART_FORMATS } from './share-art-canvas.js';
 
 const form = document.querySelector('#natal-form');
 const dateInput = document.querySelector('#birth-date');
@@ -37,15 +38,98 @@ const nextChapterButton = document.querySelector('#next-chapter-button');
 const chapterNavigation = document.querySelector('.astral-chapter-navigation');
 const openGrimoireButton = document.querySelector('#open-grimoire-button');
 const shareResultButton = document.querySelector('#share-result-button');
+const shareArtDialog = document.querySelector('#share-art-dialog');
+const shareArtCanvas = document.querySelector('#share-art-canvas');
+const shareArtTheme = document.querySelector('#share-art-theme');
+const shareArtCaption = document.querySelector('#share-art-caption');
+const shareArtStatus = document.querySelector('#share-art-status');
+const shareArtDownload = document.querySelector('#share-art-download');
+const shareArtNative = document.querySelector('#share-art-native');
+const shareArtCopy = document.querySelector('#share-art-copy');
+const shareArtBack = document.querySelector('#share-art-back');
+const closeShareArt = document.querySelector('#close-share-art');
 let activeStage = 'intro';
 const stageStack = ['intro'];
 let latestResult = null;
+let latestShareBlob = null;
+let shareRenderRevision = 0;
 let grimoireChapters = [];
 let activeChapter = 0;
 let turningChapter = false;
 let turnTimeout = 0;
 let touchStart = null;
 const stageCopy = { intro: 'Etapa 1 de 4 · O Portal', calculator: 'Etapa 2 de 4 · Sua Origem', results: 'Etapa 3 de 4 · A Revelação', grimoire: 'Etapa 4 de 4 · Seu Grimório Astral' };
+const effectsToggle = document.querySelector('#astral-effects-toggle');
+const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+const touchQuery = window.matchMedia('(pointer: coarse)');
+const decorativeLayer = document.createElement('div');
+decorativeLayer.className = 'astral-decorative-layer';
+decorativeLayer.setAttribute('aria-hidden', 'true');
+const cursorStar = document.createElement('img');
+cursorStar.className = 'astral-cursor-star';
+cursorStar.src = '/assets/astral/ornaments/star.webp';
+cursorStar.alt = '';
+cursorStar.width = 24;
+cursorStar.height = 24;
+decorativeLayer.append(cursorStar);
+for (let index = 0; index < 34; index += 1) {
+  const star = document.createElement('span');
+  star.className = 'astral-background-star';
+  star.style.setProperty('--star-x', `${(index * 37 + 11) % 100}%`);
+  star.style.setProperty('--star-y', `${(index * 61 + 7) % 100}%`);
+  star.style.setProperty('--star-size', `${index % 5 === 0 ? 3 : index % 3 === 0 ? 2 : 1}px`);
+  star.style.setProperty('--star-delay', `${(index % 9) * -0.7}s`);
+  decorativeLayer.append(star);
+}
+document.body.append(decorativeLayer);
+let effectsEnabled = localStorage.getItem('mimo-astral-effects') !== 'off' && !reducedMotionQuery.matches;
+const particles = [];
+let lastParticleAt = 0;
+function setEffectsEnabled(enabled) {
+  effectsEnabled = enabled && !reducedMotionQuery.matches;
+  document.body.classList.toggle('astral-effects-off', !effectsEnabled);
+  effectsToggle.setAttribute('aria-pressed', String(effectsEnabled));
+  effectsToggle.textContent = effectsEnabled ? 'Desativar efeitos' : 'Ativar efeitos';
+  if (!effectsEnabled) {
+    particles.forEach((particle) => particle.remove());
+    particles.length = 0;
+    cursorStar.style.opacity = '0';
+  }
+}
+setEffectsEnabled(effectsEnabled);
+effectsToggle.addEventListener('click', () => {
+  const next = !effectsEnabled;
+  localStorage.setItem('mimo-astral-effects', next ? 'on' : 'off');
+  setEffectsEnabled(next);
+});
+reducedMotionQuery.addEventListener('change', () => setEffectsEnabled(!reducedMotionQuery.matches && localStorage.getItem('mimo-astral-effects') !== 'off'));
+window.addEventListener('pointermove', (event) => {
+  if (!effectsEnabled || touchQuery.matches || document.hidden || event.pointerType === 'touch') return;
+  cursorStar.style.transform = `translate3d(${event.clientX + 10}px, ${event.clientY + 8}px, 0)`;
+  cursorStar.style.opacity = '0.9';
+  const now = performance.now();
+  if (now - lastParticleAt < 45 || particles.length >= (matchMedia('(max-width: 760px)').matches ? 5 : 12)) return;
+  lastParticleAt = now;
+  const particle = document.createElement('span');
+  particle.className = 'astral-cursor-particle';
+  particle.style.left = `${event.clientX}px`;
+  particle.style.top = `${event.clientY}px`;
+  decorativeLayer.append(particle);
+  particles.push(particle);
+  particle.addEventListener('animationend', () => {
+    particle.remove();
+    const position = particles.indexOf(particle);
+    if (position !== -1) particles.splice(position, 1);
+  }, { once: true });
+}, { passive: true });
+document.addEventListener('visibilitychange', () => {
+  document.body.classList.toggle('astral-tab-inactive', document.hidden);
+  if (document.hidden) {
+    particles.forEach((particle) => particle.remove());
+    particles.length = 0;
+    cursorStar.style.opacity = '0';
+  }
+});
 const MIN_YEAR = 1900;
 const MAX_YEAR = 2400;
 let calculating = false;
@@ -79,7 +163,7 @@ function decorateButton(button, iconName) {
 decorateButton(calculateButton, 'calendar');
 decorateButton(newCalculationButton, 'new-calculation');
 decorateButton(shareResultButton, 'share');
-for (const input of document.querySelectorAll('.astral-city-picker input[name="birth-country-search"], .astral-city-picker input[name="birth-city-search"]')) {
+for (const input of document.querySelectorAll('.astral-city-picker input[type="search"]')) {
   const label = input.closest('label');
   if (!label || label.querySelector('.astral-field-icon')) continue;
   const icon = node('img', 'astral-field-icon');
@@ -148,16 +232,126 @@ document.querySelector('#back-to-portal-button').addEventListener('click', () =>
 document.querySelector('#edit-data-button').addEventListener('click', () => setStage('calculator'));
 document.querySelector('#back-to-results-button').addEventListener('click', () => setStage('results'));
 document.querySelector('#open-grimoire-button').addEventListener('click', () => setStage('grimoire'));
-shareResultButton.addEventListener('click', async () => {
-  const positions = [['Sol', latestResult?.sun], ['Lua', latestResult?.moon], ['Ascendente', latestResult?.ascendant]];
-  const summary = positions.filter(([, body]) => body?.status === 'valid' && body.sign).map(([position, body]) => `${position}: ${body.sign}`);
-  const message = `Meu céu no Mimo Astral: ${summary.join(' · ')}`;
+function buildShareCaption(signs) {
+  const byName = new Map(signs.map((sign) => [sign.name, sign]));
+  const positions = [['sun', '☉ Meu Sol'], ['moon', '☾ Minha Lua'], ['ascendant', '↑ Meu Ascendente']];
+  const confirmed = positions.flatMap(([key, label]) => {
+    const body = latestResult?.[key];
+    const sign = body?.status === 'valid' ? byName.get(body.sign) : null;
+    return sign ? [`${label}: ${sign.name}`] : [];
+  });
+  const solar = latestResult?.sun?.status === 'valid' ? byName.get(latestResult.sun.sign) : null;
+  const lines = ['Descobri meu universo astral! ✨', '', ...confirmed, ''];
+  if (solar?.phrase) lines.push(solar.phrase, '');
+  lines.push('Descubra também o seu com o Mimo Astral.', '', '#MimoAstral #UniversoAstral #MimoDigital');
+  return lines.join('\n');
+}
+
+function selectedShareFormat() {
+  return document.querySelector('input[name="share-format"]:checked')?.value ?? 'story';
+}
+
+function setShareActionsDisabled(disabled) {
+  shareArtDownload.disabled = disabled;
+  shareArtNative.disabled = disabled;
+  shareArtCopy.disabled = disabled;
+}
+
+async function renderSharePreview() {
+  const revision = ++shareRenderRevision;
+  latestShareBlob = null;
+  setShareActionsDisabled(true);
+  shareArtStatus.textContent = 'Preparando a prévia local…';
   try {
-    if (navigator.share) await navigator.share({ title: 'Meu Mimo Astral', text: message, url: `${location.origin}/mimo-astral/` });
-    else { await navigator.clipboard.writeText(message); status.textContent = 'Resumo dos signos copiado para compartilhar.'; }
+    const signs = await contentService.loadSigns();
+    shareArtCaption.value = buildShareCaption(signs);
+    const format = selectedShareFormat();
+    const dimensions = SHARE_ART_FORMATS[format];
+    const renderCanvas = document.createElement('canvas');
+    const rendered = await renderShareArt(renderCanvas, { format, theme: shareArtTheme.value, chart: latestResult, signs });
+    if (revision !== shareRenderRevision) return;
+    shareArtCanvas.width = renderCanvas.width;
+    shareArtCanvas.height = renderCanvas.height;
+    shareArtCanvas.getContext('2d', { alpha: false }).drawImage(renderCanvas, 0, 0);
+    const confirmedSummary = rendered.confirmedPositions.map((key) => {
+      const label = key === 'sun' ? 'Sol' : key === 'moon' ? 'Lua' : 'Ascendente';
+      return `${label} em ${latestResult[key].sign}`;
+    });
+    shareArtCanvas.setAttribute('aria-label', `Prévia ${format === 'story' ? 'Stories' : 'Feed'}, ${dimensions.width} por ${dimensions.height} pixels. ${confirmedSummary.length ? confirmedSummary.join(', ') : 'Sem posições confirmadas.'}`);
+    const blob = await new Promise((resolve, reject) => shareArtCanvas.toBlob((value) => value ? resolve(value) : reject(new Error('O navegador não conseguiu exportar a imagem PNG.')), 'image/png'));
+    if (revision !== shareRenderRevision) return;
+    latestShareBlob = blob;
+    setShareActionsDisabled(false);
+    shareArtStatus.textContent = `Prévia pronta · ${rendered.theme} · ${dimensions.width} × ${dimensions.height} px · PNG.`;
   } catch (error) {
-    if (error?.name !== 'AbortError') status.textContent = 'Não foi possível compartilhar agora. Tente novamente.';
+    if (revision !== shareRenderRevision) return;
+    shareArtStatus.textContent = error?.message || 'Não foi possível preparar a imagem. Tente outra combinação.';
   }
+}
+
+function downloadShareArt() {
+  if (!latestShareBlob) return;
+  const url = URL.createObjectURL(latestShareBlob);
+  const anchor = document.createElement('a');
+  anchor.href = url;
+  anchor.download = `meu-universo-astral-${selectedShareFormat()}.png`;
+  document.body.append(anchor);
+  anchor.click();
+  anchor.remove();
+  window.setTimeout(() => URL.revokeObjectURL(url), 10_000);
+  shareArtStatus.textContent = 'Imagem PNG baixada neste dispositivo.';
+}
+
+shareResultButton.addEventListener('click', async () => {
+  if (!latestResult || latestResult.status === 'invalid') return;
+  shareArtDialog.showModal();
+  await renderSharePreview();
+});
+for (const control of document.querySelectorAll('input[name="share-format"]')) control.addEventListener('change', renderSharePreview);
+shareArtTheme.addEventListener('change', renderSharePreview);
+shareArtDownload.addEventListener('click', downloadShareArt);
+shareArtNative.addEventListener('click', async () => {
+  if (!latestShareBlob) return;
+  const file = new File([latestShareBlob], `meu-universo-astral-${selectedShareFormat()}.png`, { type: 'image/png' });
+  try {
+    let canShareFile = false;
+    try { canShareFile = typeof navigator.share === 'function' && typeof navigator.canShare === 'function' && navigator.canShare({ files: [file] }); } catch { canShareFile = false; }
+    if (canShareFile) {
+      await navigator.share({ files: [file], title: 'Meu universo astral', text: shareArtCaption.value });
+      shareArtStatus.textContent = 'Imagem compartilhada pelo menu do dispositivo.';
+    } else {
+      downloadShareArt();
+      shareArtStatus.textContent = 'Este navegador não compartilha arquivos por aqui; baixamos a imagem PNG para você compartilhar manualmente.';
+    }
+  } catch (error) {
+    if (error?.name === 'AbortError') shareArtStatus.textContent = 'Compartilhamento cancelado.';
+    else shareArtStatus.textContent = 'Não foi possível compartilhar agora. Você ainda pode baixar a imagem PNG.';
+  }
+});
+shareArtCopy.addEventListener('click', async () => {
+  try {
+    if (navigator.clipboard?.writeText) await navigator.clipboard.writeText(shareArtCaption.value);
+    else {
+      shareArtCaption.focus();
+      shareArtCaption.select();
+      if (!document.execCommand('copy')) throw new Error('copy command failed');
+    }
+    shareArtStatus.textContent = 'Legenda copiada.';
+  } catch {
+    shareArtStatus.textContent = 'Não foi possível copiar automaticamente. Selecione e copie a legenda no campo.';
+    shareArtCaption.focus();
+    shareArtCaption.select();
+  }
+});
+function closeShareDialog() {
+  if (shareArtDialog.open) shareArtDialog.close();
+}
+shareArtBack.addEventListener('click', closeShareDialog);
+closeShareArt.addEventListener('click', closeShareDialog);
+shareArtDialog.addEventListener('close', () => {
+  shareRenderRevision += 1;
+  latestShareBlob = null;
+  shareResultButton.focus({ preventScroll: true });
 });
 previousChapterButton.addEventListener('click', () => turnToChapter(activeChapter - 1));
 nextChapterButton.addEventListener('click', () => turnToChapter(activeChapter + 1));

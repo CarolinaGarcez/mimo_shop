@@ -35,6 +35,7 @@ const sourceFiles = [
   'entrega-digital.html',
   'index.html',
   'mimo-astral/index.html',
+  'assets/astral/backgrounds/galaxia.webp',
   'mimo-astral/signos/index.html',
   'mimo-astral/signos/aries/index.html',
   'mimo-astral/signos/touro/index.html',
@@ -77,6 +78,7 @@ const sourceFiles = [
   'js/astral/services/ascendant.js',
   'js/astral/core/natal-calculation.js',
   'js/astral/ui/city-picker.js',
+  'js/astral/ui/share-art-canvas.js',
   'js/astral/ui/mimo-astral-page.js',
   'js/astral/ui/mimo-astral-bootstrap.js',
   'vendor/astral/astronomy-engine-2.1.19.min.js',
@@ -656,14 +658,14 @@ if (robotsSitemaps.length !== 1 || robotsSitemaps[0] !== `${productionBase}/site
 }
 const sitemapCanonicalUrls = [
   ...[...canonicalPages.entries()]
-    .filter(([page]) => !page.startsWith('mimo-astral/signos/'))
+    .filter(([page]) => !page.startsWith('mimo-astral/'))
     .filter(([page]) => !/\bnoindex\b/i.test(readSource(page).match(/<meta\b[^>]*name="robots"[^>]*content="([^"]+)"/i)?.[1] ?? ''))
     .map(([, canonical]) => canonical),
   ...dynamicCanonicalPages.map(([, canonical]) => canonical),
 ].sort();
 if (new Set(sitemapCanonicalUrls).size !== sitemapCanonicalUrls.length) fail('public canonical URLs must be unique before sitemap generation');
-if (sitemapCanonicalUrls.some((url) => new URL(url).pathname.startsWith('/mimo-astral/signos/'))) {
-  fail('Mimo Astral sign pages must remain out of the production sitemap until launch approval');
+if (sitemapCanonicalUrls.some((url) => new URL(url).pathname.startsWith('/mimo-astral/'))) {
+  fail('all Mimo Astral pages must remain out of the production sitemap until launch approval');
 }
 
 const notFound = readSource('404.html');

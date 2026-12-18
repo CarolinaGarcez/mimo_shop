@@ -1,0 +1,44 @@
+{
+  "viewport": "1280x800",
+  "mobileViewport": "390x844",
+  "pages": [
+    "Capítulo I — O Sol: sua essência",
+    "Capítulo II — A Lua: seu universo emocional",
+    "Capítulo III — O Ascendente: sua expressão"
+  ],
+  "animatedTurns": [
+    {
+      "page": "Página 2 de 3",
+      "chapter": "Capítulo II — A Lua: seu universo emocional",
+      "controlsLockedDuringTurn": true
+    },
+    {
+      "page": "Página 3 de 3",
+      "chapter": "Capítulo III — O Ascendente: sua expressão",
+      "controlsLockedDuringTurn": true
+    },
+    {
+      "page": "Página 2 de 3",
+      "chapter": "Capítulo II — A Lua: seu universo emocional",
+      "controlsLockedDuringTurn": true
+    },
+    {
+      "page": "Página 1 de 3",
+      "chapter": "Capítulo I — O Sol: sua essência",
+      "controlsLockedDuringTurn": true
+    }
+  ],
+  "reducedMotionForwardBackward": true,
+  "keyboardArrowNavigation": true,
+  "horizontalMobileSwipe": true,
+  "mobileLayout": {
+    "width": 390,
+    "scrollWidth": 390,
+    "leftPage": "none",
+    "rightPage": 322
+  },
+  "boundaryButtonsDisabled": true,
+  "screenshotFrames": 95,
+  "recording": "docs\\mimo-astral\\evidencias\\implementacao-18\\virada-grimorio.gif",
+  "browserErrors": []
+}

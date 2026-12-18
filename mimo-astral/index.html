@@ -38,6 +38,7 @@
       <a href="/mimo-astral/signos/">Universo dos signos</a>
     </nav>
     <a class="astral-store-link" href="/">Voltar à Mimo Digital</a>
+    <button class="astral-effects-toggle" id="astral-effects-toggle" type="button" aria-pressed="true">Desativar efeitos</button>
   </header>
 
   <main id="conteudo-principal" class="astral-main">
@@ -91,17 +92,17 @@
         <div class="astral-form-grid">
           <div class="astral-field">
         <label for="birth-date"><img class="astral-field-icon" src="/assets/astral/icons/calendar.webp" width="24" height="24" alt="" decoding="async">Data de nascimento</label>
-            <input id="birth-date" name="date" type="date" required aria-describedby="birth-date-hint">
+            <input id="birth-date" type="date" required aria-describedby="birth-date-hint">
             <small id="birth-date-hint">Faixa computacional: 1900 a 2400. Datas futuras não são aceitas.</small>
           </div>
           <div class="astral-field">
         <label for="birth-time"><img class="astral-field-icon" src="/assets/astral/icons/time.webp" width="24" height="24" alt="" decoding="async">Horário de nascimento</label>
-            <input id="birth-time" name="time" type="time" step="60" required>
+            <input id="birth-time" type="time" step="60" required>
           </div>
         </div>
 
         <div class="astral-checkbox-field">
-          <input id="time-unknown" name="timeUnknown" type="checkbox">
+          <input id="time-unknown" type="checkbox">
           <label for="time-unknown">Não sei meu horário de nascimento</label>
           <p class="astral-time-unknown-note">Você ainda poderá descobrir informações sobre seu Sol e sua Lua. Sem o horário de nascimento, não será possível determinar seu Ascendente com segurança.</p>
         </div>
@@ -136,11 +137,51 @@
       <div id="results-content" hidden></div>
       <nav class="astral-results-actions" aria-label="Ações dos resultados">
         <button id="open-grimoire-button" class="astral-button" type="button" hidden>Abrir meu grimório astral</button>
-        <button id="share-result-button" class="astral-button astral-button-secondary" type="button" hidden>Compartilhar signos</button>
+        <button id="share-result-button" class="astral-button astral-button-secondary" type="button" hidden>Compartilhar meu universo astral</button>
         <button class="astral-button astral-button-secondary" id="edit-data-button" type="button">Editar meus dados</button>
         <button id="new-calculation-button" class="astral-button astral-button-text" type="button" hidden>Realizar novo cálculo</button>
       </nav>
     </section>
+    <dialog id="share-art-dialog" class="astral-share-dialog" aria-labelledby="share-art-title" aria-describedby="share-art-description">
+      <div class="astral-share-dialog-surface">
+        <header class="astral-share-dialog-heading">
+          <div>
+            <p class="astral-kicker">Sua imagem, feita neste dispositivo</p>
+            <h2 id="share-art-title">Compartilhe seu universo</h2>
+          </div>
+          <button id="close-share-art" class="astral-share-close" type="button" aria-label="Fechar personalização">×</button>
+        </header>
+        <p id="share-art-description">Escolha o formato e o tema. A prévia é a mesma imagem PNG que será baixada ou compartilhada.</p>
+        <div class="astral-share-controls">
+          <fieldset class="astral-share-formats">
+            <legend>Formato da imagem</legend>
+            <label><input type="radio" name="share-format" value="story" checked><span>Stories <small>1080 × 1920 · 9:16</small></span></label>
+            <label><input type="radio" name="share-format" value="feed"><span>Feed <small>1080 × 1350 · 4:5</small></span></label>
+          </fieldset>
+          <label class="astral-share-theme-label" for="share-art-theme">Tema visual
+            <select id="share-art-theme">
+              <option value="mystic">Universo Místico</option>
+              <option value="grimoire">Grimório Celestial</option>
+              <option value="cosmic">Céu Cósmico</option>
+            </select>
+          </label>
+        </div>
+        <div class="astral-share-preview-wrap">
+          <canvas id="share-art-canvas" width="1080" height="1920" aria-label="Prévia da arte astral personalizada">A prévia da arte astral será exibida aqui.</canvas>
+        </div>
+        <p id="share-art-status" class="astral-share-status" role="status" aria-live="polite" aria-atomic="true">Preparando a prévia…</p>
+        <label class="astral-share-caption-label" for="share-art-caption">Legenda personalizada
+          <textarea id="share-art-caption" rows="6" readonly></textarea>
+        </label>
+        <div class="astral-share-actions">
+          <button id="share-art-download" class="astral-button astral-button-secondary" type="button" disabled>Baixar PNG</button>
+          <button id="share-art-native" class="astral-button" type="button" disabled>Compartilhar imagem</button>
+          <button id="share-art-copy" class="astral-button astral-button-text" type="button" disabled>Copiar legenda</button>
+          <button id="share-art-back" class="astral-button astral-button-text" type="button">Voltar aos resultados</button>
+        </div>
+        <p class="astral-share-privacy">A arte e a legenda são geradas localmente. Nenhuma data, horário ou local de nascimento é incluído.</p>
+      </div>
+    </dialog>
     <section id="grimorio" class="astral-grimoire" aria-labelledby="titulo-grimorio" hidden>
       <div class="astral-book-page">
         <p class="astral-kicker" id="grimoire-chapter-label">Capítulo I — O Sol: sua essência</p>

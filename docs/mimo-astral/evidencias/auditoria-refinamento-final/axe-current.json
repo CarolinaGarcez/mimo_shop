@@ -1,0 +1,94 @@
+{
+  "axe": "4.14.1",
+  "previewUrl": "http://127.0.0.1:8822/mimo-astral/",
+  "viewport": "1440x900 CSS px",
+  "zoom": "100% viewport",
+  "scans": {
+    "portal-mobile-390": [],
+    "portal": [],
+    "calculadora": [],
+    "revelacao-unknown-time": [],
+    "grimorio": [],
+    "biblioteca-zodiacal": [],
+    "signo-aries": [],
+    "signo-touro": [],
+    "signo-gemeos": [],
+    "signo-cancer": [],
+    "signo-leao": [],
+    "signo-virgem": [],
+    "signo-libra": [],
+    "signo-escorpiao": [],
+    "signo-sagitario": [],
+    "signo-capricornio": [],
+    "signo-aquario": [],
+    "signo-peixes": []
+  },
+  "browserErrors": [],
+  "mobileLayout": {
+    ".astral-main": {
+      "left": 8,
+      "right": 382,
+      "width": 374,
+      "scrollWidth": 374,
+      "clientWidth": 374,
+      "minWidth": "0px",
+      "maxWidth": "none",
+      "transform": "none"
+    },
+    ".astral-intro": {
+      "left": 8,
+      "right": 382,
+      "width": 374,
+      "scrollWidth": 374,
+      "clientWidth": 374,
+      "minWidth": "auto",
+      "maxWidth": "none",
+      "transform": "matrix(1, 0, 0, 1, 0, 0)"
+    },
+    ".astral-hero-art": {
+      "left": 24,
+      "right": 366,
+      "width": 342,
+      "scrollWidth": 342,
+      "clientWidth": 342,
+      "minWidth": "0px",
+      "maxWidth": "none",
+      "transform": "none"
+    },
+    ".astral-mandala": {
+      "left": 26.838754653930664,
+      "right": 363.16126441955566,
+      "width": 336.322509765625,
+      "scrollWidth": 328,
+      "clientWidth": 328,
+      "minWidth": "0px",
+      "maxWidth": "none",
+      "transform": "matrix(0.99967, 0.0257039, -0.0257039, 0.99967, 0, 0)"
+    }
+  },
+  "emptyFormValidation": {
+    "summaryVisible": true,
+    "summaryText": "Revise os dados:Informe a data de nascimento.Informe o horário ou marque que não sabe o horário.Selecione uma cidade válida nas sugestões.",
+    "focus": "birth-date"
+  },
+  "totals": {
+    "portal-mobile-390": 0,
+    "portal": 0,
+    "calculadora": 0,
+    "revelacao-unknown-time": 0,
+    "grimorio": 0,
+    "biblioteca-zodiacal": 0,
+    "signo-aries": 0,
+    "signo-touro": 0,
+    "signo-gemeos": 0,
+    "signo-cancer": 0,
+    "signo-leao": 0,
+    "signo-virgem": 0,
+    "signo-libra": 0,
+    "signo-escorpiao": 0,
+    "signo-sagitario": 0,
+    "signo-capricornio": 0,
+    "signo-aquario": 0,
+    "signo-peixes": 0
+  }
+}

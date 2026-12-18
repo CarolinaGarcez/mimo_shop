@@ -211,7 +211,7 @@
         "shareArt": null,
         "elementIcon": "assets/astral/symbols/element-agua.webp",
         "modalityIcon": "assets/astral/symbols/modality-cardinal.webp",
-        "rulerIcon": "assets/astral/icons/planet-lua.webp"
+        "rulerIcon": "assets/astral/icons/moon.webp"
       }
     },
     {
@@ -264,7 +264,7 @@
         "shareArt": null,
         "elementIcon": "assets/astral/symbols/element-fogo.webp",
         "modalityIcon": "assets/astral/symbols/modality-fixa.webp",
-        "rulerIcon": "assets/astral/icons/planet-sol.webp"
+        "rulerIcon": "assets/astral/icons/sun.webp"
       }
     },
     {

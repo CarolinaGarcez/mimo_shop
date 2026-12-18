@@ -46,14 +46,29 @@ test('contains the twelve tropical signs with unique slugs, expected metadata an
     assert.ok(Array.isArray(sign.potentialities) && sign.potentialities.length >= 3);
     assert.ok(Array.isArray(sign.challenges) && sign.challenges.length >= 3);
     assert.match(sign.illustrationPath, /^assets\/astral\/zodiac\/[a-z]+\.webp$/);
-    assert.deepEqual(Object.keys(sign.visualSettings), ['palette', 'principalIllustration', 'background', 'graphicElements', 'shareArt']);
+    assert.deepEqual(Object.keys(sign.visualSettings).sort(), [
+      'background', 'elementIcon', 'graphicElements', 'modalityIcon',
+      'palette', 'principalIllustration', 'rulerIcon', 'shareArt',
+    ]);
     assert.match(sign.visualSettings.palette.primary, /^#[\da-f]{6}$/i);
     assert.match(sign.visualSettings.palette.secondary, /^#[\da-f]{6}$/i);
     assert.equal(sign.visualSettings.palette.background, '#21162F');
     assert.equal(sign.visualSettings.principalIllustration, sign.illustrationPath);
     assert.equal(sign.visualSettings.background, null);
-    assert.deepEqual(sign.visualSettings.graphicElements, []);
+    assert.deepEqual(sign.visualSettings.graphicElements, [
+      `assets/astral/constellations/${sign.slug}.webp`,
+      `assets/astral/symbols/${sign.slug}.webp`,
+    ]);
     assert.equal(sign.visualSettings.shareArt, null);
+    for (const assetPath of [
+      sign.visualSettings.principalIllustration,
+      ...sign.visualSettings.graphicElements,
+      sign.visualSettings.elementIcon,
+      sign.visualSettings.modalityIcon,
+      sign.visualSettings.rulerIcon,
+    ]) {
+      assert.ok(assetsData.assets.some((asset) => asset.path.slice(1) === assetPath), `${sign.slug} visual metadata references a published local asset`);
+    }
     assert.equal(sign.phrase, approvedPhrases.get(sign.name));
     assert.deepEqual(Object.keys(sign.interpretations).sort(), ['ascendant', 'moon', 'sun']);
   }
@@ -71,7 +86,11 @@ test('each generated sign page and the zodiac library use the official illustrat
   for (const sign of signsData.signs) {
     const html = await readFile(resolve(repositoryRoot, `mimo-astral/signos/${sign.slug}/index.html`), 'utf8');
     assert.ok(html.includes(`https://mimo-shop.pages.dev/mimo-astral/signos/${sign.slug}/`));
-    assert.ok(html.includes(`<h1 id="sign-title"><span aria-hidden="true">${sign.symbol}</span> ${sign.name}</h1>`));
+    const heading = html.match(/<h1 id="sign-title">([\s\S]*?)<\/h1>/)?.[1];
+    assert.ok(heading, `${sign.slug} page has its primary heading`);
+    assert.ok(heading.includes(`<img class="astral-sign-symbol" src="/assets/astral/symbols/${sign.slug}.webp"`), `${sign.slug} heading uses the official symbol asset`);
+    assert.ok(heading.includes('alt="">'), `${sign.slug} symbol is decorative because the sign name is visible in the same heading`);
+    assert.ok(heading.endsWith(` ${sign.name}`), `${sign.slug} heading ends with the correct sign name`);
     assert.ok(html.includes(sign.interpretations.sun));
     assert.ok(html.includes(sign.interpretations.moon));
     assert.ok(html.includes(sign.interpretations.ascendant));
@@ -113,8 +132,10 @@ test('loads sign content and only the published Universo Místico products from 
   assert.deepEqual(collection.map((product) => product.id), ['calendario-poster-2027-universo-mistico']);
   assert.equal(collection[0].status, 'published');
   assert.equal(collection[0].purchaseEnabled, true);
-  assert.equal(positions.sun.id, 'sol');
-  assert.equal(positions.moon.id, 'lua');
+  assert.equal(positions.sun.id, 'sun-ornamental');
+  assert.equal(positions.moon.id, 'moon-ornamental');
+  assert.equal(positions.ascendant.id, 'ascendant-ornamental');
+  assert.ok([positions.sun, positions.moon, positions.ascendant].every((asset) => asset.category === 'position-illustration'));
   assert.deepEqual(requests.sort(), ['/data/astral/assets/manifest.json', '/data/astral/signs/signs.json', '/data/products.json']);
   assert.ok(requests.every((url) => url.startsWith('/data/')));
 });

@@ -1,4 +1,4 @@
-﻿import fs from 'node:fs';
+import fs from 'node:fs';
 import path from 'node:path';
 const root = process.cwd();
 const archive = JSON.parse(fs.readFileSync(path.join(root, 'docs/mimo-astral/evidencias/refinamento-final-02/inventario-zip.json'), 'utf8'));
@@ -32,7 +32,10 @@ function application(asset) {
     case 'zodiac-symbol': return 'Resultados, biblioteca e página individual correspondente';
     case 'constellation': return 'Grimório, biblioteca e página individual correspondente';
     case 'stage-background': return 'Fundo da etapa correspondente; mobile/desktop conforme viewport';
-    case 'ui-icon': return asset.id === 'icon-instagram' ? 'Link do Instagram Mimo Digital no footer Astral' : asset.purpose.replace('Ícone', 'Interface').replace(/\.$/, '');
+    case 'ui-icon':
+      if (asset.id === 'icon-instagram') return 'Link do Instagram Mimo Digital no footer Astral';
+      if (['icon-sun', 'icon-moon'].includes(asset.id)) return `${asset.purpose.replace(/\.$/, '')}; compartilhado como referência decorativa da regência tradicional, sem indicar posição calculada`;
+      return asset.purpose.replace('Ícone', 'Interface').replace(/\.$/, '');
     case 'element': return 'Resultados, biblioteca zodiacal e páginas individuais';
     case 'modality': return 'Resultados, biblioteca zodiacal e páginas individuais';
     case 'rulership-icon': return 'Página individual do signo; regência tradicional, sem representar posição calculada';

@@ -127,3 +127,23 @@ A rota `/mimo-astral/` usa o controlador de etapas em `js/astral/ui/mimo-astral-
 O controlador central em `js/astral/ui/mimo-astral-page.js` registra uma entrada-base para o Portal, cria estado por etapa e trata `popstate` para Voltar/Avançar. Só a etapa ativa permanece visível (`hidden`), recebe heading de nível 1 e foco programático; títulos das etapas inativas usam nível 2. O capítulo gerado do Grimório começa em nível 2, subordinado ao título da etapa. `city-picker.js` fecha autocompletes por Escape e preserva seleção e navegação por teclado.
 
 A revisão CV07 verificou 14 combinações de dimensões/escala, as quatro etapas, biblioteca e doze páginas zodiacais com axe-core. O relatório e as evidências ficam em `RELATORIO-CORRECAO-VISUAL-07.md` e `evidencias/correcao-visual-07/`.
+
+## Implementação 18 — animações e movimento
+
+O módulo de UI controla rastro/cursor, estrelas, movimento ornamental, transições entre as quatro etapas e entrada de cartas. O controle desativa os efeitos, respeita `prefers-reduced-motion` e suspende a atividade quando a aba fica oculta ou a tela não está ativa. O Grimório mantém viradas e estado de capítulo em um único controlador, com teclado e toque.
+
+## Implementação 19 — compartilhamento social
+
+`js/astral/ui/share-art-canvas.js` desenha prévia e exportação PNG com o mesmo Canvas, usando fontes e imagens locais. A Web Share API só é chamada após ação explícita e depois de conferir suporte a arquivos; download e cópia de legenda são alternativas. Imagens e legendas omitem posições não confirmadas e dados de nascimento/localização.
+
+## Auditoria final
+
+- Todas as rotas Astral permanecem na allowlist do build de preview, mas o sitemap gerado omite `/mimo-astral/` até autorização de lançamento.
+- A preferência de efeitos pode persistir em `localStorage`; dados de nascimento e resultados não são persistidos pelo fluxo auditado.
+- A política principal precisa descrever o processamento local e a preferência de efeitos antes da publicação; não foi modificada nesta auditoria conforme a restrição de preservar a loja.
+
+## Validação independente do Ascendente — Implementação 22
+
+A validação externa do algoritmo geométrico foi feita fora do runtime usando Swiss Ephemeris 2.10.04 (swetest64.exe) como implementação independente. Foram comparados 32 casos sintéticos originais e três comparações numéricas suplementares, após fornecer instantes UTC resolvidos e coordenadas equivalentes, com zodíaco tropical e interseção oriental da eclíptica/horizonte. Critério formal: diferença circular ≤ 0,01°; máximo observado 0,002147°; concordância de signo em todos os resultados definidos.
+
+Swiss Ephemeris não é dependência do Mimo Astral e não é carregado pelo build. A conclusão vale para os casos, entradas, versão e convenções documentados; não é certificação universal. A validação preserva estados incertos e não seleciona uma hora ambígua nem inventa instante para hora inexistente/desconhecida. A comparação manual Astro-Seek permanece complementar. Ver relatório 22 para opções, hash do executável, saídas e limitações.

@@ -1,0 +1,135 @@
+{
+  "fixture": "Dados fictÃ­cios de QA: combinaÃ§Ãµes sintÃ©ticas dos doze signos; nÃ£o correspondem a uma pessoa real.",
+  "files": [
+    {
+      "name": "universo-mistico-stories",
+      "format": "story",
+      "theme": "mystic",
+      "width": 1080,
+      "height": 1920,
+      "type": "image/png",
+      "bytes": 625297,
+      "confirmed": [
+        "ascendant"
+      ]
+    },
+    {
+      "name": "grimorio-celestial-stories",
+      "format": "story",
+      "theme": "grimoire",
+      "width": 1080,
+      "height": 1920,
+      "type": "image/png",
+      "bytes": 306947,
+      "confirmed": [
+        "sun",
+        "ascendant"
+      ]
+    },
+    {
+      "name": "ceu-cosmico-stories",
+      "format": "story",
+      "theme": "cosmic",
+      "width": 1080,
+      "height": 1920,
+      "type": "image/png",
+      "bytes": 636065,
+      "confirmed": []
+    },
+    {
+      "name": "universo-mistico-feed",
+      "format": "feed",
+      "theme": "mystic",
+      "width": 1080,
+      "height": 1350,
+      "type": "image/png",
+      "bytes": 516923,
+      "confirmed": [
+        "ascendant"
+      ]
+    },
+    {
+      "name": "grimorio-celestial-feed",
+      "format": "feed",
+      "theme": "grimoire",
+      "width": 1080,
+      "height": 1350,
+      "type": "image/png",
+      "bytes": 152314,
+      "confirmed": [
+        "moon",
+        "ascendant"
+      ]
+    },
+    {
+      "name": "ceu-cosmico-feed",
+      "format": "feed",
+      "theme": "cosmic",
+      "width": 1080,
+      "height": 1350,
+      "type": "image/png",
+      "bytes": 580735,
+      "confirmed": []
+    }
+  ],
+  "allTwelveSignsRendered": [
+    "aries",
+    "touro",
+    "gemeos",
+    "cancer",
+    "leao",
+    "virgem",
+    "libra",
+    "escorpiao",
+    "sagitario",
+    "capricornio",
+    "aquario",
+    "peixes"
+  ],
+  "uncertainConfirmedPositions": [
+    "moon"
+  ],
+  "unknownTimeConfirmedPositions": [
+    "sun"
+  ],
+  "initialPreview": {
+    "width": 1080,
+    "height": 1920,
+    "caption": "Descobri meu universo astral! ✨\n\n☉ Meu Sol: Touro\n☾ Minha Lua: Capricórnio\n↑ Meu Ascendente: Leão\n\nTenho raízes na terra e encontro magia na beleza das coisas simples.\n\nDescubra também o seu com o Mimo Astral.\n\n#MimoAstral #UniversoAstral #MimoDigital",
+    "fonts": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "open": true,
+    "focusInside": true
+  },
+  "feedPreview": {
+    "width": 1080,
+    "height": 1350,
+    "status": "Prévia pronta · Céu Cósmico · 1080 × 1350 px · PNG."
+  },
+  "nativeShare": {
+    "file": "meu-universo-astral-story.png",
+    "type": "image/png",
+    "text": "Descobri meu universo astral! ✨\n\n☉ Meu Sol: Touro\n☾ Minha Lua: Capricórnio\n↑ Meu Ascendente: Leão\n\nTenho raízes na terra e encontro magia na beleza das coisas simples.\n\nDescubra também o seu com o Mimo Astral.\n\n#MimoAstral #UniversoAstral #MimoDigital"
+  },
+  "copiedCaptionPrivacy": true,
+  "downloadAction": {
+    "name": "meu-universo-astral-story.png",
+    "href": "blob:http://127.0.0.1:8822/38f3e93d-c693-4c41-ab3d-937a5506b548"
+  },
+  "cancelledShareHandled": true,
+  "unsupportedShareFallback": true,
+  "mobile": {
+    "width": 390,
+    "scrollWidth": 390,
+    "dialog": 378,
+    "canvasWidth": 204.125,
+    "canvasHeight": 362.90625,
+    "caption": true
+  },
+  "browserErrors": [],
+  "failedRequests": []
+}

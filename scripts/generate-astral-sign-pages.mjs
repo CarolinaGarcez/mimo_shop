@@ -22,7 +22,8 @@ function page(sign, position) {
   const description = descriptionFor(sign);
   const artwork = `/assets/astral/zodiac/${sign.slug}.webp`;
   const list = (items) => `<ul>${items.map((item) => `<li>${escapeHtml(item)}</li>`).join('')}</ul>`;
-  const rulerSlug = ({ Sol: 'sol', Lua: 'lua', Mercúrio: 'mercurio', 'Vênus': 'venus', Marte: 'marte', 'Júpiter': 'jupiter', Saturno: 'saturno', Urano: 'urano', Netuno: 'netuno', 'Plutão': 'plutao' })[sign.traditionalRuler];
+  const rulerSlug = ({ Sol: 'sun', Lua: 'moon', Mercúrio: 'mercurio', 'Vênus': 'venus', Marte: 'marte', 'Júpiter': 'jupiter', Saturno: 'saturno', Urano: 'urano', Netuno: 'netuno', 'Plutão': 'plutao' })[sign.traditionalRuler];
+  const rulerIconPath = rulerSlug === 'sun' || rulerSlug === 'moon' ? `${rulerSlug}.webp` : `planet-${rulerSlug}.webp`;
   const interpretation = (label, text) => `<section class="astral-sign-content-section"><h2>${label}</h2><p>${escapeHtml(text)}</p></section>`;
   return `<!doctype html>
 <html lang="pt-BR">
@@ -50,7 +51,7 @@ function page(sign, position) {
 <body class="astral-page astral-sign-page">
   <a class="astral-skip-link" href="#conteudo-signo">Pular para o conteúdo</a>
   <header class="astral-header">
-    <a class="astral-brand" href="/mimo-astral/" aria-label="Mimo Astral — início"><img class="astral-brand-logo" src="/assets/astral/logos/mimo-digital-gold.webp" width="782" height="706" alt="Mimo Digital"><span class="astral-brand-divider" aria-hidden="true"></span><span><strong>Mimo Astral</strong><small>Seu universo nas estrelas</small></span></a>
+    <a class="astral-brand" href="/mimo-astral/"><img class="astral-brand-logo" src="/assets/astral/logos/mimo-digital-gold.webp" width="782" height="706" alt="Mimo Digital"><span class="astral-brand-divider" aria-hidden="true"></span><span><strong>Mimo Astral</strong><small>Seu universo nas estrelas</small></span></a>
     <nav aria-label="Navegação do Mimo Astral">
       <span class="astral-step-indicator">${escapeHtml(sign.name)}</span>
       <a href="/mimo-astral/signos/">Universo dos signos</a>
@@ -68,7 +69,7 @@ function page(sign, position) {
       <dl class="astral-sign-facts">
         <div><dt>Elemento</dt><dd><img class="astral-fact-icon" src="/assets/astral/symbols/element-${({ Fogo: 'fogo', Terra: 'terra', Ar: 'ar', Água: 'agua' })[sign.element]}.webp" width="28" height="28" alt="">${escapeHtml(sign.element)}</dd></div>
         <div><dt>Modalidade</dt><dd><img class="astral-fact-icon" src="/assets/astral/symbols/modality-${({ Cardinal: 'cardinal', Fixa: 'fixa', Mutável: 'mutavel' })[sign.modality]}.webp" width="28" height="28" alt="">${escapeHtml(sign.modality)}</dd></div>
-        <div><dt>Regência tradicional</dt><dd><img class="astral-fact-icon" src="/assets/astral/icons/planet-${rulerSlug}.webp" width="28" height="28" alt="">${escapeHtml(sign.traditionalRuler)} <small>(referência simbólica; não é posição calculada)</small></dd></div>
+        <div><dt>Regência tradicional</dt><dd><img class="astral-fact-icon" src="/assets/astral/icons/${rulerIconPath}" width="28" height="28" alt="">${escapeHtml(sign.traditionalRuler)} <small>(referência simbólica; não é posição calculada)</small></dd></div>
         ${sign.modernRuler ? `<div><dt>Regência moderna em algumas correntes</dt><dd>${escapeHtml(sign.modernRuler)}</dd></div>` : ''}
       </dl>
       <blockquote class="astral-sign-phrase">“${escapeHtml(sign.phrase)}”</blockquote>
@@ -140,7 +141,7 @@ function indexPage() {
 </head>
 <body class="astral-page astral-sign-page">
   <a class="astral-skip-link" href="#lista-signos">Pular para os signos</a>
-  <header class="astral-header"><a class="astral-brand" href="/mimo-astral/" aria-label="Mimo Astral — início"><img class="astral-brand-logo" src="/assets/astral/logos/mimo-digital-gold.webp" width="782" height="706" alt="Mimo Digital"><span class="astral-brand-divider" aria-hidden="true"></span><span><strong>Mimo Astral</strong><small>Seu universo nas estrelas</small></span></a><nav aria-label="Navegação do Mimo Astral"><span class="astral-step-indicator">Biblioteca zodiacal</span><a href="/mimo-astral/signos/" aria-current="page">Universo dos signos</a></nav><a class="astral-store-link" href="/">Voltar à Mimo Digital</a></header>
+  <header class="astral-header"><a class="astral-brand" href="/mimo-astral/"><img class="astral-brand-logo" src="/assets/astral/logos/mimo-digital-gold.webp" width="782" height="706" alt="Mimo Digital"><span class="astral-brand-divider" aria-hidden="true"></span><span><strong>Mimo Astral</strong><small>Seu universo nas estrelas</small></span></a><nav aria-label="Navegação do Mimo Astral"><span class="astral-step-indicator">Biblioteca zodiacal</span><a href="/mimo-astral/signos/" aria-current="page">Universo dos signos</a></nav><a class="astral-store-link" href="/">Voltar à Mimo Digital</a></header>
   <main class="astral-main astral-sign-main">
     <section class="astral-intro astral-sign-hero"><p class="astral-kicker">Um zodíaco para explorar</p><h1>Os doze signos</h1><p class="astral-lead">Símbolos, elementos, modalidades e interpretações autorais para acompanhar sua curiosidade.</p><p>As leituras são possibilidades simbólicas, não diagnósticos nem afirmações científicas sobre personalidade.</p></section>
     <section id="lista-signos" class="astral-results" aria-labelledby="all-signs-title"><div class="astral-section-heading"><h2 id="all-signs-title">Escolha um signo</h2></div>

@@ -182,3 +182,53 @@
 - Frases autorais das cartas, Grimório e páginas de signo usam Bellefair itálico. Ampliados ritmo de linha e respiro, com ações principal e secundárias diferenciadas.
 - Fontes WOFF2 e licenças OFL permanecem locais. Screenshots antes/depois em `evidencias/refinamento-artistico-01/`; branch `feature/calculadora-astral`, sem merge/deploy.
 - Refinamento artístico 01 implementado; evidências e auditoria em RELATORIO-REFINAMENTO-ARTISTICO-01.md.
+## Implementação 18
+
+- Adicionada atmosfera animada discreta, cursor mágico e rastro com limite/limpeza.
+- Adicionadas transições entre etapas e entrada sequencial das cartas com artes oficiais.
+- Adicionado controle acessível para efeitos e suporte a movimento reduzido, toque e abas inativas.
+- Adicionado indicador CSS durante o cálculo astronômico local.
+- Incluído na allowlist o fundo oficial `galaxia.webp`, já referenciado pelos estilos do Portal, para evitar resposta 404 no preview.
+- Preview local compilado e gravação real em `evidencias/implementacao-18/efeitos-desktop.gif`.
+- Validada e gravada a virada do Grimório para frente/trás, teclado, toque e movimento reduzido.
+## Implementação 19
+
+- Adicionado diálogo acessível de personalização de artes sociais.
+- Adicionadas composições locais Canvas para Stories e Feed nos temas Universo Místico, Grimório Celestial e Céu Cósmico.
+- Adicionados download PNG, Web Share API com verificação de suporte, fallback, cópia de legenda e tratamento de cancelamento.
+- Arte e legenda usam somente resultados confirmados e não incluem dados de nascimento/localização.
+- Adicionadas seis PNG fictícias de QA nos dois formatos e três temas.
+# Auditoria integrada do refinamento final
+
+- Corrigido o gerador do sitemap para manter fora todas as rotas `/mimo-astral/` até autorização de lançamento.
+- Atualizado o roteiro de QA CV07 para testar os tamanhos 1024 e 375 px, contar separadamente ícones de posição e artes, e permitir omissão correta de frases sem confirmação.
+- Recriado o preview local em `backups/mimo-astral-preview-16b`; `npm audit` não reportou vulnerabilidades.
+- Suíte Astral: 108/114 aprovados; seis falhas preexistentes nas verificações de manifesto/assets e conteúdo de signos permanecem documentadas.
+
+## Resultado da auditoria integrada
+
+- Corrigido o nome acessível da marca no template das páginas zodiacais; axe-core 4.14.1 repetido em 17 etapas/rotas sem violações.
+- Confirmada a omissão de `/mimo-astral/` no sitemap gerado do preview.
+- Registrada a lacuna de privacidade e a falha do carrossel de campanha existente como pendências; sem mudança na loja comercial.
+- Registro histórico anterior à Implementação 22. A validação geométrica independente foi concluída no escopo testado; a comparação manual Astro-Seek permanece complementar. A revisão visual e os demais gates de lançamento continuam separados.
+
+
+## Implementação 20 — estabilização técnica
+
+- Atualizados os contratos dos testes de manifesto, ilustrações, transparência, metadados zodiacais, estrutura das páginas e ícones para refletir assets e marcação atuais, preservando hashes e validação do conteúdo real.
+- Sol/Lua compartilham os ícones locais existentes na regência tradicional; manifesto e geradores deixam de publicar referências duplicadas.
+- Reduzida a mandala em 7 px por lado somente no viewport mobile, preservando proporção e animação; sem overflow global.
+- Preview reconstruído: 479 arquivos; 114/114 testes; npm audit sem vulnerabilidades; QA browser de compartilhamento sem erros.
+- Relatório registra as seis falhas, contratos e evidências. Sem mudança da loja principal, merge ou deploy.
+
+## Implementação 23 — auditoria final v1 (18/12/2026)
+
+Matriz 100% do portal, biblioteca, signos e estados de resultado/grimório percorreu nove viewports em Chrome headless sem overflow horizontal; axe 4.14.1 não encontrou violações em 18 estados; suíte Astral 114/114, npm audit (0 vulnerabilidades), build allowlist (479 arquivos) e diff check passaram. O formulário não foi medido com hidratação confirmada em 1920×1080 e 1280×800, zoom real de 200% não está disponível no headless e o teste do carrossel comercial terminou por timeout inconclusivo. Estado **bloqueado** para aceite técnico final. Detalhes e limites em `RELATORIO-FINAL-MIMO-ASTRAL-V1.md`. Aguardar aprovação visual humana e autorização expressa; sem merge/deploy.
+
+## Implementação 22 — validação geométrica independente do Ascendente
+
+- Comparados os 32 casos de referência originais e três comparações numéricas suplementares com Swiss Ephemeris 2.10.04, executado fora do produto e sem nova dependência.
+- Tolerância formal: 0,01°; diferença máxima observada: 0,002147°; signos definidos em concordância.
+- Preservadas as ressalvas dos horários ambíguos, inexistentes e desconhecidos, do caso próximo à divisa e dos resultados incertos.
+- Validação geométrica independente concluída dentro do escopo testado. Astro-Seek manual é validação complementar futura, sem caráter impeditivo isolado. Nenhuma fórmula astronômica foi alterada.
+- npm run test:astral: 114/114 aprovados. Limitações metodológicas e parâmetros reproduzíveis no relatório 22.

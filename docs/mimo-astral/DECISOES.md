@@ -102,6 +102,10 @@ Rejeitar latitude |φ| ≥ 89,999° por ambiguidade do meridiano local polar; re
 ## D20 — Comparação externa do ascendente ainda não certificada
 
 Astro.com publica fórmula e resolução de quadrantes em tabela técnica de casas, permitindo comparação algébrica. Neste ambiente a página de cálculo do Astro.com não forneceu uma sessão/chart reproduzível e Astro-Seek respondeu HTTP 403 às URLs de cálculo; não fabricar saídas. A comparação direta com resultados de ambos os sites continua pendente e deve preceder a aprovação final de precisão.
+
+## D21 — Ferramenta experimental fora do sitemap até autorização
+
+Manter todas as rotas `/mimo-astral/` fora do sitemap público enquanto não houver aprovação visual e autorização expressa de lançamento. O build local pode conter essas páginas para revisão; isso não constitui publicação. A política principal de privacidade precisa explicar o processamento local da ferramenta antes de qualquer lançamento, sem introduzir links comerciais ou alterações na loja nesta auditoria.
 ## Decisões — Implementação 08
 
 - A página é um documento HTML standalone, publicado em `/mimo-astral/`; CSS próprio fica sob os seletores `.astral-page` e `.astral-*`, sem carregar os estilos da loja.
@@ -123,3 +127,9 @@ Astro.com publica fórmula e resolução de quadrantes em tabela técnica de cas
 - Implementação 13: usar WebP de qualidade 0,98 para fundo, elementos celestes e ilustrações; manter os arquivos fonte em alta resolução e as duas logos fornecidas byte a byte.
 - Implementação 13: associar visualmente a arte de trigo a Virgem (o nome original não contém o signo) e manter os caminhos ASCII previstos no catálogo. Os assets entram no catálogo de conteúdo, mas não são renderizados antes da etapa de layout.
 - Implementação 13: não recortar a prancha de elementos nem extrair símbolos de mockups. Falta de fontes independentes é registrada para decisão posterior.
+
+## D22 — Validação independente delimitada do Ascendente
+
+A validação geométrica comparativa está concluída dentro do escopo documentado: 32 casos sintéticos originais e três comparações numéricas suplementares confrontados com Swiss Ephemeris 2.10.04. Usar tolerância angular de 0,01°; a maior diferença registrada foi 0,002147°, e todos os signos definidos coincidiram. O software externo foi usado apenas como referência de auditoria, fora do runtime e sem dependência no produto. Não alterar fórmulas com base em diferenças inferiores ao limite aceito.
+
+Essa conclusão não afirma precisão universal, certificação científica ou validação de todos os instantes/localidades. Resultados incertos continuam incertos; hora inexistente/desconhecida não gera instante artificial. Astro-Seek manual fica como confirmação complementar futura, não bloqueante por si só. Parâmetros, observações, versão e saídas originais estão preservados em RELATORIO-VALIDACAO-EXTERNA-ASCENDENTE.md.

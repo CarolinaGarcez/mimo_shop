@@ -1,4 +1,4 @@
-﻿.astral-page {
+.astral-page {
   --astral-ink: #283044;
   --astral-muted: #596174;
   --astral-paper: #fbf8f2;
@@ -246,6 +246,57 @@
 @media (prefers-reduced-motion: reduce) {
   .astral-page *, .astral-page *::before, .astral-page *::after { scroll-behavior: auto !important; animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
   .astral-home-page { scroll-behavior: auto !important; }
+}
+
+/* Implementação 19 — personalização e exportação local de artes sociais. */
+.astral-home-page .astral-share-dialog {
+  width: min(92vw, 74rem); max-width: none; max-height: 92svh; padding: 0;
+  overflow: auto; border: 1px solid #dcc197; border-radius: 1.1rem;
+  background: #21162f; color: #fcf6ef; box-shadow: 0 1.4rem 5rem rgb(0 0 0 / 50%);
+}
+.astral-home-page .astral-share-dialog::backdrop { background: rgb(12 8 18 / 78%); backdrop-filter: blur(4px); }
+.astral-home-page .astral-share-dialog-surface { padding: clamp(1rem, 3vw, 2rem); }
+.astral-home-page .astral-share-dialog-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; }
+.astral-home-page .astral-share-dialog-heading .astral-kicker { margin: 0 0 .25rem; color: #e4c991; }
+.astral-home-page .astral-share-dialog-heading h2 { margin: 0; color: #fcf6ef; font: clamp(1.5rem, 3vw, 2rem)/1.2 "Young Serif", Georgia, serif; }
+.astral-home-page .astral-share-dialog #share-art-description { max-width: 55rem; margin: .5rem 0 1rem; color: #eadfce; }
+.astral-home-page .astral-share-close { flex: 0 0 2.75rem; width: 2.75rem; height: 2.75rem; border: 1px solid rgb(220 193 151 / 60%); border-radius: 50%; background: transparent; color: #fcf6ef; font-size: 1.65rem; line-height: 1; cursor: pointer; }
+.astral-home-page .astral-share-controls { display: grid; grid-template-columns: minmax(15rem, .85fr) minmax(12rem, .55fr); gap: 1rem; align-items: end; }
+.astral-home-page .astral-share-formats { display: flex; flex-wrap: wrap; gap: .6rem; min-width: 0; margin: 0; padding: 0; border: 0; }
+.astral-home-page .astral-share-formats legend,
+.astral-home-page .astral-share-theme-label,
+.astral-home-page .astral-share-caption-label { margin-bottom: .4rem; color: #f3e7d2; font-weight: 700; }
+.astral-home-page .astral-share-formats label { display: flex; flex: 1 1 9.5rem; min-height: 3.6rem; align-items: center; gap: .55rem; padding: .55rem .7rem; border: 1px solid rgb(220 193 151 / 48%); border-radius: .55rem; background: rgb(255 255 255 / 5%); cursor: pointer; }
+.astral-home-page .astral-share-formats input { width: 1.1rem; height: 1.1rem; flex: 0 0 auto; accent-color: #dcc197; }
+.astral-home-page .astral-share-formats span { display: grid; font-weight: 700; }
+.astral-home-page .astral-share-formats small { color: #e4d6c4; font-size: .78rem; font-weight: 400; }
+.astral-home-page .astral-share-theme-label { display: grid; gap: .35rem; }
+.astral-home-page .astral-share-theme-label select { width: 100%; min-height: 3rem; padding: .55rem .7rem; border: 1px solid #c3b092; border-radius: .5rem; background: #fffaf2; color: #30243a; font: inherit; }
+.astral-home-page .astral-share-preview-wrap { display: flex; justify-content: center; align-items: center; min-height: 14rem; margin: 1rem 0 .4rem; padding: .8rem; border: 1px solid rgb(220 193 151 / 36%); border-radius: .75rem; background: radial-gradient(ellipse, rgb(255 255 255 / 9%), rgb(0 0 0 / 17%)); }
+.astral-home-page #share-art-canvas { display: block; width: auto; height: min(56svh, 43rem); max-width: 100%; object-fit: contain; border-radius: .25rem; box-shadow: 0 .6rem 2rem rgb(0 0 0 / 28%); }
+.astral-home-page #share-art-canvas[height="1350"] { height: min(56svh, 38rem); }
+.astral-home-page .astral-share-status { min-height: 1.5rem; margin: .4rem 0 .8rem; color: #f0dfc2; font-size: .9rem; }
+.astral-home-page .astral-share-caption-label { display: grid; gap: .35rem; }
+.astral-home-page #share-art-caption { width: 100%; min-height: 8rem; padding: .7rem; resize: vertical; border: 1px solid #b7a78b; border-radius: .5rem; background: #fffaf2; color: #30243a; font: .95rem/1.5 var(--astral-font-ui); }
+.astral-home-page .astral-share-actions { display: flex; flex-wrap: wrap; gap: .65rem; margin-top: .9rem; }
+.astral-home-page .astral-share-actions .astral-button { min-height: 2.9rem; }
+.astral-home-page .astral-share-actions .astral-button:disabled { opacity: .56; cursor: wait; }
+.astral-home-page .astral-share-privacy { margin: .85rem 0 0; color: #e6d8c8; font-size: .82rem; }
+@media (max-width: 650px) {
+  .astral-home-page .astral-share-dialog { width: calc(100vw - .75rem); max-height: 94svh; border-radius: .75rem; }
+  .astral-home-page .astral-share-controls { grid-template-columns: 1fr; gap: .5rem; }
+  .astral-home-page .astral-share-formats { display: grid; grid-template-columns: 1fr 1fr; }
+  .astral-home-page .astral-share-formats legend { grid-column: 1 / -1; }
+  .astral-home-page .astral-share-formats label { min-width: 0; font-size: .9rem; }
+  .astral-home-page .astral-share-preview-wrap { min-height: 9rem; margin-top: .7rem; padding: .45rem; }
+  .astral-home-page #share-art-canvas,
+  .astral-home-page #share-art-canvas[height="1350"] { width: auto; height: min(43svh, 26rem); }
+  .astral-home-page .astral-share-actions { display: grid; grid-template-columns: 1fr 1fr; }
+  .astral-home-page .astral-share-actions .astral-button { width: 100%; padding-inline: .55rem; font-size: .9rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .astral-home-page .astral-share-dialog,
+  .astral-home-page .astral-share-dialog * { scroll-behavior: auto !important; animation: none !important; transition: none !important; }
 }
 
 /* Identidade visual da capa Mimo Astral. Todos os seletores ficam isolados
@@ -2076,6 +2127,75 @@
 @media (prefers-reduced-motion: reduce) {
   .astral-home-page .astral-page-turn,
   .astral-home-page .astral-page-turn.is-turning { transition: none !important; animation: none !important; }
+}
+
+/* Implementação 18: efeitos decorativos limitados à experiência Mimo Astral. */
+.astral-home-page .astral-header { flex-wrap: wrap; }
+.astral-home-page .astral-effects-toggle {
+  min-height: 2.75rem; padding: .4rem .75rem; border: 1px solid rgb(220 193 151 / 65%);
+  border-radius: 99px; background: rgb(33 22 47 / 82%); color: var(--astral-cream);
+  font: .82rem/1.25 var(--astral-font-ui); cursor: pointer;
+}
+.astral-home-page .astral-effects-toggle:hover { background: #382445; }
+.astral-home-page .astral-effects-toggle:focus-visible { outline: 3px solid var(--astral-gold); outline-offset: 3px; }
+.astral-home-page .astral-decorative-layer { position: fixed; z-index: 11; inset: 0; overflow: hidden; pointer-events: none; }
+.astral-home-page .astral-background-star { position: absolute; left: var(--star-x); top: var(--star-y); width: var(--star-size); height: var(--star-size); border-radius: 50%; background: #f5dfb1; opacity: .18; animation: astral-twinkle 5.8s ease-in-out var(--star-delay) infinite alternate; }
+.astral-home-page .astral-cursor-star { position: fixed; top: 0; left: 0; width: 19px; height: 19px; opacity: 0; filter: drop-shadow(0 0 5px rgb(231 198 139 / 70%)); transition: opacity .2s ease; will-change: transform; }
+.astral-home-page .astral-cursor-particle { position: fixed; top: 0; left: 0; width: 4px; height: 4px; border-radius: 50%; background: #e9c986; box-shadow: 0 0 8px 2px rgb(231 198 139 / 42%); animation: astral-particle-fade .65s ease-out forwards; }
+.astral-home-page .astral-mandala { animation: astral-mandala-turn 110s linear infinite; }
+.astral-home-page .astral-hero-art { overflow: clip; border-radius: 50%; }
+.astral-home-page .astral-mandala-moon { animation: astral-moon-float 6s ease-in-out infinite; }
+.astral-home-page [hidden] { display: none !important; }
+.astral-home-page main > section:not([hidden]) { animation: astral-chapter-enter .38s ease-out both; }
+@media (max-width: 760px) {
+  .astral-home-page .astral-hero-art { min-width: 0; }
+  .astral-home-page .astral-mandala { width: calc(100% - 14px); height: calc(100% - 14px); margin: 7px auto; }
+}
+.astral-home-page #results-content:not([hidden]) .astral-result-card { animation: astral-card-reveal .42s ease-out both; }
+.astral-home-page #results-content .astral-result-card:nth-child(2) { animation-delay: .09s; }
+.astral-home-page #results-content .astral-result-card:nth-child(3) { animation-delay: .18s; }
+.astral-home-page .astral-result-artwork img { animation: astral-art-reveal .55s ease-out both; }
+.astral-home-page .astral-grimoire-constellation,
+.astral-home-page .astral-mobile-book-constellation { animation: astral-constellation-reveal .75s ease-out both; }
+.astral-home-page #calculate-button[disabled]::after { width: 1rem; height: 1rem; margin-left: .55rem; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; content: ""; animation: astral-loading-turn .8s linear infinite; }
+.astral-home-page.astral-effects-off .astral-background-star,
+.astral-home-page.astral-effects-off .astral-mandala,
+.astral-home-page.astral-effects-off .astral-mandala-moon,
+.astral-home-page.astral-effects-off main > section:not([hidden]),
+.astral-home-page.astral-effects-off #results-content .astral-result-card,
+.astral-home-page.astral-effects-off .astral-result-artwork img,
+.astral-home-page.astral-effects-off .astral-grimoire-constellation,
+.astral-home-page.astral-effects-off .astral-mobile-book-constellation { animation: none !important; }
+.astral-home-page.astral-effects-off .astral-background-star { opacity: .22; }
+.astral-home-page.astral-tab-inactive *,
+.astral-home-page.astral-tab-inactive *::before,
+.astral-home-page.astral-tab-inactive *::after { animation-play-state: paused !important; }
+@keyframes astral-twinkle { from { opacity: .12; transform: scale(.8); } to { opacity: .55; transform: scale(1.25); } }
+@keyframes astral-mandala-turn { to { transform: rotate(1turn); } }
+@keyframes astral-moon-float { 0%, 100% { transform: translate(-50%, -50%); } 50% { transform: translate(-50%, calc(-50% - 11px)); } }
+@keyframes astral-particle-fade { to { opacity: 0; transform: translate3d(0, -10px, 0) scale(.25); } }
+@keyframes astral-chapter-enter { from { opacity: 0; transform: translateY(9px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes astral-card-reveal { from { opacity: 0; transform: translateY(12px); box-shadow: 0 0 0 rgb(220 193 151 / 0%); } to { opacity: 1; transform: translateY(0); box-shadow: 0 .7rem 1.6rem rgb(8 4 14 / 20%); } }
+@keyframes astral-art-reveal { from { opacity: 0; transform: scale(.97); } to { opacity: 1; transform: scale(1); } }
+@keyframes astral-constellation-reveal { from { opacity: .25; filter: drop-shadow(0 0 0 transparent); } to { opacity: 1; filter: drop-shadow(0 0 5px rgb(220 193 151 / 35%)); } }
+@keyframes astral-loading-turn { to { transform: rotate(1turn); } }
+@media (hover: hover) {
+  .astral-home-page .astral-button:hover { box-shadow: 0 0 1.6rem rgb(220 193 151 / 38%); }
+}
+@media (pointer: coarse), (max-width: 760px) {
+  .astral-home-page .astral-cursor-star,
+  .astral-home-page .astral-cursor-particle { display: none; }
+  .astral-home-page .astral-button:active { filter: brightness(1.06); transform: scale(.985); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .astral-home-page .astral-decorative-layer,
+  .astral-home-page .astral-mandala,
+  .astral-home-page .astral-mandala-moon,
+  .astral-home-page main > section:not([hidden]),
+  .astral-home-page #results-content .astral-result-card,
+  .astral-home-page .astral-result-artwork img,
+  .astral-home-page .astral-grimoire-constellation,
+  .astral-home-page .astral-mobile-book-constellation { animation: none !important; transition: none !important; }
 }
 
 /* Refinamento final 03 — cabeçalho e rodapé uniformes nas páginas Astral. */

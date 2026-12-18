@@ -864,34 +864,6 @@
       "category": "modality"
     },
     {
-      "id": "planet-sol",
-      "path": "/assets/astral/icons/planet-sol.webp",
-      "source": "mimo-astral/referencias_mimo_astral/icones/01-sol.png",
-      "purpose": "Ícone decorativo da regência tradicional documentada; não representa posição planetária calculada.",
-      "width": 560,
-      "height": 560,
-      "hasTransparency": true,
-      "bytes": 131712,
-      "sha256": "9320121f29893f82fa222d43bef4e35de79e0723c74a59d6442bdea8f0b2aea3",
-      "format": "webp",
-      "altText": "Símbolo de regência: sol.",
-      "category": "rulership-icon"
-    },
-    {
-      "id": "planet-lua",
-      "path": "/assets/astral/icons/planet-lua.webp",
-      "source": "mimo-astral/referencias_mimo_astral/icones/02-lua.png",
-      "purpose": "Ícone decorativo da regência tradicional documentada; não representa posição planetária calculada.",
-      "width": 560,
-      "height": 560,
-      "hasTransparency": true,
-      "bytes": 67156,
-      "sha256": "0eb80a88da25c17f9c3df1d5e2753915872edb9237906da001aafe26fc5e9694",
-      "format": "webp",
-      "altText": "Símbolo de regência: lua.",
-      "category": "rulership-icon"
-    },
-    {
       "id": "planet-mercurio",
       "path": "/assets/astral/icons/planet-mercurio.webp",
       "source": "mimo-astral/referencias_mimo_astral/icones/01-mercurio.png",

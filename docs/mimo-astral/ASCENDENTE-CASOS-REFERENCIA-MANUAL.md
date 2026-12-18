@@ -1,6 +1,8 @@
 # Roteiro manual — comparação do ascendente
 
-**Casos preparados:** 32. Os inputs são sintéticos e os locais/coordenadas vieram do snapshot GeoNames incluído no repositório. A coluna de referência não foi preenchida: não obtivemos saídas externas reproduzíveis. Não trate os resultados do próprio motor como referências.
+**Casos preparados:** 32.
+
+**Atualização da Implementação 22:** a tabela comparativa independente completa dos 32 casos esta em `RELATORIO-VALIDACAO-EXTERNA-ASCENDENTE.md` e usa Swiss Ephemeris 2.10.04. As colunas de referencia deste roteiro original sao especificas para Astro-Seek; permanecem vazias porque essa interface nao ficou acessivel nesta execucao. “Aguardando” aqui significa Astro-Seek manual pendente, não ausência da comparação independente Swiss documentada no relatorio. Os inputs são sintéticos e os locais/coordenadas vieram do snapshot GeoNames incluído no repositório. A coluna de referência não foi preenchida: não obtivemos saídas externas reproduzíveis. Não trate os resultados do próprio motor como referências.
 
 **Calculadora externa sugerida:** [Astro-Seek Ascendant Calculator](https://horoscopes.astro-seek.com/ascendant-rising-sign-calculator). Usar zodiac tropical e coordenadas exatas. Registre hora e coordenadas aceitas pela ferramenta. Em caso de cidade/horário histórico divergente, use UTC instants abaixo e informe a conversão manual/seleção externa, se disponível.
 
@@ -50,3 +52,9 @@
 7. Marcar aprovado somente após registro observável para cada caso. Casos sem output ficam bloqueados, nunca presumidos.
 
 O arquivo JSON contém cada entrada, saída do motor e colunas `expected`/diferença nulas até existir evidência externa. Para casos ambíguos e ingressos, mantenha todos os UTC/possíveis; não escolha um resultado.
+
+## Resultado atualizado — Implementação 22
+
+Este roteiro foi originalmente preparado para comparação manual em Astro-Seek. A comparação geométrica independente foi concluída dentro do escopo testado por meio do Swiss Ephemeris 2.10.04: os 32 casos originais e três comparações numéricas suplementares estão tabulados em RELATORIO-VALIDACAO-EXTERNA-ASCENDENTE.md, junto dos parâmetros e resultados originais. A diferença angular máxima foi 0,002147°, abaixo da tolerância de 0,01°; os signos definidos concordaram.
+
+A ausência de saídas Astro-Seek continua registrada como comparação complementar futura, não como ausência de validação independente nem bloqueio isolado. O caso 31 permanece marcado incerto pelo Mimo devido à janela de um minuto que cruza uma divisa, apesar da concordância no instante central. Horários locais inexistentes/desconhecidos não recebem resultado Swiss inventado. Entradas são sintéticas; não foram usados dados pessoais reais.

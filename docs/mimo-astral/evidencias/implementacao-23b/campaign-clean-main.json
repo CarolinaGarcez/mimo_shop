@@ -1,0 +1,2038 @@
+{
+    "sourceCampaigns":  1,
+    "fixturesChangedCommercialData":  false,
+    "scenarios":  [
+                      {
+                          "campaigns":  0,
+                          "result":  "passou",
+                          "state":  "fallback acessvel; controles ocultos",
+                          "responsive":  [
+                                             {
+                                                 "width":  360,
+                                                 "viewport":  360,
+                                                 "documentWidth":  345,
+                                                 "noHorizontalOverflow":  true
+                                             },
+                                             {
+                                                 "width":  390,
+                                                 "viewport":  390,
+                                                 "documentWidth":  375,
+                                                 "noHorizontalOverflow":  true
+                                             },
+                                             {
+                                                 "width":  768,
+                                                 "viewport":  768,
+                                                 "documentWidth":  753,
+                                                 "noHorizontalOverflow":  true
+                                             },
+                                             {
+                                                 "width":  1440,
+                                                 "viewport":  1440,
+                                                 "documentWidth":  1425,
+                                                 "noHorizontalOverflow":  true
+                                             }
+                                         ]
+                      },
+                      {
+                          "campaigns":  1,
+                          "result":  "passou",
+                          "state":  "slide nico; sem controles",
+                          "responsive":  [
+                                             {
+                                                 "width":  360,
+                                                 "viewport":  360,
+                                                 "documentWidth":  345,
+                                                 "noHorizontalOverflow":  true
+                                             },
+                                             {
+                                                 "width":  390,
+                                                 "viewport":  390,
+                                                 "documentWidth":  375,
+                                                 "noHorizontalOverflow":  true
+                                             },
+                                             {
+                                                 "width":  768,
+                                                 "viewport":  768,
+                                                 "documentWidth":  753,
+                                                 "noHorizontalOverflow":  true
+                                             },
+                                             {
+                                                 "width":  1440,
+                                                 "viewport":  1440,
+                                                 "documentWidth":  1425,
+                                                 "noHorizontalOverflow":  true
+                                             }
+                                         ]
+                      },
+                      {
+                          "campaigns":  2,
+                          "reducedMotion":  false,
+                          "result":  "passou",
+                          "state":  "setas, indicadores, teclado, gesto, imagens, links de produto, acessibilidade e autoplay verificados",
+                          "imageResults":  [
+                                               {
+                                                   "src":  "http://127.0.0.1:8789/assets/img/optimized/produtos/calendarios/calendario-brasilidades-2027-320.webp",
+                                                   "complete":  true,
+                                                   "naturalWidth":  114,
+                                                   "alt":  "Calendário Pôster 2027 Brasilidades, mockup oficial do produto digital em formatos A4 e A2."
+                                               },
+                                               {
+                                                   "src":  "http://127.0.0.1:8789/assets/img/optimized/produtos/calendarios/calendario-alma-praiana-2027-640.webp",
+                                                   "complete":  true,
+                                                   "naturalWidth":  114,
+                                                   "alt":  "Calendário Pôster 2027 Alma Praiana, mockup oficial do produto digital em formatos A4 e A2."
+                                               },
+                                               {
+                                                   "src":  "http://127.0.0.1:8789/assets/img/optimized/produtos/calendarios/calendario-universo-mistico-2027-320.webp",
+                                                   "complete":  true,
+                                                   "naturalWidth":  114,
+                                                   "alt":  "Calendário Pôster 2027 Universo Místico, mockup oficial do produto digital em formatos A4 e A2."
+                                               }
+                                           ],
+                          "productLinks":  [
+                                               {
+                                                   "href":  "http://127.0.0.1:8789/catalogo?categoria=calendarios-organizacao\u0026produto=calendario-poster-2027-brasilidades",
+                                                   "label":  "Ver detalhes de Calendário Pôster 2027 — Brasilidades"
+                                               },
+                                               {
+                                                   "href":  "http://127.0.0.1:8789/catalogo?categoria=calendarios-organizacao\u0026produto=calendario-poster-2027-alma-praiana",
+                                                   "label":  "Ver detalhes de Calendário Pôster 2027 — Alma Praiana"
+                                               },
+                                               {
+                                                   "href":  "http://127.0.0.1:8789/catalogo?categoria=calendarios-organizacao\u0026produto=calendario-poster-2027-universo-mistico",
+                                                   "label":  "Ver detalhes de Calendário Pôster 2027 — Universo Místico"
+                                               }
+                                           ],
+                          "responsive":  [
+                                             {
+                                                 "width":  360,
+                                                 "viewport":  360,
+                                                 "documentWidth":  345,
+                                                 "noHorizontalOverflow":  true
+                                             },
+                                             {
+                                                 "width":  390,
+                                                 "viewport":  390,
+                                                 "documentWidth":  375,
+                                                 "noHorizontalOverflow":  true
+                                             },
+                                             {
+                                                 "width":  768,
+                                                 "viewport":  768,
+                                                 "documentWidth":  753,
+                                                 "noHorizontalOverflow":  true
+                                             },
+                                             {
+                                                 "width":  1440,
+                                                 "viewport":  1440,
+                                                 "documentWidth":  1425,
+                                                 "noHorizontalOverflow":  true
+                                             }
+                                         ]
+                      },
+                      {
+                          "campaigns":  5,
+                          "reducedMotion":  false,
+                          "result":  "passou",
+                          "state":  "setas, indicadores, teclado, gesto, imagens, links de produto, acessibilidade e autoplay verificados",
+                          "imageResults":  [
+                                               {
+                                                   "src":  "http://127.0.0.1:8789/assets/img/optimized/produtos/calendarios/calendario-brasilidades-2027-320.webp",
+                                                   "complete":  true,
+                                                   "naturalWidth":  114,
+                                                   "alt":  "Calendário Pôster 2027 Brasilidades, mockup oficial do produto digital em formatos A4 e A2."
+                                               },
+                                               {
+                                                   "src":  "http://127.0.0.1:8789/assets/img/optimized/produtos/calendarios/calendario-alma-praiana-2027-640.webp",
+                                                   "complete":  true,
+                                                   "naturalWidth":  114,
+                                                   "alt":  "Calendário Pôster 2027 Alma Praiana, mockup oficial do produto digital em formatos A4 e A2."
+                                               },
+                                               {
+                                                   "src":  "http://127.0.0.1:8789/assets/img/optimized/produtos/calendarios/calendario-universo-mistico-2027-320.webp",
+                                                   "complete":  true,
+                                                   "naturalWidth":  114,
+                                                   "alt":  "Calendário Pôster 2027 Universo Místico, mockup oficial do produto digital em formatos A4 e A2."
+                                               }
+                                           ],
+                          "productLinks":  [
+                                               {
+                                                   "href":  "http://127.0.0.1:8789/catalogo?categoria=calendarios-organizacao\u0026produto=calendario-poster-2027-brasilidades",
+                                                   "label":  "Ver detalhes de Calendário Pôster 2027 — Brasilidades"
+                                               },
+                                               {
+                                                   "href":  "http://127.0.0.1:8789/catalogo?categoria=calendarios-organizacao\u0026produto=calendario-poster-2027-alma-praiana",
+                                                   "label":  "Ver detalhes de Calendário Pôster 2027 — Alma Praiana"
+                                               },
+                                               {
+                                                   "href":  "http://127.0.0.1:8789/catalogo?categoria=calendarios-organizacao\u0026produto=calendario-poster-2027-universo-mistico",
+                                                   "label":  "Ver detalhes de Calendário Pôster 2027 — Universo Místico"
+                                               }
+                                           ],
+                          "responsive":  [
+                                             {
+                                                 "width":  360,
+                                                 "viewport":  360,
+                                                 "documentWidth":  345,
+                                                 "noHorizontalOverflow":  true
+                                             },
+                                             {
+                                                 "width":  390,
+                                                 "viewport":  390,
+                                                 "documentWidth":  375,
+                                                 "noHorizontalOverflow":  true
+                                             },
+                                             {
+                                                 "width":  768,
+                                                 "viewport":  768,
+                                                 "documentWidth":  753,
+                                                 "noHorizontalOverflow":  true
+                                             },
+                                             {
+                                                 "width":  1440,
+                                                 "viewport":  1440,
+                                                 "documentWidth":  1425,
+                                                 "noHorizontalOverflow":  true
+                                             }
+                                         ]
+                      },
+                      {
+                          "campaigns":  2,
+                          "reducedMotion":  true,
+                          "result":  "passou",
+                          "state":  "setas, indicadores, teclado, gesto, imagens, links de produto, acessibilidade e autoplay verificados",
+                          "imageResults":  [
+                                               {
+                                                   "src":  "http://127.0.0.1:8789/assets/img/optimized/produtos/calendarios/calendario-brasilidades-2027-320.webp",
+                                                   "complete":  true,
+                                                   "naturalWidth":  114,
+                                                   "alt":  "Calendário Pôster 2027 Brasilidades, mockup oficial do produto digital em formatos A4 e A2."
+                                               },
+                                               {
+                                                   "src":  "http://127.0.0.1:8789/assets/img/optimized/produtos/calendarios/calendario-alma-praiana-2027-640.webp",
+                                                   "complete":  true,
+                                                   "naturalWidth":  114,
+                                                   "alt":  "Calendário Pôster 2027 Alma Praiana, mockup oficial do produto digital em formatos A4 e A2."
+                                               },
+                                               {
+                                                   "src":  "http://127.0.0.1:8789/assets/img/optimized/produtos/calendarios/calendario-universo-mistico-2027-320.webp",
+                                                   "complete":  true,
+                                                   "naturalWidth":  114,
+                                                   "alt":  "Calendário Pôster 2027 Universo Místico, mockup oficial do produto digital em formatos A4 e A2."
+                                               }
+                                           ],
+                          "productLinks":  [
+                                               {
+                                                   "href":  "http://127.0.0.1:8789/catalogo?categoria=calendarios-organizacao\u0026produto=calendario-poster-2027-brasilidades",
+                                                   "label":  "Ver detalhes de Calendário Pôster 2027 — Brasilidades"
+                                               },
+                                               {
+                                                   "href":  "http://127.0.0.1:8789/catalogo?categoria=calendarios-organizacao\u0026produto=calendario-poster-2027-alma-praiana",
+                                                   "label":  "Ver detalhes de Calendário Pôster 2027 — Alma Praiana"
+                                               },
+                                               {
+                                                   "href":  "http://127.0.0.1:8789/catalogo?categoria=calendarios-organizacao\u0026produto=calendario-poster-2027-universo-mistico",
+                                                   "label":  "Ver detalhes de Calendário Pôster 2027 — Universo Místico"
+                                               }
+                                           ],
+                          "responsive":  [
+                                             {
+                                                 "width":  360,
+                                                 "viewport":  360,
+                                                 "documentWidth":  345,
+                                                 "noHorizontalOverflow":  true
+                                             },
+                                             {
+                                                 "width":  390,
+                                                 "viewport":  390,
+                                                 "documentWidth":  375,
+                                                 "noHorizontalOverflow":  true
+                                             },
+                                             {
+                                                 "width":  768,
+                                                 "viewport":  768,
+                                                 "documentWidth":  753,
+                                                 "noHorizontalOverflow":  true
+                                             },
+                                             {
+                                                 "width":  1440,
+                                                 "viewport":  1440,
+                                                 "documentWidth":  1425,
+                                                 "noHorizontalOverflow":  true
+                                             }
+                                         ]
+                      }
+                  ],
+    "responsiveFailures":  [
+
+                           ],
+    "overall":  "aprovado",
+    "trace":  [
+                  {
+                      "at":  "2026-12-18T19:40:38.955Z",
+                      "phase":  "run-start"
+                  },
+                  {
+                      "at":  "2026-12-18T19:40:38.956Z",
+                      "phase":  "source-fetch-start"
+                  },
+                  {
+                      "at":  "2026-12-18T19:40:38.998Z",
+                      "phase":  "source-fetch-complete",
+                      "statuses":  [
+                                       200,
+                                       200,
+                                       200
+                                   ]
+                  },
+                  {
+                      "at":  "2026-12-18T19:40:39.002Z",
+                      "phase":  "source-parsed",
+                      "campaignCount":  1,
+                      "productCount":  10
+                  },
+                  {
+                      "at":  "2026-12-18T19:40:39.003Z",
+                      "phase":  "scenario-start",
+                      "count":  0,
+                      "reducedMotion":  false,
+                      "fixtureTitles":  [
+
+                                        ]
+                  },
+                  {
+                      "at":  "2026-12-18T19:40:39.039Z",
+                      "phase":  "iframe-load-event",
+                      "readyState":  "complete"
+                  },
+                  {
+                      "at":  "2026-12-18T19:40:39.041Z",
+                      "phase":  "fixture-html-injected",
+                      "injectionPointFound":  true,
+                      "htmlBytes":  32184
+                  },
+                  {
+                      "at":  "2026-12-18T19:40:39.369Z",
+                      "phase":  "fixture-bootstrap-start",
+                      "campaigns":  0,
+                      "products":  10,
+                      "reducedMotion":  false
+                  },
+                  {
+                      "at":  "2026-12-18T19:40:39.379Z",
+                      "phase":  "iframe-document-loaded",
+                      "count":  0,
+                      "reducedMotion":  false,
+                      "readyState":  "interactive",
+                      "href":  "http://127.0.0.1:8789/",
+                      "origin":  "http://127.0.0.1:8789",
+                      "baseURI":  "http://127.0.0.1:8789/",
+                      "baseHref":  "http://127.0.0.1:8789/"
+                  },
+                  {
+                      "at":  "2026-12-18T19:40:39.380Z",
+                      "phase":  "script-load",
+                      "src":  "http://127.0.0.1:8789/js/product-data.js"
+                  },
+                  {
+                      "at":  "2026-12-18T19:40:39.380Z",
+                      "phase":  "fixture-fetch-intercept",
+                      "path":  "/data/campaigns.json",
+                      "count":  0
+                  },
+                  {
+                      "at":  "2026-12-18T19:40:39.380Z",
+                      "phase":  "fixture-fetch-intercept",
+                      "path":  "/data/products.json",
+                      "count":  10
+                  },
+                  {
+                      "at":  "2026-12-18T19:40:39.382Z",
+                      "phase":  "script-load",
+                      "src":  "http://127.0.0.1:8789/js/campaign-carousel.js"
+                  },
+                  {
+                      "at":  "2026-12-18T19:40:39.382Z",
+                      "phase":  "fixture-fetch-intercept",
+                      "path":  "/data/products.json",
+                      "count":  10
+                  },
+                  {
+                      "at":  "2026-12-18T19:40:39.404Z",
+                      "phase":  "script-load",
+                      "src":  "http://127.0.0.1:8789/js/main.js"
+                  },
+                  {
+                      "at":  "2026-12-18T19:40:39.404Z",
+                      "phase":  "fixture-dom-content-loaded",
+                      "readyState":  "interactive"
+                  },
+                  {
+                      "at":  "2026-12-18T19:40:39.405Z",
+                      "phase":  "promise-rejection-caught",
+                      "message":  "Error: Invalid campaign entry",
+                      "stack":  "Error: Invalid campaign entry\n    at http://127.0.0.1:8789/js/campaign-carousel.js:162:65"
+                  },
+                  {
+                      "at":  "2026-12-18T19:40:39.429Z",
+                      "phase":  "carousel-dom-mutation",
+                      "children":  2,
+                      "slides":  0,
+                      "text":  "Não foi possível carregar as novidades. Explore os calendários no catálogo.\n\nVer calendários"
+                  },
+                  {
+                      "at":  "2026-12-18T19:40:39.701Z",
+                      "phase":  "scenario-start",
+                      "count":  1,
+                      "reducedMotion":  false,
+                      "fixtureTitles":  [
+                                            "Fixture local 1 de 1"
+                                        ]
+                  },
+                  {
+                      "at":  "2026-12-18T19:40:39.739Z",
+                      "phase":  "iframe-load-event",
+                      "readyState":  "complete"
+                  },
+                  {
+                      "at":  "2026-12-18T19:40:39.739Z",
+                      "phase":  "fixture-html-injected",
+                      "injectionPointFound":  true,
+                      "htmlBytes":  32184
+                  },
+                  {
+                      "at":  "2026-12-18T19:40:39.862Z",
+                      "phase":  "fixture-bootstrap-start",
+                      "campaigns":  1,
+                      "products":  10,
+                      "reducedMotion":  false
+                  },
+                  {
+                      "at":  "2026-12-18T19:40:39.873Z",
+                      "phase":  "iframe-document-loaded",
+                      "count":  1,
+                      "reducedMotion":  false,
+                      "readyState":  "interactive",
+                      "href":  "http://127.0.0.1:8789/",
+                      "origin":  "http://127.0.0.1:8789",
+                      "baseURI":  "http://127.0.0.1:8789/",
+                      "baseHref":  "http://127.0.0.1:8789/"
+                  },
+                  {
+                      "at":  "2026-12-18T19:40:39.873Z",
+                      "phase":  "script-load",
+                      "src":  "http://127.0.0.1:8789/js/product-data.js"
+                  },
+                  {
+                      "at":  "2026-12-18T19:40:39.874Z",
+                      "phase":  "fixture-fetch-intercept",
+                      "path":  "/data/campaigns.json",
+                      "count":  1
+                  },
+                  {
+                      "at":  "2026-12-18T19:40:39.874Z",
+                      "phase":  "fixture-fetch-intercept",
+                      "path":  "/data/products.json",
+                      "count":  10
+                  },
+                  {
+                      "at":  "2026-12-18T19:40:39.886Z",
+                      "phase":  "script-load",
+                      "src":  "http://127.0.0.1:8789/js/campaign-carousel.js"
+                  },
+                  {
+                      "at":  "2026-12-18T19:40:39.886Z",
+                      "phase":  "fixture-fetch-intercept",
+                      "path":  "/data/products.json",
+                      "count":  10
+                  },
+                  {
+                      "at":  "2026-12-18T19:40:39.892Z",
+                      "phase":  "script-load",
+                      "src":  "http://127.0.0.1:8789/js/main.js"
+                  },
+                  {
+                      "at":  "2026-12-18T19:40:39.892Z",
+                      "phase":  "fixture-dom-content-loaded",
+                      "readyState":  "interactive"
+                  },
+                  {
+                      "at":  "2026-12-18T19:40:39.909Z",
+                      "phase":  "carousel-dom-mutation",
+                      "children":  1,
+                      "slides":  1,
+                      "text":  "COLEÇÃO DE CALENDÁRIOS PÔSTER 2027\n\nFixture local 1 de 1\n\nEscolha o calendário que combina com você.\n\n•\nTrês modelos aut"
+                  },
+                  {
+                      "at":  "2026-12-18T19:40:40.184Z",
+                      "phase":  "scenario-start",
+                      "count":  2,
+                      "reducedMotion":  false,
+                      "fixtureTitles":  [
+                                            "Fixture local 1 de 2",
+                                            "Fixture local 2 de 2"
+                                        ]
+                  },
+                  {
+                      "at":  "2026-12-18T19:40:40.224Z",
+                      "phase":  "iframe-load-event",
+                      "readyState":  "complete"
+                  },
+                  {
+                      "at":  "2026-12-18T19:40:40.225Z",
+                      "phase":  "fixture-html-injected",
+                      "injectionPointFound":  true,
+                      "htmlBytes":  32184
+                  },
+                  {
+                      "at":  "2026-12-18T19:40:40.399Z",
+                      "phase":  "fixture-bootstrap-start",
+                      "campaigns":  2,
+                      "products":  10,
+                      "reducedMotion":  false
+                  },
+                  {
+                      "at":  "2026-12-18T19:40:40.421Z",
+                      "phase":  "script-load",
+                      "src":  "http://127.0.0.1:8789/js/product-data.js"
+                  },
+                  {
+                      "at":  "2026-12-18T19:40:40.421Z",
+                      "phase":  "fixture-fetch-intercept",
+                      "path":  "/data/campaigns.json",
+                      "count":  2
+                  },
+                  {
+                      "at":  "2026-12-18T19:40:40.421Z",
+                      "phase":  "fixture-fetch-intercept",
+                      "path":  "/data/products.json",
+                      "count":  10
+                  },
+                  {
+                      "at":  "2026-12-18T19:40:40.435Z",
+                      "phase":  "script-load",
+                      "src":  "http://127.0.0.1:8789/js/campaign-carousel.js"
+                  },
+                  {
+                      "at":  "2026-12-18T19:40:40.435Z",
+                      "phase":  "fixture-fetch-intercept",
+                      "path":  "/data/products.json",
+                      "count":  10
+                  },
+                  {
+                      "at":  "2026-12-18T19:40:40.441Z",
+                      "phase":  "script-load",
+                      "src":  "http://127.0.0.1:8789/js/main.js"
+                  },
+                  {
+                      "at":  "2026-12-18T19:40:40.441Z",
+                      "phase":  "fixture-dom-content-loaded",
+                      "readyState":  "interactive"
+                  },
+                  {
+                      "at":  "2026-12-18T19:40:40.441Z",
+                      "phase":  "iframe-document-loaded",
+                      "count":  2,
+                      "reducedMotion":  false,
+                      "readyState":  "complete",
+                      "href":  "http://127.0.0.1:8789/",
+                      "origin":  "http://127.0.0.1:8789",
+                      "baseURI":  "http://127.0.0.1:8789/",
+                      "baseHref":  "http://127.0.0.1:8789/"
+                  },
+                  {
+                      "at":  "2026-12-18T19:40:40.458Z",
+                      "phase":  "carousel-dom-mutation",
+                      "children":  2,
+                      "slides":  2,
+                      "text":  "COLEÇÃO DE CALENDÁRIOS PÔSTER 2027\n\nFixture local 1 de 2\n\nEscolha o calendário que combina com você.\n\n•\nTrês modelos aut"
+                  },
+                  {
+                      "at":  "2026-12-18T19:40:41.116Z",
+                      "phase":  "scenario-start",
+                      "count":  5,
+                      "reducedMotion":  false,
+                      "fixtureTitles":  [
+                                            "Fixture local 1 de 5",
+                                            "Fixture local 2 de 5",
+                                            "Fixture local 3 de 5",
+                                            "Fixture local 4 de 5",
+                                            "Fixture local 5 de 5"
+                                        ]
+                  },
+                  {
+                      "at":  "2026-12-18T19:40:41.148Z",
+                      "phase":  "iframe-load-event",
+                      "readyState":  "complete"
+                  },
+                  {
+                      "at":  "2026-12-18T19:40:41.149Z",
+                      "phase":  "fixture-html-injected",
+                      "injectionPointFound":  true,
+                      "htmlBytes":  32184
+                  },
+                  {
+                      "at":  "2026-12-18T19:40:41.278Z",
+                      "phase":  "fixture-bootstrap-start",
+                      "campaigns":  5,
+                      "products":  10,
+                      "reducedMotion":  false
+                  },
+                  {
+                      "at":  "2026-12-18T19:40:41.287Z",
+                      "phase":  "script-load",
+                      "src":  "http://127.0.0.1:8789/js/product-data.js"
+                  },
+                  {
+                      "at":  "2026-12-18T19:40:41.294Z",
+                      "phase":  "fixture-fetch-intercept",
+                      "path":  "/data/campaigns.json",
+                      "count":  5
+                  },
+                  {
+                      "at":  "2026-12-18T19:40:41.294Z",
+                      "phase":  "fixture-fetch-intercept",
+                      "path":  "/data/products.json",
+                      "count":  10
+                  },
+                  {
+                      "at":  "2026-12-18T19:40:41.306Z",
+                      "phase":  "script-load",
+                      "src":  "http://127.0.0.1:8789/js/campaign-carousel.js"
+                  },
+                  {
+                      "at":  "2026-12-18T19:40:41.306Z",
+                      "phase":  "fixture-fetch-intercept",
+                      "path":  "/data/products.json",
+                      "count":  10
+                  },
+                  {
+                      "at":  "2026-12-18T19:40:41.311Z",
+                      "phase":  "script-load",
+                      "src":  "http://127.0.0.1:8789/js/main.js"
+                  },
+                  {
+                      "at":  "2026-12-18T19:40:41.311Z",
+                      "phase":  "fixture-dom-content-loaded",
+                      "readyState":  "interactive"
+                  },
+                  {
+                      "at":  "2026-12-18T19:40:41.325Z",
+                      "phase":  "carousel-dom-mutation",
+                      "children":  5,
+                      "slides":  5,
+                      "text":  "COLEÇÃO DE CALENDÁRIOS PÔSTER 2027\n\nFixture local 1 de 5\n\nEscolha o calendário que combina com você.\n\n•\nTrês modelos aut"
+                  },
+                  {
+                      "at":  "2026-12-18T19:40:41.325Z",
+                      "phase":  "iframe-document-loaded",
+                      "count":  5,
+                      "reducedMotion":  false,
+                      "readyState":  "complete",
+                      "href":  "http://127.0.0.1:8789/",
+                      "origin":  "http://127.0.0.1:8789",
+                      "baseURI":  "http://127.0.0.1:8789/",
+                      "baseHref":  "http://127.0.0.1:8789/"
+                  },
+                  {
+                      "at":  "2026-12-18T19:40:42.049Z",
+                      "phase":  "scenario-start",
+                      "count":  2,
+                      "reducedMotion":  true,
+                      "fixtureTitles":  [
+                                            "Fixture local 1 de 2",
+                                            "Fixture local 2 de 2"
+                                        ]
+                  },
+                  {
+                      "at":  "2026-12-18T19:40:42.086Z",
+                      "phase":  "iframe-load-event",
+                      "readyState":  "complete"
+                  },
+                  {
+                      "at":  "2026-12-18T19:40:42.087Z",
+                      "phase":  "fixture-html-injected",
+                      "injectionPointFound":  true,
+                      "htmlBytes":  32184
+                  },
+                  {
+                      "at":  "2026-12-18T19:40:42.274Z",
+                      "phase":  "fixture-bootstrap-start",
+                      "campaigns":  2,
+                      "products":  10,
+                      "reducedMotion":  true
+                  },
+                  {
+                      "at":  "2026-12-18T19:40:42.297Z",
+                      "phase":  "script-load",
+                      "src":  "http://127.0.0.1:8789/js/product-data.js"
+                  },
+                  {
+                      "at":  "2026-12-18T19:40:42.297Z",
+                      "phase":  "fixture-fetch-intercept",
+                      "path":  "/data/campaigns.json",
+                      "count":  2
+                  },
+                  {
+                      "at":  "2026-12-18T19:40:42.297Z",
+                      "phase":  "fixture-fetch-intercept",
+                      "path":  "/data/products.json",
+                      "count":  10
+                  },
+                  {
+                      "at":  "2026-12-18T19:40:42.313Z",
+                      "phase":  "script-load",
+                      "src":  "http://127.0.0.1:8789/js/campaign-carousel.js"
+                  },
+                  {
+                      "at":  "2026-12-18T19:40:42.313Z",
+                      "phase":  "iframe-document-loaded",
+                      "count":  2,
+                      "reducedMotion":  true,
+                      "readyState":  "complete",
+                      "href":  "http://127.0.0.1:8789/",
+                      "origin":  "http://127.0.0.1:8789",
+                      "baseURI":  "http://127.0.0.1:8789/",
+                      "baseHref":  "http://127.0.0.1:8789/"
+                  },
+                  {
+                      "at":  "2026-12-18T19:40:42.313Z",
+                      "phase":  "fixture-fetch-intercept",
+                      "path":  "/data/products.json",
+                      "count":  10
+                  },
+                  {
+                      "at":  "2026-12-18T19:40:42.319Z",
+                      "phase":  "script-load",
+                      "src":  "http://127.0.0.1:8789/js/main.js"
+                  },
+                  {
+                      "at":  "2026-12-18T19:40:42.319Z",
+                      "phase":  "fixture-dom-content-loaded",
+                      "readyState":  "interactive"
+                  },
+                  {
+                      "at":  "2026-12-18T19:40:42.337Z",
+                      "phase":  "carousel-dom-mutation",
+                      "children":  2,
+                      "slides":  2,
+                      "text":  "COLEÇÃO DE CALENDÁRIOS PÔSTER 2027\n\nFixture local 1 de 2\n\nEscolha o calendário que combina com você.\n\n•\nTrês modelos aut"
+                  },
+                  {
+                      "at":  "2026-12-18T19:40:43.069Z",
+                      "phase":  "result-written",
+                      "scenarioCount":  5
+                  },
+                  {
+                      "at":  "2026-12-18T19:40:43.106Z",
+                      "phase":  "fixture-result",
+                      "sourceCampaigns":  1,
+                      "fixturesChangedCommercialData":  false,
+                      "scenarios":  [
+                                        {
+                                            "campaigns":  0,
+                                            "result":  "passou",
+                                            "state":  "fallback acessvel; controles ocultos",
+                                            "responsive":  [
+                                                               {
+                                                                   "width":  360,
+                                                                   "viewport":  360,
+                                                                   "documentWidth":  345,
+                                                                   "noHorizontalOverflow":  true
+                                                               },
+                                                               {
+                                                                   "width":  390,
+                                                                   "viewport":  390,
+                                                                   "documentWidth":  375,
+                                                                   "noHorizontalOverflow":  true
+                                                               },
+                                                               {
+                                                                   "width":  768,
+                                                                   "viewport":  768,
+                                                                   "documentWidth":  753,
+                                                                   "noHorizontalOverflow":  true
+                                                               },
+                                                               {
+                                                                   "width":  1440,
+                                                                   "viewport":  1440,
+                                                                   "documentWidth":  1425,
+                                                                   "noHorizontalOverflow":  true
+                                                               }
+                                                           ]
+                                        },
+                                        {
+                                            "campaigns":  1,
+                                            "result":  "passou",
+                                            "state":  "slide nico; sem controles",
+                                            "responsive":  [
+                                                               {
+                                                                   "width":  360,
+                                                                   "viewport":  360,
+                                                                   "documentWidth":  345,
+                                                                   "noHorizontalOverflow":  true
+                                                               },
+                                                               {
+                                                                   "width":  390,
+                                                                   "viewport":  390,
+                                                                   "documentWidth":  375,
+                                                                   "noHorizontalOverflow":  true
+                                                               },
+                                                               {
+                                                                   "width":  768,
+                                                                   "viewport":  768,
+                                                                   "documentWidth":  753,
+                                                                   "noHorizontalOverflow":  true
+                                                               },
+                                                               {
+                                                                   "width":  1440,
+                                                                   "viewport":  1440,
+                                                                   "documentWidth":  1425,
+                                                                   "noHorizontalOverflow":  true
+                                                               }
+                                                           ]
+                                        },
+                                        {
+                                            "campaigns":  2,
+                                            "reducedMotion":  false,
+                                            "result":  "passou",
+                                            "state":  "setas, indicadores, teclado, gesto, imagens, links de produto, acessibilidade e autoplay verificados",
+                                            "imageResults":  [
+                                                                 {
+                                                                     "src":  "http://127.0.0.1:8789/assets/img/optimized/produtos/calendarios/calendario-brasilidades-2027-320.webp",
+                                                                     "complete":  true,
+                                                                     "naturalWidth":  114,
+                                                                     "alt":  "Calendário Pôster 2027 Brasilidades, mockup oficial do produto digital em formatos A4 e A2."
+                                                                 },
+                                                                 {
+                                                                     "src":  "http://127.0.0.1:8789/assets/img/optimized/produtos/calendarios/calendario-alma-praiana-2027-640.webp",
+                                                                     "complete":  true,
+                                                                     "naturalWidth":  114,
+                                                                     "alt":  "Calendário Pôster 2027 Alma Praiana, mockup oficial do produto digital em formatos A4 e A2."
+                                                                 },
+                                                                 {
+                                                                     "src":  "http://127.0.0.1:8789/assets/img/optimized/produtos/calendarios/calendario-universo-mistico-2027-320.webp",
+                                                                     "complete":  true,
+                                                                     "naturalWidth":  114,
+                                                                     "alt":  "Calendário Pôster 2027 Universo Místico, mockup oficial do produto digital em formatos A4 e A2."
+                                                                 }
+                                                             ],
+                                            "productLinks":  [
+                                                                 {
+                                                                     "href":  "http://127.0.0.1:8789/catalogo?categoria=calendarios-organizacao\u0026produto=calendario-poster-2027-brasilidades",
+                                                                     "label":  "Ver detalhes de Calendário Pôster 2027 — Brasilidades"
+                                                                 },
+                                                                 {
+                                                                     "href":  "http://127.0.0.1:8789/catalogo?categoria=calendarios-organizacao\u0026produto=calendario-poster-2027-alma-praiana",
+                                                                     "label":  "Ver detalhes de Calendário Pôster 2027 — Alma Praiana"
+                                                                 },
+                                                                 {
+                                                                     "href":  "http://127.0.0.1:8789/catalogo?categoria=calendarios-organizacao\u0026produto=calendario-poster-2027-universo-mistico",
+                                                                     "label":  "Ver detalhes de Calendário Pôster 2027 — Universo Místico"
+                                                                 }
+                                                             ],
+                                            "responsive":  [
+                                                               {
+                                                                   "width":  360,
+                                                                   "viewport":  360,
+                                                                   "documentWidth":  345,
+                                                                   "noHorizontalOverflow":  true
+                                                               },
+                                                               {
+                                                                   "width":  390,
+                                                                   "viewport":  390,
+                                                                   "documentWidth":  375,
+                                                                   "noHorizontalOverflow":  true
+                                                               },
+                                                               {
+                                                                   "width":  768,
+                                                                   "viewport":  768,
+                                                                   "documentWidth":  753,
+                                                                   "noHorizontalOverflow":  true
+                                                               },
+                                                               {
+                                                                   "width":  1440,
+                                                                   "viewport":  1440,
+                                                                   "documentWidth":  1425,
+                                                                   "noHorizontalOverflow":  true
+                                                               }
+                                                           ]
+                                        },
+                                        {
+                                            "campaigns":  5,
+                                            "reducedMotion":  false,
+                                            "result":  "passou",
+                                            "state":  "setas, indicadores, teclado, gesto, imagens, links de produto, acessibilidade e autoplay verificados",
+                                            "imageResults":  [
+                                                                 {
+                                                                     "src":  "http://127.0.0.1:8789/assets/img/optimized/produtos/calendarios/calendario-brasilidades-2027-320.webp",
+                                                                     "complete":  true,
+                                                                     "naturalWidth":  114,
+                                                                     "alt":  "Calendário Pôster 2027 Brasilidades, mockup oficial do produto digital em formatos A4 e A2."
+                                                                 },
+                                                                 {
+                                                                     "src":  "http://127.0.0.1:8789/assets/img/optimized/produtos/calendarios/calendario-alma-praiana-2027-640.webp",
+                                                                     "complete":  true,
+                                                                     "naturalWidth":  114,
+                                                                     "alt":  "Calendário Pôster 2027 Alma Praiana, mockup oficial do produto digital em formatos A4 e A2."
+                                                                 },
+                                                                 {
+                                                                     "src":  "http://127.0.0.1:8789/assets/img/optimized/produtos/calendarios/calendario-universo-mistico-2027-320.webp",
+                                                                     "complete":  true,
+                                                                     "naturalWidth":  114,
+                                                                     "alt":  "Calendário Pôster 2027 Universo Místico, mockup oficial do produto digital em formatos A4 e A2."
+                                                                 }
+                                                             ],
+                                            "productLinks":  [
+                                                                 {
+                                                                     "href":  "http://127.0.0.1:8789/catalogo?categoria=calendarios-organizacao\u0026produto=calendario-poster-2027-brasilidades",
+                                                                     "label":  "Ver detalhes de Calendário Pôster 2027 — Brasilidades"
+                                                                 },
+                                                                 {
+                                                                     "href":  "http://127.0.0.1:8789/catalogo?categoria=calendarios-organizacao\u0026produto=calendario-poster-2027-alma-praiana",
+                                                                     "label":  "Ver detalhes de Calendário Pôster 2027 — Alma Praiana"
+                                                                 },
+                                                                 {
+                                                                     "href":  "http://127.0.0.1:8789/catalogo?categoria=calendarios-organizacao\u0026produto=calendario-poster-2027-universo-mistico",
+                                                                     "label":  "Ver detalhes de Calendário Pôster 2027 — Universo Místico"
+                                                                 }
+                                                             ],
+                                            "responsive":  [
+                                                               {
+                                                                   "width":  360,
+                                                                   "viewport":  360,
+                                                                   "documentWidth":  345,
+                                                                   "noHorizontalOverflow":  true
+                                                               },
+                                                               {
+                                                                   "width":  390,
+                                                                   "viewport":  390,
+                                                                   "documentWidth":  375,
+                                                                   "noHorizontalOverflow":  true
+                                                               },
+                                                               {
+                                                                   "width":  768,
+                                                                   "viewport":  768,
+                                                                   "documentWidth":  753,
+                                                                   "noHorizontalOverflow":  true
+                                                               },
+                                                               {
+                                                                   "width":  1440,
+                                                                   "viewport":  1440,
+                                                                   "documentWidth":  1425,
+                                                                   "noHorizontalOverflow":  true
+                                                               }
+                                                           ]
+                                        },
+                                        {
+                                            "campaigns":  2,
+                                            "reducedMotion":  true,
+                                            "result":  "passou",
+                                            "state":  "setas, indicadores, teclado, gesto, imagens, links de produto, acessibilidade e autoplay verificados",
+                                            "imageResults":  [
+                                                                 {
+                                                                     "src":  "http://127.0.0.1:8789/assets/img/optimized/produtos/calendarios/calendario-brasilidades-2027-320.webp",
+                                                                     "complete":  true,
+                                                                     "naturalWidth":  114,
+                                                                     "alt":  "Calendário Pôster 2027 Brasilidades, mockup oficial do produto digital em formatos A4 e A2."
+                                                                 },
+                                                                 {
+                                                                     "src":  "http://127.0.0.1:8789/assets/img/optimized/produtos/calendarios/calendario-alma-praiana-2027-640.webp",
+                                                                     "complete":  true,
+                                                                     "naturalWidth":  114,
+                                                                     "alt":  "Calendário Pôster 2027 Alma Praiana, mockup oficial do produto digital em formatos A4 e A2."
+                                                                 },
+                                                                 {
+                                                                     "src":  "http://127.0.0.1:8789/assets/img/optimized/produtos/calendarios/calendario-universo-mistico-2027-320.webp",
+                                                                     "complete":  true,
+                                                                     "naturalWidth":  114,
+                                                                     "alt":  "Calendário Pôster 2027 Universo Místico, mockup oficial do produto digital em formatos A4 e A2."
+                                                                 }
+                                                             ],
+                                            "productLinks":  [
+                                                                 {
+                                                                     "href":  "http://127.0.0.1:8789/catalogo?categoria=calendarios-organizacao\u0026produto=calendario-poster-2027-brasilidades",
+                                                                     "label":  "Ver detalhes de Calendário Pôster 2027 — Brasilidades"
+                                                                 },
+                                                                 {
+                                                                     "href":  "http://127.0.0.1:8789/catalogo?categoria=calendarios-organizacao\u0026produto=calendario-poster-2027-alma-praiana",
+                                                                     "label":  "Ver detalhes de Calendário Pôster 2027 — Alma Praiana"
+                                                                 },
+                                                                 {
+                                                                     "href":  "http://127.0.0.1:8789/catalogo?categoria=calendarios-organizacao\u0026produto=calendario-poster-2027-universo-mistico",
+                                                                     "label":  "Ver detalhes de Calendário Pôster 2027 — Universo Místico"
+                                                                 }
+                                                             ],
+                                            "responsive":  [
+                                                               {
+                                                                   "width":  360,
+                                                                   "viewport":  360,
+                                                                   "documentWidth":  345,
+                                                                   "noHorizontalOverflow":  true
+                                                               },
+                                                               {
+                                                                   "width":  390,
+                                                                   "viewport":  390,
+                                                                   "documentWidth":  375,
+                                                                   "noHorizontalOverflow":  true
+                                                               },
+                                                               {
+                                                                   "width":  768,
+                                                                   "viewport":  768,
+                                                                   "documentWidth":  753,
+                                                                   "noHorizontalOverflow":  true
+                                                               },
+                                                               {
+                                                                   "width":  1440,
+                                                                   "viewport":  1440,
+                                                                   "documentWidth":  1425,
+                                                                   "noHorizontalOverflow":  true
+                                                               }
+                                                           ]
+                                        }
+                                    ],
+                      "responsiveFailures":  [
+
+                                             ],
+                      "overall":  "aprovado"
+                  }
+              ],
+    "browserErrors":  [
+
+                      ],
+    "requests":  [
+                     {
+                         "method":  "GET",
+                         "url":  "http://127.0.0.1:8789/scripts/qa/campaign-browser-check.php"
+                     },
+                     {
+                         "method":  "GET",
+                         "url":  "http://127.0.0.1:8789/index.html"
+                     },
+                     {
+                         "method":  "GET",
+                         "url":  "http://127.0.0.1:8789/data/campaigns.json"
+                     },
+                     {
+                         "method":  "GET",
+                         "url":  "http://127.0.0.1:8789/data/products.json"
+                     },
+                     {
+                         "method":  "GET",
+                         "url":  "http://127.0.0.1:8789/favicon.ico"
+                     },
+                     {
+                         "method":  "GET",
+                         "url":  "http://127.0.0.1:8789/scripts/qa/campaign-browser-check.php?fixture-frame=1"
+                     },
+                     {
+                         "method":  "GET",
+                         "url":  "http://127.0.0.1:8789/assets/fonts/young-serif-latin.woff2"
+                     },
+                     {
+                         "method":  "GET",
+                         "url":  "http://127.0.0.1:8789/assets/fonts/space-grotesk-latin.woff2"
+                     },
+                     {
+                         "method":  "GET",
+                         "url":  "http://127.0.0.1:8789/assets/img/optimized/bg/banner-960.webp"
+                     },
+                     {
+                         "method":  "GET",
+                         "url":  "http://127.0.0.1:8789/assets/img/optimized/produtos/colorir/jardim-cosmico-mockup-320.webp"
+                     },
+                     {
+                         "method":  "GET",
+                         "url":  "http://127.0.0.1:8789/css/tokens.css"
+                     },
+                     {
+                         "method":  "GET",
+                         "url":  "http://127.0.0.1:8789/css/styles.css"
+                     },
+                     {
+                         "method":  "GET",
+                         "url":  "http://127.0.0.1:8789/css/homepage-v2.css"
+                     },
+                     {
+                         "method":  "GET",
+                         "url":  "http://127.0.0.1:8789/js/product-data.js"
+                     },
+                     {
+                         "method":  "GET",
+                         "url":  "http://127.0.0.1:8789/js/campaign-carousel.js"
+                     },
+                     {
+                         "method":  "GET",
+                         "url":  "http://127.0.0.1:8789/js/main.js"
+                     },
+                     {
+                         "method":  "GET",
+                         "url":  "http://127.0.0.1:8789/assets/img/optimized/logo/logo1-320.webp"
+                     },
+                     {
+                         "method":  "GET",
+                         "url":  "http://127.0.0.1:8789/assets/img/optimized/produtos/calendarios/calendario-alma-praiana-2027-320.webp"
+                     },
+                     {
+                         "method":  "GET",
+                         "url":  "http://127.0.0.1:8789/assets/img/optimized/bg/Fundo-960.webp"
+                     },
+                     {
+                         "method":  "GET",
+                         "url":  "http://127.0.0.1:8789/assets/img/optimized/produtos/cartoes/natal-em-aquarela-mockup-320.webp"
+                     },
+                     {
+                         "method":  "GET",
+                         "url":  "http://127.0.0.1:8789/js/product-data.js"
+                     },
+                     {
+                         "method":  "GET",
+                         "url":  "http://127.0.0.1:8789/js/campaign-carousel.js"
+                     },
+                     {
+                         "method":  "GET",
+                         "url":  "http://127.0.0.1:8789/js/main.js"
+                     },
+                     {
+                         "method":  "GET",
+                         "url":  "http://127.0.0.1:8789/assets/img/optimized/bg/banner-640.webp"
+                     },
+                     {
+                         "method":  "GET",
+                         "url":  "http://127.0.0.1:8789/assets/img/optimized/bg/banner-1600.webp"
+                     },
+                     {
+                         "method":  "GET",
+                         "url":  "http://127.0.0.1:8789/assets/img/optimized/produtos/calendarios/calendario-alma-praiana-2027-640.webp"
+                     },
+                     {
+                         "method":  "GET",
+                         "url":  "http://127.0.0.1:8789/assets/img/optimized/produtos/colorir/jardim-cosmico-mockup-640.webp"
+                     },
+                     {
+                         "method":  "GET",
+                         "url":  "http://127.0.0.1:8789/assets/img/optimized/produtos/cartoes/natal-em-aquarela-mockup-640.webp"
+                     },
+                     {
+                         "method":  "GET",
+                         "url":  "http://127.0.0.1:8789/scripts/qa/campaign-browser-check.php?fixture-frame=1"
+                     },
+                     {
+                         "method":  "GET",
+                         "url":  "http://127.0.0.1:8789/assets/fonts/young-serif-latin.woff2"
+                     },
+                     {
+                         "method":  "GET",
+                         "url":  "http://127.0.0.1:8789/assets/fonts/space-grotesk-latin.woff2"
+                     },
+                     {
+                         "method":  "GET",
+                         "url":  "http://127.0.0.1:8789/assets/img/optimized/bg/banner-960.webp"
+                     },
+                     {
+                         "method":  "GET",
+                         "url":  "http://127.0.0.1:8789/assets/img/optimized/produtos/colorir/jardim-cosmico-mockup-320.webp"
+                     },
+                     {
+                         "method":  "GET",
+                         "url":  "http://127.0.0.1:8789/css/tokens.css"
+                     },
+                     {
+                         "method":  "GET",
+                         "url":  "http://127.0.0.1:8789/css/styles.css"
+                     },
+                     {
+                         "method":  "GET",
+                         "url":  "http://127.0.0.1:8789/css/homepage-v2.css"
+                     },
+                     {
+                         "method":  "GET",
+                         "url":  "http://127.0.0.1:8789/assets/img/optimized/logo/logo1-320.webp"
+                     },
+                     {
+                         "method":  "GET",
+                         "url":  "http://127.0.0.1:8789/assets/img/optimized/produtos/colorir/jardim-cosmico-mockup-640.webp"
+                     },
+                     {
+                         "method":  "GET",
+                         "url":  "http://127.0.0.1:8789/js/product-data.js"
+                     },
+                     {
+                         "method":  "GET",
+                         "url":  "http://127.0.0.1:8789/js/campaign-carousel.js"
+                     },
+                     {
+                         "method":  "GET",
+                         "url":  "http://127.0.0.1:8789/js/main.js"
+                     },
+                     {
+                         "method":  "GET",
+                         "url":  "http://127.0.0.1:8789/assets/img/optimized/produtos/calendarios/calendario-alma-praiana-2027-640.webp"
+                     },
+                     {
+                         "method":  "GET",
+                         "url":  "http://127.0.0.1:8789/js/product-data.js"
+                     },
+                     {
+                         "method":  "GET",
+                         "url":  "http://127.0.0.1:8789/js/campaign-carousel.js"
+                     },
+                     {
+                         "method":  "GET",
+                         "url":  "http://127.0.0.1:8789/js/main.js"
+                     },
+                     {
+                         "method":  "GET",
+                         "url":  "http://127.0.0.1:8789/assets/img/optimized/bg/Fundo-960.webp"
+                     },
+                     {
+                         "method":  "GET",
+                         "url":  "http://127.0.0.1:8789/assets/img/optimized/produtos/cartoes/natal-em-aquarela-mockup-640.webp"
+                     },
+                     {
+                         "method":  "GET",
+                         "url":  "http://127.0.0.1:8789/assets/img/optimized/produtos/calendarios/calendario-brasilidades-2027-320.webp"
+                     },
+                     {
+                         "method":  "GET",
+                         "url":  "http://127.0.0.1:8789/assets/img/optimized/produtos/calendarios/calendario-universo-mistico-2027-320.webp"
+                     },
+                     {
+                         "method":  "GET",
+                         "url":  "http://127.0.0.1:8789/assets/img/optimized/bg/banner-640.webp"
+                     },
+                     {
+                         "method":  "GET",
+                         "url":  "http://127.0.0.1:8789/assets/img/optimized/bg/banner-1600.webp"
+                     },
+                     {
+                         "method":  "GET",
+                         "url":  "http://127.0.0.1:8789/scripts/qa/campaign-browser-check.php?fixture-frame=1"
+                     },
+                     {
+                         "method":  "GET",
+                         "url":  "http://127.0.0.1:8789/assets/fonts/young-serif-latin.woff2"
+                     },
+                     {
+                         "method":  "GET",
+                         "url":  "http://127.0.0.1:8789/assets/fonts/space-grotesk-latin.woff2"
+                     },
+                     {
+                         "method":  "GET",
+                         "url":  "http://127.0.0.1:8789/assets/img/optimized/bg/banner-960.webp"
+                     },
+                     {
+                         "method":  "GET",
+                         "url":  "http://127.0.0.1:8789/assets/img/optimized/produtos/colorir/jardim-cosmico-mockup-320.webp"
+                     },
+                     {
+                         "method":  "GET",
+                         "url":  "http://127.0.0.1:8789/css/tokens.css"
+                     },
+                     {
+                         "method":  "GET",
+                         "url":  "http://127.0.0.1:8789/css/styles.css"
+                     },
+                     {
+                         "method":  "GET",
+                         "url":  "http://127.0.0.1:8789/css/homepage-v2.css"
+                     },
+                     {
+                         "method":  "GET",
+                         "url":  "http://127.0.0.1:8789/assets/img/optimized/logo/logo1-320.webp"
+                     },
+                     {
+                         "method":  "GET",
+                         "url":  "http://127.0.0.1:8789/assets/img/optimized/produtos/colorir/jardim-cosmico-mockup-640.webp"
+                     },
+                     {
+                         "method":  "GET",
+                         "url":  "http://127.0.0.1:8789/js/product-data.js"
+                     },
+                     {
+                         "method":  "GET",
+                         "url":  "http://127.0.0.1:8789/js/campaign-carousel.js"
+                     },
+                     {
+                         "method":  "GET",
+                         "url":  "http://127.0.0.1:8789/js/main.js"
+                     },
+                     {
+                         "method":  "GET",
+                         "url":  "http://127.0.0.1:8789/assets/img/optimized/produtos/calendarios/calendario-alma-praiana-2027-640.webp"
+                     },
+                     {
+                         "method":  "GET",
+                         "url":  "http://127.0.0.1:8789/assets/img/optimized/bg/Fundo-960.webp"
+                     },
+                     {
+                         "method":  "GET",
+                         "url":  "http://127.0.0.1:8789/assets/img/optimized/produtos/cartoes/natal-em-aquarela-mockup-640.webp"
+                     },
+                     {
+                         "method":  "GET",
+                         "url":  "http://127.0.0.1:8789/js/product-data.js"
+                     },
+                     {
+                         "method":  "GET",
+                         "url":  "http://127.0.0.1:8789/js/campaign-carousel.js"
+                     },
+                     {
+                         "method":  "GET",
+                         "url":  "http://127.0.0.1:8789/js/main.js"
+                     },
+                     {
+                         "method":  "GET",
+                         "url":  "http://127.0.0.1:8789/assets/img/optimized/produtos/calendarios/calendario-brasilidades-2027-320.webp"
+                     },
+                     {
+                         "method":  "GET",
+                         "url":  "http://127.0.0.1:8789/assets/img/optimized/produtos/calendarios/calendario-universo-mistico-2027-320.webp"
+                     },
+                     {
+                         "method":  "GET",
+                         "url":  "http://127.0.0.1:8789/assets/img/optimized/produtos/calendarios/calendario-universo-mistico-2027-480.webp"
+                     },
+                     {
+                         "method":  "GET",
+                         "url":  "http://127.0.0.1:8789/assets/img/optimized/produtos/calendarios/calendario-brasilidades-2027-480.webp"
+                     },
+                     {
+                         "method":  "GET",
+                         "url":  "http://127.0.0.1:8789/assets/img/optimized/bg/banner-640.webp"
+                     },
+                     {
+                         "method":  "GET",
+                         "url":  "http://127.0.0.1:8789/assets/img/optimized/bg/banner-1600.webp"
+                     },
+                     {
+                         "method":  "GET",
+                         "url":  "http://127.0.0.1:8789/assets/img/optimized/produtos/colorir/natal-pequenas-coisas-mockup-480.webp"
+                     },
+                     {
+                         "method":  "GET",
+                         "url":  "http://127.0.0.1:8789/scripts/qa/campaign-browser-check.php?fixture-frame=1"
+                     },
+                     {
+                         "method":  "GET",
+                         "url":  "http://127.0.0.1:8789/assets/fonts/young-serif-latin.woff2"
+                     },
+                     {
+                         "method":  "GET",
+                         "url":  "http://127.0.0.1:8789/assets/fonts/space-grotesk-latin.woff2"
+                     },
+                     {
+                         "method":  "GET",
+                         "url":  "http://127.0.0.1:8789/assets/img/optimized/bg/banner-960.webp"
+                     },
+                     {
+                         "method":  "GET",
+                         "url":  "http://127.0.0.1:8789/assets/img/optimized/produtos/colorir/jardim-cosmico-mockup-320.webp"
+                     },
+                     {
+                         "method":  "GET",
+                         "url":  "http://127.0.0.1:8789/css/tokens.css"
+                     },
+                     {
+                         "method":  "GET",
+                         "url":  "http://127.0.0.1:8789/css/styles.css"
+                     },
+                     {
+                         "method":  "GET",
+                         "url":  "http://127.0.0.1:8789/css/homepage-v2.css"
+                     },
+                     {
+                         "method":  "GET",
+                         "url":  "http://127.0.0.1:8789/assets/img/optimized/logo/logo1-320.webp"
+                     },
+                     {
+                         "method":  "GET",
+                         "url":  "http://127.0.0.1:8789/assets/img/optimized/produtos/colorir/jardim-cosmico-mockup-640.webp"
+                     },
+                     {
+                         "method":  "GET",
+                         "url":  "http://127.0.0.1:8789/js/product-data.js"
+                     },
+                     {
+                         "method":  "GET",
+                         "url":  "http://127.0.0.1:8789/js/campaign-carousel.js"
+                     },
+                     {
+                         "method":  "GET",
+                         "url":  "http://127.0.0.1:8789/js/main.js"
+                     },
+                     {
+                         "method":  "GET",
+                         "url":  "http://127.0.0.1:8789/assets/img/optimized/produtos/calendarios/calendario-alma-praiana-2027-640.webp"
+                     },
+                     {
+                         "method":  "GET",
+                         "url":  "http://127.0.0.1:8789/assets/img/optimized/bg/Fundo-960.webp"
+                     },
+                     {
+                         "method":  "GET",
+                         "url":  "http://127.0.0.1:8789/assets/img/optimized/produtos/cartoes/natal-em-aquarela-mockup-640.webp"
+                     },
+                     {
+                         "method":  "GET",
+                         "url":  "http://127.0.0.1:8789/js/product-data.js"
+                     },
+                     {
+                         "method":  "GET",
+                         "url":  "http://127.0.0.1:8789/js/campaign-carousel.js"
+                     },
+                     {
+                         "method":  "GET",
+                         "url":  "http://127.0.0.1:8789/js/main.js"
+                     },
+                     {
+                         "method":  "GET",
+                         "url":  "http://127.0.0.1:8789/assets/img/optimized/produtos/calendarios/calendario-brasilidades-2027-320.webp"
+                     },
+                     {
+                         "method":  "GET",
+                         "url":  "http://127.0.0.1:8789/assets/img/optimized/produtos/calendarios/calendario-universo-mistico-2027-320.webp"
+                     },
+                     {
+                         "method":  "GET",
+                         "url":  "http://127.0.0.1:8789/assets/img/optimized/produtos/calendarios/calendario-universo-mistico-2027-480.webp"
+                     },
+                     {
+                         "method":  "GET",
+                         "url":  "http://127.0.0.1:8789/assets/img/optimized/produtos/calendarios/calendario-brasilidades-2027-480.webp"
+                     },
+                     {
+                         "method":  "GET",
+                         "url":  "http://127.0.0.1:8789/assets/img/optimized/bg/banner-640.webp"
+                     },
+                     {
+                         "method":  "GET",
+                         "url":  "http://127.0.0.1:8789/assets/img/optimized/bg/banner-1600.webp"
+                     },
+                     {
+                         "method":  "GET",
+                         "url":  "http://127.0.0.1:8789/assets/img/optimized/produtos/colorir/natal-pequenas-coisas-mockup-480.webp"
+                     },
+                     {
+                         "method":  "GET",
+                         "url":  "http://127.0.0.1:8789/scripts/qa/campaign-browser-check.php?fixture-frame=1"
+                     },
+                     {
+                         "method":  "GET",
+                         "url":  "http://127.0.0.1:8789/assets/fonts/young-serif-latin.woff2"
+                     },
+                     {
+                         "method":  "GET",
+                         "url":  "http://127.0.0.1:8789/assets/fonts/space-grotesk-latin.woff2"
+                     },
+                     {
+                         "method":  "GET",
+                         "url":  "http://127.0.0.1:8789/assets/img/optimized/bg/banner-960.webp"
+                     },
+                     {
+                         "method":  "GET",
+                         "url":  "http://127.0.0.1:8789/assets/img/optimized/produtos/colorir/jardim-cosmico-mockup-320.webp"
+                     },
+                     {
+                         "method":  "GET",
+                         "url":  "http://127.0.0.1:8789/css/tokens.css"
+                     },
+                     {
+                         "method":  "GET",
+                         "url":  "http://127.0.0.1:8789/css/styles.css"
+                     },
+                     {
+                         "method":  "GET",
+                         "url":  "http://127.0.0.1:8789/css/homepage-v2.css"
+                     },
+                     {
+                         "method":  "GET",
+                         "url":  "http://127.0.0.1:8789/assets/img/optimized/logo/logo1-320.webp"
+                     },
+                     {
+                         "method":  "GET",
+                         "url":  "http://127.0.0.1:8789/assets/img/optimized/produtos/colorir/jardim-cosmico-mockup-640.webp"
+                     },
+                     {
+                         "method":  "GET",
+                         "url":  "http://127.0.0.1:8789/js/product-data.js"
+                     },
+                     {
+                         "method":  "GET",
+                         "url":  "http://127.0.0.1:8789/js/campaign-carousel.js"
+                     },
+                     {
+                         "method":  "GET",
+                         "url":  "http://127.0.0.1:8789/js/main.js"
+                     },
+                     {
+                         "method":  "GET",
+                         "url":  "http://127.0.0.1:8789/assets/img/optimized/produtos/calendarios/calendario-alma-praiana-2027-640.webp"
+                     },
+                     {
+                         "method":  "GET",
+                         "url":  "http://127.0.0.1:8789/assets/img/optimized/bg/Fundo-960.webp"
+                     },
+                     {
+                         "method":  "GET",
+                         "url":  "http://127.0.0.1:8789/assets/img/optimized/produtos/cartoes/natal-em-aquarela-mockup-640.webp"
+                     },
+                     {
+                         "method":  "GET",
+                         "url":  "http://127.0.0.1:8789/js/product-data.js"
+                     },
+                     {
+                         "method":  "GET",
+                         "url":  "http://127.0.0.1:8789/js/campaign-carousel.js"
+                     },
+                     {
+                         "method":  "GET",
+                         "url":  "http://127.0.0.1:8789/js/main.js"
+                     },
+                     {
+                         "method":  "GET",
+                         "url":  "http://127.0.0.1:8789/assets/img/optimized/produtos/calendarios/calendario-brasilidades-2027-320.webp"
+                     },
+                     {
+                         "method":  "GET",
+                         "url":  "http://127.0.0.1:8789/assets/img/optimized/produtos/calendarios/calendario-universo-mistico-2027-320.webp"
+                     },
+                     {
+                         "method":  "GET",
+                         "url":  "http://127.0.0.1:8789/assets/img/optimized/produtos/calendarios/calendario-universo-mistico-2027-480.webp"
+                     },
+                     {
+                         "method":  "GET",
+                         "url":  "http://127.0.0.1:8789/assets/img/optimized/produtos/calendarios/calendario-brasilidades-2027-480.webp"
+                     },
+                     {
+                         "method":  "GET",
+                         "url":  "http://127.0.0.1:8789/assets/img/optimized/bg/banner-640.webp"
+                     },
+                     {
+                         "method":  "GET",
+                         "url":  "http://127.0.0.1:8789/assets/img/optimized/bg/banner-1600.webp"
+                     },
+                     {
+                         "method":  "GET",
+                         "url":  "http://127.0.0.1:8789/assets/img/optimized/produtos/colorir/natal-pequenas-coisas-mockup-480.webp"
+                     }
+                 ],
+    "responses":  [
+                      {
+                          "status":  200,
+                          "url":  "http://127.0.0.1:8789/scripts/qa/campaign-browser-check.php"
+                      },
+                      {
+                          "status":  200,
+                          "url":  "http://127.0.0.1:8789/index.html"
+                      },
+                      {
+                          "status":  200,
+                          "url":  "http://127.0.0.1:8789/data/campaigns.json"
+                      },
+                      {
+                          "status":  200,
+                          "url":  "http://127.0.0.1:8789/data/products.json"
+                      },
+                      {
+                          "status":  200,
+                          "url":  "http://127.0.0.1:8789/favicon.ico"
+                      },
+                      {
+                          "status":  200,
+                          "url":  "http://127.0.0.1:8789/scripts/qa/campaign-browser-check.php?fixture-frame=1"
+                      },
+                      {
+                          "status":  200,
+                          "url":  "http://127.0.0.1:8789/css/tokens.css"
+                      },
+                      {
+                          "status":  200,
+                          "url":  "http://127.0.0.1:8789/assets/img/optimized/bg/banner-960.webp"
+                      },
+                      {
+                          "status":  200,
+                          "url":  "http://127.0.0.1:8789/assets/img/optimized/produtos/colorir/jardim-cosmico-mockup-320.webp"
+                      },
+                      {
+                          "status":  200,
+                          "url":  "http://127.0.0.1:8789/assets/fonts/young-serif-latin.woff2"
+                      },
+                      {
+                          "status":  200,
+                          "url":  "http://127.0.0.1:8789/css/styles.css"
+                      },
+                      {
+                          "status":  200,
+                          "url":  "http://127.0.0.1:8789/css/homepage-v2.css"
+                      },
+                      {
+                          "status":  200,
+                          "url":  "http://127.0.0.1:8789/assets/img/optimized/logo/logo1-320.webp"
+                      },
+                      {
+                          "status":  200,
+                          "url":  "http://127.0.0.1:8789/assets/img/optimized/produtos/calendarios/calendario-alma-praiana-2027-320.webp"
+                      },
+                      {
+                          "status":  200,
+                          "url":  "http://127.0.0.1:8789/assets/img/optimized/bg/Fundo-960.webp"
+                      },
+                      {
+                          "status":  200,
+                          "url":  "http://127.0.0.1:8789/js/product-data.js"
+                      },
+                      {
+                          "status":  200,
+                          "url":  "http://127.0.0.1:8789/js/campaign-carousel.js"
+                      },
+                      {
+                          "status":  200,
+                          "url":  "http://127.0.0.1:8789/js/main.js"
+                      },
+                      {
+                          "status":  200,
+                          "url":  "http://127.0.0.1:8789/assets/fonts/space-grotesk-latin.woff2"
+                      },
+                      {
+                          "status":  200,
+                          "url":  "http://127.0.0.1:8789/assets/img/optimized/produtos/cartoes/natal-em-aquarela-mockup-320.webp"
+                      },
+                      {
+                          "status":  200,
+                          "url":  "http://127.0.0.1:8789/js/product-data.js"
+                      },
+                      {
+                          "status":  200,
+                          "url":  "http://127.0.0.1:8789/js/campaign-carousel.js"
+                      },
+                      {
+                          "status":  200,
+                          "url":  "http://127.0.0.1:8789/js/main.js"
+                      },
+                      {
+                          "status":  200,
+                          "url":  "http://127.0.0.1:8789/assets/img/optimized/bg/banner-640.webp"
+                      },
+                      {
+                          "status":  200,
+                          "url":  "http://127.0.0.1:8789/assets/img/optimized/bg/banner-1600.webp"
+                      },
+                      {
+                          "status":  200,
+                          "url":  "http://127.0.0.1:8789/assets/img/optimized/produtos/colorir/jardim-cosmico-mockup-640.webp"
+                      },
+                      {
+                          "status":  200,
+                          "url":  "http://127.0.0.1:8789/assets/img/optimized/produtos/calendarios/calendario-alma-praiana-2027-640.webp"
+                      },
+                      {
+                          "status":  200,
+                          "url":  "http://127.0.0.1:8789/assets/img/optimized/produtos/cartoes/natal-em-aquarela-mockup-640.webp"
+                      },
+                      {
+                          "status":  200,
+                          "url":  "http://127.0.0.1:8789/scripts/qa/campaign-browser-check.php?fixture-frame=1"
+                      },
+                      {
+                          "status":  200,
+                          "url":  "http://127.0.0.1:8789/assets/img/optimized/bg/banner-960.webp"
+                      },
+                      {
+                          "status":  200,
+                          "url":  "http://127.0.0.1:8789/css/tokens.css"
+                      },
+                      {
+                          "status":  200,
+                          "url":  "http://127.0.0.1:8789/css/styles.css"
+                      },
+                      {
+                          "status":  200,
+                          "url":  "http://127.0.0.1:8789/assets/fonts/young-serif-latin.woff2"
+                      },
+                      {
+                          "status":  200,
+                          "url":  "http://127.0.0.1:8789/css/homepage-v2.css"
+                      },
+                      {
+                          "status":  200,
+                          "url":  "http://127.0.0.1:8789/assets/fonts/space-grotesk-latin.woff2"
+                      },
+                      {
+                          "status":  200,
+                          "url":  "http://127.0.0.1:8789/assets/img/optimized/produtos/colorir/jardim-cosmico-mockup-320.webp"
+                      },
+                      {
+                          "status":  200,
+                          "url":  "http://127.0.0.1:8789/assets/img/optimized/logo/logo1-320.webp"
+                      },
+                      {
+                          "status":  200,
+                          "url":  "http://127.0.0.1:8789/assets/img/optimized/produtos/colorir/jardim-cosmico-mockup-640.webp"
+                      },
+                      {
+                          "status":  200,
+                          "url":  "http://127.0.0.1:8789/assets/img/optimized/produtos/calendarios/calendario-alma-praiana-2027-640.webp"
+                      },
+                      {
+                          "status":  200,
+                          "url":  "http://127.0.0.1:8789/assets/img/optimized/bg/Fundo-960.webp"
+                      },
+                      {
+                          "status":  200,
+                          "url":  "http://127.0.0.1:8789/js/product-data.js"
+                      },
+                      {
+                          "status":  200,
+                          "url":  "http://127.0.0.1:8789/js/main.js"
+                      },
+                      {
+                          "status":  200,
+                          "url":  "http://127.0.0.1:8789/js/campaign-carousel.js"
+                      },
+                      {
+                          "status":  200,
+                          "url":  "http://127.0.0.1:8789/js/campaign-carousel.js"
+                      },
+                      {
+                          "status":  200,
+                          "url":  "http://127.0.0.1:8789/assets/img/optimized/produtos/cartoes/natal-em-aquarela-mockup-640.webp"
+                      },
+                      {
+                          "status":  200,
+                          "url":  "http://127.0.0.1:8789/js/product-data.js"
+                      },
+                      {
+                          "status":  200,
+                          "url":  "http://127.0.0.1:8789/js/main.js"
+                      },
+                      {
+                          "status":  200,
+                          "url":  "http://127.0.0.1:8789/assets/img/optimized/produtos/calendarios/calendario-brasilidades-2027-320.webp"
+                      },
+                      {
+                          "status":  200,
+                          "url":  "http://127.0.0.1:8789/assets/img/optimized/produtos/calendarios/calendario-universo-mistico-2027-320.webp"
+                      },
+                      {
+                          "status":  200,
+                          "url":  "http://127.0.0.1:8789/assets/img/optimized/bg/banner-640.webp"
+                      },
+                      {
+                          "status":  200,
+                          "url":  "http://127.0.0.1:8789/assets/img/optimized/bg/banner-1600.webp"
+                      },
+                      {
+                          "status":  200,
+                          "url":  "http://127.0.0.1:8789/scripts/qa/campaign-browser-check.php?fixture-frame=1"
+                      },
+                      {
+                          "status":  200,
+                          "url":  "http://127.0.0.1:8789/assets/fonts/young-serif-latin.woff2"
+                      },
+                      {
+                          "status":  200,
+                          "url":  "http://127.0.0.1:8789/assets/fonts/space-grotesk-latin.woff2"
+                      },
+                      {
+                          "status":  200,
+                          "url":  "http://127.0.0.1:8789/assets/img/optimized/bg/banner-960.webp"
+                      },
+                      {
+                          "status":  200,
+                          "url":  "http://127.0.0.1:8789/css/tokens.css"
+                      },
+                      {
+                          "status":  200,
+                          "url":  "http://127.0.0.1:8789/assets/img/optimized/produtos/colorir/jardim-cosmico-mockup-320.webp"
+                      },
+                      {
+                          "status":  200,
+                          "url":  "http://127.0.0.1:8789/css/styles.css"
+                      },
+                      {
+                          "status":  200,
+                          "url":  "http://127.0.0.1:8789/css/homepage-v2.css"
+                      },
+                      {
+                          "status":  200,
+                          "url":  "http://127.0.0.1:8789/assets/img/optimized/produtos/colorir/jardim-cosmico-mockup-640.webp"
+                      },
+                      {
+                          "status":  200,
+                          "url":  "http://127.0.0.1:8789/assets/img/optimized/logo/logo1-320.webp"
+                      },
+                      {
+                          "status":  200,
+                          "url":  "http://127.0.0.1:8789/assets/img/optimized/produtos/calendarios/calendario-alma-praiana-2027-640.webp"
+                      },
+                      {
+                          "status":  200,
+                          "url":  "http://127.0.0.1:8789/js/campaign-carousel.js"
+                      },
+                      {
+                          "status":  200,
+                          "url":  "http://127.0.0.1:8789/js/product-data.js"
+                      },
+                      {
+                          "status":  200,
+                          "url":  "http://127.0.0.1:8789/js/main.js"
+                      },
+                      {
+                          "status":  200,
+                          "url":  "http://127.0.0.1:8789/assets/img/optimized/bg/Fundo-960.webp"
+                      },
+                      {
+                          "status":  200,
+                          "url":  "http://127.0.0.1:8789/assets/img/optimized/produtos/cartoes/natal-em-aquarela-mockup-640.webp"
+                      },
+                      {
+                          "status":  200,
+                          "url":  "http://127.0.0.1:8789/js/product-data.js"
+                      },
+                      {
+                          "status":  200,
+                          "url":  "http://127.0.0.1:8789/js/main.js"
+                      },
+                      {
+                          "status":  200,
+                          "url":  "http://127.0.0.1:8789/js/campaign-carousel.js"
+                      },
+                      {
+                          "status":  200,
+                          "url":  "http://127.0.0.1:8789/assets/img/optimized/produtos/calendarios/calendario-brasilidades-2027-320.webp"
+                      },
+                      {
+                          "status":  200,
+                          "url":  "http://127.0.0.1:8789/assets/img/optimized/produtos/calendarios/calendario-universo-mistico-2027-320.webp"
+                      },
+                      {
+                          "status":  200,
+                          "url":  "http://127.0.0.1:8789/assets/img/optimized/produtos/calendarios/calendario-universo-mistico-2027-480.webp"
+                      },
+                      {
+                          "status":  200,
+                          "url":  "http://127.0.0.1:8789/assets/img/optimized/produtos/calendarios/calendario-brasilidades-2027-480.webp"
+                      },
+                      {
+                          "status":  200,
+                          "url":  "http://127.0.0.1:8789/assets/img/optimized/bg/banner-640.webp"
+                      },
+                      {
+                          "status":  200,
+                          "url":  "http://127.0.0.1:8789/assets/img/optimized/bg/banner-1600.webp"
+                      },
+                      {
+                          "status":  200,
+                          "url":  "http://127.0.0.1:8789/assets/img/optimized/produtos/colorir/natal-pequenas-coisas-mockup-480.webp"
+                      },
+                      {
+                          "status":  200,
+                          "url":  "http://127.0.0.1:8789/scripts/qa/campaign-browser-check.php?fixture-frame=1"
+                      },
+                      {
+                          "status":  200,
+                          "url":  "http://127.0.0.1:8789/assets/img/optimized/bg/banner-960.webp"
+                      },
+                      {
+                          "status":  200,
+                          "url":  "http://127.0.0.1:8789/assets/img/optimized/produtos/colorir/jardim-cosmico-mockup-320.webp"
+                      },
+                      {
+                          "status":  200,
+                          "url":  "http://127.0.0.1:8789/css/tokens.css"
+                      },
+                      {
+                          "status":  200,
+                          "url":  "http://127.0.0.1:8789/css/styles.css"
+                      },
+                      {
+                          "status":  200,
+                          "url":  "http://127.0.0.1:8789/css/homepage-v2.css"
+                      },
+                      {
+                          "status":  200,
+                          "url":  "http://127.0.0.1:8789/assets/img/optimized/produtos/colorir/jardim-cosmico-mockup-640.webp"
+                      },
+                      {
+                          "status":  200,
+                          "url":  "http://127.0.0.1:8789/assets/img/optimized/logo/logo1-320.webp"
+                      },
+                      {
+                          "status":  200,
+                          "url":  "http://127.0.0.1:8789/assets/fonts/young-serif-latin.woff2"
+                      },
+                      {
+                          "status":  200,
+                          "url":  "http://127.0.0.1:8789/assets/fonts/space-grotesk-latin.woff2"
+                      },
+                      {
+                          "status":  200,
+                          "url":  "http://127.0.0.1:8789/assets/img/optimized/produtos/calendarios/calendario-alma-praiana-2027-640.webp"
+                      },
+                      {
+                          "status":  200,
+                          "url":  "http://127.0.0.1:8789/assets/img/optimized/bg/Fundo-960.webp"
+                      },
+                      {
+                          "status":  200,
+                          "url":  "http://127.0.0.1:8789/js/product-data.js"
+                      },
+                      {
+                          "status":  200,
+                          "url":  "http://127.0.0.1:8789/js/campaign-carousel.js"
+                      },
+                      {
+                          "status":  200,
+                          "url":  "http://127.0.0.1:8789/js/main.js"
+                      },
+                      {
+                          "status":  200,
+                          "url":  "http://127.0.0.1:8789/assets/img/optimized/produtos/cartoes/natal-em-aquarela-mockup-640.webp"
+                      },
+                      {
+                          "status":  200,
+                          "url":  "http://127.0.0.1:8789/js/product-data.js"
+                      },
+                      {
+                          "status":  200,
+                          "url":  "http://127.0.0.1:8789/js/campaign-carousel.js"
+                      },
+                      {
+                          "status":  200,
+                          "url":  "http://127.0.0.1:8789/js/main.js"
+                      },
+                      {
+                          "status":  200,
+                          "url":  "http://127.0.0.1:8789/assets/img/optimized/produtos/calendarios/calendario-brasilidades-2027-320.webp"
+                      },
+                      {
+                          "status":  200,
+                          "url":  "http://127.0.0.1:8789/assets/img/optimized/produtos/calendarios/calendario-universo-mistico-2027-320.webp"
+                      },
+                      {
+                          "status":  200,
+                          "url":  "http://127.0.0.1:8789/assets/img/optimized/produtos/calendarios/calendario-universo-mistico-2027-480.webp"
+                      },
+                      {
+                          "status":  200,
+                          "url":  "http://127.0.0.1:8789/assets/img/optimized/produtos/calendarios/calendario-brasilidades-2027-480.webp"
+                      },
+                      {
+                          "status":  200,
+                          "url":  "http://127.0.0.1:8789/assets/img/optimized/bg/banner-640.webp"
+                      },
+                      {
+                          "status":  200,
+                          "url":  "http://127.0.0.1:8789/assets/img/optimized/bg/banner-1600.webp"
+                      },
+                      {
+                          "status":  200,
+                          "url":  "http://127.0.0.1:8789/assets/img/optimized/produtos/colorir/natal-pequenas-coisas-mockup-480.webp"
+                      },
+                      {
+                          "status":  200,
+                          "url":  "http://127.0.0.1:8789/scripts/qa/campaign-browser-check.php?fixture-frame=1"
+                      },
+                      {
+                          "status":  200,
+                          "url":  "http://127.0.0.1:8789/assets/img/optimized/bg/banner-960.webp"
+                      },
+                      {
+                          "status":  200,
+                          "url":  "http://127.0.0.1:8789/assets/img/optimized/produtos/colorir/jardim-cosmico-mockup-320.webp"
+                      },
+                      {
+                          "status":  200,
+                          "url":  "http://127.0.0.1:8789/css/tokens.css"
+                      },
+                      {
+                          "status":  200,
+                          "url":  "http://127.0.0.1:8789/assets/fonts/young-serif-latin.woff2"
+                      },
+                      {
+                          "status":  200,
+                          "url":  "http://127.0.0.1:8789/assets/fonts/space-grotesk-latin.woff2"
+                      },
+                      {
+                          "status":  200,
+                          "url":  "http://127.0.0.1:8789/css/styles.css"
+                      },
+                      {
+                          "status":  200,
+                          "url":  "http://127.0.0.1:8789/css/homepage-v2.css"
+                      },
+                      {
+                          "status":  200,
+                          "url":  "http://127.0.0.1:8789/assets/img/optimized/logo/logo1-320.webp"
+                      },
+                      {
+                          "status":  200,
+                          "url":  "http://127.0.0.1:8789/assets/img/optimized/produtos/colorir/jardim-cosmico-mockup-640.webp"
+                      },
+                      {
+                          "status":  200,
+                          "url":  "http://127.0.0.1:8789/js/product-data.js"
+                      },
+                      {
+                          "status":  200,
+                          "url":  "http://127.0.0.1:8789/js/campaign-carousel.js"
+                      },
+                      {
+                          "status":  200,
+                          "url":  "http://127.0.0.1:8789/assets/img/optimized/produtos/calendarios/calendario-alma-praiana-2027-640.webp"
+                      },
+                      {
+                          "status":  200,
+                          "url":  "http://127.0.0.1:8789/assets/img/optimized/bg/Fundo-960.webp"
+                      },
+                      {
+                          "status":  200,
+                          "url":  "http://127.0.0.1:8789/assets/img/optimized/produtos/cartoes/natal-em-aquarela-mockup-640.webp"
+                      },
+                      {
+                          "status":  200,
+                          "url":  "http://127.0.0.1:8789/js/main.js"
+                      },
+                      {
+                          "status":  200,
+                          "url":  "http://127.0.0.1:8789/js/product-data.js"
+                      },
+                      {
+                          "status":  200,
+                          "url":  "http://127.0.0.1:8789/js/campaign-carousel.js"
+                      },
+                      {
+                          "status":  200,
+                          "url":  "http://127.0.0.1:8789/js/main.js"
+                      },
+                      {
+                          "status":  200,
+                          "url":  "http://127.0.0.1:8789/assets/img/optimized/produtos/calendarios/calendario-brasilidades-2027-320.webp"
+                      },
+                      {
+                          "status":  200,
+                          "url":  "http://127.0.0.1:8789/assets/img/optimized/produtos/calendarios/calendario-universo-mistico-2027-320.webp"
+                      },
+                      {
+                          "status":  200,
+                          "url":  "http://127.0.0.1:8789/assets/img/optimized/produtos/calendarios/calendario-universo-mistico-2027-480.webp"
+                      },
+                      {
+                          "status":  200,
+                          "url":  "http://127.0.0.1:8789/assets/img/optimized/produtos/calendarios/calendario-brasilidades-2027-480.webp"
+                      },
+                      {
+                          "status":  200,
+                          "url":  "http://127.0.0.1:8789/assets/img/optimized/bg/banner-640.webp"
+                      },
+                      {
+                          "status":  200,
+                          "url":  "http://127.0.0.1:8789/assets/img/optimized/bg/banner-1600.webp"
+                      },
+                      {
+                          "status":  200,
+                          "url":  "http://127.0.0.1:8789/assets/img/optimized/produtos/colorir/natal-pequenas-coisas-mockup-480.webp"
+                      }
+                  ]
+}

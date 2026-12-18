@@ -72,3 +72,78 @@ A pendência anterior de criar doze ilustrações foi atendida pelas artes forne
 - Leitor de tela e revisão assistiva manual continuam pendentes; testes de teclado, foco, textos de estado e overflow foram automatizados no Chrome.
 - A seção de resultados não foi redesenhada. Para manter contraste no tema atual, somente os links da seção tiveram a cor escurecida.
 - A falha conhecida do teste de uma campanha permanece; validação externa do Ascendente ainda é obrigatória antes do lançamento.
+## Implementação 18
+
+- [ ] Rever visualmente os efeitos em desktop e celular antes da Implementação 19.
+- [ ] Validar com leitor de tela; o controle dos efeitos tem rótulo e estado pressionado, mas revisão manual continua pendente.
+- [ ] Constelações são WebP rasterizados: a revelação é por opacidade/brilho e não anima estrelas/linhas individualmente.
+- [x] Registrar execução do build e capturas reais; 6 dos 114 testes astronômicos falham em validações de assets/conteúdo zodiacal fora do escopo desta etapa.
+## Implementação 19
+
+- [ ] Aprovação visual das seis composições antes de encerrar a implementação.
+- [ ] Compartilhamento de arquivo depende de `navigator.canShare({ files })`; navegadores incompatíveis recebem download local e instrução para compartilhar manualmente.
+- [ ] Não há link oficial nem QR Code na arte até aprovação de lançamento.
+- [x] As seis amostras são identificadas como dados sintéticos de QA no relatório; os arquivos de produção não recebem marca d'água de teste.
+# Auditoria integrada do refinamento final
+
+- [ ] Revisão e aprovação visual humana das implementações 18/19 e do preview reconstruído em `backups/mimo-astral-preview-16b`.
+- [ ] Atualizar a política principal de privacidade para descrever o processamento local de data/hora/local de nascimento, descarte ao recarregar/encerrar, memória local de preferência de efeitos, ausência de analytics próprios e compartilhamento apenas após ação explícita. A restrição da auditoria impede editar a loja nesta etapa.
+- [x] Validação geométrica independente concluída na Implementação 22 dentro do escopo registrado; ver seção de encerramento abaixo.
+- [ ] Resolver as seis falhas atuais da suíte de assets/conteúdo zodiacal (manifesto, associação/metadata dos assets e HTML/conteúdo publicado) antes da liberação; os arquivos relacionados não mudaram nesta branch em relação à `main`, então as falhas são preexistentes.
+- [x] Rodar axe-core atual nas quatro etapas, biblioteca e doze páginas zodiacais: 17 varreduras sem violações. A execução ampliada CV07 de zoom/capturas não terminou nesta rodada.
+- [ ] Rever a falha preexistente do carrossel da loja: campanha de fixture não conclui renderização no teste de browser; nenhuma alteração comercial foi feita.
+- [ ] Completar a matriz de viewport/zoom em navegador e revisar manualmente o overflow decorativo de ~7 px da mandala em 390 px, embora não haja rolagem horizontal.
+- [ ] Após aprovação, revisar rotas, headers, navegação institucional e critérios de publicação; somente então aguardar autorização expressa para lançamento.
+
+
+## Implementação 20
+
+- Revisão visual humana do preview reconstruído e aprovação da responsável continuam pendentes antes de merge ou deploy.
+- Os arquivos de origem duplicados assets/astral/icons/planet-sol.webp e planet-lua.webp permanecem sem referência no manifesto ou build. A remoção física foi bloqueada pela revisão automática do ambiente; o relatório registra a limitação.
+- Axe-core 4.14.1 foi obtido temporariamente e executado nesta etapa; zero violações nos 18 cenários, incluindo mobile 390 px e as 12 páginas zodiacais.
+
+## Implementação 23 — gate de encerramento
+
+- [x] Suite Astral, dependências, build local, axe-core, páginas dos 12 signos e estados de compartilhamento verificados.
+- [x] Matriz de 100% executada em 9 larguras; mandala sem overflow reproduzível em 390 px.
+- [x] Formulário após prontidão em 1920×1080 e 1280×800: autocomplete, validação, cálculo, edição, novo cálculo, preservação dos campos e descarte do resultado anterior registrados em evidência.
+- [ ] Realizar teste de zoom real a 200% em navegador gráfico; escala simulada não vale.
+- [x] Timeout do fixture diagnosticado como erro de rota e de harness; fixture corrigido e passou em branch e main limpa sem alterações comerciais.
+- [ ] Concluir inspeção humana de leitor de tela e dispositivos.
+- [ ] Aprovação visual da responsável e autorização explícita de lançamento. Não fazer merge/deploy antes delas.
+
+Relatório: `RELATORIO-FINAL-MIMO-ASTRAL-V1.md`.
+
+## Atualização — encerramento da Implementação 22
+
+- [x] Comparação geométrica independente do Ascendente: 32 casos originais e três comparações numéricas suplementares com Swiss Ephemeris 2.10.04. Maior diferença 0,002147°, dentro da tolerância de 0,01°; signos definidos concordantes.
+- [x] Preservados os estados incertos: em especial, o caso 31 permanece incerto porque a janela de precisão temporal atravessa a divisa, embora o instante central concorde.
+- [ ] Comparação manual dos 32 casos com Astro-Seek: complementar/futura, não bloqueia isoladamente a validação geométrica concluída. O serviço não ficou acessível e não houve tentativa de contornar bloqueio.
+- [ ] Revisão visual humana e autorização de lançamento seguem pendentes conforme Implementação 23.
+- [ ] Implementação 20: a pendência física dos arquivos órfãos planet-sol.webp e planet-lua.webp permanece; eles não integram manifesto nem build. Decidir limpeza posteriormente, sem apagar originais sem autorização.
+- [ ] Implementação 21: confirmar em ambiente publicado os headers realmente servidos e as práticas de registro/retenção do provedor; o código local não comprova configuração nem logs de terceiros. Revisão humana de privacidade continua necessária antes do lançamento.
+
+Detalhes e ressalvas: RELATORIO-VALIDACAO-EXTERNA-ASCENDENTE.md, RELATORIO-IMPLEMENTACAO-20.md e RELATORIO-IMPLEMENTACAO-21.md.
+
+## Implementação 23B — estado atualizado
+
+### Resolvido tecnicamente
+
+- [x] Fixture real do carrossel: zero, uma, duas e cinco campanhas, duas campanhas com movimento reduzido, navegação, imagens carregadas, links de produto e overflow responsivo; passou na branch atual e no worktree limpo de `main` b6c56c9.
+- [x] Formulário em 1920×1080 e 1280×800: evidências reproduzíveis preservadas em `evidencias/implementacao-23b/`; não repetido nesta retomada.
+- [x] `npm run test:astral`: 114 aprovados, zero falhas.
+- [x] `npm audit`: zero vulnerabilidades conhecidas.
+- [x] Build local: 479 arquivos allowlisted validados.
+
+### Limitações do ambiente e conferências manuais
+
+- [ ] Zoom real a 200% no navegador local; automação anterior não alterou o zoom exibido pelo navegador. Seguir roteiro em `RELATORIO-FINAL-MIMO-ASTRAL-V1.md`.
+- [ ] Revisão humana de contraste, legibilidade, foco e conteúdo cortado; validação com leitor de tela/dispositivo físico.
+- [ ] Aprovação visual da responsável. O encerramento permanece bloqueado até esta conferência.
+- [ ] A comparação manual complementar com Astro-Seek segue futura: o serviço estava indisponível/bloqueou acesso neste ambiente; a validação geométrica independente com Swiss Ephemeris permanece concluída dentro do escopo registrado e esta comparação não bloqueia isoladamente.
+- [ ] `assets/astral/icons/planet-sol.webp` e `planet-lua.webp` continuam sem referência no manifesto/build. A limpeza física foi adiada para preservar os arquivos originais; não afeta a funcionalidade nem o conteúdo publicado pelo build.
+
+### Verificações posteriores à publicação
+
+- [ ] Após autorização expressa para publicação, conferir no ambiente servido os headers/CSP e redirecionamentos efetivos e confirmar as práticas de logs e retenção do provedor. O preview local não comprova esses pontos.
+- [ ] Autorização expressa de lançamento continua separada da aprovação visual. Não realizar merge ou deploy antes dela.

@@ -18,9 +18,9 @@ function element(tag, attributes = {}, text = '') {
 export async function createCityPicker(container, { service = new CityDataService(), onChange = () => {} } = {}) {
   const root = element('section', { class: 'astral-city-picker', 'aria-label': 'Local de nascimento' });
   const countryLabel = element('label', {}, 'País');
-  const countrySearch = element('input', { type: 'search', autocomplete: 'off', name: 'birth-country-search', placeholder: 'Digite para pesquisar países', role: 'combobox', 'aria-autocomplete': 'list', 'aria-controls': 'astral-country-options', 'aria-expanded': 'false' });
+  const countrySearch = element('input', { type: 'search', autocomplete: 'off', placeholder: 'Digite para pesquisar países', role: 'combobox', 'aria-autocomplete': 'list', 'aria-controls': 'astral-country-options', 'aria-expanded': 'false' });
   const countryOptions = element('ul', { class: 'astral-country-options', id: 'astral-country-options', role: 'listbox', hidden: '' });
-  const countrySelect = element('select', { required: '', name: 'birth-country', class: 'astral-country-native' });
+  const countrySelect = element('select', { required: '', class: 'astral-country-native' });
   const countryNames = typeof Intl.DisplayNames === 'function'
     ? new Intl.DisplayNames(['pt-BR'], { type: 'region' })
     : null;
@@ -28,7 +28,7 @@ export async function createCityPicker(container, { service = new CityDataServic
   countryLabel.append(countrySearch, countryOptions, countrySelect);
 
   const searchLabel = element('label', {}, 'Cidade');
-  const searchInput = element('input', { type: 'search', autocomplete: 'off', name: 'birth-city-search', placeholder: 'Digite o nome da cidade' });
+  const searchInput = element('input', { type: 'search', autocomplete: 'off', placeholder: 'Digite o nome da cidade' });
   searchLabel.append(searchInput);
 
   const suggestions = element('ul', { class: 'astral-city-suggestions', id: 'astral-city-suggestions', role: 'listbox', hidden: '' });
@@ -46,13 +46,13 @@ export async function createCityPicker(container, { service = new CityDataServic
   attribution.append(creditLink, document.createTextNode(' · CC BY 4.0'));
 
   const manualLabel = element('label');
-  const manualToggle = element('input', { type: 'checkbox', name: 'birth-location-manual' });
+  const manualToggle = element('input', { type: 'checkbox' });
   manualLabel.append(manualToggle, document.createTextNode(' Informar coordenadas manualmente'));
   const manualFields = element('fieldset');
   manualFields.append(element('legend', {}, 'Localização manual'));
-  const latitudeInput = element('input', { type: 'number', min: '-90', max: '90', step: 'any', name: 'birth-latitude', required: '', 'aria-describedby': 'astral-location-message' });
-  const longitudeInput = element('input', { type: 'number', min: '-180', max: '180', step: 'any', name: 'birth-longitude', required: '', 'aria-describedby': 'astral-location-message' });
-  const timeZoneInput = element('input', { type: 'text', name: 'birth-time-zone', placeholder: 'America/Sao_Paulo', required: '', 'aria-describedby': 'astral-location-message' });
+  const latitudeInput = element('input', { type: 'number', min: '-90', max: '90', step: 'any', required: '', 'aria-describedby': 'astral-location-message' });
+  const longitudeInput = element('input', { type: 'number', min: '-180', max: '180', step: 'any', required: '', 'aria-describedby': 'astral-location-message' });
+  const timeZoneInput = element('input', { type: 'text', placeholder: 'America/Sao_Paulo', required: '', 'aria-describedby': 'astral-location-message' });
   for (const [labelText, input] of [['Latitude', latitudeInput], ['Longitude', longitudeInput], ['Fuso horário IANA', timeZoneInput]]) {
     const label = element('label', {}, labelText);
     label.append(input);
