@@ -1,8 +1,8 @@
 # Mimo Digital
 
-## Auditoria técnica do Mimo Astral — Implementação 12
+## Guia de manutenção
 
-O relatório de estabilização e o roteiro de 32 comparações manuais de Ascendente estão em `docs/mimo-astral/RELATORIO-ESTABILIZACAO-IMPLEMENTACAO-12.md` e `docs/mimo-astral/ASCENDENTE-CASOS-REFERENCIA-MANUAL.md`. O código da loja e seus dados comerciais foram preservados. Consulte esses documentos para comandos locais, resultados e limitações.
+Este guia descreve a estrutura, validação local, catálogo e publicação da loja e do Mimo Astral.
 
 ## Executar e auditar o Mimo Astral localmente
 
@@ -12,12 +12,12 @@ Na raiz do repositório, em PowerShell, instale as versões do lock e gere uma s
 npm ci
 npm run test:astral
 npm audit
-node scripts/build-pages.mjs --out-dir backups/mimo-astral-audit-local
-$env:PAGES_ROOT = (Resolve-Path 'backups/mimo-astral-audit-local').Path
+node scripts/build-pages.mjs --out-dir dist
+$env:PAGES_ROOT = (Resolve-Path 'dist').Path
 node scripts/serve-pages-local.mjs
 ```
 
-Escolha outro nome caso a pasta de saída já exista. Abra `http://127.0.0.1:8788/mimo-astral/`. O servidor local serve a raiz e rotas sem extensão, mas não aplica `_headers`/`_redirects` do Cloudflare. Os resultados da Implementacao 11 estão em `docs/mimo-astral/RELATORIO-AUDITORIA-IMPLEMENTACAO-11.md`.
+Abra `http://127.0.0.1:8788/mimo-astral/`. O servidor local serve a raiz e rotas sem extensão, mas não aplica `_headers`/`_redirects` do Cloudflare.
 
 
 
@@ -63,13 +63,13 @@ python -m http.server 4173 --directory public
 
 O servidor Python não aplica as regras de `_headers` e `_redirects` do Cloudflare Pages.
 
-O build aceita uma saída isolada dentro de `backups/`, desde que o destino ainda não exista:
+Para atualizar a única saída temporária `dist/`:
 
 ```powershell
-node scripts/build-pages.mjs --out-dir backups/mimo-digital-build-review
+node scripts/build-pages.mjs --out-dir dist --replace-existing
 ```
 
-Esse comando não substitui `public/`. A pasta de destino precisa ser nova e ficar dentro de `backups/`.
+Esse comando substitui somente `dist/`; não altera `public/`.
 
 ## Cadastrar ou atualizar um produto
 

@@ -70,6 +70,14 @@ function drawWrappedText(context, text, x, y, maxWidth, lineHeight, maxLines = 3
   return visible.length;
 }
 
+function drawSharePhrase(context, text, width, y, theme) {
+  const phrase = `“${text}”`;
+  context.textAlign = 'center';
+  context.fillStyle = theme.ink;
+  context.font = 'italic 31px "Bellefair", Georgia, serif';
+  drawWrappedText(context, phrase, width / 2, y, width - 300, 39, 3);
+}
+
 function positionFor(result, signsByName) {
   return POSITION_META.flatMap((meta) => {
     const body = result?.[meta.key];
@@ -116,27 +124,28 @@ function drawPosition(context, item, x, y, width, height, theme, iconImage, symb
 function drawStory(context, width, height, theme, data) {
   context.textAlign = 'center';
   context.fillStyle = theme.gold;
-  context.font = '400 38px "Henny Penny", Georgia, serif';
-  context.fillText('Mimo Astral', width / 2, 220);
+  context.font = '400 34px "Henny Penny", Georgia, serif';
+  context.fillText('Mimo Astral', width / 2, 190);
   context.fillStyle = theme.ink;
   context.font = '400 72px "Young Serif", Georgia, serif';
-  context.fillText('Meu universo astral', width / 2, 330, 900);
+  context.fillText('Meu mapa astral', width / 2, 300, 900);
   context.fillStyle = theme.gold;
   context.font = '400 28px "Astral Space Grotesk", sans-serif';
-  context.fillText('Seu universo nas estrelas', width / 2, 390);
+  context.fillText('Uma leitura simbólica do céu', width / 2, 360);
 
   if (data.mandala) {
     context.save();
-    context.globalAlpha = theme.style === 'mystic' ? .17 : .1;
-    context.drawImage(data.mandala, width / 2 - 300, 720, 600, 600);
+    context.globalAlpha = theme.style === 'mystic' ? .10 : .06;
+    context.drawImage(data.mandala, width / 2 - 300, 650, 600, 600);
     context.restore();
   }
 
   const items = data.positions;
-  const rowHeight = items.length === 3 ? 190 : 210;
-  const gap = 22;
-  const startY = items.length === 3 ? 480 : 570;
-  items.forEach((item, index) => drawPosition(context, item, 122, startY + index * (rowHeight + gap), width - 244, rowHeight, theme, data.positionIcons[item.key], data.signSymbols[item.sign.slug]));
+  const solar = data.solarSign;
+  const hasSolar = Boolean(solar?.confirmed);
+  const rowHeight = items.length === 3 ? 142 : 156;
+  const gap = 18;
+  const otherItems = items.filter((item) => item.key !== 'sun');
   context.textAlign = 'center';
   if (!items.length) {
     context.fillStyle = theme.ink;
@@ -144,42 +153,55 @@ function drawStory(context, width, height, theme, data) {
     drawWrappedText(context, 'Algumas posições não puderam ser confirmadas neste cálculo.', width / 2, 800, 780, 48, 3);
   }
 
-  if (data.solarSign?.illustration) {
-    const art = data.solarSign.illustration;
-    const artHeight = 270;
+  if (hasSolar && solar?.illustration) {
+    const art = solar.illustration;
+    const artHeight = 390;
     const artWidth = artHeight * art.naturalWidth / art.naturalHeight;
     context.save();
     context.globalAlpha = .96;
-    context.drawImage(art, width / 2 - artWidth / 2, 1160, artWidth, artHeight);
+    context.drawImage(art, width / 2 - artWidth / 2, 475, artWidth, artHeight);
     context.restore();
+    if (solar.constellation) {
+      context.save();
+      context.globalAlpha = .72;
+      context.drawImage(solar.constellation, width - 286, 665, 132, 132);
+      context.restore();
+    }
+    drawPosition(context, items.find((item) => item.key === 'sun'), 122, 875, width - 244, 146, theme, data.positionIcons.sun, data.signSymbols[solar.confirmed.slug]);
+    if (solar.confirmed.phrase) {
+      drawSharePhrase(context, solar.confirmed.phrase, width, 1055, theme);
+    }
+    const startY = otherItems.length === 2 ? 1280 : 1260;
+    otherItems.forEach((item, index) => drawPosition(context, item, 122, startY + index * (rowHeight + gap), width - 244, rowHeight, theme, data.positionIcons[item.key], data.signSymbols[item.sign.slug]));
+  } else {
+    const totalHeight = items.length * rowHeight + Math.max(0, items.length - 1) * gap;
+    const startY = Math.round(970 - totalHeight / 2);
+    items.forEach((item, index) => drawPosition(context, item, 122, startY + index * (rowHeight + gap), width - 244, rowHeight, theme, data.positionIcons[item.key], data.signSymbols[item.sign.slug]));
   }
 
   context.fillStyle = theme.ink;
-  context.font = '400 50px "Bellefair", Georgia, serif';
-  context.fillText('Descubra suas estrelas', width / 2, 1490);
-  context.drawImage(data.star, width / 2 - 17, 1513, 34, 35.2);
-  roundedRect(context, width / 2 - 49, 1555, 98, 72, 18);
+  context.font = '400 38px "Bellefair", Georgia, serif';
+  context.fillText('Descubra suas estrelas', width / 2, 1700);
+  context.drawImage(data.star, width / 2 - 13, 1722, 26, 27.04);
+  roundedRect(context, width / 2 - 31, 1756, 62, 46, 12);
   context.fillStyle = '#2C1D39';
   context.fill();
-  context.drawImage(data.logoMimo, width / 2 - 35, 1558, 70, 63.15);
-  context.fillStyle = theme.gold;
-  context.font = '400 26px "Astral Space Grotesk", sans-serif';
-  context.fillText('Mimo Digital', width / 2, 1647);
+  context.drawImage(data.logoMimo, width / 2 - 22, 1759, 44, 39.69);
 }
 
 function drawFeed(context, width, height, theme, data) {
   context.textAlign = 'center';
   context.fillStyle = theme.gold;
-  context.font = '400 32px "Henny Penny", Georgia, serif';
-  context.fillText('Mimo Astral', width / 2, 145);
+  context.font = '400 30px "Henny Penny", Georgia, serif';
+  context.fillText('Mimo Astral', width / 2, 125);
   context.fillStyle = theme.ink;
   context.font = '400 58px "Young Serif", Georgia, serif';
-  context.fillText('O universo que existe', width / 2, 235);
-  context.fillText('em mim', width / 2, 305);
+  context.fillText('O céu que existe', width / 2, 210);
+  context.fillText('em mim', width / 2, 275);
   if (data.mandala && theme.style !== 'grimoire') {
     context.save();
-    context.globalAlpha = .12;
-    context.drawImage(data.mandala, width / 2 - 230, 390, 460, 460);
+    context.globalAlpha = .06;
+    context.drawImage(data.mandala, width / 2 - 230, 365, 460, 460);
     context.restore();
   }
 
@@ -187,59 +209,58 @@ function drawFeed(context, width, height, theme, data) {
   const gap = 18;
   const cardWidth = (width - 172 - gap * Math.max(0, items.length - 1)) / Math.max(items.length, 1);
   const startX = (width - (cardWidth * items.length + gap * Math.max(0, items.length - 1))) / 2;
-  items.forEach((item, index) => {
+  const solar = data.solarSign;
+  const secondary = items.filter((item) => item.key !== 'sun');
+  const secondaryY = solar?.confirmed ? (secondary.length === 2 ? 990 : 950) : 690;
+  const secondaryCardHeight = 238;
+  secondary.forEach((item, index) => {
     const x = startX + index * (cardWidth + gap);
-    const y = 425;
-    roundedRect(context, x, y, cardWidth, 275, 22);
+    const y = secondaryY;
+    roundedRect(context, x, y, cardWidth, secondaryCardHeight, 22);
     context.fillStyle = theme.card;
     context.fill();
     context.strokeStyle = `${theme.gold}aa`;
     context.lineWidth = 2;
     context.stroke();
     const symbol = data.signSymbols[item.sign.slug];
-    if (symbol) context.drawImage(symbol, x + cardWidth / 2 - 43, y + 27, 86, 86);
+    if (symbol) context.drawImage(symbol, x + cardWidth / 2 - 43, y + 22, 86, 86);
     context.fillStyle = theme.gold;
     context.font = '600 23px "Astral Space Grotesk", sans-serif';
-    context.fillText(item.label.toLocaleUpperCase('pt-BR'), x + cardWidth / 2, y + 150, cardWidth - 22);
+    context.fillText(item.label.toLocaleUpperCase('pt-BR'), x + cardWidth / 2, y + 137, cardWidth - 22);
     context.fillStyle = theme.ink;
     context.font = '400 35px "Young Serif", Georgia, serif';
-    context.fillText(item.sign.name, x + cardWidth / 2, y + 205, cardWidth - 22);
+    context.fillText(item.sign.name, x + cardWidth / 2, y + 192, cardWidth - 22);
   });
 
-  const solar = data.solarSign;
   if (solar?.confirmed) {
     if (solar.illustration) {
-      const maxHeight = 220;
+      const maxHeight = 390;
       const imageWidth = maxHeight * solar.illustration.naturalWidth / solar.illustration.naturalHeight;
-      context.drawImage(solar.illustration, width / 2 - imageWidth / 2 - 115, 710, imageWidth, maxHeight);
+      context.drawImage(solar.illustration, width / 2 - imageWidth / 2, 340, imageWidth, maxHeight);
     }
     if (solar.constellation) {
       context.save();
       context.globalAlpha = .82;
-      context.drawImage(solar.constellation, width - 282, 755, 132, 132);
+      context.drawImage(solar.constellation, width - 245, 455, 120, 120);
       context.restore();
     }
     context.fillStyle = theme.ink;
-    context.font = 'italic 33px "Bellefair", Georgia, serif';
     const phrase = `“${solar.confirmed.phrase}”`;
-    context.drawImage(data.divider, width / 2 - 145, 945, 290, 65.4);
-    drawWrappedText(context, phrase, width / 2, 1040, 820, 39, 3);
+    context.drawImage(data.divider, width / 2 - 145, 755, 290, 65.4);
+    drawSharePhrase(context, solar.confirmed.phrase, width, 850, theme);
   } else {
     context.fillStyle = theme.gold;
     context.font = '400 34px "Bellefair", Georgia, serif';
-    context.fillText('Meu céu, no meu tempo', width / 2, 1045);
+    context.fillText('Meu céu, no meu tempo', width / 2, 850);
   }
 
   context.fillStyle = theme.gold;
   context.font = '400 26px "Astral Space Grotesk", sans-serif';
-  context.fillText('Seu universo nas estrelas', width / 2, height - 186);
-  roundedRect(context, width / 2 - 44, height - 162, 88, 64, 16);
+  context.fillText('Uma leitura simbólica do céu', width / 2, height - 72);
+  roundedRect(context, width / 2 - 23, height - 60, 46, 34, 8);
   context.fillStyle = '#2C1D39';
   context.fill();
-  context.drawImage(data.logoMimo, width / 2 - 30, height - 159, 60, 54.15);
-  context.fillStyle = theme.ink;
-  context.font = '400 22px "Astral Space Grotesk", sans-serif';
-  context.fillText('Mimo Digital', width / 2, height - 74);
+  context.drawImage(data.logoMimo, width / 2 - 16, height - 58, 32, 28.88);
 }
 
 async function prepareAssets(positions, theme) {

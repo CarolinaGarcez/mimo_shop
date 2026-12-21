@@ -18,7 +18,7 @@ const expectedCategoryCounts = {
   element: 4,
   modality: 3,
   'rulership-icon': 8,
-  'cover-decoration': 1,
+  'cover-decoration': 2,
   'position-illustration': 3,
   ornament: 5,
   logo: 2,
@@ -26,6 +26,12 @@ const expectedCategoryCounts = {
 };
 
 function encodedTransparency(bytes, format) {
+  if (format === 'svg') {
+    const source = bytes.toString('utf8');
+    assert.match(source, /^<svg\b[\s\S]*<\/svg>\s*$/i, 'SVG document is complete');
+    assert.match(source, /<svg\b[^>]*\bviewBox=/i, 'SVG has a scalable viewBox');
+    return /(?:fill="none"|fill-opacity="0(?:\.\d+)?"|stop-opacity="0(?:\.\d+)?"|opacity="0(?:\.\d+)?")/i.test(source);
+  }
   if (format === 'webp') {
     assert.equal(bytes.toString('ascii', 0, 4), 'RIFF', 'WebP RIFF signature');
     assert.equal(bytes.toString('ascii', 8, 12), 'WEBP', 'WebP container signature');
@@ -64,7 +70,7 @@ test('version 2 local asset manifest has complete, unique, content-verified file
   assert.equal(new Set(manifest.assets.map((asset) => asset.sha256)).size, manifest.assets.length, 'published files are not duplicated');
 
   for (const asset of manifest.assets) {
-    assert.match(asset.path, /^\/assets\/astral\/[a-z0-9/-]+\.(?:webp|png)$/);
+    assert.match(asset.path, /^\/assets\/astral\/[a-z0-9/-]+\.(?:webp|png|svg)$/);
     assert.ok(!asset.path.includes('..'), `${asset.id} path cannot traverse directories`);
     assert.equal(asset.path.endsWith(`.${asset.format}`), true, `${asset.id} format matches its path`);
     assert.ok(asset.width > 0 && asset.height > 0 && asset.bytes > 0, `${asset.id} has positive dimensions and size`);

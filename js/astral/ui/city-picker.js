@@ -15,20 +15,26 @@ function element(tag, attributes = {}, text = '') {
   return node;
 }
 
+function normalizeSearch(value) {
+  return String(value ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase('pt-BR').trim();
+}
+
 export async function createCityPicker(container, { service = new CityDataService(), onChange = () => {} } = {}) {
   const root = element('section', { class: 'astral-city-picker', 'aria-label': 'Local de nascimento' });
   const countryLabel = element('label', {}, 'País');
-  const countrySearch = element('input', { type: 'search', autocomplete: 'off', placeholder: 'Digite para pesquisar países', role: 'combobox', 'aria-autocomplete': 'list', 'aria-controls': 'astral-country-options', 'aria-expanded': 'false' });
+  const countrySearch = element('input', { type: 'search', autocomplete: 'off', placeholder: 'Digite para pesquisar países', role: 'combobox', 'aria-autocomplete': 'list', 'aria-controls': 'astral-country-options', 'aria-expanded': 'false', 'aria-describedby': 'astral-location-message' });
   const countryOptions = element('ul', { class: 'astral-country-options', id: 'astral-country-options', role: 'listbox', hidden: '' });
+  const countryField = element('div', { class: 'astral-country-field' });
   const countrySelect = element('select', { required: '', class: 'astral-country-native' });
   const countryNames = typeof Intl.DisplayNames === 'function'
     ? new Intl.DisplayNames(['pt-BR'], { type: 'region' })
     : null;
   countrySelect.append(element('option', { value: '' }, 'Selecione um país'));
-  countryLabel.append(countrySearch, countryOptions, countrySelect);
+  countryLabel.append(countrySearch, countrySelect);
+  countryField.append(countryLabel, countryOptions);
 
   const searchLabel = element('label', {}, 'Cidade');
-  const searchInput = element('input', { type: 'search', autocomplete: 'off', placeholder: 'Digite o nome da cidade' });
+  const searchInput = element('input', { type: 'search', autocomplete: 'off', placeholder: 'Digite e selecione uma cidade', disabled: '' });
   searchLabel.append(searchInput);
 
   const suggestions = element('ul', { class: 'astral-city-suggestions', id: 'astral-city-suggestions', role: 'listbox', hidden: '' });
@@ -36,6 +42,7 @@ export async function createCityPicker(container, { service = new CityDataServic
   searchInput.setAttribute('aria-autocomplete', 'list');
   searchInput.setAttribute('aria-controls', 'astral-city-suggestions');
   searchInput.setAttribute('aria-expanded', 'false');
+  searchInput.setAttribute('aria-describedby', 'astral-city-details astral-location-message');
   const details = element('p', { id: 'astral-city-details', 'aria-live': 'polite' });
   const message = element('p', { id: 'astral-location-message', role: 'status', 'aria-live': 'polite' });
   const retryButton = element('button', { type: 'button' }, 'Tentar carregar novamente');
@@ -61,9 +68,9 @@ export async function createCityPicker(container, { service = new CityDataServic
   manualFields.hidden = true;
 
   const advancedFields = container.closest('#calculadora')?.querySelector('#advanced-location-fields');
-  if (advancedFields) advancedFields.replaceChildren(manualLabel, manualFields, message, retryButton);
-  else root.append(manualLabel, manualFields, message, retryButton);
-  root.append(countryLabel, searchLabel, suggestions, details, attribution);
+  if (advancedFields) advancedFields.replaceChildren(manualLabel, manualFields);
+  else root.append(manualLabel, manualFields);
+  root.append(countryField, searchLabel, suggestions, details, message, retryButton, attribution);
   container.replaceChildren(root);
 
   let loadedCities = [];
@@ -71,8 +78,18 @@ export async function createCityPicker(container, { service = new CityDataServic
   let countryIndex = null;
   let visibleCountries = [];
   let activeCountry = -1;
+  let selectingCountryPointer = false;
   let visibleMatches = [];
   let activeSuggestion = -1;
+  const documentEvents = new AbortController();
+
+  function closeCountryOptions() {
+    countryOptions.hidden = true;
+    countrySearch.setAttribute('aria-expanded', 'false');
+    countrySearch.removeAttribute('aria-activedescendant');
+    activeCountry = -1;
+    [...countryOptions.children].forEach((item) => item.setAttribute('aria-selected', 'false'));
+  }
 
   function closeSuggestions() {
     suggestions.hidden = true;
@@ -81,31 +98,43 @@ export async function createCityPicker(container, { service = new CityDataServic
     activeSuggestion = -1;
   }
 
+  function closeAllSuggestions() {
+    closeCountryOptions();
+    closeSuggestions();
+  }
+
+  countryOptions.addEventListener('pointerdown', () => { selectingCountryPointer = true; });
+  countryOptions.addEventListener('pointerup', () => setTimeout(() => { selectingCountryPointer = false; }, 0));
+
   function renderCountries(query = '', open = false) {
-    const needle = query.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase('pt-BR').trim();
-    const options = [...countrySelect.options].slice(1).filter((option) => !needle || option.textContent.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase('pt-BR').includes(needle)).slice(0, 12);
+    const needle = normalizeSearch(query);
+    const options = [...countrySelect.options].slice(1).filter((option) => !needle || normalizeSearch(option.textContent).includes(needle)).slice(0, 12);
     visibleCountries = options;
     countryOptions.replaceChildren();
     for (const [index, option] of options.entries()) {
       const item = element('li', { role: 'option', id: `astral-country-option-${index}`, 'aria-selected': 'false' }, option.textContent);
+      item.addEventListener('pointerdown', (event) => { if (event.pointerType === 'mouse') event.preventDefault(); });
       item.addEventListener('click', () => chooseCountry(option));
       countryOptions.append(item);
     }
     countryOptions.hidden = !open || !options.length;
     countrySearch.setAttribute('aria-expanded', String(open && options.length > 0));
+    countrySearch.removeAttribute('aria-activedescendant');
     activeCountry = -1;
   }
 
   function chooseCountry(option) {
+    selectingCountryPointer = false;
     countrySelect.value = option.value;
     countrySearch.value = option.textContent;
-    countryOptions.hidden = true;
-    countrySearch.setAttribute('aria-expanded', 'false');
-    countrySelect.dispatchEvent(new Event('change'));
+    closeCountryOptions();
+    countrySelect.dispatchEvent(new Event('change', { bubbles: true }));
   }
 
   function renderSuggestions(matches) {
     visibleMatches = matches;
+    activeSuggestion = -1;
+    searchInput.removeAttribute('aria-activedescendant');
     suggestions.replaceChildren();
     if (!searchInput.value.trim()) {
       closeSuggestions();
@@ -118,6 +147,7 @@ export async function createCityPicker(container, { service = new CityDataServic
     }
     suggestions.hidden = matches.length === 0;
     searchInput.setAttribute('aria-expanded', String(matches.length > 0));
+    searchInput.removeAttribute('aria-activedescendant');
   }
 
   function selectCity(index) {
@@ -126,6 +156,8 @@ export async function createCityPicker(container, { service = new CityDataServic
     selectedCity = city;
     searchInput.value = formatCitySuggestion(city);
     details.textContent = `Latitude: ${city.latitude.toFixed(2)} · Longitude: ${city.longitude.toFixed(2)} · Fuso: ${city.timeZone}`;
+    searchInput.removeAttribute('aria-invalid');
+    countrySearch.removeAttribute('aria-invalid');
     closeSuggestions();
     publishValue();
   }
@@ -187,22 +219,50 @@ export async function createCityPicker(container, { service = new CityDataServic
   }
   await loadCountryIndex();
 
-  countrySearch.addEventListener('input', () => renderCountries(countrySearch.value, true));
+  countrySearch.addEventListener('input', () => {
+    const selectedOption = [...countrySelect.options].find((option) => option.value === countrySelect.value);
+    if (selectedOption && normalizeSearch(countrySearch.value) !== normalizeSearch(selectedOption.textContent)) {
+      countrySelect.value = '';
+      clearSelection();
+      loadedCities = [];
+      searchInput.value = '';
+      details.textContent = '';
+      searchInput.disabled = true;
+      closeSuggestions();
+      publishValue();
+    }
+    renderCountries(countrySearch.value, true);
+  });
   countrySearch.addEventListener('focus', () => renderCountries(countrySearch.value, true));
-  countrySearch.addEventListener('keyup', (event) => {
-    if (event.key === 'Escape') { countryOptions.hidden = true; countrySearch.setAttribute('aria-expanded', 'false'); }
+  countryField.addEventListener('focusout', (event) => {
+    if (!countryField.contains(event.relatedTarget) && !selectingCountryPointer) closeCountryOptions();
+  });
+  searchLabel.addEventListener('focusout', (event) => {
+    if (!searchLabel.contains(event.relatedTarget) && !suggestions.contains(event.relatedTarget)) closeSuggestions();
   });
   countrySearch.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape') { countryOptions.hidden = true; countrySearch.setAttribute('aria-expanded', 'false'); return; }
+    if (event.key === 'Escape') { closeCountryOptions(); return; }
     if (!countryOptions.hidden && ['ArrowDown', 'ArrowUp'].includes(event.key)) {
       event.preventDefault();
       activeCountry = Math.max(0, Math.min(visibleCountries.length - 1, activeCountry + (event.key === 'ArrowDown' ? 1 : -1)));
-      [...countryOptions.children].forEach((item, index) => item.setAttribute('aria-selected', String(index === activeCountry)));
-      countrySearch.setAttribute('aria-activedescendant', `astral-country-option-${activeCountry}`);
-    } else if (event.key === 'Enter' && !countryOptions.hidden && activeCountry >= 0) {
-      event.preventDefault(); chooseCountry(visibleCountries[activeCountry]);
+      [...countryOptions.children].forEach((item, index) => {
+        const active = index === activeCountry;
+        item.setAttribute('aria-selected', String(active));
+        if (active) { countrySearch.setAttribute('aria-activedescendant', item.id); item.scrollIntoView({ block: 'nearest' }); }
+      });
+    } else if (event.key === 'Enter' && !countryOptions.hidden && visibleCountries.length) {
+      event.preventDefault();
+      chooseCountry(visibleCountries[activeCountry >= 0 ? activeCountry : 0]);
     }
   });
+  document.addEventListener('pointerdown', (event) => {
+    if (!countryField.contains(event.target)) closeCountryOptions();
+    if (!searchLabel.contains(event.target) && !suggestions.contains(event.target)) closeSuggestions();
+  }, { capture: true, signal: documentEvents.signal });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') closeAllSuggestions();
+  }, { signal: documentEvents.signal });
+
 
   retryButton.addEventListener('click', async () => {
     retryButton.hidden = true;
@@ -215,7 +275,10 @@ export async function createCityPicker(container, { service = new CityDataServic
   });
 
   countrySelect.addEventListener('change', async () => {
+    closeCountryOptions();
     countrySelect.disabled = true;
+    countrySearch.disabled = true;
+    searchInput.disabled = true;
     clearSelection();
     loadedCities = [];
     renderSuggestions([]);
@@ -227,6 +290,8 @@ export async function createCityPicker(container, { service = new CityDataServic
       countrySearch.value = '';
       root.removeAttribute('aria-busy');
       countrySelect.disabled = !countryIndex;
+      countrySearch.disabled = manualToggle.checked;
+      searchInput.disabled = manualToggle.checked || !countrySelect.value;
       publishValue();
       return;
     }
@@ -240,6 +305,8 @@ export async function createCityPicker(container, { service = new CityDataServic
     } finally {
       root.removeAttribute('aria-busy');
       countrySelect.disabled = !countryIndex;
+      countrySearch.disabled = manualToggle.checked;
+      searchInput.disabled = manualToggle.checked || !countrySelect.value;
     }
     publishValue();
   });
@@ -279,8 +346,9 @@ export async function createCityPicker(container, { service = new CityDataServic
     countrySearch.disabled = manual;
     searchInput.disabled = manual;
     searchInput.required = !manual;
-    if (manual) searchInput.removeAttribute('aria-invalid');
-    if (manual) closeSuggestions();
+    searchInput.disabled = manual || !countrySelect.value;
+    if (manual) { searchInput.removeAttribute('aria-invalid'); countrySearch.removeAttribute('aria-invalid'); }
+    if (manual) closeAllSuggestions();
     message.textContent = '';
     publishValue();
   });
@@ -309,6 +377,7 @@ export async function createCityPicker(container, { service = new CityDataServic
     for (const input of [latitudeInput, longitudeInput, timeZoneInput]) input.removeAttribute('aria-invalid');
     if (!countryIndex) return 'A lista de países ainda não foi carregada. Tente carregar novamente.';
     const validSelection = Boolean(selectedCity && findLoadedCity(loadedCities, selectedCity.id) === selectedCity);
+    countrySearch.setAttribute('aria-invalid', String(!countrySelect.value));
     searchInput.setAttribute('aria-invalid', String(!validSelection));
     if (!validSelection) return 'Selecione uma cidade válida nas sugestões.';
     return '';
@@ -318,8 +387,9 @@ export async function createCityPicker(container, { service = new CityDataServic
     countrySelect.value = '';
     countrySearch.value = '';
     searchInput.value = '';
-    searchInput.disabled = false;
+    searchInput.disabled = true;
     clearSelection();
+    countrySearch.removeAttribute('aria-invalid');
     loadedCities = [];
     closeSuggestions();
     searchInput.required = true;
@@ -349,6 +419,6 @@ export async function createCityPicker(container, { service = new CityDataServic
       latitudeInput.focus();
     },
     reset,
-    destroy: () => root.remove(),
+    destroy: () => { documentEvents.abort(); root.remove(); },
   };
 }

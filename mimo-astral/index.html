@@ -34,11 +34,14 @@
       <span><strong>Mimo Astral</strong><small>Seu universo nas estrelas</small></span>
     </a>
     <nav aria-label="Navegação do Mimo Astral">
-      <span class="astral-step-indicator" id="astral-step-indicator" aria-live="polite">Etapa 1 de 4 · O Portal</span>
-      <a href="/mimo-astral/signos/">Universo dos signos</a>
+      <span class="astral-visually-hidden" id="astral-step-indicator" aria-live="polite" aria-atomic="true">Etapa atual: O Portal</span>
+      <a href="/mimo-astral/signos/">Biblioteca zodiacal</a>
     </nav>
     <a class="astral-store-link" href="/">Voltar à Mimo Digital</a>
-    <button class="astral-effects-toggle" id="astral-effects-toggle" type="button" aria-pressed="true">Desativar efeitos</button>
+    <details class="astral-preferences">
+      <summary aria-label="Preferências de animação">Preferências</summary>
+      <label for="astral-effects-toggle"><input id="astral-effects-toggle" type="checkbox" checked> Movimento decorativo</label>
+    </details>
   </header>
 
   <main id="conteudo-principal" class="astral-main">
@@ -46,17 +49,15 @@
       <div class="astral-hero-copy">
         <p class="astral-kicker">Uma experiência gratuita da Mimo Digital</p>
         <h1 id="titulo-principal">Mimo Astral</h1>
-        <p class="astral-lead">Seu universo nas estrelas.</p>
+        <p class="astral-lead">Seu mapa, escrito no céu.</p>
         <span class="astral-hero-rule" aria-hidden="true"></span>
-        <h2>Existe um universo inteiro dentro de você.</h2>
-        <p class="astral-hero-description">Descubra o simbolismo do seu Sol, da sua Lua e do seu Ascendente em uma experiência gratuita de exploração astrológica.</p>
-      <button class="astral-button astral-hero-button" id="start-astral-button" type="button">Descobrir meu universo astral</button>
+        <h2>O céu do seu nascimento guarda uma história só sua.</h2>
+        <p class="astral-hero-description">Explore o simbolismo do seu Sol, da sua Lua e do seu Ascendente nesta experiência gratuita.</p>
+        <button class="astral-button astral-hero-button" id="start-astral-button" type="button">Ler meu mapa astral</button>
         <p class="astral-privacy-note">Gratuito. Sem cadastro. Seus dados permanecem privados.</p>
       </div>
-      <div class="astral-hero-art" aria-label="Mandala zodiacal com os doze signos, o Sol e a Lua">
-        <img class="astral-mandala" src="/assets/astral/celestial/mandala-zodiacal.webp" width="1254" height="1254" alt="Mandala zodiacal dourada com os doze signos">
-        <img class="astral-mandala-sun" src="/assets/astral/icons/sun-ornamental.webp" width="1312" height="1199" alt="" decoding="async">
-        <img class="astral-mandala-moon" src="/assets/astral/icons/moon-ornamental.webp" width="1310" height="1200" alt="" decoding="async">
+      <div class="astral-hero-art" aria-label="Roda zodiacal dourada com os doze signos">
+        <img class="astral-mandala" src="/assets/astral/celestial/mandala-zodiacal.webp" width="1254" height="1254" alt="Mandala dourada com os doze símbolos zodiacais e o Sol e a Lua integrados ao centro">
       </div>
       <div class="astral-intro-underlay" aria-label="Sol, Lua e Ascendente">
         <article class="astral-concept">
@@ -72,6 +73,14 @@
           <div><h2>Ascendente <span>— Sua expressão</span></h2><p>Representa simbolicamente a maneira de se apresentar ao mundo.</p></div>
         </article>
       </div>
+      <aside id="mimo-shop-editorial" class="astral-shop-portal" aria-labelledby="mimo-shop-portal-title" hidden>
+        <div class="astral-shop-portal-heading">
+          <p class="astral-kicker">Criações da Mimo Digital · Estúdio Vira Mato</p>
+          <h2 id="mimo-shop-portal-title">Um pouco de magia para além das estrelas.</h2>
+          <p>Produtos digitais para levar um toque cósmico ao seu espaço e ao seu tempo criativo.</p>
+        </div>
+        <div id="mimo-shop-portal-products" class="astral-shop-portal-products"></div>
+      </aside>
     </section>
 
     <section id="calculadora" class="astral-calculator" aria-labelledby="titulo-calculadora" hidden>
@@ -109,7 +118,7 @@
 
         <fieldset class="astral-location-fieldset">
           <legend>Local de nascimento</legend>
-          <p class="astral-field-hint">Escolha o país e a cidade correta. Cidades com o mesmo nome aparecem separadas por região.</p>
+          <p class="astral-field-hint">Escolha o país, digite a cidade e selecione uma sugestão. Cidades com o mesmo nome aparecem separadas por região.</p>
           <div id="city-picker" class="astral-city-picker-host"></div>
         </fieldset>
 
@@ -206,12 +215,15 @@
   <footer class="astral-footer" aria-label="Informações institucionais do Mimo Astral">
     <div class="astral-footer-layout">
       <section class="astral-footer-area astral-footer-brand-area" aria-label="Marcas">
-        <a class="astral-footer-brand astral-footer-brand-mimo" href="/" aria-label="Mimo Digital — retornar à loja"><img src="/assets/astral/logos/mimo-digital-gold.webp" width="782" height="706" alt="Mimo Digital" loading="lazy" decoding="async"></a>
-        <a class="astral-footer-brand astral-footer-brand-vira" href="https://www.instagram.com/viramato.estudio/" target="_blank" rel="noopener noreferrer" aria-label="Vira Mato — Estúdio Criativo no Instagram"><img src="/assets/astral/logos/vira-mato-gold.webp" width="659" height="695" alt="Vira Mato — Estúdio Criativo" loading="lazy" decoding="async"></a>
+        <img class="astral-footer-brand astral-footer-brand-mimo" src="/assets/astral/logos/mimo-digital-gold.webp" width="782" height="706" alt="Mimo Digital" loading="lazy" decoding="async">
+        <img class="astral-footer-brand astral-footer-brand-vira" src="/assets/astral/logos/vira-mato-gold.webp" width="659" height="695" alt="Vira Mato — Estúdio Criativo" loading="lazy" decoding="async">
       </section>
       <section class="astral-footer-area astral-footer-info-area" aria-label="Links e aviso científico">
-        <nav class="astral-footer-social" aria-label="Redes sociais e privacidade"><a href="https://www.instagram.com/mimodigital.studio/" target="_blank" rel="noopener noreferrer"><img class="astral-inline-icon" src="/assets/astral/icons/instagram.webp" width="20" height="20" alt="" loading="lazy" decoding="async">Instagram Mimo Digital</a><a href="https://www.instagram.com/viramato.estudio/" target="_blank" rel="noopener noreferrer"><img class="astral-inline-icon" src="/assets/astral/icons/instagram.webp" width="20" height="20" alt="" loading="lazy" decoding="async">Instagram Vira Mato</a><a href="/privacidade">Política de Privacidade</a></nav>
-        <img class="astral-footer-divider" src="/assets/astral/ornaments/divider-diamond.webp" width="660" height="56" alt="" loading="lazy" decoding="async">
+        <nav class="astral-footer-social" aria-label="Canais oficiais">
+          <div class="astral-footer-link-group"><span>Mimo Digital</span><a href="https://www.instagram.com/mimodigital.studio/" target="_blank" rel="noopener noreferrer"><img class="astral-inline-icon" src="/assets/astral/icons/instagram.webp" width="20" height="20" alt="" loading="lazy" decoding="async">Instagram</a><a href="/privacidade">Privacidade Mimo Digital</a></div>
+          <div class="astral-footer-link-group"><span>Vira Mato</span><a href="https://www.instagram.com/viramato.estudio/" target="_blank" rel="noopener noreferrer"><img class="astral-inline-icon" src="/assets/astral/icons/instagram.webp" width="20" height="20" alt="" loading="lazy" decoding="async">Instagram</a></div>
+        </nav>
+        <div class="astral-footer-divider" aria-hidden="true"><span>✦</span></div>
         <p class="astral-disclaimer">O Mimo Astral é uma ferramenta de entretenimento e exploração simbólica. Embora utilize cálculos astronômicos para determinar posições celestes, as interpretações astrológicas não possuem comprovação científica.</p>
       </section>
       <section class="astral-footer-area astral-footer-credit-area" aria-label="Créditos autorais">

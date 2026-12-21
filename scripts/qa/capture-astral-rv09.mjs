@@ -1,0 +1,68 @@
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { spawn, spawnSync } from 'node:child_process';
+import { setTimeout as delay } from 'node:timers/promises';
+
+const root=path.resolve(import.meta.dirname,'../..');
+const evidence=path.join(root,'docs/mimo-astral/evidencias/rv09');
+const browser=['C:/Program Files/Google/Chrome/Application/chrome.exe','C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'].find(existsSync);
+if(!browser)throw Error('Chrome ou Edge unavailable');
+mkdirSync(evidence,{recursive:true});
+const profile=path.join(os.tmpdir(),`astral-rv09-profile-${process.pid}`);mkdirSync(profile,{recursive:true});
+const child=spawn(browser,['--headless=new','--disable-gpu','--no-first-run','--no-sandbox','--remote-debugging-port=0',`--user-data-dir=${profile}`,'about:blank'],{stdio:'ignore',windowsHide:true});
+let socket;let recording=false;let frameIndex=0;let frameDir='';const errors=[];
+try{
+ let debugPort;for(let i=0;i<100;i+=1){try{debugPort=Number(readFileSync(path.join(profile,'DevToolsActivePort'),'utf8').split(/\r?\n/)[0]);if(debugPort)break}catch{}await delay(100)}if(!debugPort)throw Error('DevTools startup timeout');
+ const [page]=(await(await fetch(`http://127.0.0.1:${debugPort}/json/list`)).json()).filter(x=>x.type==='page');socket=new WebSocket(page.webSocketDebuggerUrl);await new Promise((r,j)=>{socket.addEventListener('open',r,{once:true});socket.addEventListener('error',j,{once:true})});
+ let id=0;const pending=new Map();socket.addEventListener('message',e=>{const m=JSON.parse(e.data);if(m.method==='Runtime.exceptionThrown')errors.push(m.params.exceptionDetails.text);if(m.method==='Page.screencastFrame'){if(recording)writeFileSync(path.join(frameDir,`frame-${String(frameIndex++).padStart(4,'0')}.jpg`),Buffer.from(m.params.data,'base64'));socket.send(JSON.stringify({id:++id,method:'Page.screencastFrameAck',params:{sessionId:m.params.sessionId}}))}const p=pending.get(m.id);if(p){pending.delete(m.id);m.error?p.reject(Error(m.error.message)):p.resolve(m.result)}});
+ const send=(method,params={})=>new Promise((r,j)=>{const n=++id;pending.set(n,{resolve:r,reject:j});socket.send(JSON.stringify({id:n,method,params}))});
+ const evaluate=async expression=>{const r=await send('Runtime.evaluate',{expression,awaitPromise:true,returnByValue:true});if(r.exceptionDetails)throw Error(r.exceptionDetails.exception?.description??r.exceptionDetails.text);return r.result.value};
+ const wait=async expression=>{for(let i=0;i<200;i+=1){if(await evaluate(expression))return;await delay(100)}throw Error(`timeout: ${expression}`)};
+ const click=async selector=>evaluate(`(()=>{const e=document.querySelector(${JSON.stringify(selector)});if(!e||e.disabled||e.hidden)throw Error('not actionable '+${JSON.stringify(selector)});e.click()})()`);
+ const fill=async(selector,value)=>evaluate(`(()=>{const e=document.querySelector(${JSON.stringify(selector)});if(!e)throw Error('missing '+${JSON.stringify(selector)});e.value=${JSON.stringify(value)};e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}))})()`);
+ const prepare=async(width,height,reduced=false)=>{
+  await send('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:width<600});
+  await send('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:reduced?'reduce':'no-preference'}]});
+  await send('Page.navigate',{url:`http://127.0.0.1:8830/mimo-astral/?rv09=${width}-${reduced}`});
+  await wait("document.readyState==='complete'&&!!document.querySelector('#start-astral-button')&&!!document.querySelector('.astral-city-picker')");
+  await click('#start-astral-button');await fill('#birth-date','2024-05-15');await fill('#birth-time','10:30');
+  await evaluate("(()=>{const s=document.querySelector('.astral-country-field select');s.value='BR';s.dispatchEvent(new Event('change',{bubbles:true}))})()");
+  await wait("!document.querySelector('.astral-city-picker').hasAttribute('aria-busy')&&!document.querySelector('.astral-city-picker > label input[type=search]').disabled");
+  await fill('.astral-city-picker > label input[type=search]','Santos');await wait("!document.querySelector('#astral-city-suggestions').hidden");await click('#astral-city-suggestions [role=option]');
+  await wait("document.querySelector('#astral-city-suggestions').hidden");await click('#calculate-button');await wait("!document.querySelector('#resultados').hidden&&!document.querySelector('#open-grimoire-button').hidden");await click('#open-grimoire-button');
+  await wait("!document.querySelector('#grimorio').hidden&&document.querySelector('#grimoire-page-number')");
+ };
+ const record=async(name,action,{before=250,after=500}={})=>{
+  frameDir=path.join(os.tmpdir(),`astral-rv09-frames-${process.pid}`);mkdirSync(frameDir,{recursive:true});frameIndex=0;
+  await send('Page.startScreencast',{format:'jpeg',quality:82,maxWidth:960,maxHeight:760,everyNthFrame:1});recording=true;await delay(before);await action();await delay(after);recording=false;await send('Page.stopScreencast');
+  const count=frameIndex;if(count<8)throw Error(`${name}: too few real browser frames (${count})`);
+  const output=path.join(evidence,`${name}.gif`);const encoded=spawnSync('powershell.exe',['-NoProfile','-ExecutionPolicy','Bypass','-File',path.join(root,'scripts/qa/encode-astral-grimoire-recording.ps1'),'-FramesDirectory',frameDir,'-OutputPath',output],{encoding:'utf8',windowsHide:true});if(encoded.status!==0)throw Error(`GIF encoding failed for ${name}: ${encoded.stderr}`);
+  rmSync(frameDir,{recursive:true,force:true});return {file:`${name}.gif`,frames:count};
+ };
+ await Promise.all([send('Page.enable'),send('Runtime.enable'),send('Log.enable')]);
+ const report={turnDurationMs:880,recordings:[],states:{},browserErrors:errors};
+ await prepare(1280,900,false);
+ report.states.desktopOpen=await evaluate("({page:document.querySelector('#grimoire-page-number').textContent,spread:getComputedStyle(document.querySelector('#grimoire-content')).display,previousDisabled:document.querySelector('#previous-chapter-button').disabled,scrollWidth:document.documentElement.scrollWidth,viewport:innerWidth})");
+ report.editorial=await evaluate("(()=>{const t=document.querySelector('#grimoire-content').innerText;return {presentation:t.includes('livros de registros, conhecimentos e práticas esotéricas')&&t.includes('releitura digital, artística e simbólica'),presentationLabel:document.querySelector('#grimoire-chapter-label').textContent}})()");
+ if(!report.editorial.presentation||report.editorial.presentationLabel!=='Apresentação')throw Error(`Presentation content/label mismatch: ${JSON.stringify(report.editorial)}`);
+ await click('#next-chapter-button');await wait("document.querySelector('#grimoire-page-number').textContent.includes('2 de 6')");
+ report.editorial.introduction=await evaluate("(()=>{const t=document.querySelector('#grimoire-content').innerText;return t.includes('Sol — Sua essência')&&t.includes('Lua — Seu universo emocional')&&t.includes('Ascendente — Sua forma de chegar ao mundo')&&t.includes('sem comprovação científica como método de avaliação da personalidade')})()");
+ if(!report.editorial.introduction)throw Error('Introduction copy/disclaimer is missing');
+ await click('#next-chapter-button');await wait("document.querySelector('#grimoire-page-number').textContent.includes('3 de 6')");
+ report.recordings.push(await record('rv09-virada-para-frente-desktop',()=>click('#next-chapter-button'),{after:1200}));
+ await click('#next-chapter-button');await wait("document.querySelector('#grimoire-page-number').textContent.includes('5 de 6')");await click('#next-chapter-button');await wait("document.querySelector('#grimoire-page-number').textContent.includes('6 de 6')");
+ report.editorial.ending=await evaluate("(()=>{const t=document.querySelector('#grimoire-content').innerText;return t.includes('As estrelas podem inspirar histórias, mas é você quem escreve a sua.')&&t.includes('A astrologia é uma interpretação simbólica')})()");
+ if(!report.editorial.ending)throw Error('Final copy/disclaimer is missing');
+ await click('#previous-chapter-button');await wait("document.querySelector('#grimoire-page-number').textContent.includes('5 de 6')");
+ report.recordings.push(await record('rv09-virada-para-tras-desktop',()=>click('#previous-chapter-button'),{after:1200}));
+ await prepare(390,844,false);
+ await click('#next-chapter-button');await wait("document.querySelector('#grimoire-page-number').textContent.includes('2 de 6')");await click('#next-chapter-button');await wait("document.querySelector('#grimoire-page-number').textContent.includes('3 de 6')");
+ report.recordings.push(await record('rv09-virada-mobile',()=>click('#next-chapter-button'),{after:1200}));
+ report.states.mobile=await evaluate("({page:document.querySelector('#grimoire-page-number').textContent,scrollWidth:document.documentElement.scrollWidth,viewport:innerWidth,verticalGestureMode:getComputedStyle(document.querySelector('#grimoire-book')).touchAction})");
+ await prepare(1100,800,true);
+ await click('#next-chapter-button');await wait("document.querySelector('#grimoire-page-number').textContent.includes('2 de 6')");await click('#next-chapter-button');await wait("document.querySelector('#grimoire-page-number').textContent.includes('3 de 6')");
+ report.recordings.push(await record('rv09-movimento-reduzido',()=>click('#next-chapter-button'),{before:150,after:550}));
+ report.states.reducedMotion=await evaluate("({page:document.querySelector('#grimoire-page-number').textContent,preference:matchMedia('(prefers-reduced-motion: reduce)').matches,turnAnimation:getComputedStyle(document.querySelector('#grimoire-turning-page')).animationDuration})");
+ writeFileSync(path.join(evidence,'validacao.json'),`${JSON.stringify(report,null,2)}\n`);if(errors.length)throw Error(`browser errors: ${JSON.stringify(errors)}`);console.log(JSON.stringify(report,null,2));
+}finally{recording=false;socket?.close();child.kill();if(frameDir&&existsSync(frameDir))rmSync(frameDir,{recursive:true,force:true});try{rmSync(profile,{recursive:true,force:true,maxRetries:5,retryDelay:150})}catch{}}

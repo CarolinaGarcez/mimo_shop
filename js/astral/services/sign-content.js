@@ -2,6 +2,10 @@ import { createAstralAssetCatalog } from './asset-catalog.js';
 
 const SIGNS_PATH = '/data/astral/signs/signs.json';
 const PRODUCTS_PATH = '/data/products.json';
+const ASTRAL_PRODUCT_IDS = Object.freeze([
+  'calendario-poster-2027-universo-mistico',
+  'jardim-cosmico',
+]);
 
 function normalizedText(value) {
   return String(value ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase('pt-BR');
@@ -64,6 +68,26 @@ export function createAstralContentService({ fetchImpl = globalThis.fetch?.bind(
     return productsPromise;
   }
 
+  function loadAstralProducts() {
+    return fetchImpl(PRODUCTS_PATH)
+      .then(async (response) => {
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        return response.json();
+      })
+      .then((products) => {
+        if (!Array.isArray(products)) throw new Error('Invalid local product data.');
+        const byId = new Map(products.map((product) => [product.id, product]));
+        return ASTRAL_PRODUCT_IDS.flatMap((id) => {
+          const product = byId.get(id);
+          if (!product || product.status !== 'published' || product.purchaseEnabled !== true ||
+              !Number.isFinite(product.price) || product.price < 0 ||
+              typeof product.image !== 'string' || !product.image.startsWith('assets/img/produtos/') ||
+              typeof product.checkoutUrl !== 'string' || !product.checkoutUrl) return [];
+          return [product];
+        });
+      });
+  }
+
   async function loadPositionAssets() {
     const [sun, moon, ascendant] = await Promise.all([
       assetCatalog.getById('sun-ornamental'),
@@ -74,5 +98,5 @@ export function createAstralContentService({ fetchImpl = globalThis.fetch?.bind(
     return Object.freeze({ sun, moon, ascendant });
   }
 
-  return Object.freeze({ loadSigns, loadCollectionProducts, loadPositionAssets });
+  return Object.freeze({ loadSigns, loadCollectionProducts, loadAstralProducts, loadPositionAssets });
 }

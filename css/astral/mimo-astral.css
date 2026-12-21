@@ -1756,6 +1756,113 @@
   .astral-home-page #resultados .astral-results-actions .astral-button { width: 100%; }
 }
 
+/* RV07 · cartas da Revelação Astral */
+.astral-home-page #resultados .astral-section-heading { position: relative; padding: clamp(1.25rem, 3vw, 2rem) clamp(1rem, 3vw, 2rem); border: 1px solid rgb(220 193 151 / 38%); border-radius: 1rem; background: radial-gradient(ellipse at 50% 0%, rgb(180 147 204 / 13%), transparent 72%); text-align: center; }
+.astral-home-page #resultados .astral-section-heading .astral-kicker { letter-spacing: .16em; }
+.astral-home-page #resultados .astral-section-heading h2 { font-size: clamp(2.25rem, 4vw, 3.5rem); }
+.astral-home-page #resultados #results-introduction { max-width: 48rem; margin-inline: auto; color: #382a40; }
+.astral-home-page #resultados .astral-result-grid { gap: clamp(1rem, 2vw, 1.5rem); align-items: stretch; }
+.astral-home-page #resultados .astral-result-card { position: relative; isolation: isolate; gap: .5rem; padding: clamp(1rem, 1.5vw, 1.4rem); overflow: hidden; border: 1px solid rgb(227 199 151 / 72%); border-radius: 1rem; background: radial-gradient(ellipse at 50% 25%, color-mix(in srgb, var(--sign-accent, #9379a8) 18%, #352642), transparent 58%), linear-gradient(155deg, #261b33, #1d1429 70%, #2d2039); box-shadow: 0 .8rem 2rem rgb(10 5 18 / 28%), inset 0 0 0 4px rgb(220 193 151 / 7%); }
+.astral-home-page #resultados .astral-result-card::before { position: absolute; z-index: -1; inset: .4rem; width: auto; margin: 0; border: 1px solid rgb(220 193 151 / 26%); border-radius: .72rem; content: ''; }
+.astral-home-page #resultados .astral-result-card[data-position="sun"] { --position-glow: #d49b56; }
+.astral-home-page #resultados .astral-result-card[data-position="moon"] { --position-glow: #b8a0d4; }
+.astral-home-page #resultados .astral-result-card[data-position="ascendant"] { --position-glow: #8daec2; }
+.astral-home-page #resultados .astral-result-card[data-position] .astral-result-card-heading { display: flex; align-items: center; gap: .75rem; justify-content: flex-start; padding: .2rem .2rem .5rem; border-bottom: 1px solid color-mix(in srgb, var(--position-glow) 48%, transparent); }
+.astral-home-page #resultados .astral-result-card-heading .astral-position-icon { width: 2.25rem; height: 2.25rem; padding: .25rem; border: 1px solid color-mix(in srgb, var(--position-glow) 62%, transparent); border-radius: 50%; }
+.astral-home-page #resultados .astral-result-heading-copy h2 { margin: 0; color: #f8e5c3; font: .82rem/1.25 var(--astral-font-ui); letter-spacing: .16em; text-transform: uppercase; }
+.astral-home-page #resultados .astral-result-heading-copy { min-width: 0; }
+.astral-home-page #resultados .astral-result-concept { margin: .2rem 0 0; color: #f4eaf4 !important; font: italic 1rem/1.3 var(--astral-font-editorial); }
+.astral-home-page #resultados .astral-result-status-row { min-height: 0; padding: .2rem 0; }
+.astral-home-page #resultados .astral-result-card .astral-result-status { margin: 0; border-color: color-mix(in srgb, var(--position-glow) 58%, transparent); background: color-mix(in srgb, var(--position-glow) 16%, #251a30); color: #fff0d3; font-size: .75rem; letter-spacing: .025em; }
+.astral-home-page #resultados .astral-result-card .astral-result-status[data-state="uncertain"] { border-color: #e6c98e; background: rgb(244 223 175 / 15%); color: #f7e4b8; }
+.astral-home-page #resultados .astral-result-card .astral-result-status[data-state="unavailable"] { border-color: #c8bad4; background: rgb(200 186 212 / 13%); color: #e8ddec; }
+.astral-home-page #resultados .astral-result-artwork { height: clamp(13rem, 19vw, 17rem); margin: .1rem 0 .2rem; padding: .3rem; border-color: color-mix(in srgb, var(--position-glow) 60%, #dcc197); border-radius: .7rem; background: radial-gradient(ellipse at 50% 48%, color-mix(in srgb, var(--sign-accent, var(--position-glow)) 34%, #352642), #21172d 76%); }
+.astral-home-page #resultados .astral-result-artwork img { width: min(100%, 12.5rem); height: 100%; max-height: 100%; object-fit: contain; }
+.astral-home-page #resultados .astral-position-artwork { border-style: dashed; opacity: .8; }
+.astral-home-page #resultados .astral-result-sign { display: flex; align-items: center; gap: .55rem; margin: .15rem 0; color: #fff7ee; font-size: clamp(2rem, 2.4vw, 2.65rem); }
+.astral-home-page #resultados .astral-result-sign .astral-sign-symbol { width: 2.25rem; height: 2.25rem; object-fit: contain; }
+.astral-home-page #resultados .astral-result-facets { margin: .1rem 0 .25rem; }
+.astral-home-page #resultados .astral-result-facet { min-height: 2rem; font-size: .85rem; }
+.astral-home-page #resultados .astral-result-interpretation { color: #f4e9f3; font-size: 1.2rem; }
+.astral-home-page #resultados .astral-result-phrase { border-color: color-mix(in srgb, var(--position-glow) 40%, transparent); border-left-color: var(--position-glow); background: color-mix(in srgb, var(--position-glow) 7%, transparent); }
+.astral-home-page #resultados .astral-possible-artworks { display: grid; grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr)); gap: .6rem; }
+.astral-home-page #resultados .astral-possible-artworks .astral-possible-artwork { box-sizing: border-box; width: 100%; min-width: 0; margin: .1rem 0 .4rem; padding: .35rem; border-color: rgb(230 201 142 / 62%); background: radial-gradient(ellipse, rgb(230 201 142 / 16%), rgb(33 23 45 / 88%)); }
+.astral-home-page #resultados .astral-possible-artwork img { max-height: 9rem; object-fit: contain; }
+.astral-home-page #resultados .astral-possible-artwork figcaption { padding: .3rem .1rem .1rem; color: #f4dfba; font: .78rem/1.35 var(--astral-font-ui); text-align: center; }
+.astral-home-page #resultados .astral-result-summary { border-color: rgb(220 193 151 / 42%); background: rgb(30 21 42 / 88%); color: #fff7ee; }
+.astral-home-page #resultados .astral-result-summary > summary { color: #fff0d3; }
+.astral-home-page #resultados .astral-results-actions { justify-content: center; margin-top: 1.35rem; }
+.astral-home-page #resultados .astral-results-actions #open-grimoire-button { order: 0; box-shadow: 0 .5rem 1.5rem rgb(220 193 151 / 18%); }
+.astral-home-page #resultados .astral-results-actions #share-result-button { order: 1; }
+.astral-home-page #resultados .astral-results-actions #edit-data-button { order: 2; }
+.astral-home-page #resultados .astral-results-actions #new-calculation-button { order: 3; }
+.astral-home-page #resultados .astral-results-actions #share-result-button,
+.astral-home-page #resultados .astral-results-actions #edit-data-button,
+.astral-home-page #resultados .astral-results-actions #new-calculation-button { border-color: rgb(151 113 59 / 52%); background: transparent; color: #34273d !important; box-shadow: none; }
+@media (max-width: 720px) {
+  .astral-home-page #resultados .astral-section-heading { padding: 1rem .75rem; }
+  .astral-home-page #resultados .astral-result-grid { gap: 1rem; }
+  .astral-home-page #resultados .astral-result-artwork { height: 14rem; }
+  .astral-home-page #resultados .astral-possible-artworks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .astral-home-page #resultados .astral-result-card,
+  .astral-home-page #resultados .astral-result-artwork img { animation: none !important; transition: none !important; }
+}
+
+/* RV11 · recomendações editoriais com dados do catálogo publicado. */
+.astral-home-page #apresentacao .astral-shop-portal { grid-column: 1 / -1; width: min(100%, 74rem); margin: clamp(1.25rem, 3vw, 2.5rem) auto 0; padding-top: 1.2rem; border-top: 1px solid rgb(151 113 59 / 28%); }
+.astral-home-page .astral-shop-portal-heading { max-width: 45rem; margin: 0 auto .9rem; text-align: center; }
+.astral-home-page .astral-shop-portal-heading .astral-kicker,
+.astral-sign-page .astral-sign-collection-heading .astral-kicker { margin-bottom: .35rem; color: #795f3d; font: .75rem/1.4 var(--astral-font-ui); letter-spacing: .1em; text-transform: uppercase; }
+.astral-home-page .astral-shop-portal-heading h2 { margin: .1rem 0 .35rem; color: #33283d; font: clamp(1.45rem, 2vw, 1.85rem)/1.3 var(--astral-font-display); }
+.astral-home-page .astral-shop-portal-heading > p:last-child { margin: 0; color: #54485a; font: 1rem/1.5 var(--astral-font-editorial); }
+.astral-home-page .astral-shop-portal-products { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; max-width: 58rem; margin-inline: auto; }
+.astral-home-page .astral-shop-product { display: grid; grid-template-columns: minmax(5.5rem, 8rem) minmax(0, 1fr); align-items: center; gap: .85rem; min-width: 0; padding: .75rem; border: 1px solid rgb(151 113 59 / 32%); border-radius: .7rem; background: #fffaf2; color: #33283d; }
+.astral-home-page .astral-shop-product-image { display: grid; place-items: center; min-width: 0; height: 8rem; margin: 0; overflow: hidden; border-radius: .4rem; background: #eee4db; }
+.astral-home-page .astral-shop-product-image img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.astral-home-page .astral-shop-product-copy { min-width: 0; }
+.astral-home-page .astral-shop-product-byline { margin: 0 0 .2rem; color: #725932; font: .7rem/1.35 var(--astral-font-ui); letter-spacing: .04em; text-transform: uppercase; }
+.astral-home-page .astral-shop-product-copy h3 { margin: .1rem 0 .3rem; color: #33283d; font: 1.15rem/1.3 var(--astral-font-display); }
+.astral-home-page .astral-shop-product-description,
+.astral-home-page .astral-shop-product-benefit { margin: .2rem 0; color: #53465b; font: .92rem/1.45 var(--astral-font-editorial); }
+.astral-home-page .astral-shop-product-benefit { color: #674f35; }
+.astral-home-page .astral-shop-product-price { margin: .45rem 0 .35rem; color: #33283d; font: 700 1.1rem/1.2 var(--astral-font-ui); }
+.astral-home-page .astral-shop-product-link,
+.astral-sign-page .astral-sign-product-cta { display: inline-flex; align-items: center; justify-content: center; min-height: 2.5rem; padding: .5rem .85rem; border: 1px solid #8b6a3f; border-radius: 99px; color: #49354f; font: 650 .9rem/1.3 var(--astral-font-ui); text-decoration: none; }
+.astral-home-page .astral-shop-product-link:hover,
+.astral-sign-page .astral-sign-product-cta:hover { background: rgb(151 113 59 / 10%); }
+.astral-home-page .astral-shop-product-link:focus-visible,
+.astral-sign-page .astral-sign-product-cta:focus-visible { outline: 3px solid #916f45; outline-offset: 3px; }
+.astral-home-page #resultados .astral-results-product-callout { display: grid; grid-template-columns: minmax(12rem, .8fr) minmax(0, 1.3fr); align-items: center; gap: 1rem; padding: clamp(1rem, 2vw, 1.5rem); }
+.astral-home-page .astral-results-product-intro h3 { margin: .2rem 0 .4rem; color: #fcf6ef; font: clamp(1.4rem, 2vw, 1.8rem)/1.3 var(--astral-font-display); }
+.astral-home-page .astral-results-product-intro > p:last-child { margin: 0; color: #eee1ed; font: 1rem/1.5 var(--astral-font-editorial); }
+.astral-home-page #resultados .astral-results-product-callout .astral-shop-product { border-color: rgb(220 193 151 / 46%); background: rgb(255 250 242 / 97%); }
+.astral-home-page .astral-sign-page-placeholder { color: #4b3b50; }
+.astral-sign-page .astral-sign-collection { padding: clamp(1.3rem, 3vw, 2.3rem); border: 1px solid rgb(220 193 151 / 50%); border-radius: 1rem; background: radial-gradient(ellipse at 100% 0, rgb(180 147 204 / 13%), transparent 54%), #fbf6ee; }
+.astral-sign-page .astral-sign-collection-heading { max-width: 52rem; margin-bottom: 1rem; }
+.astral-sign-page .astral-sign-collection-heading h2 { margin: .15rem 0 .3rem; color: #33283d; font: clamp(1.75rem, 3vw, 2.5rem)/1.25 var(--astral-font-display); }
+.astral-sign-page .astral-sign-collection-heading > p:last-child { margin: 0; color: #55475b; font: 1.1rem/1.5 var(--astral-font-editorial); }
+.astral-sign-page .astral-sign-product { display: grid; grid-template-columns: minmax(13rem, .78fr) minmax(0, 1.22fr); align-items: center; gap: clamp(1.1rem, 3vw, 2.2rem); padding: clamp(.8rem, 1.8vw, 1.2rem); border: 1px solid rgb(151 113 59 / 28%); border-radius: .8rem; background: rgb(255 255 255 / 72%); }
+.astral-sign-page .astral-sign-product-image { display: grid; place-items: center; min-height: 15rem; max-height: 22rem; margin: 0; overflow: hidden; border-radius: .55rem; background: #eee5de; }
+.astral-sign-page .astral-sign-product-image img { display: block; width: 100%; height: 100%; max-height: 22rem; object-fit: contain; }
+.astral-sign-page .astral-sign-product-copy { min-width: 0; }
+.astral-sign-page .astral-sign-product-copy .astral-kicker { margin: 0 0 .3rem; color: #775b36; font: .76rem/1.4 var(--astral-font-ui); letter-spacing: .08em; text-transform: uppercase; }
+.astral-sign-page .astral-sign-product-copy h3 { margin: .1rem 0 .4rem; color: #33283d; font: clamp(1.45rem, 2.2vw, 2rem)/1.3 var(--astral-font-display); }
+.astral-sign-page .astral-sign-product-copy > p:not(.astral-kicker) { margin: .3rem 0; color: #4d4053; font: 1.08rem/1.55 var(--astral-font-editorial); }
+.astral-sign-page .astral-sign-product-copy .astral-sign-product-benefit { color: #70552e; }
+.astral-sign-page .astral-sign-product-copy .astral-sign-product-price { margin: .8rem 0 .55rem; color: #33283d; font: 700 1.4rem/1.2 var(--astral-font-ui); }
+@media (max-width: 760px) {
+  .astral-home-page .astral-shop-portal-products { grid-template-columns: minmax(0, 1fr); max-width: 34rem; }
+  .astral-home-page .astral-shop-product { grid-template-columns: 5.5rem minmax(0, 1fr); gap: .65rem; padding: .6rem; }
+  .astral-home-page .astral-shop-product-image { height: 7rem; }
+  .astral-home-page .astral-shop-product-copy h3 { font-size: 1.05rem; }
+  .astral-home-page #resultados .astral-results-product-callout { grid-template-columns: minmax(0, 1fr); }
+  .astral-sign-page .astral-sign-product { grid-template-columns: minmax(0, 1fr); }
+  .astral-sign-page .astral-sign-product-image { min-height: 12rem; max-height: 18rem; }
+  .astral-sign-page .astral-sign-product-image img { max-height: 18rem; }
+}
+
 /* Mimo Astral CV06: shared three-area institutional footer. */
 .astral-home-page .astral-footer,
 .astral-sign-page .astral-footer {
@@ -1832,6 +1939,138 @@
   .astral-sign-page .astral-footer-brand-mimo img { width: 86px; height: 84px; }
   .astral-home-page .astral-footer-brand-vira img,
   .astral-sign-page .astral-footer-brand-vira img { width: 124px; height: 84px; }
+}
+
+/* RV02 — navegação compacta, canais agrupados e trilha zodiacal. */
+.astral-visually-hidden {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+.astral-home-page .astral-header,
+.astral-sign-page .astral-header {
+  display: flex;
+  min-height: 4.5rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(.65rem, 1.5vw, 1.5rem);
+  padding-block: .45rem;
+}
+.astral-home-page .astral-brand,
+.astral-sign-page .astral-brand { flex: 0 1 auto; }
+.astral-home-page .astral-brand-logo,
+.astral-sign-page .astral-brand-logo { width: clamp(3.25rem, 4.5vw, 4.25rem); height: 3.5rem; object-fit: contain; }
+.astral-home-page .astral-header nav,
+.astral-sign-page .astral-header nav { display: flex; flex: 1 1 auto; align-items: center; justify-content: center; gap: .5rem; }
+.astral-home-page .astral-header nav a,
+.astral-sign-page .astral-header nav a { min-height: 2.5rem; align-content: center; padding: .4rem .65rem; color: #fcf6ef; font-size: .93rem; text-decoration: none; }
+.astral-home-page .astral-header nav a:hover,
+.astral-sign-page .astral-header nav a:hover { color: #f2d9a4; }
+.astral-sign-page .astral-header nav a[aria-current="page"] { color: #f2d9a4; }
+.astral-home-page .astral-store-link,
+.astral-sign-page .astral-store-link { min-height: 2.5rem; padding: .45rem .75rem; font-size: .88rem; }
+.astral-preferences { position: relative; flex: 0 0 auto; color: #fcf6ef; font-size: .8rem; }
+.astral-preferences summary {
+  min-height: 2.35rem;
+  align-content: center;
+  padding: .35rem .65rem;
+  border: 1px solid rgb(220 193 151 / 42%);
+  border-radius: 99px;
+  color: #e9ddca;
+  cursor: pointer;
+  list-style: none;
+}
+.astral-preferences summary::-webkit-details-marker { display: none; }
+.astral-preferences summary::before { margin-right: .35rem; color: #e4c991; content: "⚙"; }
+.astral-preferences[open] summary,
+.astral-preferences summary:hover { border-color: #e4c991; color: #fff5e2; }
+.astral-preferences > label {
+  position: absolute;
+  z-index: 20;
+  top: calc(100% + .5rem);
+  right: 0;
+  display: flex;
+  min-width: 12.5rem;
+  align-items: center;
+  gap: .6rem;
+  padding: .75rem .85rem;
+  border: 1px solid rgb(220 193 151 / 55%);
+  border-radius: .65rem;
+  background: #21162f;
+  box-shadow: 0 .7rem 1.8rem rgb(8 4 14 / 35%);
+  color: #fcf6ef;
+  cursor: pointer;
+}
+.astral-preferences input { width: 1rem; height: 1rem; accent-color: #e4c991; }
+.astral-preferences :focus-visible { outline: 2px solid #f2d9a4; outline-offset: 3px; }
+.astral-footer-brand-area { gap: clamp(1rem, 2vw, 2rem) !important; }
+.astral-home-page .astral-footer-brand,
+.astral-sign-page .astral-footer-brand { display: block; flex: 0 0 auto; object-fit: contain; }
+.astral-home-page .astral-footer-brand-mimo,
+.astral-sign-page .astral-footer-brand-mimo { width: 6rem; height: 5.75rem; }
+.astral-home-page .astral-footer-brand-vira,
+.astral-sign-page .astral-footer-brand-vira { width: 7.75rem; height: 5.75rem; }
+.astral-home-page .astral-footer .astral-footer-social,
+.astral-sign-page .astral-footer .astral-footer-social { display: flex; align-items: flex-start; gap: clamp(1.4rem, 3vw, 3rem); margin: 0; }
+.astral-footer-link-group { display: grid; justify-items: start; gap: .4rem; }
+.astral-footer-link-group > span { color: #fcf6ef; font-size: .85rem; font-weight: 650; }
+.astral-home-page .astral-footer .astral-footer-link-group a,
+.astral-sign-page .astral-footer .astral-footer-link-group a { display: inline-flex; min-height: 2rem; align-items: center; gap: .4rem; color: #e8d8bc; font-size: .83rem; text-decoration: none; text-underline-offset: .2em; }
+.astral-home-page .astral-footer .astral-footer-link-group a:hover,
+.astral-sign-page .astral-footer .astral-footer-link-group a:hover { color: #fff5e2; text-decoration: underline; }
+.astral-footer .astral-inline-icon { width: 1.15rem; height: 1.15rem; object-fit: contain; }
+.astral-home-page .astral-footer-divider,
+.astral-sign-page .astral-footer-divider { position: relative; display: flex; width: min(25rem, 92%); height: 1rem; align-items: center; justify-content: center; margin: .35rem auto; color: #e4c991; }
+.astral-home-page .astral-footer-divider::before,
+.astral-sign-page .astral-footer-divider::before { position: absolute; right: 0; left: 0; height: 1px; background: linear-gradient(90deg, transparent, rgb(220 193 151 / 62%) 18%, rgb(220 193 151 / 62%) 82%, transparent); content: ""; }
+.astral-footer-divider span { position: relative; padding: 0 .55rem; background: #21162f; font-size: .85rem; line-height: 1; }
+.astral-sign-page .astral-sign-breadcrumb { display: flex; align-items: center; gap: .55rem; margin: .75rem 0 1.1rem; color: #ddd0c1; font-size: .84rem; letter-spacing: .01em; }
+.astral-sign-page .astral-sign-breadcrumb a { color: #ead8b5; text-decoration: none; text-underline-offset: .2em; }
+.astral-sign-page .astral-sign-breadcrumb a:hover { color: #fff5e2; text-decoration: underline; }
+.astral-sign-page .astral-breadcrumb-separator { color: #c7a870; font-size: 1.1rem; }
+.astral-sign-page .astral-sign-breadcrumb [aria-current="page"] { color: #fcf6ef; font-weight: 600; }
+@media (max-width: 720px) {
+  .astral-home-page .astral-header,
+  .astral-sign-page .astral-header {
+    display: grid;
+    min-height: 0;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: .2rem .55rem;
+    padding: .35rem .25rem;
+  }
+  .astral-home-page .astral-header .astral-brand,
+  .astral-sign-page .astral-header .astral-brand { grid-column: 1; grid-row: 1; justify-content: flex-start; }
+  .astral-home-page .astral-header .astral-store-link,
+  .astral-sign-page .astral-header .astral-store-link { grid-column: 2; grid-row: 1; min-height: 2.25rem; padding: .35rem .55rem; font-size: .78rem; }
+  .astral-home-page .astral-header nav,
+  .astral-sign-page .astral-header nav { grid-column: 1; grid-row: 2; justify-content: flex-start; }
+  .astral-home-page .astral-header nav a,
+  .astral-sign-page .astral-header nav a { min-height: 2rem; padding: .25rem .35rem; font-size: .84rem; }
+  .astral-home-page .astral-preferences { grid-column: 2; grid-row: 2; justify-self: end; }
+  .astral-preferences summary { min-height: 2rem; padding: .2rem .5rem; font-size: .75rem; }
+  .astral-home-page .astral-brand-logo,
+  .astral-sign-page .astral-brand-logo { width: 2.8rem; height: 2.6rem; }
+  .astral-home-page .astral-brand-divider,
+  .astral-sign-page .astral-brand-divider { height: 2rem; }
+  .astral-home-page .astral-footer .astral-footer-social,
+  .astral-sign-page .astral-footer .astral-footer-social { justify-content: center; gap: 1.5rem; }
+  .astral-footer-link-group { justify-items: center; }
+  .astral-sign-page .astral-sign-breadcrumb { flex-wrap: wrap; gap: .35rem .5rem; }
+}
+@media (max-width: 420px) {
+  .astral-home-page .astral-header,
+  .astral-sign-page .astral-header { width: calc(100% - 1rem); }
+  .astral-home-page .astral-brand strong,
+  .astral-sign-page .astral-brand strong { font-size: .96rem; }
+  .astral-home-page .astral-brand small,
+  .astral-sign-page .astral-brand small { font-size: .69rem; }
 }
 
 /* Refinamento artístico 01 — identidade tipográfica e leitura. */
@@ -2074,32 +2313,49 @@
   bottom: 1px;
   left: 50%;
   width: 50%;
-  transform: rotateY(0);
+  transform: rotateY(0) scaleX(1);
   transform-origin: left center;
   transform-style: preserve-3d;
-  transition: transform 820ms cubic-bezier(.2, .72, .2, 1);
+  backface-visibility: visible;
+  will-change: transform, filter;
   pointer-events: none;
 }
-.astral-home-page .astral-page-turn.is-turning { animation: astral-leaf-shadow 820ms ease-in-out both; }
-.astral-home-page .astral-page-turn.is-turning[data-direction="forward"] { transform: rotateY(-180deg); }
-.astral-home-page .astral-page-turn.is-turning[data-direction="backward"] { transform: rotateY(180deg); }
+.astral-home-page .astral-page-turn.is-turning[data-direction="forward"] { animation: astral-leaf-forward 880ms cubic-bezier(.42, 0, .22, 1) both, astral-leaf-shadow 880ms ease-in-out both; }
+.astral-home-page .astral-page-turn.is-turning[data-direction="backward"] { animation: astral-leaf-backward 880ms cubic-bezier(.42, 0, .22, 1) both, astral-leaf-shadow 880ms ease-in-out both; }
 .astral-home-page .astral-page-turn-face {
   position: absolute;
   inset: 0;
   overflow: hidden;
   backface-visibility: hidden;
-  background: #fcf6ef;
-  box-shadow: inset 0 0 0 1px rgb(174 145 101 / 40%);
+  background: linear-gradient(90deg, #e8d9bd 0, #fcf6ef 5%, #fcf6ef 78%, #e6d6b9 100%);
+  box-shadow: inset 0 0 0 1px rgb(174 145 101 / 40%), inset -1rem 0 1rem rgb(69 48 33 / 8%);
+  transform-style: preserve-3d;
 }
 .astral-home-page .astral-page-turn-front { z-index: 2; }
-.astral-home-page .astral-page-turn-back { transform: rotateY(180deg); }
+.astral-home-page .astral-page-turn-back { transform: rotateY(180deg); background: linear-gradient(270deg, #e8d9bd 0, #fcf6ef 5%, #fcf6ef 78%, #e6d6b9 100%); box-shadow: inset 0 0 0 1px rgb(174 145 101 / 40%), inset 1rem 0 1rem rgb(69 48 33 / 8%); }
 .astral-home-page .astral-page-turn-face .astral-book-text-page { width: 100%; height: 100%; min-height: 0; overflow: hidden; }
 .astral-home-page .astral-chapter-navigation { margin-top: 1.2rem; }
 .astral-home-page .astral-chapter-navigation .astral-button { min-height: 3rem; padding-inline: 1.1rem; font: 16px/1.3 var(--astral-font-ui); }
 .astral-home-page .astral-chapter-navigation .astral-button:disabled { cursor: not-allowed; opacity: .55; }
 @keyframes astral-leaf-shadow {
-  0%, 100% { filter: drop-shadow(0 0 .1rem rgb(12 7 18 / 14%)); }
-  50% { filter: drop-shadow(-1rem .2rem .9rem rgb(12 7 18 / 38%)); }
+  0%, 100% { filter: drop-shadow(0 0 .12rem rgb(12 7 18 / 12%)); }
+  24% { filter: drop-shadow(-.35rem .12rem .45rem rgb(12 7 18 / 22%)); }
+  52% { filter: drop-shadow(-1.1rem .2rem 1.1rem rgb(12 7 18 / 44%)); }
+  78% { filter: drop-shadow(-.55rem .15rem .65rem rgb(12 7 18 / 28%)); }
+}
+@keyframes astral-leaf-forward {
+  0% { transform: rotateY(0) scaleX(1); }
+  25% { transform: rotateY(-36deg) scaleX(.985); }
+  53% { transform: rotateY(-112deg) scaleX(.94); }
+  78% { transform: rotateY(-157deg) scaleX(.98); }
+  100% { transform: rotateY(-180deg) scaleX(1); }
+}
+@keyframes astral-leaf-backward {
+  0% { transform: rotateY(0) scaleX(1); }
+  25% { transform: rotateY(36deg) scaleX(.985); }
+  53% { transform: rotateY(112deg) scaleX(.94); }
+  78% { transform: rotateY(157deg) scaleX(.98); }
+  100% { transform: rotateY(180deg) scaleX(1); }
 }
 @media (max-width: 760px) {
   .astral-home-page .astral-book-spread { grid-template-columns: minmax(0, 1fr); min-height: 0; }
@@ -2129,6 +2385,30 @@
   .astral-home-page .astral-page-turn.is-turning { transition: none !important; animation: none !important; }
 }
 
+/* RV10 · páginas editoriais universais e perguntas de reflexão. */
+.astral-home-page .astral-book-universal-art { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.25rem; text-align: center; }
+.astral-home-page .astral-book-universal-emblem { width: min(10rem, 45%); height: auto; max-height: 12rem; object-fit: contain; opacity: .88; }
+.astral-home-page .astral-book-universal-title { max-width: 24ch; margin: 0; color: #4c3b50; font: italic clamp(1.35rem, 2vw, 1.8rem)/1.5 var(--astral-font-editorial); }
+.astral-home-page .astral-book-universal-copy { gap: .55rem; }
+.astral-home-page .astral-book-universal-copy > h2 { margin: .1rem 0 .35rem; }
+.astral-home-page .astral-grimoire-editorial { max-width: 48ch; margin: .2rem 0; color: #382d3f; font: clamp(1.08rem, 1.25vw, 1.2rem)/1.65 var(--astral-font-editorial); }
+.astral-home-page .astral-grimoire-concept { margin: .1rem 0; padding: .15rem 0 .2rem .8rem; border-left: 2px solid rgb(151 113 59 / 48%); }
+.astral-home-page .astral-grimoire-concept h3 { margin: 0 0 .15rem; color: #4b3550; font: 1rem/1.4 var(--astral-font-ui); font-weight: 650; }
+.astral-home-page .astral-grimoire-concept p { margin: 0; color: #382d3f; font: 1.02rem/1.5 var(--astral-font-editorial); }
+.astral-home-page .astral-grimoire-note { margin: .35rem 0 0; padding-top: .55rem; border-top: 1px solid rgb(151 113 59 / 32%); color: #584762; font: .84rem/1.5 var(--astral-font-ui); }
+.astral-home-page .astral-grimoire-reflection { margin: .35rem 0 0; padding: .55rem .75rem; border: 1px solid rgb(151 113 59 / 34%); border-left: 2px solid #a57b3d; border-radius: 0 .35rem .35rem 0; background: rgb(232 217 189 / 36%); color: #4a3c50; font: italic 1.02rem/1.5 var(--astral-font-editorial); }
+.astral-home-page .astral-book-final-quote { max-width: 20ch; margin: .5rem 0; padding: .8rem; border-block: 1px solid rgb(151 113 59 / 42%); color: #4b3550; font: italic clamp(1.3rem, 2vw, 1.75rem)/1.55 var(--astral-font-editorial); }
+@media (max-width: 760px) {
+  .astral-home-page .astral-book-universal-art { display: none; }
+  .astral-home-page .astral-book-universal-copy { gap: .5rem; }
+  .astral-home-page .astral-book-universal-copy > h2 { font-size: clamp(2rem, 8vw, 2.6rem); }
+  .astral-home-page .astral-grimoire-concept { padding-left: .65rem; }
+  .astral-home-page .astral-grimoire-concept h3 { font-size: .96rem; }
+  .astral-home-page .astral-grimoire-concept p { font-size: 1rem; }
+  .astral-home-page .astral-grimoire-note { font-size: .8rem; }
+  .astral-home-page .astral-grimoire-reflection { font-size: 1rem; }
+}
+
 /* Implementação 18: efeitos decorativos limitados à experiência Mimo Astral. */
 .astral-home-page .astral-header { flex-wrap: wrap; }
 .astral-home-page .astral-effects-toggle {
@@ -2139,9 +2419,11 @@
 .astral-home-page .astral-effects-toggle:hover { background: #382445; }
 .astral-home-page .astral-effects-toggle:focus-visible { outline: 3px solid var(--astral-gold); outline-offset: 3px; }
 .astral-home-page .astral-decorative-layer { position: fixed; z-index: 11; inset: 0; overflow: hidden; pointer-events: none; }
-.astral-home-page .astral-background-star { position: absolute; left: var(--star-x); top: var(--star-y); width: var(--star-size); height: var(--star-size); border-radius: 50%; background: #f5dfb1; opacity: .18; animation: astral-twinkle 5.8s ease-in-out var(--star-delay) infinite alternate; }
-.astral-home-page .astral-cursor-star { position: fixed; top: 0; left: 0; width: 19px; height: 19px; opacity: 0; filter: drop-shadow(0 0 5px rgb(231 198 139 / 70%)); transition: opacity .2s ease; will-change: transform; }
-.astral-home-page .astral-cursor-particle { position: fixed; top: 0; left: 0; width: 4px; height: 4px; border-radius: 50%; background: #e9c986; box-shadow: 0 0 8px 2px rgb(231 198 139 / 42%); animation: astral-particle-fade .65s ease-out forwards; }
+.astral-home-page .astral-background-star { position: absolute; left: var(--star-x); top: var(--star-y); width: var(--star-size); height: var(--star-size); border-radius: 50%; background: #f5dfb1; opacity: var(--star-opacity, .18); animation: astral-twinkle var(--star-duration, 5.8s) ease-in-out var(--star-delay) infinite alternate; }
+.astral-home-page .astral-background-star-cross { border-radius: 0; clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); filter: drop-shadow(0 0 4px rgb(231 198 139 / 40%)); }
+.astral-home-page .astral-cursor-star { position: fixed; z-index: 1; top: 0; left: 0; width: 30px; height: 30px; opacity: 0; pointer-events: none; background: linear-gradient(145deg, #fffdf4 0%, #ffe8ad 36%, #d6a94f 100%); clip-path: polygon(50% 0, 59% 40%, 100% 50%, 59% 60%, 50% 100%, 41% 60%, 0 50%, 41% 40%); filter: drop-shadow(0 0 4px rgb(255 245 215 / 100%)) drop-shadow(0 0 9px rgb(245 204 118 / 96%)) drop-shadow(0 0 18px rgb(194 153 231 / 78%)); transition: opacity .16s ease; will-change: transform; }
+.astral-home-page .astral-cursor-star::after { position: absolute; inset: 34%; background: #fffdf4; clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); content: ""; }
+.astral-home-page .astral-cursor-particle { position: fixed; z-index: 1; top: 0; left: 0; width: var(--trail-size, 10px); height: var(--trail-size, 10px); pointer-events: none; background: hsl(var(--trail-hue, 44) 88% 82%); clip-path: polygon(50% 0, 59% 40%, 100% 50%, 59% 60%, 50% 100%, 41% 60%, 0 50%, 41% 40%); filter: drop-shadow(0 0 4px hsl(var(--trail-hue, 44) 92% 78% / 95%)) drop-shadow(0 0 9px rgb(250 221 164 / 68%)) drop-shadow(0 0 13px rgb(194 153 231 / 62%)); animation: astral-star-drift var(--trail-duration, 650ms) cubic-bezier(.18, .62, .34, 1) forwards; will-change: transform, opacity; }
 .astral-home-page .astral-mandala { animation: astral-mandala-turn 110s linear infinite; }
 .astral-home-page .astral-hero-art { overflow: clip; border-radius: 50%; }
 .astral-home-page .astral-mandala-moon { animation: astral-moon-float 6s ease-in-out infinite; }
@@ -2167,13 +2449,15 @@
 .astral-home-page.astral-effects-off .astral-grimoire-constellation,
 .astral-home-page.astral-effects-off .astral-mobile-book-constellation { animation: none !important; }
 .astral-home-page.astral-effects-off .astral-background-star { opacity: .22; }
+.astral-home-page.astral-effects-off .astral-cursor-star,
+.astral-home-page.astral-effects-off .astral-cursor-particle { display: none; }
 .astral-home-page.astral-tab-inactive *,
 .astral-home-page.astral-tab-inactive *::before,
 .astral-home-page.astral-tab-inactive *::after { animation-play-state: paused !important; }
-@keyframes astral-twinkle { from { opacity: .12; transform: scale(.8); } to { opacity: .55; transform: scale(1.25); } }
+@keyframes astral-twinkle { from { opacity: calc(var(--star-opacity, .18) * .52); transform: scale(.82); } to { opacity: calc(var(--star-opacity, .18) + .2); transform: scale(1.24); } }
 @keyframes astral-mandala-turn { to { transform: rotate(1turn); } }
 @keyframes astral-moon-float { 0%, 100% { transform: translate(-50%, -50%); } 50% { transform: translate(-50%, calc(-50% - 11px)); } }
-@keyframes astral-particle-fade { to { opacity: 0; transform: translate3d(0, -10px, 0) scale(.25); } }
+@keyframes astral-star-drift { 0% { opacity: 0; transform: translate3d(-50%, -50%, 0) scale(.4) rotate(var(--trail-rotation, 0deg)); } 16% { opacity: 1; transform: translate3d(-50%, -50%, 0) scale(1.08) rotate(calc(var(--trail-rotation, 0deg) + 18deg)); } 34% { opacity: .76; transform: translate3d(-50%, -50%, 0) scale(.84) rotate(calc(var(--trail-rotation, 0deg) - 12deg)); } 100% { opacity: 0; transform: translate3d(calc(-50% + var(--trail-drift-x)), calc(-50% + var(--trail-drift-y)), 0) scale(.16) rotate(calc(var(--trail-rotation, 0deg) + 65deg)); } }
 @keyframes astral-chapter-enter { from { opacity: 0; transform: translateY(9px); } to { opacity: 1; transform: translateY(0); } }
 @keyframes astral-card-reveal { from { opacity: 0; transform: translateY(12px); box-shadow: 0 0 0 rgb(220 193 151 / 0%); } to { opacity: 1; transform: translateY(0); box-shadow: 0 .7rem 1.6rem rgb(8 4 14 / 20%); } }
 @keyframes astral-art-reveal { from { opacity: 0; transform: scale(.97); } to { opacity: 1; transform: scale(1); } }
@@ -2182,7 +2466,7 @@
 @media (hover: hover) {
   .astral-home-page .astral-button:hover { box-shadow: 0 0 1.6rem rgb(220 193 151 / 38%); }
 }
-@media (pointer: coarse), (max-width: 760px) {
+@media (hover: none) {
   .astral-home-page .astral-cursor-star,
   .astral-home-page .astral-cursor-particle { display: none; }
   .astral-home-page .astral-button:active { filter: brightness(1.06); transform: scale(.985); }
@@ -2196,6 +2480,102 @@
   .astral-home-page .astral-result-artwork img,
   .astral-home-page .astral-grimoire-constellation,
   .astral-home-page .astral-mobile-book-constellation { animation: none !important; transition: none !important; }
+}
+
+/* RV01 — Portal: roda limpa, integração galáctica e primeira dobra mais direta. */
+.astral-home-page #apresentacao.astral-intro {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  min-height: clamp(38rem, calc(100svh - 8.5rem), 49rem);
+  grid-template-columns: minmax(0, 0.96fr) minmax(26rem, 1.04fr);
+  align-items: center;
+  gap: clamp(1.5rem, 4vw, 4.5rem);
+  margin: 0;
+  padding: clamp(2.5rem, 5vw, 5rem) clamp(1.25rem, 5vw, 5rem) 3rem;
+  overflow: clip;
+  border: 0;
+  border-radius: 0;
+  background-color: transparent;
+  background-image:
+    radial-gradient(ellipse 45% 58% at 73% 49%, rgb(115 66 135 / 18%) 0%, rgb(53 31 71 / 9%) 43%, transparent 78%),
+    radial-gradient(ellipse 65% 55% at 20% 50%, rgb(18 10 28 / 30%) 0%, transparent 78%),
+    linear-gradient(90deg, rgb(18 10 28 / 28%) 0%, rgb(25 14 38 / 10%) 48%, transparent 100%);
+  box-shadow: none;
+}
+.astral-home-page #apresentacao.astral-intro::before { display: none; }
+.astral-home-page #apresentacao .astral-hero-copy { max-width: 41rem; }
+.astral-home-page #apresentacao .astral-hero-copy h1 {
+  margin: .35rem 0 .1rem;
+  color: #f0d39a;
+  font-size: clamp(4rem, 5.8vw, 5.5rem);
+  line-height: 1.02;
+  letter-spacing: -.025em;
+  white-space: nowrap;
+  text-shadow: 0 2px 22px rgb(12 7 19 / 48%);
+}
+.astral-home-page #apresentacao .astral-hero-copy .astral-lead { margin-top: .45rem; font-size: clamp(1.8rem, 2.8vw, 2.65rem); }
+.astral-home-page #apresentacao .astral-hero-copy h2 { max-width: 32rem; margin-top: clamp(1.75rem, 3.5vw, 3rem); font-size: clamp(1.5rem, 2vw, 1.85rem); line-height: 1.42; }
+.astral-home-page #apresentacao .astral-hero-description { max-width: 34rem; font-size: clamp(1.1rem, 1.28vw, 1.3rem); line-height: 1.58; }
+.astral-home-page #apresentacao .astral-hero-rule { width: 3rem; margin-block: 1.1rem; opacity: .55; }
+.astral-home-page #apresentacao .astral-hero-button { min-height: 3.35rem; margin-top: 1.15rem; padding-inline: 1.8rem; }
+.astral-home-page #apresentacao .astral-hero-art {
+  position: relative;
+  display: grid;
+  width: min(100%, 46rem);
+  aspect-ratio: 1;
+  place-items: center;
+  margin-inline: auto;
+  overflow: visible;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(220 193 151 / 11%) 0%, rgb(116 71 134 / 8%) 36%, transparent 71%);
+  filter: drop-shadow(0 0 1.2rem rgb(232 193 105 / 17%)) drop-shadow(0 0 3rem rgb(220 193 151 / 10%));
+}
+.astral-home-page #apresentacao .astral-hero-art::after { display: none; }
+.astral-home-page #apresentacao .astral-mandala {
+  display: block;
+  width: 94%;
+  height: 94%;
+  margin: 0;
+  object-fit: contain;
+  animation: astral-mandala-turn 120s linear infinite;
+}
+
+@media (max-width: 900px) {
+  .astral-home-page #apresentacao.astral-intro {
+    min-height: clamp(36rem, calc(100svh - 8rem), 46rem);
+    grid-template-columns: minmax(0, .94fr) minmax(20rem, 1.06fr);
+    gap: 1rem;
+    padding-inline: clamp(1.5rem, 4vw, 3rem);
+  }
+  .astral-home-page #apresentacao .astral-hero-copy h1 { font-size: clamp(3.25rem, 6.8vw, 4rem); }
+  .astral-home-page #apresentacao .astral-hero-art { width: min(100%, 34rem); }
+}
+@media (max-width: 720px) {
+  .astral-home-page #apresentacao.astral-intro {
+    min-height: 0;
+    grid-template-columns: minmax(0, 1fr);
+    gap: .25rem;
+    padding: clamp(1.5rem, 6vw, 2.25rem) clamp(1rem, 4.5vw, 1.5rem) 1rem;
+    background-image:
+      radial-gradient(ellipse 90% 34% at 52% 82%, rgb(115 66 135 / 15%) 0%, transparent 78%),
+      linear-gradient(180deg, rgb(18 10 28 / 18%), transparent 72%);
+  }
+  .astral-home-page #apresentacao .astral-hero-copy h1 { font-size: clamp(3.5rem, 15vw, 5rem); line-height: 1.04; }
+  .astral-home-page #apresentacao .astral-hero-copy .astral-lead { margin-top: .25rem; font-size: clamp(1.8rem, 7.5vw, 2.25rem); }
+  .astral-home-page #apresentacao .astral-hero-copy h2 { max-width: 30rem; margin-top: 1.15rem; font-size: clamp(1.35rem, 5.2vw, 1.6rem); line-height: 1.38; }
+  .astral-home-page #apresentacao .astral-hero-description { max-width: 34rem; font-size: 1.05rem; line-height: 1.5; }
+  .astral-home-page #apresentacao .astral-hero-button { min-height: 3.25rem; margin-top: .65rem; }
+  .astral-home-page #apresentacao .astral-privacy-note { margin-top: .55rem; font-size: .88rem; }
+  .astral-home-page #apresentacao .astral-hero-art { width: min(100%, 22rem); margin: -.1rem auto 0; }
+  .astral-home-page #apresentacao .astral-mandala { width: 96%; height: 96%; }
+}
+@media (max-width: 420px) {
+  .astral-home-page #apresentacao.astral-intro { padding-top: 1.3rem; }
+  .astral-home-page #apresentacao .astral-hero-copy h1 { font-size: clamp(3.35rem, 14.6vw, 4.25rem); }
+  .astral-home-page #apresentacao .astral-hero-copy h2 { margin-top: .85rem; }
+  .astral-home-page #apresentacao .astral-hero-description { font-size: 1rem; }
+  .astral-home-page #apresentacao .astral-hero-art { width: min(100%, 21rem); }
 }
 
 /* Refinamento final 03 — cabeçalho e rodapé uniformes nas páginas Astral. */
@@ -2245,3 +2625,282 @@
   .astral-home-page .astral-footer,
   .astral-sign-page .astral-footer { padding: 22px 16px; }
 }
+/* RV04 final specificity corrections: library only */
+.astral-library-page.astral-sign-page { background-color: #171020; background-image: linear-gradient(180deg, rgb(13 9 20 / 72%), rgb(22 15 31 / 74%)), url("/assets/astral/backgrounds/results-desktop.webp"); }
+.astral-library-page .astral-sign-main > .astral-library-intro { display: block; margin: 1.25rem 0 .15rem; padding: clamp(1.25rem, 3vw, 2.4rem) 1rem 1rem; border: 0; border-radius: 0; background: radial-gradient(ellipse 60% 100% at 50% 48%, rgb(164 118 67 / 10%), transparent 72%); box-shadow: none; color: #f7eedc; }
+.astral-library-page .astral-library-gallery { margin: 0; padding: .5rem 0 1.5rem; border: 0; border-radius: 0; background: transparent; color: #f7eedc; box-shadow: none; }
+.astral-library-page .astral-sign-list-item { display: flex; min-height: 0; }
+.astral-library-page .astral-sign-list-item > .astral-card-topline,.astral-library-page .astral-sign-list-item > .astral-card-caption { position: relative; inset: auto; }
+.astral-library-page .astral-sign-list-item > .astral-card-art { position: relative; inset: auto; width: 100%; height: auto; aspect-ratio: 3 / 4; }
+.astral-library-page .astral-sign-list-item > .astral-card-art > img { position: static; width: 100%; height: 100%; margin: 0; object-fit: contain; transform: none; transition: none; }
+.astral-library-page .astral-sign-list-item > .astral-card-title > .astral-index-symbol { position: static; inset: auto; width: 1.45rem; height: 1.45rem; margin: 0; object-fit: contain; transform: none; }
+.astral-library-page .astral-sign-list-item > .astral-card-element img { position: static; inset: auto; width: 1rem; height: 1rem; margin: 0; object-fit: contain; transform: none; }
+.astral-library-page .astral-sign-list-item strong { margin: 0; }
+.astral-library-page .astral-library-heading { display: flex; }
+.astral-library-page .astral-library-heading h2 { color: #f0e5d3; }
+.astral-library-page .astral-library-note { color: #e0d8df; }
+.astral-library-page .astral-library-intro .astral-kicker { color: #ddc58e; }
+.astral-library-page .astral-library-intro h1 { color: #f3e8d1; font-size: clamp(2.7rem, 6vw, 5rem); line-height: 1.05; }
+.astral-library-page .astral-library-intro > p:not(.astral-kicker) { color: #e0d8df; font-size: clamp(.96rem, 1.35vw, 1.12rem); line-height: 1.6; }
+.astral-library-page .astral-sign-list-item > .astral-card-caption .astral-card-title strong { font-size: clamp(1.15rem, 1.65vw, 1.5rem); }
+@media (max-width: 720px) { .astral-library-page.astral-sign-page { background-image: linear-gradient(180deg, rgb(13 9 20 / 72%), rgb(22 15 31 / 74%)), url("/assets/astral/backgrounds/results-mobile.webp"); background-attachment: scroll; } .astral-library-page .astral-sign-main { width: min(100% - 1.4rem, 42rem); gap: .7rem; } .astral-library-page .astral-library-intro { margin-top: .65rem; padding: 1rem .4rem .7rem; } .astral-library-page .astral-library-intro h1 { font-size: clamp(2.45rem, 11vw, 3.5rem); } .astral-library-page .astral-library-intro > p:not(.astral-kicker) { max-width: 34rem; font-size: .93rem; } .astral-library-page .astral-sign-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .72rem; } .astral-library-page .astral-sign-list-item { padding: .52rem; } .astral-library-page .astral-sign-list-item > .astral-card-topline { position: relative; inset: auto; padding: .08rem .25rem .4rem; font-size: .64rem; } .astral-library-page .astral-sign-list-item > .astral-card-caption { position: relative; inset: auto; padding: .55rem .22rem .2rem; } .astral-library-page .astral-sign-list-item > .astral-card-title > .astral-index-symbol { width: 1.15rem; height: 1.15rem; } .astral-library-page .astral-sign-list-item > .astral-card-caption .astral-card-title strong { font-size: clamp(1rem, 5vw, 1.28rem); } .astral-library-page .astral-card-element { font-size: .67rem; } .astral-library-page .astral-card-element img { width: .84rem; height: .84rem; } .astral-library-page .astral-card-explore { font-size: .68rem; } }
+@media (max-width: 380px) { .astral-library-page .astral-sign-list { grid-template-columns: 1fr; } .astral-library-page .astral-sign-list-item { width: min(100%, 19rem); justify-self: center; } }
+.astral-library-page .astral-sign-list-item { display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 0; min-height: 0; padding: .72rem; }
+.astral-library-page .astral-sign-list-item > .astral-card-topline { position: relative; inset: auto; display: flex; width: 100%; height: auto; min-height: 1.65rem; align-items: center; justify-content: space-between; gap: .35rem; padding: .1rem .38rem .55rem; overflow: visible; white-space: nowrap; }
+.astral-library-page .astral-sign-list-item > .astral-card-topline > .astral-card-number { position: static; inset: auto; margin: 0; font: 1.05rem/1 var(--astral-font-display); }
+.astral-library-page .astral-sign-list-item > .astral-card-topline > .astral-card-period { position: static; inset: auto; margin: 0; font: .72rem/1.1 var(--astral-font-ui); }
+.astral-library-page .astral-sign-list-item > .astral-card-art { position: relative; inset: auto; display: block; flex: none; width: 100%; height: auto; aspect-ratio: 3/4; overflow: hidden; }
+.astral-library-page .astral-sign-list-item > .astral-card-caption { position: relative; inset: auto; display: grid; width: 100%; height: auto; grid-template-columns: minmax(0,1fr) auto; gap: .24rem .35rem; padding: .7rem .38rem .25rem; }
+.astral-library-page .astral-sign-list-item > .astral-card-caption > .astral-card-title { position: static; inset: auto; display: flex; width: auto; height: auto; align-items: center; gap: .4rem; overflow: visible; white-space: nowrap; }
+.astral-library-page .astral-sign-list-item > .astral-card-caption > .astral-card-title strong { position: static; inset: auto; display: block; width: auto; height: auto; margin: 0; overflow: hidden; font-size: clamp(1.15rem,1.65vw,1.5rem); line-height: 1.1; white-space: nowrap; }
+.astral-library-page .astral-sign-list-item > .astral-card-caption > .astral-card-element { position: static; inset: auto; display: flex; width: auto; height: auto; align-items: center; gap: .22rem; margin: 0; overflow: visible; white-space: nowrap; font-size: .76rem; }
+.astral-library-page .astral-sign-list-item > .astral-card-caption > .astral-card-explore { position: static; inset: auto; display: flex; width: auto; height: auto; grid-column: 1/-1; align-items: center; justify-content: space-between; margin: .25rem 0 0; padding: .42rem 0 0; overflow: visible; white-space: nowrap; }
+.astral-library-page .astral-sign-list-item > img { display: none !important; }
+.astral-library-page .astral-library-heading { display: flex; flex-direction: row; align-items: baseline; }
+.astral-library-page .astral-library-heading p { align-self: auto; margin: 0; }
+@media (max-width:720px) {
+.astral-library-page .astral-sign-list-item { padding: .52rem; }
+.astral-library-page .astral-sign-list-item > .astral-card-topline { min-height: 1.45rem; gap: .2rem; padding: .08rem .12rem .4rem; }
+.astral-library-page .astral-sign-list-item > .astral-card-topline > .astral-card-number { font-size: .92rem; }
+.astral-library-page .astral-sign-list-item > .astral-card-topline > .astral-card-period { font-size: clamp(.53rem,2.3vw,.66rem); }
+.astral-library-page .astral-sign-list-item > .astral-card-caption { gap: .2rem; padding: .55rem .1rem .2rem; }
+.astral-library-page .astral-sign-list-item > .astral-card-caption > .astral-card-title { gap: .2rem; }
+.astral-library-page .astral-sign-list-item > .astral-card-caption > .astral-card-title strong { font-size: clamp(.92rem,4.5vw,1.24rem); }
+.astral-library-page .astral-sign-list-item > .astral-card-caption > .astral-card-element { gap: .12rem; font-size: .62rem; }
+.astral-library-page .astral-sign-list-item > .astral-card-caption > .astral-card-element img { width: .78rem; height: .78rem; }
+.astral-library-page .astral-sign-list-item > .astral-card-caption > .astral-card-explore { font-size: .64rem; }
+}
+.astral-library-page .astral-sign-list-item > .astral-card-caption > .astral-card-title > .astral-card-symbol { position: static; display: grid; flex: 0 0 auto; width: 1.45rem; height: 1.45rem; place-items: center; margin: 0; color: var(--card-tertiary); font: 1.45rem/1 var(--astral-font-display); text-shadow: 0 0 7px color-mix(in srgb,var(--card-tertiary) 45%,transparent); }
+.astral-library-page .astral-sign-list-item > .astral-card-caption > .astral-card-title strong { flex: 0 1 auto; }
+.astral-library-page .astral-sign-list-item > .astral-card-caption > .astral-card-element > img { display:none; }
+.astral-library-page .astral-sign-list-item > .astral-card-caption > .astral-card-element { padding: .15rem .35rem; border: 1px solid color-mix(in srgb,var(--card-tertiary) 42%,transparent); border-radius: 2rem; }
+.astral-library-page .astral-library-heading { flex-wrap: wrap; }
+.astral-library-page .astral-library-heading h2 { margin: 0; }
+.astral-library-page .astral-library-heading p { flex: 0 0 100%; }
+.astral-library-page .astral-sign-list-item { align-self: start; }
+.astral-library-page .astral-sign-list-item::before { z-index: 4; pointer-events: none; }
+@media (max-width:720px) { .astral-library-page .astral-sign-list-item > .astral-card-caption > .astral-card-title > .astral-card-symbol { width: 1.12rem; height: 1.12rem; font-size: 1.12rem; } }
+.astral-library-page .astral-sign-list { align-items: start; }
+.astral-library-page .astral-sign-list-item { height: auto; align-self: start; }
+.astral-library-page .astral-sign-list-item > .astral-card-art { flex: none; }
+.astral-library-page .astral-sign-list-item > .astral-card-art > img { object-fit: contain; }
+.astral-library-page .astral-sign-list-item > .astral-card-caption { height: auto; min-height: 0; }
+.astral-library-page .astral-sign-list-item > .astral-card-caption > .astral-card-title { height: auto; }
+.astral-library-page .astral-sign-list-item > .astral-card-caption > .astral-card-title strong { height: auto; }
+.astral-library-page .astral-sign-list-item > .astral-card-caption > .astral-card-explore { height: auto; min-height: 1.65rem; }
+.astral-library-page .astral-sign-list-item > .astral-card-caption > .astral-card-element { height: auto; }
+.astral-library-page .astral-sign-list-item > .astral-card-caption > .astral-card-element::before { content: '✦'; margin-right: .1rem; color: var(--card-tertiary); }
+@media (max-width: 720px) { .astral-library-page .astral-sign-list-item > .astral-card-caption > .astral-card-title strong { font-size: clamp(.9rem, 4vw, 1.16rem); } .astral-library-page .astral-sign-list-item > .astral-card-caption > .astral-card-element { font-size: .58rem; } .astral-library-page .astral-sign-list-item > .astral-card-caption > .astral-card-explore { min-height: 1.3rem; font-size: .62rem; } }
+/* RV05 — amostras editoriais de Áries, Aquário e Peixes */
+.astral-editorial-sample .astral-sign-main { width: min(100% - 3rem, 88rem); max-width: 88rem; gap: 1.4rem; }
+.astral-editorial-sample .astral-sign-breadcrumb { margin: .4rem 0 0; color: #e4d7c0; }
+.astral-editorial-sample .astral-sign-breadcrumb a { color: #e7d1a0; text-decoration: none; }
+.astral-editorial-sample .astral-sign-breadcrumb a:hover,.astral-editorial-sample .astral-sign-breadcrumb a:focus-visible { color: #fff2cb; text-decoration: underline; text-underline-offset: .2em; }
+.astral-editorial-sample .astral-editorial-hero { position: relative; display: grid; grid-template-columns: minmax(0,.86fr) minmax(22rem,1.14fr); align-items: center; gap: clamp(2rem,5vw,5.4rem); margin: .45rem 0 1.5rem; padding: clamp(1.4rem,3vw,3rem) clamp(.2rem,1.5vw,1.25rem); border: 0; background: radial-gradient(ellipse at 72% 40%,color-mix(in srgb,var(--sign-primary) 20%,transparent),transparent 62%); color: #fbf4e8; box-shadow: none; }
+.astral-editorial-sample .astral-editorial-copy { min-width: 0; }
+.astral-editorial-sample .astral-editorial-copy > .astral-kicker { margin: 0 0 .8rem; color: var(--sign-tertiary); font: 600 .76rem/1.4 var(--astral-font-ui); letter-spacing: .11em; text-transform: uppercase; }
+.astral-editorial-sample .astral-editorial-copy > .astral-kicker span { padding-inline: .2rem; color: #f2e2c4; }
+.astral-editorial-sample .astral-editorial-hero h1 { display: flex; align-items: center; gap: .75rem; margin: 0; color: #f8ecd7; font: 400 clamp(3.4rem,6.7vw,6rem)/1 var(--astral-font-display); letter-spacing: -.035em; }
+.astral-editorial-sample .astral-editorial-hero h1 .astral-sign-symbol { width: clamp(2.5rem,4.6vw,4.1rem); height: clamp(2.5rem,4.6vw,4.1rem); filter: drop-shadow(0 0 12px color-mix(in srgb,var(--sign-tertiary) 60%,transparent)); }
+.astral-editorial-sample .astral-editorial-constellation { display: flex; align-items: center; gap: .8rem; margin: 1.1rem 0 1.2rem; }
+.astral-editorial-sample .astral-editorial-constellation img { width: 5.5rem; height: 5.5rem; flex: 0 0 auto; margin: 0; object-fit: contain; object-position: center; filter: drop-shadow(0 0 10px color-mix(in srgb,var(--sign-tertiary) 35%,transparent)); }
+.astral-editorial-sample .astral-editorial-constellation figcaption,.astral-editorial-sample .astral-editorial-art figcaption { color: #d9cad8; font: .76rem/1.4 var(--astral-font-ui); letter-spacing: .04em; }
+.astral-editorial-sample .astral-editorial-period span { color: #bcafc2; text-transform: none; letter-spacing: 0; }
+.astral-editorial-sample .astral-editorial-lead { max-width: 42ch; margin: 0; color: #f0e6d9; font: 400 clamp(1.28rem,2vw,1.75rem)/1.55 var(--astral-font-editorial); }
+.astral-editorial-sample .astral-editorial-facts { display: flex; flex-wrap: wrap; gap: .95rem 1.45rem; margin: 1.55rem 0 0; padding: 1.05rem 0 0; border-top: 1px solid color-mix(in srgb,var(--sign-tertiary) 45%,transparent); }
+.astral-editorial-sample .astral-editorial-fact { min-width: 6.3rem; }
+.astral-editorial-sample .astral-editorial-fact dt { margin-bottom: .38rem; color: #c6b9c9; font: 600 .68rem/1.35 var(--astral-font-ui); letter-spacing: .08em; text-transform: uppercase; }
+.astral-editorial-sample .astral-editorial-fact dd { display: flex; align-items: center; gap: .38rem; margin: 0; color: #fbf0db; font: 400 1rem/1.25 var(--astral-font-display); }
+.astral-editorial-sample .astral-editorial-fact dd img { width: 1.45rem; height: 1.45rem; object-fit: contain; }
+.astral-editorial-sample .astral-editorial-fact dd small { flex-basis: 100%; color: #c9bdcc; font: .72rem/1.35 var(--astral-font-ui); }
+.astral-editorial-sample .astral-editorial-fact:nth-child(3) dd { flex-wrap: wrap; }
+.astral-editorial-sample .astral-editorial-phrase { max-width: 48ch; margin: 1.7rem 0 0; padding: 0 0 0 1rem; border: 0; border-left: 1px solid var(--sign-tertiary); color: #f1dfbc; font: italic 400 clamp(1.15rem,1.7vw,1.45rem)/1.55 var(--astral-font-poetic); }
+.astral-editorial-sample .astral-editorial-cta { display: inline-flex; align-items: center; justify-content: space-between; gap: 1.35rem; min-height: 3.2rem; margin-top: 1.65rem; padding: .78rem 1.1rem; border: 1px solid color-mix(in srgb,var(--sign-tertiary) 78%,#fff); border-radius: 999px; background: linear-gradient(135deg,color-mix(in srgb,var(--sign-primary) 76%,#21162f),#2a1b35); color: #fff0d0; font: 600 .88rem/1.2 var(--astral-font-ui); text-decoration: none; box-shadow: 0 .5rem 1.4rem rgb(0 0 0 / 20%); transition: transform 180ms ease,box-shadow 180ms ease,background-color 180ms ease; }
+.astral-editorial-sample .astral-editorial-cta:hover,.astral-editorial-sample .astral-editorial-cta:focus-visible { transform: translateY(-2px); outline: 2px solid #f6e3b4; outline-offset: 3px; box-shadow: 0 .7rem 1.7rem color-mix(in srgb,var(--sign-primary) 30%,transparent); }
+.astral-editorial-sample .astral-editorial-cta span { color: var(--sign-tertiary); font-size: 1.1rem; }
+.astral-editorial-sample .astral-editorial-art { position: relative; width: 100%; max-width: 43rem; justify-self: end; margin: 0; padding: .75rem; }
+.astral-editorial-sample .astral-editorial-art::before { position: absolute; inset: .2rem; border: 1px solid color-mix(in srgb,var(--sign-tertiary) 62%,transparent); content: ''; pointer-events: none; }
+.astral-editorial-sample .astral-editorial-art::after { position: absolute; inset: 1.1rem; border: 1px solid color-mix(in srgb,var(--sign-secondary) 34%,transparent); content: ''; pointer-events: none; }
+.astral-editorial-sample .astral-editorial-art .astral-individual-sign-art { position: relative; z-index: 1; display: block; width: 100%; max-width: 100%; height: auto; max-height: none; aspect-ratio: 3/4; object-fit: contain; }
+.astral-editorial-sample .astral-editorial-art figcaption { position: absolute; z-index: 2; right: 1.5rem; bottom: 1.35rem; padding: .3rem .5rem; background: rgb(18 12 25 / 76%); }
+.astral-editorial-sample .astral-sign-main > .astral-results:not(.astral-sign-collection) { margin: .2rem 0; padding: clamp(1.4rem,3vw,2.7rem) 0; border: 0; border-top: 1px solid color-mix(in srgb,var(--sign-tertiary) 28%,transparent); border-radius: 0; background: transparent; color: #f7eddf; box-shadow: none; }
+.astral-editorial-sample .astral-sign-main > .astral-results .astral-section-heading { margin: 0 0 1.25rem; }
+.astral-editorial-sample .astral-sign-main > .astral-results .astral-section-heading h2 { color: #f4e8d7; font: 400 clamp(1.9rem,3.4vw,3rem)/1.18 var(--astral-font-display); }
+.astral-editorial-sample .astral-sign-main > .astral-results .astral-section-heading p:not(.astral-kicker) { max-width: 60ch; color: #d9cedd; font-family: var(--astral-font-editorial); }
+.astral-editorial-sample .astral-sign-content-grid { display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); gap: 1.1rem 1.8rem; }
+.astral-editorial-sample .astral-sign-content-section { grid-column: span 2; padding: 0 0 1rem; border: 0; border-bottom: 1px solid rgb(220 200 160 / 25%); background: transparent; color: #f0e7da; }
+.astral-editorial-sample .astral-sign-content-section:nth-child(1),.astral-editorial-sample .astral-sign-content-section:nth-child(4) { grid-column: span 3; }
+.astral-editorial-sample .astral-sign-content-section h2 { margin: 0 0 .65rem; color: var(--sign-tertiary); font: 400 1.35rem/1.25 var(--astral-font-display); }
+.astral-editorial-sample .astral-sign-content-section p,.astral-editorial-sample .astral-sign-content-section li { color: #e3d9e2; font: 400 1.05rem/1.7 var(--astral-font-editorial); }
+.astral-editorial-sample .astral-sign-content-section ul { margin: 0; padding-left: 1.1rem; }
+.astral-editorial-sample .astral-sign-interpretations { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: clamp(1.15rem,2vw,2rem); }
+.astral-editorial-sample .astral-sign-interpretations > section { margin: 0; padding: 1rem 0 0; border: 0; border-top: 1px solid color-mix(in srgb,var(--sign-tertiary) 48%,transparent); background: transparent; color: #f2e8db; }
+.astral-editorial-sample .astral-sign-interpretations > section h2 { color: var(--sign-tertiary); font: 400 1.38rem/1.25 var(--astral-font-display); }
+.astral-editorial-sample .astral-sign-interpretations > section p { color: #ece2e9; font: 400 1.12rem/1.68 var(--astral-font-poetic); }
+.astral-editorial-sample .astral-editorial-pagination { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 1rem; margin: 1rem 0 2rem; padding: 1.15rem 0; border-top: 1px solid rgb(220 200 160 / 28%); border-bottom: 1px solid rgb(220 200 160 / 28%); }
+.astral-editorial-sample .astral-editorial-neighbor { display: grid; gap: .28rem; min-width: 0; color: #f3e8d7; text-decoration: none; }
+.astral-editorial-sample .astral-editorial-neighbor span { color: #c9bbcc; font: .72rem/1.3 var(--astral-font-ui); letter-spacing: .04em; text-transform: uppercase; }
+.astral-editorial-sample .astral-editorial-neighbor strong { color: var(--sign-tertiary); font: 400 1.35rem/1.2 var(--astral-font-display); }
+.astral-editorial-sample .astral-editorial-next { text-align: right; }
+.astral-editorial-sample .astral-editorial-library { padding: .72rem 1rem; border: 1px solid color-mix(in srgb,var(--sign-tertiary) 48%,transparent); border-radius: 999px; color: #f7ead2; font: 600 .8rem/1.2 var(--astral-font-ui); text-align: center; text-decoration: none; }
+.astral-editorial-sample .astral-editorial-neighbor:hover strong,.astral-editorial-sample .astral-editorial-neighbor:focus-visible strong,.astral-editorial-sample .astral-editorial-library:hover,.astral-editorial-sample .astral-editorial-library:focus-visible { color: #fff4d8; text-decoration: underline; text-underline-offset: .25em; }
+.astral-editorial-sample .astral-editorial-neighbor:focus-visible,.astral-editorial-sample .astral-editorial-library:focus-visible { outline: 2px solid #f6e3b4; outline-offset: 4px; }
+.astral-editorial-sample .astral-sign-collection { margin-top: 1rem; }
+@media (max-width: 760px) {
+ .astral-editorial-sample .astral-sign-main { width: min(100% - 1.35rem, 44rem); gap: .7rem; }
+ .astral-editorial-sample .astral-editorial-hero { grid-template-columns: minmax(0,1fr); gap: 1rem; margin-top: .2rem; padding: 1.1rem .1rem 1.4rem; }
+ .astral-editorial-sample .astral-editorial-copy { display: contents; }
+ .astral-editorial-sample .astral-editorial-copy > .astral-kicker { grid-row: 1; margin-bottom: 0; }
+ .astral-editorial-sample .astral-editorial-hero h1 { grid-row: 2; font-size: clamp(3rem,13vw,4.5rem); }
+ .astral-editorial-sample .astral-editorial-art { grid-row: 3; width: min(100%,31rem); justify-self: center; }
+ .astral-editorial-sample .astral-editorial-copy > .astral-editorial-constellation { grid-row: 4; }
+ .astral-editorial-sample
+ .astral-editorial-sample .astral-editorial-copy > .astral-editorial-lead { grid-row: 6; max-width: none; font-size: 1.3rem; }
+ .astral-editorial-sample .astral-editorial-copy > .astral-editorial-facts { grid-row: 7; gap: .8rem 1rem; margin-top: .4rem; }
+ .astral-editorial-sample .astral-editorial-copy > .astral-editorial-phrase { grid-row: 8; margin-top: .35rem; }
+ .astral-editorial-sample .astral-editorial-copy > .astral-editorial-cta { grid-row: 9; justify-self: start; margin-top: .35rem; }
+ .astral-editorial-sample .astral-sign-content-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: .8rem 1.2rem; }
+ .astral-editorial-sample .astral-sign-content-section,.astral-editorial-sample .astral-sign-content-section:nth-child(1),.astral-editorial-sample .astral-sign-content-section:nth-child(4) { grid-column: span 1; }
+ .astral-editorial-sample .astral-sign-interpretations { grid-template-columns: 1fr; gap: .85rem; }
+ .astral-editorial-sample .astral-sign-interpretations > section { padding-top: .75rem; }
+ .astral-editorial-sample .astral-editorial-pagination { grid-template-columns: 1fr 1fr; gap: .9rem; }
+ .astral-editorial-sample .astral-editorial-library { grid-row: 2; grid-column: 1/-1; justify-self: center; }
+ .astral-editorial-sample .astral-editorial-next { grid-column: 2; }
+}
+@media (max-width: 420px) { .astral-editorial-sample .astral-sign-content-grid { grid-template-columns: 1fr; } .astral-editorial-sample .astral-sign-content-section,.astral-editorial-sample .astral-sign-content-section:nth-child(1),.astral-editorial-sample .astral-sign-content-section:nth-child(4) { grid-column: 1; } .astral-editorial-sample .astral-editorial-facts { gap: .75rem .65rem; } .astral-editorial-sample .astral-editorial-fact { min-width: 5.5rem; } }
+@media (prefers-reduced-motion: reduce) { .astral-editorial-sample .astral-editorial-cta { transition: none; } .astral-editorial-sample .astral-editorial-cta:hover,.astral-editorial-sample .astral-editorial-cta:focus-visible { transform: none; } }
+/* RV05 refinements: keep editorial reading contrast and font roles */
+.astral-editorial-sample.astral-sign-page { background-color: #171020 !important; background-image: linear-gradient(180deg,rgb(13 9 20 / 69%),rgb(22 15 31 / 76%)),url("/assets/astral/backgrounds/results-desktop.webp") !important; color: #f7eddf; }
+.astral-editorial-sample .astral-sign-main,.astral-editorial-sample .astral-sign-main > .astral-results:not(.astral-sign-collection),.astral-editorial-sample .astral-sign-main > .astral-results:not(.astral-sign-collection) .astral-sign-content-section,.astral-editorial-sample .astral-sign-interpretations > section { background: transparent !important; color: #f7eddf !important; }
+.astral-editorial-sample .astral-sign-content-section { border: 0; border-radius: 0; }
+.astral-editorial-sample .astral-sign-content-section p,.astral-editorial-sample .astral-sign-content-section li { font-family: "Astral Space Grotesk","Segoe UI",sans-serif; }
+.astral-editorial-sample .astral-sign-interpretations > section p { font-family: "Bellefair","Palatino Linotype",Georgia,serif; font-style: normal; }
+.astral-editorial-sample .astral-editorial-phrase { font-family: "Bellefair","Palatino Linotype",Georgia,serif; font-style: italic; }
+.astral-editorial-sample .astral-editorial-hero h1,.astral-editorial-sample .astral-sign-main > .astral-results .astral-section-heading h2,.astral-editorial-sample .astral-sign-content-section h2,.astral-editorial-sample .astral-sign-interpretations > section h2,.astral-editorial-sample .astral-editorial-neighbor strong { font-family: "Young Serif","Palatino Linotype",Georgia,serif; }
+.astral-editorial-sample .astral-sign-main > .astral-results .astral-section-heading h2 { color: #f4e8d7; }
+.astral-editorial-sample .astral-sign-main > .astral-results .astral-section-heading .astral-kicker { color: var(--sign-tertiary); }
+.astral-editorial-sample .astral-sign-collection { padding: 1rem 0 !important; border: 0 !important; border-top: 1px solid rgb(220 200 160 / 28%) !important; border-radius: 0 !important; background: transparent !important; box-shadow: none !important; }
+.astral-editorial-sample .astral-sign-collection .astral-section-heading h2 { color: #f4e8d7 !important; }
+.astral-editorial-sample .astral-sign-collection .astral-section-heading p { color: #ded2df !important; }
+@media (max-width:760px) { .astral-editorial-sample.astral-sign-page { background-image: linear-gradient(180deg,rgb(13 9 20 / 69%),rgb(22 15 31 / 76%)),url("/assets/astral/backgrounds/results-mobile.webp") !important; background-attachment: scroll !important; } }
+.astral-home-page #calculadora .astral-city-picker > .astral-country-field { position: relative; z-index: 12; grid-column: 1; min-width: 0; }
+.astral-home-page #calculadora .astral-city-picker > .astral-country-field > label { grid-column: auto; }
+.astral-home-page #calculadora .astral-city-picker > .astral-country-field .astral-country-options { position: absolute; z-index: 20; top: calc(100% + .3rem); left: 0; width: 100%; max-height: min(18rem, 45vh); overflow-y: auto; margin: 0; padding: .25rem; list-style: none; border: 1px solid #a99bb3; border-radius: .55rem; background: #fffdf9; color: #261a32; box-shadow: 0 .65rem 1.8rem rgb(16 10 24 / 30%); }
+.astral-home-page #calculadora .astral-country-options > li { display: flex; min-height: 2.75rem; align-items: center; padding: .55rem .7rem; border-radius: .35rem; cursor: pointer; }
+.astral-home-page #calculadora .astral-country-options > li:hover,.astral-home-page #calculadora .astral-country-options > li[aria-selected="true"] { background: #eee7f1; color: #332342; }
+
+/* DCF03 — abertura editorial restrita às amostras Áries, Câncer e Aquário. */
+.astral-dcf03-aries { --dcf03-accent:#e7b96b; --dcf03-secondary:#d57b4e; --dcf03-halo:rgb(224 144 84 / 15%); }
+.astral-dcf03-cancer { --dcf03-accent:#b7cbe7; --dcf03-secondary:#d8c6ef; --dcf03-halo:rgb(133 171 218 / 18%); }
+.astral-dcf03-aquario { --dcf03-accent:#91cde2; --dcf03-secondary:#c5a8eb; --dcf03-halo:rgb(116 173 220 / 17%); }
+.astral-dcf03-sign.astral-sign-page { background-color:#171020 !important; background-image:linear-gradient(180deg,rgb(13 9 20 / 66%),rgb(22 15 31 / 78%)),url("/assets/astral/backgrounds/results-desktop.webp") !important; color:#f7eddf; }
+.astral-dcf03-sign .astral-sign-main { width:min(100% - 3rem,90rem); max-width:90rem; }
+.astral-dcf03-sign .astral-sign-breadcrumb { color:#e8dccb; }
+.astral-dcf03-sign .astral-sign-breadcrumb a { color:var(--dcf03-accent); }
+.astral-dcf03-sign .astral-sign-hero { position:relative; display:grid; grid-template-columns:minmax(0,1.05fr) minmax(20rem,.95fr); grid-template-areas:"kicker art" "title art" "constellation art" "period art" "lead art" "facts art" "phrase art"; align-items:center; gap:.6rem clamp(2.5rem,6vw,6rem); padding:clamp(2.25rem,5vw,5rem) clamp(1rem,3vw,3.5rem); overflow:hidden; border:0 !important; border-radius:0 !important; background:radial-gradient(ellipse 48% 62% at 76% 48%,var(--dcf03-halo),transparent 74%) !important; box-shadow:none !important; color:#f7eddf; }
+.astral-dcf03-sign .astral-sign-hero::before { position:absolute; z-index:0; top:8%; bottom:8%; left:50%; width:1px; background:linear-gradient(transparent,rgb(220 193 151 / 38%),transparent); content:""; }
+.astral-dcf03-sign .astral-sign-hero > * { position:relative; z-index:1; grid-column:1; margin:0; }
+.astral-dcf03-sign .astral-sign-hero > .astral-kicker { grid-area:kicker; align-self:end; color:var(--dcf03-accent); letter-spacing:.16em; text-transform:uppercase; }
+.astral-dcf03-sign .astral-sign-hero > h1 { grid-area:title; display:flex; align-items:center; gap:.9rem; color:#fff8ed; font:400 clamp(4.5rem,8vw,7.4rem)/1.02 "Young Serif","Palatino Linotype",Georgia,serif; letter-spacing:-.045em; }
+.astral-dcf03-sign .astral-sign-symbol { width:clamp(2.8rem,5vw,4.5rem); height:auto; filter:drop-shadow(0 0 .7rem var(--dcf03-accent)); }
+.astral-dcf03-sign .astral-sign-hero > .astral-individual-sign-art { grid-area:art; grid-column:2; grid-row:1 / span 7; justify-self:center; align-self:center; width:min(100%,34rem); max-height:49rem; height:auto; object-fit:contain; filter:drop-shadow(0 1.1rem 1.8rem rgb(5 3 12 / 42%)) drop-shadow(0 0 1.2rem var(--dcf03-halo)); }
+.astral-dcf03-sign .astral-sign-hero > .astral-sign-constellation { grid-area:constellation; width:min(15rem,64%); height:auto; object-fit:contain; opacity:.9; filter:drop-shadow(0 0 .45rem var(--dcf03-accent)); }
+.astral-dcf03-sign .astral-dcf03-period { grid-area:period; color:var(--dcf03-accent); font:500 .9rem/1.5 var(--astral-font-ui,"Segoe UI",sans-serif); letter-spacing:.045em; }
+.astral-dcf03-sign .astral-dcf03-period span { display:block; margin-top:.12rem; color:#d8ccdc; font-size:.78rem; letter-spacing:0; }
+.astral-dcf03-sign .astral-sign-hero > .astral-lead { grid-area:lead; max-width:43rem; color:#f3e8d8; font:400 clamp(1.4rem,2vw,1.85rem)/1.55 "Bellefair","Palatino Linotype",Georgia,serif; }
+.astral-dcf03-sign .astral-sign-facts { grid-area:facts; display:flex; flex-wrap:wrap; gap:.8rem 1.4rem; padding:1rem 0; border-top:1px solid color-mix(in srgb,var(--dcf03-accent) 55%,transparent); border-bottom:1px solid color-mix(in srgb,var(--dcf03-accent) 30%,transparent); }
+.astral-dcf03-sign .astral-sign-facts > div { min-width:7rem; }
+.astral-dcf03-sign .astral-sign-facts dt { color:#d5c7d9; font:500 .72rem/1.35 var(--astral-font-ui,"Segoe UI",sans-serif); letter-spacing:.09em; text-transform:uppercase; }
+.astral-dcf03-sign .astral-sign-facts dd { display:flex; align-items:center; gap:.4rem; margin:.28rem 0 0; color:var(--dcf03-accent); font:500 1.12rem/1.35 var(--astral-font-ui,"Segoe UI",sans-serif); }
+.astral-dcf03-sign .astral-fact-icon { width:1.45rem; height:1.45rem; object-fit:contain; }
+.astral-dcf03-sign .astral-sign-facts dd small { flex-basis:100%; color:#d9ccdc; font-size:.68rem; }
+.astral-dcf03-sign .astral-sign-hero > .astral-sign-phrase { grid-area:phrase; max-width:43rem; padding:.8rem 0 0; border:0; color:var(--dcf03-secondary); font:italic 400 clamp(1.35rem,2vw,1.8rem)/1.5 "Bellefair","Palatino Linotype",Georgia,serif; }
+.astral-dcf03-sign .astral-sign-main > .astral-results:not(.astral-sign-collection) { margin-top:clamp(2.5rem,5vw,5rem); padding:clamp(1rem,2vw,2rem) clamp(.5rem,2vw,2rem); border:0 !important; border-top:1px solid color-mix(in srgb,var(--dcf03-accent) 48%,transparent) !important; border-radius:0 !important; background:transparent !important; box-shadow:none !important; color:#f7eddf; }
+
+/* DCF04 — cartas da Revelação, sem alterar estrutura ou contratos do cálculo. */
+.astral-home-page #resultados.astral-results { margin:clamp(1rem,3vw,2.5rem) 0; padding:clamp(1.15rem,4vw,3.25rem); border:0; border-radius:0; background:radial-gradient(ellipse at 50% 8%,rgb(105 72 133 / 25%),transparent 58%); box-shadow:none; color:#f7eddf; }
+.astral-home-page #resultados > .astral-section-heading { max-width:54rem; margin:0 auto clamp(1.5rem,4vw,3rem); text-align:center; }
+.astral-home-page #resultados > .astral-section-heading { padding:0; border:0; border-radius:0; background:transparent; box-shadow:none; }
+.astral-home-page #resultados > .astral-section-heading .astral-kicker { color:#e8c78d; }
+.astral-home-page #resultados #titulo-resultados { color:#fff3df; font-size:clamp(2.5rem,5vw,4.8rem); }
+.astral-home-page #results-introduction { max-width:44ch; margin:.65rem auto 0; color:#e3d8e6; font:1.15rem/1.6 var(--astral-font-editorial); }
+.astral-home-page #resultados #results-introduction { color:#e3d8e6; }
+.astral-home-page .astral-dcf04-results > .astral-result-summary { max-width:62rem; margin:0 auto 1.5rem; padding:.15rem 0; border:0; border-block:1px solid rgb(220 193 151 / 32%); border-radius:0; background:transparent; color:#e8deeb; }
+.astral-home-page .astral-dcf04-results > .astral-result-summary > summary,
+.astral-home-page .astral-result-global-details > summary { padding:.75rem .25rem; color:#e8d3a7; font:1rem var(--astral-font-ui); cursor:pointer; }
+.astral-home-page .astral-dcf04-results > .astral-result-summary-body { padding:.2rem .5rem .8rem; }
+.astral-home-page .astral-dcf04-results > .astral-result-grid { grid-template-columns:repeat(3,minmax(0,1fr)); align-items:stretch; gap:clamp(1rem,2.2vw,2rem); max-width:77rem; margin-inline:auto; }
+.astral-home-page .astral-dcf04-results > .astral-result-grid > .astral-result-card { position:relative; display:flex; flex-direction:column; min-width:0; padding:clamp(.9rem,1.6vw,1.4rem); border:1px solid #c9a75e; border-radius:.35rem; outline:1px solid rgb(201 167 94 / 42%); outline-offset:4px; background:linear-gradient(155deg,#382442,#21172d 62%,#181323); box-shadow:0 1.2rem 2.4rem rgb(0 0 0 / 28%),inset 0 0 0 1px rgb(240 216 165 / 24%); }
+.astral-home-page .astral-dcf04-results > .astral-result-grid > .astral-result-card::before { position:absolute; inset:.48rem; border:1px solid color-mix(in srgb,var(--sign-accent-secondary,#dfc58c) 70%,transparent); content:""; pointer-events:none; }
+.astral-home-page .astral-dcf04-results .astral-result-card-heading { position:relative; z-index:1; min-height:0; padding:.35rem .4rem .7rem; }
+.astral-home-page .astral-dcf04-results .astral-result-card-heading h2 { color:#f7e5bd; font-size:1.15rem; letter-spacing:.045em; }
+.astral-home-page .astral-dcf04-results .astral-result-concept { margin:.12rem 0 0; color:#d8c9de; font:1rem/1.4 var(--astral-font-editorial); }
+.astral-home-page .astral-dcf04-results .astral-result-status-row { position:relative; z-index:1; min-height:0; padding:.1rem .4rem; }
+.astral-home-page .astral-dcf04-results .astral-result-status { padding:0; border:0; background:none; color:#d8c9de; font-size:.73rem; letter-spacing:.04em; text-transform:uppercase; }
+.astral-home-page .astral-dcf04-results .astral-result-status[data-state="uncertain"] { color:#f1d18a; }
+.astral-home-page .astral-dcf04-results .astral-result-status[data-state="unavailable"] { color:#d4c5e7; }
+.astral-home-page .astral-dcf04-results .astral-result-artwork { position:relative; display:grid; flex:1 0 auto; place-items:center; min-height:clamp(15rem,27vw,25rem); margin:.55rem .2rem .8rem; padding:.5rem; border:0; border-radius:0; background:radial-gradient(ellipse at 50% 48%,color-mix(in srgb,var(--sign-accent,#ab8a66) 24%,#34243f),#21172d 72%); }
+.astral-home-page .astral-dcf04-results .astral-result-artwork img { width:min(100%,17rem); max-height:clamp(16rem,28vw,26rem); border-radius:0; }
+.astral-home-page .astral-dcf04-results .astral-result-sign { display:flex; align-items:center; gap:.5rem; margin:.25rem .4rem .65rem; color:#fff0d1; font-size:clamp(1.55rem,2.2vw,2.1rem); }
+.astral-home-page .astral-dcf04-results .astral-result-facets { display:flex; flex-wrap:wrap; gap:.3rem 1rem; margin:.1rem .4rem .55rem; }
+.astral-home-page .astral-dcf04-results .astral-result-facet { min-height:auto; padding:0; border:0; border-radius:0; color:#d9cbdc; font-size:.78rem; }
+.astral-home-page .astral-dcf04-results .astral-result-facet img { width:1.1rem; height:1.1rem; }
+.astral-home-page .astral-dcf04-results .astral-result-interpretation { margin:.2rem .4rem .65rem; color:#eee5ee; font:1rem/1.58 var(--astral-font-editorial); }
+.astral-home-page .astral-dcf04-results .astral-result-phrase { margin:auto .4rem .35rem; padding:.7rem 0 0; border:0; border-top:1px solid color-mix(in srgb,var(--sign-accent-secondary,#d7ba82) 58%,transparent); border-radius:0; color:#f3d9a4; font:italic 1.06rem/1.5 var(--astral-font-editorial); }
+.astral-home-page .astral-dcf04-results .astral-result-card[data-state="uncertain"] .astral-result-artwork,
+.astral-home-page .astral-dcf04-results .astral-result-card[data-state="unavailable"] .astral-result-artwork { min-height:clamp(13rem,22vw,20rem); }
+.astral-home-page .astral-dcf04-results .astral-possible-artworks { display:grid; grid-template-columns:repeat(auto-fit,minmax(7rem,1fr)); gap:.7rem; margin:.75rem .25rem; }
+.astral-home-page .astral-dcf04-results .astral-possible-artwork { min-width:0; margin:0; padding:.35rem; border:1px solid rgb(220 193 151 / 45%); background:rgb(14 10 24 / 30%); }
+.astral-home-page .astral-dcf04-results .astral-possible-artwork img { display:block; width:min(100%,8rem); max-height:11rem; margin:auto; object-fit:contain; }
+.astral-home-page .astral-dcf04-results .astral-possible-artwork figcaption { margin-top:.4rem; color:#f1dfbc; font:.85rem/1.4 var(--astral-font-ui); text-align:center; }
+.astral-home-page .astral-dcf04-results .astral-result-detail { position:relative; z-index:1; margin:.65rem .4rem; color:#f3e9db; font:1rem/1.55 var(--astral-font-editorial); }
+.astral-home-page .astral-dcf04-results .astral-possible-signs { margin:.1rem .4rem .8rem; padding-left:1.25rem; color:#f4dfb7; }
+.astral-home-page .astral-dcf04-results .astral-technical-details { position:relative; z-index:1; margin:auto .4rem .3rem; padding-top:.65rem; border-top:1px solid rgb(220 193 151 / 30%); }
+.astral-home-page .astral-dcf04-results .astral-technical-details summary { color:#d9c4a0; font:.78rem/1.5 var(--astral-font-ui); cursor:pointer; }
+.astral-home-page .astral-dcf04-results .astral-technical-details p { color:#d9d0dc; font:.78rem/1.55 var(--astral-font-ui); }
+.astral-home-page .astral-dcf04-results .astral-result-global-details { max-width:77rem; margin:1.5rem auto 0; padding:.2rem .5rem; border-block:1px solid rgb(220 193 151 / 30%); border-radius:0; background:transparent !important; box-shadow:none; color:#eee5ee; }
+.astral-home-page .astral-dcf04-results .astral-result-global-details:not([open]) { background:transparent; }
+.astral-home-page .astral-dcf04-results .astral-result-card[data-state="uncertain"] > .astral-possible-signs { display:none; }
+.astral-home-page #resultados .astral-dcf04-results .astral-result-card[data-state="uncertain"] > .astral-possible-signs { display:none !important; }
+.astral-home-page .astral-dcf04-results .astral-result-card[data-state="uncertain"] > .astral-result-detail:nth-of-type(2) { display:none; }
+.astral-home-page #resultados #share-result-button { border-color:#cfad75; background:rgb(207 173 117 / 14%); color:#fff0d1 !important; }
+.astral-home-page #resultados #edit-data-button,
+.astral-home-page #resultados #new-calculation-button { border-color:rgb(218 199 224 / 55%); background:rgb(218 199 224 / 10%); color:#f5eaf6 !important; }
+.astral-home-page .astral-dcf04-results .astral-result-global-details h3 { margin:.5rem 0; color:#f2deb8; font:1.05rem var(--astral-font-display); }
+.astral-home-page #resultados .astral-results-actions { max-width:77rem; margin:2rem auto 0; }
+.astral-home-page #resultados #open-grimoire-button { order:0; }
+.astral-home-page #resultados #share-result-button { order:1; }
+.astral-home-page #resultados #edit-data-button { order:2; }
+.astral-home-page #resultados #new-calculation-button { order:3; }
+@keyframes dcf04-card-arrive { from { opacity:0; transform:translateY(1rem) scale(.985); filter:brightness(.7); } to { opacity:1; transform:none; filter:brightness(1); } }
+.astral-home-page .astral-dcf04-results > .astral-result-grid > .astral-result-card { animation:dcf04-card-arrive .72s cubic-bezier(.2,.7,.25,1) both; }
+.astral-home-page .astral-dcf04-results > .astral-result-grid > .astral-result-card:nth-child(2) { animation-delay:.2s; }
+.astral-home-page .astral-dcf04-results > .astral-result-grid > .astral-result-card:nth-child(3) { animation-delay:.4s; }
+@media (max-width: 900px) { .astral-home-page .astral-dcf04-results > .astral-result-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } .astral-home-page .astral-dcf04-results > .astral-result-grid > .astral-result-card:last-child { grid-column:1/-1; width:min(100%,32rem); justify-self:center; } .astral-home-page .astral-dcf04-results .astral-result-artwork { min-height:clamp(15rem,38vw,23rem); } }
+@media (max-width: 600px) { .astral-home-page #resultados.astral-results { padding:1.1rem .65rem; } .astral-home-page .astral-dcf04-results > .astral-result-grid { grid-template-columns:minmax(0,1fr); max-width:25rem; gap:1.35rem; } .astral-home-page .astral-dcf04-results > .astral-result-grid > .astral-result-card:last-child { grid-column:auto; width:auto; } .astral-home-page .astral-dcf04-results > .astral-result-grid > .astral-result-card { padding:1rem; } .astral-home-page .astral-dcf04-results .astral-result-artwork { min-height:19rem; } .astral-home-page .astral-dcf04-results .astral-result-artwork img { max-height:22rem; } }
+@media (prefers-reduced-motion: reduce) { .astral-home-page .astral-dcf04-results > .astral-result-grid > .astral-result-card { animation:none; } }
+.astral-dcf03-sign .astral-section-heading h2,.astral-dcf03-sign .astral-sign-content-section h2 { color:#fff5e7; font-family:"Young Serif","Palatino Linotype",Georgia,serif; font-weight:400; }
+.astral-dcf03-sign .astral-section-heading .astral-kicker { color:var(--dcf03-accent); }
+.astral-dcf03-sign .astral-sign-content-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 clamp(2rem,5vw,5rem); margin-top:2rem; }
+.astral-dcf03-sign .astral-sign-content-section,.astral-dcf03-sign .astral-sign-interpretations > section { padding:1.35rem 0; border:0; border-top:1px solid rgb(220 193 151 / 23%); border-radius:0; background:transparent !important; box-shadow:none !important; color:#f7eddf; }
+.astral-dcf03-sign .astral-sign-content-section h2,.astral-dcf03-sign .astral-sign-interpretations > section h2 { margin-bottom:.65rem; color:var(--dcf03-accent); font-size:clamp(1.3rem,2vw,1.7rem); }
+.astral-dcf03-sign .astral-sign-content-section p,.astral-dcf03-sign .astral-sign-content-section li { color:#eee4ef; font:400 1.12rem/1.75 "Bellefair","Palatino Linotype",Georgia,serif; }
+.astral-dcf03-sign .astral-sign-interpretations { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(1.2rem,3vw,3rem); margin-top:1.25rem; }
+.astral-dcf03-sign .astral-sign-interpretations > section p { color:#eee4ef; font:400 1.12rem/1.75 "Bellefair","Palatino Linotype",Georgia,serif; }
+.astral-dcf03-sign .astral-sign-pagination { margin-block:3rem 2rem; }
+@media(max-width:900px) {
+ .astral-dcf03-sign .astral-sign-hero { grid-template-columns:minmax(0,1fr); grid-template-areas:"kicker" "title" "art" "constellation" "period" "lead" "facts" "phrase"; gap:.85rem; padding:1.5rem .75rem 2rem; }
+ .astral-dcf03-sign .astral-sign-hero::before { display:none; }
+ .astral-dcf03-sign .astral-sign-hero > h1 { font-size:clamp(3.6rem,13vw,6rem); }
+ .astral-dcf03-sign .astral-sign-hero > .astral-individual-sign-art { grid-column:1; grid-row:auto; width:min(100%,27rem); max-height:none; margin:.2rem auto .5rem; }
+ .astral-dcf03-sign .astral-sign-hero > .astral-sign-constellation { width:min(13rem,58%); }
+ .astral-dcf03-sign .astral-sign-facts { gap:.8rem 1rem; }
+ .astral-dcf03-sign .astral-sign-interpretations { grid-template-columns:1fr; gap:0; }
+}
+@media(max-width:520px) {
+ .astral-dcf03-sign .astral-sign-main { width:min(100% - 1.25rem,90rem); }
+ .astral-dcf03-sign .astral-sign-hero > h1 { font-size:clamp(3.25rem,13vw,4.5rem); }
+ .astral-dcf03-sign .astral-sign-content-grid { grid-template-columns:1fr; }
+ .astral-dcf03-sign .astral-sign-facts > div { min-width:calc(50% - .65rem); }
+}
+@media(max-width:760px) { .astral-dcf03-sign.astral-sign-page { background-image:linear-gradient(180deg,rgb(13 9 20 / 70%),rgb(22 15 31 / 79%)),url("/assets/astral/backgrounds/results-mobile.webp") !important; background-attachment:scroll !important; } }

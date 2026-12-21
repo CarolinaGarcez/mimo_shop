@@ -36,6 +36,7 @@ const turningPageBack = turningPage.querySelector('.astral-page-turn-back');
 const previousChapterButton = document.querySelector('#previous-chapter-button');
 const nextChapterButton = document.querySelector('#next-chapter-button');
 const chapterNavigation = document.querySelector('.astral-chapter-navigation');
+const GRIMOIRE_PAGE_COUNT = 6;
 const openGrimoireButton = document.querySelector('#open-grimoire-button');
 const shareResultButton = document.querySelector('#share-result-button');
 const shareArtDialog = document.querySelector('#share-art-dialog');
@@ -58,62 +59,60 @@ let activeChapter = 0;
 let turningChapter = false;
 let turnTimeout = 0;
 let touchStart = null;
-const stageCopy = { intro: 'Etapa 1 de 4 · O Portal', calculator: 'Etapa 2 de 4 · Sua Origem', results: 'Etapa 3 de 4 · A Revelação', grimoire: 'Etapa 4 de 4 · Seu Grimório Astral' };
+const stageCopy = { intro: 'Etapa atual: O Portal', calculator: 'Etapa atual: Sua Origem', results: 'Etapa atual: A Revelação', grimoire: 'Etapa atual: Seu Grimório Astral' };
 const effectsToggle = document.querySelector('#astral-effects-toggle');
 const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-const touchQuery = window.matchMedia('(pointer: coarse)');
+const touchOnlyQuery = window.matchMedia('(pointer: coarse) and (hover: none)');
 const decorativeLayer = document.createElement('div');
 decorativeLayer.className = 'astral-decorative-layer';
 decorativeLayer.setAttribute('aria-hidden', 'true');
-const cursorStar = document.createElement('img');
+const cursorStar = document.createElement('span');
 cursorStar.className = 'astral-cursor-star';
-cursorStar.src = '/assets/astral/ornaments/star.webp';
-cursorStar.alt = '';
-cursorStar.width = 24;
-cursorStar.height = 24;
+cursorStar.setAttribute('aria-hidden', 'true');
 decorativeLayer.append(cursorStar);
 for (let index = 0; index < 34; index += 1) {
   const star = document.createElement('span');
   star.className = 'astral-background-star';
   star.style.setProperty('--star-x', `${(index * 37 + 11) % 100}%`);
   star.style.setProperty('--star-y', `${(index * 61 + 7) % 100}%`);
-  star.style.setProperty('--star-size', `${index % 5 === 0 ? 3 : index % 3 === 0 ? 2 : 1}px`);
+  star.style.setProperty('--star-size', `${index % 7 === 0 ? 4 : index % 3 === 0 ? 3 : 2}px`);
+  star.style.setProperty('--star-opacity', `${0.13 + ((index * 17) % 16) / 100}`);
+  star.style.setProperty('--star-duration', `${4.8 + ((index * 13) % 36) / 10}s`);
   star.style.setProperty('--star-delay', `${(index % 9) * -0.7}s`);
+  if (index % 6 === 0) star.classList.add('astral-background-star-cross');
   decorativeLayer.append(star);
 }
 document.body.append(decorativeLayer);
 let effectsEnabled = localStorage.getItem('mimo-astral-effects') !== 'off' && !reducedMotionQuery.matches;
 const particles = [];
 let lastParticleAt = 0;
-function setEffectsEnabled(enabled) {
-  effectsEnabled = enabled && !reducedMotionQuery.matches;
-  document.body.classList.toggle('astral-effects-off', !effectsEnabled);
-  effectsToggle.setAttribute('aria-pressed', String(effectsEnabled));
-  effectsToggle.textContent = effectsEnabled ? 'Desativar efeitos' : 'Ativar efeitos';
-  if (!effectsEnabled) {
-    particles.forEach((particle) => particle.remove());
-    particles.length = 0;
-    cursorStar.style.opacity = '0';
-  }
+let pointerFrame = 0;
+let pointerTarget = null;
+let pointerCurrent = null;
+let lastTrailPoint = null;
+const MAX_TRAIL_PARTICLES = 28;
+const TRAIL_MIN_DISTANCE = 8;
+const TRAIL_MIN_INTERVAL = 18;
+
+function clearTrailParticles() {
+  particles.forEach((particle) => particle.remove());
+  particles.length = 0;
 }
-setEffectsEnabled(effectsEnabled);
-effectsToggle.addEventListener('click', () => {
-  const next = !effectsEnabled;
-  localStorage.setItem('mimo-astral-effects', next ? 'on' : 'off');
-  setEffectsEnabled(next);
-});
-reducedMotionQuery.addEventListener('change', () => setEffectsEnabled(!reducedMotionQuery.matches && localStorage.getItem('mimo-astral-effects') !== 'off'));
-window.addEventListener('pointermove', (event) => {
-  if (!effectsEnabled || touchQuery.matches || document.hidden || event.pointerType === 'touch') return;
-  cursorStar.style.transform = `translate3d(${event.clientX + 10}px, ${event.clientY + 8}px, 0)`;
-  cursorStar.style.opacity = '0.9';
-  const now = performance.now();
-  if (now - lastParticleAt < 45 || particles.length >= (matchMedia('(max-width: 760px)').matches ? 5 : 12)) return;
-  lastParticleAt = now;
+
+function createTrailStar(x, y) {
+  if (particles.length >= MAX_TRAIL_PARTICLES) return;
   const particle = document.createElement('span');
+  const size = 8 + Math.random() * 7;
+  const hue = Math.random() < 0.78 ? 39 + Math.random() * 12 : 266 + Math.random() * 19;
   particle.className = 'astral-cursor-particle';
-  particle.style.left = `${event.clientX}px`;
-  particle.style.top = `${event.clientY}px`;
+  particle.style.left = `${x + (Math.random() - 0.5) * 8}px`;
+  particle.style.top = `${y + (Math.random() - 0.5) * 8}px`;
+  particle.style.setProperty('--trail-size', `${size.toFixed(1)}px`);
+  particle.style.setProperty('--trail-hue', `${hue.toFixed(1)}`);
+  particle.style.setProperty('--trail-drift-x', `${((Math.random() - 0.5) * 22).toFixed(1)}px`);
+  particle.style.setProperty('--trail-drift-y', `${(-8 - Math.random() * 20).toFixed(1)}px`);
+  particle.style.setProperty('--trail-duration', `${(400 + Math.random() * 500).toFixed(0)}ms`);
+  particle.style.setProperty('--trail-rotation', `${((Math.random() * 90) - 45).toFixed(0)}deg`);
   decorativeLayer.append(particle);
   particles.push(particle);
   particle.addEventListener('animationend', () => {
@@ -121,12 +120,81 @@ window.addEventListener('pointermove', (event) => {
     const position = particles.indexOf(particle);
     if (position !== -1) particles.splice(position, 1);
   }, { once: true });
+}
+
+function animatePointer() {
+  pointerFrame = 0;
+  if (!effectsEnabled || document.hidden || !pointerTarget) return;
+  if (!pointerCurrent) pointerCurrent = { ...pointerTarget };
+  const dx = pointerTarget.x - pointerCurrent.x;
+  const dy = pointerTarget.y - pointerCurrent.y;
+  pointerCurrent.x += dx * 0.34;
+  pointerCurrent.y += dy * 0.34;
+  cursorStar.style.transform = `translate3d(${pointerCurrent.x - 15}px, ${pointerCurrent.y - 15}px, 0)`;
+  cursorStar.style.opacity = '1';
+
+  const now = performance.now();
+  if (lastTrailPoint) {
+    const distance = Math.hypot(pointerTarget.x - lastTrailPoint.x, pointerTarget.y - lastTrailPoint.y);
+    if (distance >= TRAIL_MIN_DISTANCE && now - lastParticleAt >= TRAIL_MIN_INTERVAL) {
+      const particleCount = Math.min(5, Math.max(1, Math.floor(distance / 14)));
+      const trailDx = pointerTarget.x - lastTrailPoint.x;
+      const trailDy = pointerTarget.y - lastTrailPoint.y;
+      for (let index = 1; index <= particleCount; index += 1) {
+        const progress = index / particleCount;
+        createTrailStar(lastTrailPoint.x + trailDx * progress, lastTrailPoint.y + trailDy * progress);
+      }
+      lastParticleAt = now;
+      lastTrailPoint = { ...pointerTarget };
+    }
+  } else {
+    lastTrailPoint = { ...pointerTarget };
+  }
+  if (Math.abs(dx) > 0.45 || Math.abs(dy) > 0.45) pointerFrame = requestAnimationFrame(animatePointer);
+}
+
+function setEffectsEnabled(enabled) {
+  effectsEnabled = enabled && !reducedMotionQuery.matches;
+  document.body.classList.toggle('astral-effects-off', !effectsEnabled);
+  effectsToggle.checked = effectsEnabled;
+  effectsToggle.disabled = reducedMotionQuery.matches;
+  if (!effectsEnabled) {
+    if (pointerFrame) cancelAnimationFrame(pointerFrame);
+    pointerFrame = 0;
+    clearTrailParticles();
+    pointerTarget = null;
+    pointerCurrent = null;
+    lastTrailPoint = null;
+    cursorStar.style.opacity = '0';
+  }
+}
+setEffectsEnabled(effectsEnabled);
+effectsToggle.addEventListener('change', () => {
+  const next = effectsToggle.checked;
+  localStorage.setItem('mimo-astral-effects', next ? 'on' : 'off');
+  setEffectsEnabled(next);
+});
+reducedMotionQuery.addEventListener('change', () => setEffectsEnabled(!reducedMotionQuery.matches && localStorage.getItem('mimo-astral-effects') !== 'off'));
+window.addEventListener('pointermove', (event) => {
+  if (!effectsEnabled || touchOnlyQuery.matches || document.hidden || event.pointerType === 'touch') return;
+  pointerTarget = { x: event.clientX, y: event.clientY };
+  if (!pointerFrame) pointerFrame = requestAnimationFrame(animatePointer);
 }, { passive: true });
+window.addEventListener('pointerleave', () => {
+  pointerTarget = null;
+  pointerCurrent = null;
+  lastTrailPoint = null;
+  cursorStar.style.opacity = '0';
+});
 document.addEventListener('visibilitychange', () => {
   document.body.classList.toggle('astral-tab-inactive', document.hidden);
   if (document.hidden) {
-    particles.forEach((particle) => particle.remove());
-    particles.length = 0;
+    if (pointerFrame) cancelAnimationFrame(pointerFrame);
+    pointerFrame = 0;
+    clearTrailParticles();
+    pointerTarget = null;
+    pointerCurrent = null;
+    lastTrailPoint = null;
     cursorStar.style.opacity = '0';
   }
 });
@@ -148,6 +216,7 @@ const cityPicker = await createCityPicker(document.querySelector('#city-picker')
   service: cityService,
   onChange(value) { latestCity = value; },
 });
+void renderPortalProductEditorial();
 
 function decorateButton(button, iconName) {
   if (!button || button.querySelector('.astral-button-icon')) return;
@@ -382,6 +451,54 @@ function node(tag, className, text) {
   return item;
 }
 
+const productBenefits = Object.freeze({
+  'calendario-poster-2027-universo-mistico': 'Doze meses em uma página, com arquivos para impressão A4 e A2.',
+  'jardim-cosmico': 'Uma proposta criativa para colorir no seu ritmo.',
+});
+
+function formatProductPrice(price) {
+  return new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(price);
+}
+
+function appendProductEditorialCard(parent, product, { compact = false } = {}) {
+  if (!product || product.status !== 'published' || product.purchaseEnabled !== true ||
+      !Number.isFinite(product.price) || typeof product.image !== 'string') return null;
+  const card = node('article', `astral-shop-product${compact ? ' astral-shop-product-compact' : ''}`);
+  card.dataset.productId = product.id;
+  const figure = node('figure', 'astral-shop-product-image');
+  const image = node('img');
+  image.src = `/${product.image}`;
+  image.alt = product.imageAlt || product.name;
+  image.loading = 'lazy';
+  image.decoding = 'async';
+  figure.append(image);
+  const content = node('div', 'astral-shop-product-copy');
+  content.append(node('p', 'astral-shop-product-byline', 'Produto digital · Mimo Digital'));
+  content.append(node('h3', '', product.name));
+  content.append(node('p', 'astral-shop-product-description', product.shortDescription || product.description || ''));
+  const benefit = productBenefits[product.id];
+  if (benefit) content.append(node('p', 'astral-shop-product-benefit', benefit));
+  content.append(node('p', 'astral-shop-product-price', formatProductPrice(product.price)));
+  const link = node('a', 'astral-shop-product-link', 'Conhecer o produto');
+  link.href = `/produtos/${encodeURIComponent(product.id)}/`;
+  content.append(link);
+  card.append(figure, content);
+  parent.append(card);
+  return card;
+}
+
+async function renderPortalProductEditorial() {
+  const section = document.querySelector('#mimo-shop-editorial');
+  const list = document.querySelector('#mimo-shop-portal-products');
+  if (!section || !list) return;
+  try {
+    const products = await contentService.loadAstralProducts();
+    if (!products.length) return;
+    for (const product of products) appendProductEditorialCard(list, product, { compact: true });
+    if (list.childElementCount) section.hidden = false;
+  } catch { /* Shop promotion must never block the free Astral experience. */ }
+}
+
 function parseCivilDate(value) {
   const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
   if (!match) return null;
@@ -449,9 +566,52 @@ function list(items) {
 }
 
 function buildChapterPages(index) {
-  const chapter = grimoireChapters[index];
+  if (index === 0) return buildUniversalPages({
+    label: 'Apresentação',
+    title: 'Um livro para guardar histórias',
+    emblem: '/assets/astral/ornaments/star.webp',
+    emblemAlt: '',
+    emblemTitle: 'Registros, símbolos e histórias',
+    paragraphs: [
+      'Grimórios são tradicionalmente livros de registros, conhecimentos e práticas esotéricas.',
+      'O Grimório Astral da Mimo é uma releitura digital, artística e simbólica desse conceito.',
+      'As páginas a seguir reúnem símbolos astrológicos como convites à reflexão, preservando a liberdade e a individualidade de cada pessoa.',
+    ],
+    pageNumber: 1,
+  });
+  if (index === 1) return buildUniversalPages({
+    label: 'Introdução',
+    title: 'Três símbolos do mapa',
+    emblem: '/assets/astral/icons/sun-ornamental.webp',
+    emblemAlt: '',
+    emblemTitle: 'Sol, Lua e Ascendente',
+    sections: [
+      ['Sol — Sua essência', 'Na tradição astrológica, o Sol representa simbolicamente identidade, vitalidade, expressão pessoal e aquilo que buscamos desenvolver.'],
+      ['Lua — Seu universo emocional', 'Na astrologia, a Lua é associada simbolicamente às emoções, necessidades afetivas, conforto e formas de acolhimento.'],
+      ['Ascendente — Sua forma de chegar ao mundo', 'Na tradição astrológica, o Ascendente está associado à maneira como nos apresentamos, iniciamos experiências e interagimos com o ambiente.'],
+    ],
+    note: 'São associações da tradição astrológica, sem comprovação científica como método de avaliação da personalidade.',
+    pageNumber: 2,
+  });
+  if (index === GRIMOIRE_PAGE_COUNT - 1) return buildUniversalPages({
+    label: 'Página final',
+    title: 'A história continua com você',
+    emblem: '/assets/astral/ornaments/star.webp',
+    emblemAlt: '',
+    emblemTitle: 'Sua história, suas escolhas',
+    quote: 'As estrelas podem inspirar histórias, mas é você quem escreve a sua.',
+    paragraphs: [
+      'Que estes símbolos acompanhem sua curiosidade sem limitar seus caminhos. Autoconhecimento também é espaço para mudar, escolher e descobrir o que faz sentido para você.',
+      'Sua individualidade é maior do que qualquer leitura: guarde o que inspira e siga escrevendo a própria história com liberdade.',
+    ],
+    note: 'A astrologia é uma interpretação simbólica e não possui comprovação científica como método de avaliação da personalidade.',
+    pageNumber: GRIMOIRE_PAGE_COUNT,
+  });
+
+  const chapterIndex = index - 2;
+  const chapter = grimoireChapters[chapterIndex];
   const title = node('h2', '', chapter.confirmedSign ? `${chapter.position} · ${chapter.sign.name}` : `${chapter.position} · posição não confirmada`);
-  const chapterKicker = node('p', 'astral-kicker astral-book-chapter-index', `Capítulo ${['I', 'II', 'III'][index]}`);
+  const chapterKicker = node('p', 'astral-kicker astral-book-chapter-index', `Capítulo ${['I', 'II', 'III'][chapterIndex]}`);
   const topic = node('p', 'astral-book-topic', chapter.topic);
   const phrase = chapter.confirmedSign ? node('blockquote', 'astral-result-phrase', `“${chapter.sign.phrase}”`) : null;
   const interpretation = node('p', 'astral-grimoire-interpretation', chapter.confirmedSign ? chapter.sign.interpretations[chapter.key] : 'Esta posição não foi confirmada neste cálculo. Revise os avisos apresentados na Revelação para entender as possibilidades.');
@@ -509,29 +669,57 @@ function buildChapterPages(index) {
   divider.decoding = 'async';
   textPage.append(chapterKicker, title, topic, details, divider, interpretation);
   if (phrase) textPage.append(phrase);
-  const number = node('p', 'astral-book-page-number', `Página ${index + 1} de ${grimoireChapters.length}`);
+  textPage.append(node('p', 'astral-grimoire-reflection', chapter.reflection));
+  const number = node('p', 'astral-book-page-number', `Página ${index + 1} de ${GRIMOIRE_PAGE_COUNT}`);
   number.id = 'grimoire-page-number';
   textPage.append(number);
   return { illustrationPage, textPage, chapter };
 }
 
-function announceChapter(index) {
-  const chapter = grimoireChapters[index];
-  chapterLabel.textContent = `Capítulo ${['I', 'II', 'III'][index]} — ${chapter.position}: ${chapter.topic}`;
-  grimoireAnnouncement.textContent = `${chapterLabel.textContent}. Página ${index + 1} de ${grimoireChapters.length}.`;
+function buildUniversalPages({ label, title, emblem, emblemAlt = '', emblemTitle, paragraphs = [], sections = [], note = '', quote = '', pageNumber }) {
+  const illustrationPage = node('div', 'astral-book-illustration-page astral-book-universal-art');
+  const image = node('img', 'astral-book-universal-emblem');
+  image.src = emblem;
+  image.alt = emblemAlt;
+  image.width = 220;
+  image.height = 220;
+  image.loading = 'lazy';
+  image.decoding = 'async';
+  illustrationPage.append(image, node('p', 'astral-book-universal-title', emblemTitle));
+
+  const textPage = node('article', 'astral-book-text-page astral-book-universal-copy');
+  textPage.append(node('p', 'astral-kicker astral-book-chapter-index', label), node('h2', '', title));
+  if (quote) textPage.append(node('blockquote', 'astral-book-final-quote', `“${quote}”`));
+  for (const paragraph of paragraphs) textPage.append(node('p', 'astral-grimoire-editorial-copy', paragraph));
+  for (const [heading, copy] of sections) {
+    const section = node('section', 'astral-grimoire-concept');
+    section.append(node('h3', '', heading), node('p', '', copy));
+    textPage.append(section);
+  }
+  if (note) textPage.append(node('p', 'astral-grimoire-note', note));
+  const number = node('p', 'astral-book-page-number', `Página ${pageNumber} de ${GRIMOIRE_PAGE_COUNT}`);
+  number.id = 'grimoire-page-number';
+  textPage.append(number);
+  return { illustrationPage, textPage };
+}
+
+function announceChapter(index, { announce = true } = {}) {
+  const labels = ['Apresentação', 'Introdução', ...grimoireChapters.map((chapter) => `${chapter.position}: ${chapter.topic}`), 'Página final'];
+  chapterLabel.textContent = labels[index] ?? 'Página do Grimório';
+  if (announce) grimoireAnnouncement.textContent = `${chapterLabel.textContent}. Página ${index + 1} de ${GRIMOIRE_PAGE_COUNT}.`;
 }
 
 function showChapter(index, { announce = true } = {}) {
-  if (!grimoireChapters.length || index < 0 || index >= grimoireChapters.length) return;
+  if (!grimoireChapters.length || index < 0 || index >= GRIMOIRE_PAGE_COUNT) return;
   activeChapter = index;
   const { illustrationPage, textPage } = buildChapterPages(index);
   grimoireContent.replaceChildren(illustrationPage, textPage);
   pageNumber = document.querySelector('#grimoire-page-number');
-  pageNumber.textContent = `Página ${activeChapter + 1} de ${grimoireChapters.length}`;
-  pageNumber.setAttribute('aria-label', `Página ${activeChapter + 1} de ${grimoireChapters.length}`);
+  pageNumber.textContent = `Página ${activeChapter + 1} de ${GRIMOIRE_PAGE_COUNT}`;
+  pageNumber.setAttribute('aria-label', `Página ${activeChapter + 1} de ${GRIMOIRE_PAGE_COUNT}`);
   previousChapterButton.disabled = activeChapter === 0 || turningChapter;
-  nextChapterButton.disabled = activeChapter === grimoireChapters.length - 1 || turningChapter;
-  if (announce) announceChapter(activeChapter);
+  nextChapterButton.disabled = activeChapter === GRIMOIRE_PAGE_COUNT - 1 || turningChapter;
+  announceChapter(activeChapter, { announce });
 }
 
 function removeCloneIds(element) {
@@ -540,7 +728,7 @@ function removeCloneIds(element) {
 }
 
 function turnToChapter(index) {
-  if (turningChapter || index < 0 || index >= grimoireChapters.length || index === activeChapter) return;
+  if (turningChapter || index < 0 || index >= GRIMOIRE_PAGE_COUNT || index === activeChapter) return;
   const preserveFocus = chapterNavigation.contains(document.activeElement);
   const direction = index > activeChapter ? 'forward' : 'backward';
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -581,7 +769,7 @@ function turnToChapter(index) {
     delete turningPage.dataset.direction;
     turningChapter = false;
     previousChapterButton.disabled = activeChapter === 0;
-    nextChapterButton.disabled = activeChapter === grimoireChapters.length - 1;
+    nextChapterButton.disabled = activeChapter === GRIMOIRE_PAGE_COUNT - 1;
     restoreFocus();
   };
   const onTransitionEnd = (event) => {
@@ -589,20 +777,20 @@ function turnToChapter(index) {
   };
   turningPage.addEventListener('transitionend', onTransitionEnd);
   requestAnimationFrame(() => turningPage.classList.add('is-turning'));
-  turnTimeout = window.setTimeout(finish, 1000);
+  turnTimeout = window.setTimeout(finish, 1080);
 }
 
 function prepareGrimoire(result, signs) {
   const positions = [
-    ['sun', 'sun', 'O Sol', 'sua essência'],
-    ['moon', 'moon', 'A Lua', 'seu universo emocional'],
-    ['ascendant', 'ascendant', 'O Ascendente', 'sua expressão'],
+    ['sun', 'sun', 'O Sol', 'Sua essência', 'Que qualidade sua você deseja expressar com mais autenticidade?'],
+    ['moon', 'moon', 'A Lua', 'Seu universo emocional', 'O que ajuda você a sentir acolhimento e segurança?'],
+    ['ascendant', 'ascendant', 'O Ascendente', 'Sua forma de chegar ao mundo', 'Como você gostaria de iniciar a próxima experiência?'],
   ];
-  grimoireChapters = positions.flatMap(([key, interpretation, position, topic]) => {
+  grimoireChapters = positions.flatMap(([key, interpretation, position, topic, reflection]) => {
     const body = result[key];
     const confirmedSign = body?.status === 'valid' && body.sign ? signs.find((item) => item.name === body.sign) : null;
     const sign = confirmedSign ?? signs[0];
-    return [{ key: interpretation, position, topic, sign, confirmedSign }];
+    return [{ key: interpretation, position, topic, reflection, sign, confirmedSign }];
   });
   activeChapter = 0;
   if (grimoireChapters.length) showChapter(0, { announce: false });
@@ -644,6 +832,8 @@ function appendBody(parent, bodyName, body, signsByName, positionAssets) {
   card.dataset.shareSurface = `natal-${bodyName}`;
   const rawState = body?.status ?? 'unavailable';
   const state = rawState === 'uncertain-sign-boundary' ? 'uncertain' : rawState;
+  card.dataset.state = state;
+  if (body?.reason) card.dataset.reason = body.reason;
   const heading = node('header', 'astral-result-card-heading');
   const positionIcon = node('img', 'astral-position-icon');
   positionIcon.src = `/assets/astral/icons/${bodyName}.webp`;
@@ -651,16 +841,20 @@ function appendBody(parent, bodyName, body, signsByName, positionAssets) {
   positionIcon.width = 36;
   positionIcon.height = 36;
   positionIcon.decoding = 'async';
-  heading.append(positionIcon, node('h2', '', bodyName === 'sun' ? 'Sol' : bodyName === 'moon' ? 'Lua' : 'Ascendente'));
+  const headingCopy = node('div', 'astral-result-heading-copy');
+  headingCopy.append(node('h2', '', bodyName === 'sun' ? 'Sol' : bodyName === 'moon' ? 'Lua' : 'Ascendente'));
+  const concept = bodyName === 'sun' ? 'Sua essência' : bodyName === 'moon' ? 'Seu universo emocional' : 'Sua forma de chegar ao mundo';
+  headingCopy.append(node('p', 'astral-result-concept', concept));
+  heading.append(positionIcon, headingCopy);
   card.append(heading);
-  const stateText = state === 'valid' ? 'Calculado' : state === 'uncertain' ? 'Incerto' : 'Indisponível';
+  const stateText = state === 'valid' ? 'Posição confirmada' : state === 'uncertain'
+    ? (body?.reason === 'unknown-time' ? 'Horário desconhecido · posição incerta' : 'Posição incerta')
+    : (body?.reason === 'unknown-time' ? 'Horário desconhecido · indisponível' : 'Posição indisponível');
   const badge = node('span', 'astral-result-status', stateText);
   badge.dataset.state = state;
-  if (state !== 'valid') {
-    const statusRow = node('div', 'astral-result-status-row');
-    statusRow.append(badge);
-    card.append(statusRow);
-  }
+  const statusRow = node('div', 'astral-result-status-row');
+  statusRow.append(badge);
+  card.append(statusRow);
 
   if (state === 'valid' && body?.sign) {
     const sign = signsByName.get(body.sign);
@@ -722,7 +916,16 @@ function appendBody(parent, bodyName, body, signsByName, positionAssets) {
       card.append(node('p', 'astral-result-detail', 'A interpretação deste signo não está disponível no conteúdo local.'));
     }
   } else if (state === 'uncertain') {
-    appendPositionArtwork(card, bodyName, positionAssets);
+    const possibleSigns = (body?.possibleSigns ?? []).map((name) => signsByName.get(name)).filter(Boolean);
+    if (possibleSigns.length) {
+      const gallery = node('div', 'astral-possible-artworks');
+      gallery.setAttribute('aria-label', 'Ilustrações de signos possíveis, sem confirmação');
+      for (const sign of possibleSigns) {
+        appendSignArtwork(gallery, sign, { compact: true, label: `Possibilidade não confirmada · ${sign.name}` });
+        gallery.lastElementChild?.append(node('figcaption', '', `${sign.symbol} ${sign.name} · possível`));
+      }
+      card.append(gallery);
+    } else appendPositionArtwork(card, bodyName, positionAssets);
     const reason = body?.reason === 'unknown-time'
       ? 'Sem o horário de nascimento, esta posição pode percorrer mais de um grau ou signo ao longo do dia local.'
       : body?.reason === 'ambiguous-local-time'
@@ -768,7 +971,15 @@ function appendBody(parent, bodyName, body, signsByName, positionAssets) {
   const directMessages = new Set([...card.querySelectorAll(':scope > .astral-result-detail')].map((item) => item.textContent));
   const technicalWarnings = (body?.warnings ?? []).filter((warning) => /\bGAST\b|obliquidade verdadeira|refração atmosférica/i.test(warning));
   const visibleWarnings = (body?.warnings ?? []).filter((warning) => !technicalWarnings.includes(warning) && !directMessages.has(warning));
-  if (visibleWarnings.length) card.append(list(visibleWarnings));
+  if (visibleWarnings.length) {
+    let technical = card.querySelector(':scope > .astral-technical-details');
+    if (!technical) {
+      technical = node('details', 'astral-technical-details');
+      technical.append(node('summary', '', 'Notas do cálculo'));
+      card.append(technical);
+    }
+    technical.append(list(visibleWarnings));
+  }
   if (technicalWarnings.length) {
     let technical = card.querySelector(':scope > .astral-technical-details');
     if (!technical) {
@@ -792,9 +1003,11 @@ async function renderResult(result) {
   latestResult = result;
   prepareGrimoire(result, signs);
   resultsContent.replaceChildren();
+  resultsContent.classList.add('astral-dcf04-results');
   resultsTitle.textContent = 'A Revelação';
-  resultsIntroduction.textContent = 'Três cartas para explorar os símbolos do seu céu de nascimento.';
+  resultsIntroduction.textContent = 'Três cartas de leitura simbólica da tradição astrológica; não são fatos científicos sobre personalidade.';
   resultsIntroduction.hidden = false;
+  resultsIntroduction.textContent = 'Três símbolos para contemplar, em leituras inspiradas pela tradição astrológica.';
   resultsTitle.previousElementSibling.textContent = 'Etapa 3 · A Revelação';
   const summary = node('details', 'astral-result-summary');
   summary.append(node('summary', '', 'Local e horário do cálculo'));
@@ -820,24 +1033,24 @@ async function renderResult(result) {
 
   const notes = [...(result.uncertainties ?? []), ...(result.limitations ?? []), ...(result.errors ?? []).map((error) => error.message)];
   if (notes.length) {
-    const section = node('section', 'astral-result-notes');
+    const section = node('details', 'astral-result-notes astral-result-global-details');
+    section.append(node('summary', '', 'Limitações gerais do cálculo'));
     section.append(node('h3', '', 'Incertezas e limitações'));
     section.append(list([...new Set(notes)]));
     resultsContent.append(section);
   }
   if (products.length) {
-    const collection = node('section', 'astral-collection-callout');
-    collection.append(node('p', 'astral-kicker', 'Continue explorando · Coleção Universo Místico'));
-    const productList = node('ul');
-    for (const product of products) {
-      const item = node('li');
-      const link = node('a', '', product.name);
-      link.href = `/produtos/${encodeURIComponent(product.id)}/`;
-      item.append(link);
-      productList.append(item);
+    const product = products.find((item) => item.id === 'calendario-poster-2027-universo-mistico');
+    if (product) {
+      const collection = node('section', 'astral-collection-callout astral-results-product-callout');
+      const intro = node('div', 'astral-results-product-intro');
+      intro.append(node('p', 'astral-kicker', 'Da Mimo Digital · Coleção Universo Místico'));
+      intro.append(node('h3', '', 'Uma criação para levar o céu ao seu espaço'));
+      intro.append(node('p', '', 'Se quiser continuar explorando esse imaginário, conheça o calendário pôster oficial da coleção.'));
+      collection.append(intro);
+      appendProductEditorialCard(collection, product);
+      resultsContent.append(collection);
     }
-    collection.append(productList);
-    resultsContent.append(collection);
   }
   resultsPlaceholder.hidden = true;
   resultsContent.hidden = false;

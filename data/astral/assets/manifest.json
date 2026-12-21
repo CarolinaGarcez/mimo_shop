@@ -990,6 +990,20 @@
       "category": "cover-decoration"
     },
     {
+      "id": "portal-mandala-zodiac-wheel",
+      "path": "/assets/astral/celestial/mandala-zodiacal.svg",
+      "source": "assets/astral/celestial/mandala-zodiacal.svg",
+      "purpose": "VersÃ£o vetorial limpa da roda zodiacal, sem ilustraÃ§Ãµes sobrepostas do Sol e da Lua, usada no Portal RV01.",
+      "width": 760,
+      "height": 760,
+      "hasTransparency": true,
+      "bytes": 2262,
+      "sha256": "2374a83f4679b6611ea09cbbe90cef5f838ae55a75c129389097b4a8c73df2a7",
+      "format": "svg",
+      "altText": "Roda zodiacal dourada dividida nos doze signos.",
+      "category": "cover-decoration"
+    },
+    {
       "id": "sun-ornamental",
       "path": "/assets/astral/icons/sun-ornamental.webp",
       "source": "mimo-astral/referencias_mimo_astral/elementos/Ícone Solar Dourado Ornamental.png",

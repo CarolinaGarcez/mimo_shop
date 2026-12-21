@@ -96,13 +96,9 @@ try {
     const files=[];
     const pick=(slug)=>signs.find(s=>s.slug===slug);
     const charts=[
-      {sun:{status:'valid',sign:'Ãries'},moon:{status:'valid',sign:'CÃ¢ncer'},ascendant:{status:'valid',sign:'Virgem'}},
-      {sun:{status:'valid',sign:'Touro'},moon:{status:'valid',sign:'LeÃ£o'},ascendant:{status:'valid',sign:'Libra'}},
-      {sun:{status:'valid',sign:'GÃªmeos'},moon:{status:'valid',sign:'EscorpiÃ£o'},ascendant:{status:'valid',sign:'SagitÃ¡rio'}},
-      {sun:{status:'valid',sign:'CapricÃ³rnio'},moon:{status:'valid',sign:'AquÃ¡rio'},ascendant:{status:'valid',sign:'Peixes'}},
-      {sun:{status:'valid',sign:'LeÃ£o'},moon:{status:'valid',sign:'Virgem'},ascendant:{status:'valid',sign:'Touro'}},
-      {sun:{status:'valid',sign:'SagitÃ¡rio'},moon:{status:'valid',sign:'CapricÃ³rnio'},ascendant:{status:'valid',sign:'EscorpiÃ£o'}}
-    ];
+      ['aries','cancer','virgem'],['touro','leao','libra'],['gemeos','escorpiao','sagitario'],
+      ['capricornio','aquario','peixes'],['leao','virgem','touro'],['sagitario','capricornio','escorpiao']
+    ].map(([sun,moon,ascendant])=>Object.fromEntries(Object.entries({sun,moon,ascendant}).map(([key,slug])=>[key,{status:'valid',sign:pick(slug).name}])));
     for(let i=0;i<6;i++){
       const format=i<3?'story':'feed';const theme=themes[i%3];
       const details=await mod.renderShareArt(canvas,{format,theme,chart:charts[i],signs});
@@ -118,8 +114,8 @@ try {
       const details=await mod.renderShareArt(canvas,{format:'feed',theme:'cosmic',chart,signs});
       signCoverage.push({slug:sign.slug,width:canvas.width,height:canvas.height,confirmed:details.confirmedPositions.length});
     }
-    const uncertain=await mod.renderShareArt(canvas,{format:'feed',theme:'grimoire',signs,chart:{sun:{status:'uncertain',possibleSigns:['Ãries','Touro']},moon:{status:'valid',sign:'Libra'},ascendant:{status:'unavailable'}}});
-    const unknownTime=await mod.renderShareArt(canvas,{format:'story',theme:'mystic',signs,chart:{sun:{status:'valid',sign:'Peixes'},moon:{status:'uncertain',possibleSigns:['AquÃ¡rio','Peixes']},ascendant:{status:'unavailable',reason:'unknown-time'}}});
+    const uncertain=await mod.renderShareArt(canvas,{format:'feed',theme:'grimoire',signs,chart:{sun:{status:'uncertain',possibleSigns:[pick('aries').name,pick('touro').name]},moon:{status:'valid',sign:pick('libra').name},ascendant:{status:'unavailable'}}});
+    const unknownTime=await mod.renderShareArt(canvas,{format:'story',theme:'mystic',signs,chart:{sun:{status:'valid',sign:pick('peixes').name},moon:{status:'uncertain',possibleSigns:[pick('aquario').name,pick('peixes').name]},ascendant:{status:'unavailable',reason:'unknown-time'}}});
     return {files,signCoverage,uncertain:uncertain.confirmedPositions,unknownTime:unknownTime.confirmedPositions};
   })()`);
   assert(sampleResult.files.length === 6 && sampleResult.files.every((file) => file.type === 'image/png' && file.bytes > 10_000), `PNG samples were invalid: ${JSON.stringify(sampleResult.files)}`);

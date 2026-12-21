@@ -10,19 +10,18 @@ if (outputArgumentIndex !== -1 && !process.argv[outputArgumentIndex + 1]) {
   process.exit(1);
 }
 const customOutput = outputArgumentIndex !== -1;
-const replaceAstralPreview = process.argv.includes('--replace-existing');
+const replaceTemporaryBuild = process.argv.includes('--replace-existing');
 const output = customOutput
   ? path.resolve(process.argv[outputArgumentIndex + 1])
   : path.join(root, 'public');
 if (customOutput) {
-  const backupRoot = path.join(root, 'backups');
-  const relativeOutput = path.relative(backupRoot, output);
-  if (!relativeOutput || relativeOutput === '..' || relativeOutput.startsWith(`..${path.sep}`) || path.isAbsolute(relativeOutput)) {
-    console.error('Pages build failed: --out-dir must point to a new directory inside backups/');
+  const temporaryBuild = path.join(root, 'dist');
+  if (output !== temporaryBuild) {
+    console.error('Pages build failed: --out-dir must use the single temporary dist/ directory');
     process.exit(1);
   }
-  if (existsSync(output) && (!replaceAstralPreview || output !== path.join(root, 'backups/mimo-astral-preview-16b'))) {
-    console.error('Pages build failed: existing output can only be refreshed at the explicit Astral preview path with --replace-existing');
+  if (existsSync(output) && !replaceTemporaryBuild) {
+    console.error('Pages build failed: existing dist/ can only be refreshed with --replace-existing');
     process.exit(1);
   }
 }
@@ -813,7 +812,7 @@ for (const [, target] of redirectRules) {
 }
 
 if (!customOutput && output !== path.join(root, 'public')) fail('refusing to clean an unexpected output directory');
-if (!customOutput || (replaceAstralPreview && output === path.join(root, 'backups/mimo-astral-preview-16b'))) {
+if (!customOutput || (replaceTemporaryBuild && output === path.join(root, 'dist'))) {
   rmSync(output, { recursive: true, force: true });
 }
 mkdirSync(output, { recursive: true });
