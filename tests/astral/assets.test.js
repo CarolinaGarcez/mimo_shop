@@ -6,8 +6,8 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(fileURLToPath(new URL('../..', import.meta.url)));
-const manifest = JSON.parse(await readFile(path.join(root, 'data/astral/assets/manifest.json'), 'utf8'));
-const signs = JSON.parse(await readFile(path.join(root, 'data/astral/signs/signs.json'), 'utf8')).signs;
+const manifest = JSON.parse(await readFile(path.join(root, 'src/data/astral/assets/manifest.json'), 'utf8'));
+const signs = JSON.parse(await readFile(path.join(root, 'src/data/astral/signs/signs.json'), 'utf8')).signs;
 
 const expectedCategoryCounts = {
   'sign-illustration': 12,
@@ -81,7 +81,7 @@ test('version 2 local asset manifest has complete, unique, content-verified file
     else assert.ok(asset.altText.trim().length > 0, `${asset.id} has descriptive alternative text`);
     assert.ok(Object.hasOwn(expectedCategoryCounts, asset.category), `${asset.id} has a known v2 category`);
 
-    const localPath = path.join(root, asset.path.slice(1));
+    const localPath = path.join(root, 'src', asset.path.slice(1));
     const [metadata, bytes] = await Promise.all([stat(localPath), readFile(localPath)]);
     assert.equal(metadata.size, asset.bytes, `${asset.id} byte size`);
     assert.equal(createHash('sha256').update(bytes).digest('hex'), asset.sha256, `${asset.id} SHA-256`);

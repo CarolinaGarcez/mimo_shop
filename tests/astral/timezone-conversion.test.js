@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import moment from 'moment-timezone';
-import { createTimeZoneConverter, TIME_ZONE_DATA_RANGE } from '../../js/astral/services/timezone-conversion.js';
+import { createTimeZoneConverter, TIME_ZONE_DATA_RANGE } from '../../src/js/astral/services/timezone-conversion.js';
 
 const converter = createTimeZoneConverter(moment);
 

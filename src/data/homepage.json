@@ -1,0 +1,36 @@
+{
+  "featuredProductIds": [
+    "calendario-poster-2027-brasilidades",
+    "calendario-poster-2027-alma-praiana",
+    "calendario-poster-2027-universo-mistico",
+    "mulheres-tecnologia",
+    "jardim-cosmico",
+    "natal-das-pequenas-coisas"
+  ],
+  "categories": [
+    {
+      "id": "cartoes-digitais",
+      "eyebrow": "PRESENTEAR",
+      "title": "Cartões digitais",
+      "description": "Uma mensagem bonita, pronta para compartilhar.",
+      "image": "assets/images/categories/cartao_natal.webp",
+      "imageAlt": "Cartões digitais ilustrados para presentear"
+    },
+    {
+      "id": "livros-colorir",
+      "eyebrow": "FAZER UMA PAUSA",
+      "title": "Livros de colorir",
+      "description": "Desenhos para imprimir e colorir no seu ritmo.",
+      "image": "assets/images/categories/livro.webp",
+      "imageAlt": "Livro aberto com desenhos florais para colorir"
+    },
+    {
+      "id": "calendarios-organizacao",
+      "eyebrow": "ORGANIZAR",
+      "title": "Calendários & organização",
+      "description": "Um lugar para seus planos e para o que importa.",
+      "image": "assets/images/categories/calendario.webp",
+      "imageAlt": "Calendário e elementos de organização ilustrados"
+    }
+  ]
+}

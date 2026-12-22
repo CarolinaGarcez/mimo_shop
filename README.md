@@ -28,15 +28,15 @@ O site é estático: as páginas são feitas com HTML, CSS e JavaScript, e as in
 ## Estrutura do projeto
 
 - Arquivos HTML na raiz: páginas da loja, catálogo, contato, entrega digital, privacidade, termos e página 404.
-- `css/`: estilos do site.
-- `js/`: catálogo, carrossel de campanhas, funções compartilhadas e integrações do site.
-- `data/products.json`: produtos, preços, imagens, conteúdo e links de checkout.
-- `data/campaigns.json`: campanhas e imagens exibidas no carrossel.
-- `data/homepage.json`: conteúdo configurável da página inicial.
-- `data/products.schema.json`: formato esperado para os registros de produto.
-- `assets/img/`: imagens originais usadas pelo site, logos, ilustrações e fotografia.
-- `assets/img/optimized/`: versões WebP responsivas usadas em produtos e áreas específicas.
-- `assets/fonts/`: fontes locais e respectivas licenças.
+- `src/css/`: estilos do site.
+- `src/js/`: catálogo, carrossel de campanhas, funções compartilhadas e integrações do site.
+- `src/data/products.json`: produtos, preços, imagens, conteúdo e links de checkout.
+- `src/data/campaigns.json`: campanhas e imagens exibidas no carrossel.
+- `src/data/homepage.json`: conteúdo configurável da página inicial.
+- `src/data/products.schema.json`: formato esperado para os registros de produto.
+- `src/assets/images/`: imagens WebP organizadas por finalidade, incluindo produtos, marca, banners e ilustrações.
+- `src/assets/images/**/optimized/`: variantes WebP responsivas geradas para produtos e áreas específicas.
+- `src/assets/fonts/`: fontes locais e respectivas licenças.
 - `templates/product-page.html`: modelo das páginas de produto.
 - `scripts/build-pages.mjs`: valida as fontes e gera as páginas individuais e a saída pública.
 - `scripts/qa/`: ferramentas auxiliares de verificação.
@@ -73,7 +73,7 @@ Esse comando substitui somente `dist/`; não altera `public/`.
 
 ## Cadastrar ou atualizar um produto
 
-1. Abro `data/products.json` e sigo o formato de `data/products.schema.json` e dos produtos já cadastrados.
+1. Abro `src/data/products.json` e sigo o formato de `src/data/products.schema.json` e dos produtos já cadastrados.
 2. Informo um `id` único, nome, descrições, categoria, preço numérico, caminho de imagem e texto alternativo.
 3. Para incluir imagens adicionais, uso `previewImages`. Para informar itens entregues, uso `kitContents`. Só preencho `format`, `dimensions`, `fileCount`, `pageCount`, `printInstructions`, `deliveryMethod` ou `usageLicense` quando os materiais reais do produto confirmarem esses dados. Campos opcionais sem informação confirmada ficam de fora do registro.
 4. Coloco a URL oficial do checkout em `checkoutUrl`, habilito a compra com `purchaseEnabled: true` apenas quando o produto estiver pronto e uso `status: "published"` para exibi-lo.
@@ -92,7 +92,7 @@ Este é um modelo didático para um rascunho, não um produto real. Substituo os
   "name": "Nome confirmado do produto",
   "category": "livros-colorir",
   "description": "Descrição confirmada do produto.",
-  "image": "assets/img/produtos/exemplo/mockup.png",
+  "image": "assets/images/products/exemplo/mockup.png",
   "imageAlt": "Descrição objetiva do mockup",
   "previewImages": [],
   "kitContents": [],
@@ -126,19 +126,19 @@ Antes de publicar um produto, confiro:
 
 ### Preços e checkouts
 
-O preço e o link do botão de compra vêm de `data/products.json`. Atualizo `price` e `checkoutUrl` com os dados confirmados no painel Kiwify. Se o preço também aparecer em descrições ou campanhas, atualizo esses textos para manter a informação coerente. Depois confiro o preço renderizado, a página individual e o destino do botão.
+O preço e o link do botão de compra vêm de `src/data/products.json`. Atualizo `price` e `checkoutUrl` com os dados confirmados no painel Kiwify. Se o preço também aparecer em descrições ou campanhas, atualizo esses textos para manter a informação coerente. Depois confiro o preço renderizado, a página individual e o destino do botão.
 
-`js/product-data.js` acrescenta dados de atribuição aos links Kiwify. Por isso, guardo em `checkoutUrl` a URL oficial recebida da plataforma, sem criar parâmetros por conta própria.
+`src/js/store/products/product-data.js` acrescenta dados de atribuição aos links Kiwify. Por isso, guardo em `checkoutUrl` a URL oficial recebida da plataforma, sem criar parâmetros por conta própria.
 
 ### Imagens
 
-Guardo os originais em `assets/img/produtos/` e preservo os arquivos autorais. No JSON, uso caminhos relativos à raiz do projeto, por exemplo `assets/img/produtos/...`. Para uma imagem de produto, o build procura versões WebP responsivas em `assets/img/optimized/` nas larguras 320, 480, 640 e 768 pixels; os nomes seguem o caminho da imagem original com o sufixo da largura. Uma imagem nova precisa ter os arquivos necessários presentes para que o build passe.
+Guardo os originais em `src/assets/images/products/` e preservo os arquivos autorais. No JSON, uso caminhos relativos à raiz do projeto, por exemplo `assets/images/products/...`. Para uma imagem de produto, o build procura versões WebP responsivas em `assets/images/` nas larguras 320, 480, 640 e 768 pixels; os nomes seguem o caminho da imagem original com o sufixo da largura. Uma imagem nova precisa ter os arquivos necessários presentes para que o build passe.
 
 Imagens usadas diretamente por páginas ou campanhas também precisam constar na lista `sourceFiles` de `scripts/build-pages.mjs`. Para produtos, o build acrescenta as imagens indicadas no catálogo e suas variantes responsivas à lista final. Não adiciono materiais internos ou imagens que não devam ser públicas à allowlist.
 
 ### Campanhas
 
-Cadastro campanhas em `data/campaigns.json`. Cada campanha precisa ter um ID, título, pelo menos uma imagem existente e permitida, benefícios e um destino iniciado por `/catalogo`. Posso usar `images` para uma campanha com várias imagens, incluindo os dados de cada produto relacionado, ou o campo `image` no formato compatível com os dados existentes. O build confere campos, caminhos e produtos associados. Mantenho preços, benefícios e características alinhados com a oferta real.
+Cadastro campanhas em `src/data/campaigns.json`. Cada campanha precisa ter um ID, título, pelo menos uma imagem existente e permitida, benefícios e um destino iniciado por `/catalogo`. Posso usar `images` para uma campanha com várias imagens, incluindo os dados de cada produto relacionado, ou o campo `image` no formato compatível com os dados existentes. O build confere campos, caminhos e produtos associados. Mantenho preços, benefícios e características alinhados com a oferta real.
 
 ## Build e organização
 
@@ -177,3 +177,8 @@ As alterações no repositório não publicam necessariamente o site. O comporta
 ## Publicação
 
 Antes de publicar, reviso a branch, o commit, os arquivos alterados e o conteúdo de `public/`. A publicação exige que eu confirme o projeto e o ambiente corretos no Cloudflare Pages. Os passos de preview, verificação em produção e recuperação estão em [`DEPLOYMENT.md`](DEPLOYMENT.md).
+
+
+## Estrutura física
+
+O código-fonte fica centralizado em src/: src/pages contém as páginas de origem, src/tools/mimo-astral contém o módulo Astral, e src/assets, src/css, src/js, src/data e src/templates contêm os recursos correspondentes. public/ é a saída oficial do Cloudflare Pages; dist/ é temporário e não é mantido.

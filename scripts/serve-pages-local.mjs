@@ -35,7 +35,8 @@ createServer(async (request, response) => {
       contents = await readFile(filePath);
     } catch (error) {
       if (path.extname(filePath)) throw error;
-      contents = await readFile(`${filePath}.html`);
+      filePath = `${filePath}.html`;
+      contents = await readFile(filePath);
     }
     response.writeHead(200, { 'Content-Type': mimeTypes.get(path.extname(filePath).toLowerCase()) ?? 'application/octet-stream' });
     response.end(contents);

@@ -1,0 +1,38 @@
+[
+  {
+    "id": "calendarios-poster-2027",
+    "badge": "COLEÇÃO DE CALENDÁRIOS PÔSTER 2027",
+    "title": "Seu 2027 merece mais cor!",
+    "description": "Escolha o calendário que combina com você.",
+    "benefits": [
+      "Três modelos autorais: Brasilidades, Alma Praiana e Universo Místico.",
+      "Arquivos digitais nos formatos A4 e A2."
+    ],
+    "price": "R$ 9,90",
+    "priceNote": "cada",
+    "buttonText": "Escolher meu calendário",
+    "buttonHref": "/catalogo?categoria=calendarios-organizacao",
+    "notice": "Produtos digitais. Nenhum item físico será enviado.",
+    "signature": "",
+    "images": [
+      {
+        "src": "assets/images/products/calendars/calendario-brasilidades-2027.webp",
+        "alt": "Calendário Pôster 2027 Brasilidades, mockup oficial do produto digital em formatos A4 e A2.",
+        "label": "Brasilidades",
+        "productId": "calendario-poster-2027-brasilidades"
+      },
+      {
+        "src": "assets/images/products/calendars/calendario-alma-praiana-2027.webp",
+        "alt": "Calendário Pôster 2027 Alma Praiana, mockup oficial do produto digital em formatos A4 e A2.",
+        "label": "Alma Praiana",
+        "productId": "calendario-poster-2027-alma-praiana"
+      },
+      {
+        "src": "assets/images/products/calendars/calendario-universo-mistico-2027.webp",
+        "alt": "Calendário Pôster 2027 Universo Místico, mockup oficial do produto digital em formatos A4 e A2.",
+        "label": "Universo Místico",
+        "productId": "calendario-poster-2027-universo-mistico"
+      }
+    ]
+  }
+]

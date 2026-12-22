@@ -4,7 +4,7 @@ import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import * as Astronomy from 'astronomy-engine';
-import { createCelestialPositionService } from '../../js/astral/services/celestial-positions.js';
+import { createCelestialPositionService } from '../../src/js/astral/services/celestial-positions.js';
 
 const root = resolve(fileURLToPath(new URL('../..', import.meta.url)));
 const reference = JSON.parse(await readFile(resolve(root, 'tests/astral/fixtures/jpl-horizons-reference.json'), 'utf8'));

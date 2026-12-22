@@ -5,16 +5,16 @@ import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import moment from 'moment-timezone';
 import * as Astronomy from 'astronomy-engine';
-import { createAstralContentService } from '../../js/astral/services/sign-content.js';
-import { createNatalCalculationService } from '../../js/astral/core/natal-calculation.js';
-import { CityDataService } from '../../js/astral/services/city-data.js';
-import { createTimeZoneConverter } from '../../js/astral/services/timezone-conversion.js';
-import { createCelestialPositionService } from '../../js/astral/services/celestial-positions.js';
-import { createAscendantService } from '../../js/astral/services/ascendant.js';
+import { createAstralContentService } from '../../src/js/astral/services/sign-content.js';
+import { createNatalCalculationService } from '../../src/js/astral/core/natal-calculation.js';
+import { CityDataService } from '../../src/js/astral/services/city-data.js';
+import { createTimeZoneConverter } from '../../src/js/astral/services/timezone-conversion.js';
+import { createCelestialPositionService } from '../../src/js/astral/services/celestial-positions.js';
+import { createAscendantService } from '../../src/js/astral/services/ascendant.js';
 
 const repositoryRoot = resolve(fileURLToPath(new URL('../..', import.meta.url)));
-const signsData = JSON.parse(await readFile(resolve(repositoryRoot, 'data/astral/signs/signs.json'), 'utf8'));
-const assetsData = JSON.parse(await readFile(resolve(repositoryRoot, 'data/astral/assets/manifest.json'), 'utf8'));
+const signsData = JSON.parse(await readFile(resolve(repositoryRoot, 'src/data/astral/signs/signs.json'), 'utf8'));
+const assetsData = JSON.parse(await readFile(resolve(repositoryRoot, 'src/data/astral/assets/manifest.json'), 'utf8'));
 const approvedPhrases = new Map([
   ['Áries', 'Carrego o fogo dos começos e a coragem de abrir meus próprios caminhos.'],
   ['Touro', 'Tenho raízes na terra e encontro magia na beleza das coisas simples.'],
@@ -80,11 +80,11 @@ test('contains the twelve tropical signs with unique slugs, expected metadata an
 });
 
 test('each generated sign page and the zodiac library use the official illustration assets', async () => {
-  const listPage = await readFile(resolve(repositoryRoot, 'mimo-astral/signos/index.html'), 'utf8');
+  const listPage = await readFile(resolve(repositoryRoot, 'src/tools/mimo-astral/signos/index.html'), 'utf8');
   assert.match(listPage, /canonical" href="https:\/\/mimo-shop\.pages\.dev\/mimo-astral\/signos\//);
   assert.equal((listPage.match(/class="astral-sign-list-item"/g) ?? []).length, 12);
   for (const sign of signsData.signs) {
-    const html = await readFile(resolve(repositoryRoot, `mimo-astral/signos/${sign.slug}/index.html`), 'utf8');
+    const html = await readFile(resolve(repositoryRoot, `src/tools/mimo-astral/signos/${sign.slug}/index.html`), 'utf8');
     assert.ok(html.includes(`https://mimo-shop.pages.dev/mimo-astral/signos/${sign.slug}/`));
     const heading = html.match(/<h1 id="sign-title">([\s\S]*?)<\/h1>/)?.[1];
     assert.ok(heading, `${sign.slug} page has its primary heading`);
@@ -109,7 +109,7 @@ test('each generated sign page and the zodiac library use the official illustrat
 });
 
 test('loads sign content and only the published Universo Místico products from local catalog paths', async () => {
-  const products = JSON.parse(await readFile(resolve(repositoryRoot, 'data/products.json'), 'utf8'));
+  const products = JSON.parse(await readFile(resolve(repositoryRoot, 'src/data/products.json'), 'utf8'));
   const requests = [];
   const service = createAstralContentService({
     async fetchImpl(url) {
@@ -141,9 +141,9 @@ test('loads sign content and only the published Universo Místico products from 
 });
 
 test('joins real natal calculation results to the correct positional interpretation and keeps unknown time unconfirmed', async () => {
-  const cityIndex = JSON.parse(await readFile(resolve(repositoryRoot, 'data/astral/cities/index.json'), 'utf8'));
+  const cityIndex = JSON.parse(await readFile(resolve(repositoryRoot, 'src/data/astral/cities/index.json'), 'utf8'));
   const brazilFile = cityIndex.countries.find((country) => country.code === 'BR').file;
-  const brazil = JSON.parse(await readFile(resolve(repositoryRoot, `data/astral/cities/${brazilFile}`), 'utf8'));
+  const brazil = JSON.parse(await readFile(resolve(repositoryRoot, `src/data/astral/cities/${brazilFile}`), 'utf8'));
   const cityFetch = async (url) => {
     if (url.endsWith('/index.json')) return { ok: true, json: async () => cityIndex };
     if (url.endsWith('/BR.json')) return { ok: true, json: async () => brazil };

@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Descubra os signos solar, lunar e ascendente com cálculos astronômicos e fuso histórico.">
+  <link rel="canonical" href="https://mimo-shop.pages.dev/mimo-astral/">
+  <link rel="icon" type="image/png" href="/assets/astral/favicon.webp">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="Mimo Astral — Seu universo nas estrelas">
+  <meta property="og:description" content="Explore seus signos solar, lunar e ascendente com cálculos astronômicos locais.">
+  <meta property="og:url" content="https://mimo-shop.pages.dev/mimo-astral/">
+  <meta property="og:image" content="https://mimo-shop.pages.dev/assets/images/brand/mimo/principal.webp">
+  <meta property="og:image:alt" content="Mimo Digital">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Mimo Astral — Seu universo nas estrelas">
+  <meta name="twitter:description" content="Explore seus signos solar, lunar e ascendente com cálculos astronômicos locais.">
+  <meta name="twitter:image" content="https://mimo-shop.pages.dev/assets/images/brand/mimo/principal.webp">
+  <meta name="twitter:image:alt" content="Mimo Digital">
+  <title>Mimo Astral — Seu universo nas estrelas</title>
+  <link rel="stylesheet" href="/css/astral/mimo-astral.css">
+  <script defer src="/vendor/astral/astronomy-engine-2.1.19.min.js"></script>
+  <script defer src="/vendor/astral/moment-2.31.0.min.js"></script>
+  <script defer src="/vendor/astral/moment-timezone-0.6.6-with-data.min.js"></script>
+  <script defer src="/js/astral/ui/mimo-astral-bootstrap.js"></script>
+</head>
+<body class="astral-page astral-home-page" data-astral-stage="intro">
+  <a class="astral-skip-link" href="#conteudo-principal">Pular para o conteúdo</a>
+  <header class="astral-header">
+    <a class="astral-brand" href="#apresentacao">
+      <img class="astral-brand-logo" src="/assets/astral/logos/mimo-digital-gold.webp" width="782" height="706" alt="Mimo Digital">
+      <span class="astral-brand-divider" aria-hidden="true"></span>
+      <span><strong>Mimo Astral</strong><small>Seu universo nas estrelas</small></span>
+    </a>
+    <nav aria-label="Navegação do Mimo Astral">
+      <span class="astral-visually-hidden" id="astral-step-indicator" aria-live="polite" aria-atomic="true">Etapa atual: O Portal</span>
+      <a href="/mimo-astral/signos/">Biblioteca zodiacal</a>
+    </nav>
+    <a class="astral-store-link" href="/">Voltar à Mimo Digital</a>
+    <details class="astral-preferences">
+      <summary aria-label="Preferências de animação">Preferências</summary>
+      <label for="astral-effects-toggle"><input id="astral-effects-toggle" type="checkbox" checked> Movimento decorativo</label>
+    </details>
+  </header>
+
+  <main id="conteudo-principal" class="astral-main">
+    <section id="apresentacao" class="astral-intro" aria-labelledby="titulo-principal">
+      <div class="astral-hero-copy">
+        <p class="astral-kicker">Uma experiência gratuita da Mimo Digital</p>
+        <h1 id="titulo-principal">Mimo Astral</h1>
+        <p class="astral-lead">Seu mapa, escrito no céu.</p>
+        <span class="astral-hero-rule" aria-hidden="true"></span>
+        <h2>O céu do seu nascimento guarda uma história só sua.</h2>
+        <p class="astral-hero-description">Explore o simbolismo do seu Sol, da sua Lua e do seu Ascendente nesta experiência gratuita.</p>
+        <button class="astral-button astral-hero-button" id="start-astral-button" type="button">Ler meu mapa astral</button>
+        <p class="astral-privacy-note">Gratuito. Sem cadastro. Seus dados permanecem privados.</p>
+      </div>
+      <div class="astral-hero-art" aria-label="Roda zodiacal dourada com os doze signos">
+        <img class="astral-mandala" src="/assets/astral/celestial/mandala-zodiacal.webp" width="1254" height="1254" alt="Mandala dourada com os doze símbolos zodiacais e o Sol e a Lua integrados ao centro">
+      </div>
+      <div class="astral-intro-underlay" aria-label="Sol, Lua e Ascendente">
+        <article class="astral-concept">
+          <img src="/assets/astral/icons/sun-ornamental.webp" width="1312" height="1199" alt="" loading="lazy" decoding="async">
+          <div><h2>Sol <span>— Sua essência</span></h2><p>Na tradição astrológica, representa a identidade e a expressão pessoal.</p></div>
+        </article>
+        <article class="astral-concept">
+          <img src="/assets/astral/icons/moon-ornamental.webp" width="1310" height="1200" alt="" loading="lazy" decoding="async">
+          <div><h2>Lua <span>— Seu universo emocional</span></h2><p>Simboliza sentimentos, necessidades emocionais e formas de acolhimento.</p></div>
+        </article>
+        <article class="astral-concept">
+          <span class="astral-ascendant-glyph" aria-hidden="true">ASC</span>
+          <div><h2>Ascendente <span>— Sua expressão</span></h2><p>Representa simbolicamente a maneira de se apresentar ao mundo.</p></div>
+        </article>
+      </div>
+      <aside id="mimo-shop-editorial" class="astral-shop-portal" aria-labelledby="mimo-shop-portal-title" hidden>
+        <div class="astral-shop-portal-heading">
+          <p class="astral-kicker">Criações da Mimo Digital · Estúdio Vira Mato</p>
+          <h2 id="mimo-shop-portal-title">Um pouco de magia para além das estrelas.</h2>
+          <p>Produtos digitais para levar um toque cósmico ao seu espaço e ao seu tempo criativo.</p>
+        </div>
+        <div id="mimo-shop-portal-products" class="astral-shop-portal-products"></div>
+      </aside>
+    </section>
+
+    <section id="calculadora" class="astral-calculator" aria-labelledby="titulo-calculadora" hidden>
+      <div class="astral-calculator-story">
+      <div class="astral-section-heading">
+        <p class="astral-kicker">Sua Origem</p>
+        <h2 id="titulo-calculadora" tabindex="-1">Onde sua história começa</h2>
+        <p>Informe seus dados de nascimento para descobrir seu universo astral.</p>
+      </div>
+      <aside class="astral-calculator-editorial" aria-label="Apresentação da etapa">
+        <img src="/assets/astral/icons/moon-ornamental.webp" width="1310" height="1200" alt="" decoding="async">
+        <p>O céu guardava uma configuração única quando você nasceu.</p>
+        <span aria-hidden="true">✧</span>
+      </aside>
+      </div>
+      <div class="astral-calculator-form-column">
+      <form id="natal-form" novalidate>
+        <div class="astral-form-grid">
+          <div class="astral-field">
+        <label for="birth-date"><img class="astral-field-icon" src="/assets/astral/icons/calendar.webp" width="24" height="24" alt="" decoding="async">Data de nascimento</label>
+            <input id="birth-date" type="date" required aria-describedby="birth-date-hint">
+            <small id="birth-date-hint">Faixa computacional: 1900 a 2400. Datas futuras não são aceitas.</small>
+          </div>
+          <div class="astral-field">
+        <label for="birth-time"><img class="astral-field-icon" src="/assets/astral/icons/time.webp" width="24" height="24" alt="" decoding="async">Horário de nascimento</label>
+            <input id="birth-time" type="time" step="60" required>
+          </div>
+        </div>
+
+        <div class="astral-checkbox-field">
+          <input id="time-unknown" type="checkbox">
+          <label for="time-unknown">Não sei meu horário de nascimento</label>
+          <p class="astral-time-unknown-note">Você ainda poderá descobrir informações sobre seu Sol e sua Lua. Sem o horário de nascimento, não será possível determinar seu Ascendente com segurança.</p>
+        </div>
+
+        <fieldset class="astral-location-fieldset">
+          <legend>Local de nascimento</legend>
+          <p class="astral-field-hint">Escolha o país, digite a cidade e selecione uma sugestão. Cidades com o mesmo nome aparecem separadas por região.</p>
+          <div id="city-picker" class="astral-city-picker-host"></div>
+        </fieldset>
+
+        <details class="astral-advanced-location"><summary>Opções avançadas de localização</summary><p>Informe coordenadas e fuso horário manualmente caso sua cidade não esteja disponível.</p><div id="advanced-location-fields"></div></details>
+        <p class="astral-calculator-privacy">Seus dados ficam apenas nesta sessão e não são armazenados.</p>
+
+        <div id="form-errors" class="astral-error-summary" role="alert" tabindex="-1" hidden></div>
+        <p id="calculation-status" class="astral-form-status" role="status" aria-live="polite"></p>
+        <div class="astral-form-actions">
+          <button id="calculate-button" class="astral-button" type="submit">Revelar meu universo astral</button>
+          <button id="reset-button" class="astral-button astral-button-text" type="button">Limpar e começar de novo</button>
+        </div>
+      </form>
+      <button class="astral-button astral-button-text astral-back-button" id="back-to-portal-button" type="button">Voltar ao Portal</button>
+      </div>
+    </section>
+
+    <section id="resultados" class="astral-results" aria-labelledby="titulo-resultados" hidden>
+      <div class="astral-section-heading">
+        <p class="astral-kicker">Seu céu de nascimento</p>
+        <h2 id="titulo-resultados" tabindex="-1">Resultados</h2>
+        <p id="results-introduction" hidden></p>
+      </div>
+      <p id="results-placeholder" class="astral-results-placeholder">Seus resultados aparecerão aqui depois do cálculo.</p>
+      <div id="results-content" hidden></div>
+      <nav class="astral-results-actions" aria-label="Ações dos resultados">
+        <button id="open-grimoire-button" class="astral-button" type="button" hidden>Abrir meu grimório astral</button>
+        <button id="share-result-button" class="astral-button astral-button-secondary" type="button" hidden>Compartilhar meu universo astral</button>
+        <button class="astral-button astral-button-secondary" id="edit-data-button" type="button">Editar meus dados</button>
+        <button id="new-calculation-button" class="astral-button astral-button-text" type="button" hidden>Realizar novo cálculo</button>
+      </nav>
+    </section>
+    <dialog id="share-art-dialog" class="astral-share-dialog" aria-labelledby="share-art-title" aria-describedby="share-art-description">
+      <div class="astral-share-dialog-surface">
+        <header class="astral-share-dialog-heading">
+          <div>
+            <p class="astral-kicker">Sua imagem, feita neste dispositivo</p>
+            <h2 id="share-art-title">Compartilhe seu universo</h2>
+          </div>
+          <button id="close-share-art" class="astral-share-close" type="button" aria-label="Fechar personalização">×</button>
+        </header>
+        <p id="share-art-description">Escolha o formato e o tema. A prévia é a mesma imagem PNG que será baixada ou compartilhada.</p>
+        <div class="astral-share-controls">
+          <fieldset class="astral-share-formats">
+            <legend>Formato da imagem</legend>
+            <label><input type="radio" name="share-format" value="story" checked><span>Stories <small>1080 × 1920 · 9:16</small></span></label>
+            <label><input type="radio" name="share-format" value="feed"><span>Feed <small>1080 × 1350 · 4:5</small></span></label>
+          </fieldset>
+          <label class="astral-share-theme-label" for="share-art-theme">Tema visual
+            <select id="share-art-theme">
+              <option value="mystic">Universo Místico</option>
+              <option value="grimoire">Grimório Celestial</option>
+              <option value="cosmic">Céu Cósmico</option>
+            </select>
+          </label>
+        </div>
+        <div class="astral-share-preview-wrap">
+          <canvas id="share-art-canvas" width="1080" height="1920" aria-label="Prévia da arte astral personalizada">A prévia da arte astral será exibida aqui.</canvas>
+        </div>
+        <p id="share-art-status" class="astral-share-status" role="status" aria-live="polite" aria-atomic="true">Preparando a prévia…</p>
+        <label class="astral-share-caption-label" for="share-art-caption">Legenda personalizada
+          <textarea id="share-art-caption" rows="6" readonly></textarea>
+        </label>
+        <div class="astral-share-actions">
+          <button id="share-art-download" class="astral-button astral-button-secondary" type="button" disabled>Baixar PNG</button>
+          <button id="share-art-native" class="astral-button" type="button" disabled>Compartilhar imagem</button>
+          <button id="share-art-copy" class="astral-button astral-button-text" type="button" disabled>Copiar legenda</button>
+          <button id="share-art-back" class="astral-button astral-button-text" type="button">Voltar aos resultados</button>
+        </div>
+        <p class="astral-share-privacy">A arte e a legenda são geradas localmente. Nenhuma data, horário ou local de nascimento é incluído.</p>
+      </div>
+    </dialog>
+    <section id="grimorio" class="astral-grimoire" aria-labelledby="titulo-grimorio" hidden>
+      <div class="astral-book-page">
+        <p class="astral-kicker" id="grimoire-chapter-label">Capítulo I — O Sol: sua essência</p>
+        <h2 id="titulo-grimorio" tabindex="-1">Seu Grimório Astral</h2>
+        <div class="astral-book" id="grimoire-book" aria-describedby="grimoire-announcement">
+          <div id="grimoire-content" class="astral-book-spread"></div>
+          <div id="grimoire-turning-page" class="astral-page-turn" aria-hidden="true" hidden>
+            <div class="astral-page-turn-face astral-page-turn-front"></div>
+            <div class="astral-page-turn-face astral-page-turn-back"></div>
+          </div>
+        </div>
+        <p id="grimoire-announcement" class="astral-sr-only" role="status" aria-live="polite" aria-atomic="true"></p>
+        <nav class="astral-chapter-navigation" aria-label="Navegação dos capítulos">
+          <button class="astral-button astral-button-secondary" id="previous-chapter-button" type="button" disabled>Página anterior</button>
+          <button class="astral-button astral-button-secondary" id="next-chapter-button" type="button">Próxima página</button>
+        </nav>
+      </div>
+      <button class="astral-button astral-button-text astral-back-button" id="back-to-results-button" type="button">Voltar à Revelação</button>
+    </section>
+  </main>
+
+  <footer class="astral-footer" aria-label="Informações institucionais do Mimo Astral">
+    <div class="astral-footer-layout">
+      <section class="astral-footer-area astral-footer-brand-area" aria-label="Marcas">
+        <img class="astral-footer-brand astral-footer-brand-mimo" src="/assets/astral/logos/mimo-digital-gold.webp" width="782" height="706" alt="Mimo Digital" loading="lazy" decoding="async">
+        <img class="astral-footer-brand astral-footer-brand-vira" src="/assets/astral/logos/vira-mato-gold.webp" width="659" height="695" alt="Vira Mato — Estúdio Criativo" loading="lazy" decoding="async">
+      </section>
+      <section class="astral-footer-area astral-footer-info-area" aria-label="Links e aviso científico">
+        <nav class="astral-footer-social" aria-label="Canais oficiais">
+          <div class="astral-footer-link-group"><span>Mimo Digital</span><a href="https://www.instagram.com/mimodigital.studio/" target="_blank" rel="noopener noreferrer"><img class="astral-inline-icon" src="/assets/astral/icons/instagram.webp" width="20" height="20" alt="" loading="lazy" decoding="async">Instagram</a><a href="/privacidade">Privacidade Mimo Digital</a></div>
+          <div class="astral-footer-link-group"><span>Vira Mato</span><a href="https://www.instagram.com/viramato.estudio/" target="_blank" rel="noopener noreferrer"><img class="astral-inline-icon" src="/assets/astral/icons/instagram.webp" width="20" height="20" alt="" loading="lazy" decoding="async">Instagram</a></div>
+        </nav>
+        <div class="astral-footer-divider" aria-hidden="true"><span>✦</span></div>
+        <p class="astral-disclaimer">O Mimo Astral é uma ferramenta de entretenimento e exploração simbólica. Embora utilize cálculos astronômicos para determinar posições celestes, as interpretações astrológicas não possuem comprovação científica.</p>
+      </section>
+      <section class="astral-footer-area astral-footer-credit-area" aria-label="Créditos autorais">
+        <p class="astral-footer-credits">© 2026 Carolina Garcez | Desenvolvido por Vira Mato — Estúdio Criativo.</p>
+      </section>
+    </div>
+  </footer>
+</body>
+</html>

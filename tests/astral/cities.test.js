@@ -10,11 +10,11 @@ import {
   validateCoordinates,
   validateIanaTimeZone,
   validateManualLocation,
-} from '../../js/astral/services/city-data.js';
+} from '../../src/js/astral/services/city-data.js';
 
-const index = JSON.parse(await readFile(new URL('../../data/astral/cities/index.json', import.meta.url), 'utf8'));
-const brazil = JSON.parse(await readFile(new URL('../../data/astral/cities/countries/BR.json', import.meta.url), 'utf8'));
-const unitedStates = JSON.parse(await readFile(new URL('../../data/astral/cities/countries/US.json', import.meta.url), 'utf8'));
+const index = JSON.parse(await readFile(new URL('../../src/data/astral/cities/index.json', import.meta.url), 'utf8'));
+const brazil = JSON.parse(await readFile(new URL('../../src/data/astral/cities/countries/BR.json', import.meta.url), 'utf8'));
+const unitedStates = JSON.parse(await readFile(new URL('../../src/data/astral/cities/countries/US.json', import.meta.url), 'utf8'));
 
 test('official catalog contains Brazilian and international places with coordinates and IANA zones', () => {
   assert.ok(index.cityCount >= 1);
@@ -35,7 +35,7 @@ test('country index totals match the generated catalog and every included record
   assert.equal(index.countries.find((country) => country.code === 'BR')?.cityCount, brazil.cities.length);
   let total = 0;
   for (const country of index.countries) {
-    const data = JSON.parse(await readFile(new URL(`../../data/astral/cities/${country.file}`, import.meta.url), 'utf8'));
+    const data = JSON.parse(await readFile(new URL(`../../src/data/astral/cities/${country.file}`, import.meta.url), 'utf8'));
     assert.equal(data.countryCode, country.code);
     assert.equal(data.cities.length, country.cityCount);
     for (const city of data.cities) {

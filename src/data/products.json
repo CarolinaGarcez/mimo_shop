@@ -1,0 +1,207 @@
+[
+  {
+    "id": "natal-em-aquarela",
+    "name": "Kit Natal em Aquarela — 10 Cartões Digitais",
+    "shortDescription": "Kit com 10 cartões digitais de Natal.",
+    "description": "Kit com 10 cartões digitais de Natal. Arquivo digital; nenhum item físico será enviado.",
+    "fullDescription": "Kit com 10 cartões digitais de Natal. Arquivo digital; nenhum item físico será enviado.",
+    "category": "cartoes-digitais",
+    "subcategory": "natal",
+    "price": 14.9,
+    "image": "assets/images/products/cards/natal-em-aquarela-mockup.webp",
+    "imageAlt": "Capa oficial do Kit Natal em Aquarela com cartões digitais ilustrados em aquarela.",
+    "previewImages": ["assets/images/products/cards/natal-em-aquarela-preview.webp"],
+    "kitContents": [
+      "10 cartões digitais"
+    ],
+    "checkoutUrl": "https://pay.kiwify.com.br/uiqNrZi",
+    "purchaseEnabled": true,
+    "status": "published",
+    "featured": true
+  },
+  {
+    "id": "os-biscoitos",
+    "name": "Kit Natal Biscoitinhos — 10 Cartões Digitais",
+    "shortDescription": "Kit com 10 cartões digitais de Natal.",
+    "description": "Kit com 10 cartões digitais de Natal. Arquivo digital; nenhum item físico será enviado.",
+    "fullDescription": "Kit com 10 cartões digitais de Natal. Arquivo digital; nenhum item físico será enviado.",
+    "category": "cartoes-digitais",
+    "subcategory": "natal",
+    "price": 14.9,
+    "image": "assets/images/products/cards/natal-biscoitinhos-mockup.webp",
+    "imageAlt": "Capa oficial do Kit Natal Biscoitinhos com cartões natalinos em estilo retrô.",
+    "previewImages": ["assets/images/products/cards/natal-biscoitinhos-preview.webp"],
+    "kitContents": [
+      "10 cartões digitais"
+    ],
+    "checkoutUrl": "https://pay.kiwify.com.br/8NNTQpx",
+    "purchaseEnabled": true,
+    "status": "published",
+    "featured": true
+  },
+  {
+    "id": "kit-13",
+    "name": "Kit Natal 13 esperança — 10 Cartões Digitais",
+    "shortDescription": "Kit com 10 cartões digitais de Natal.",
+    "description": "Kit com 10 cartões digitais de Natal. Arquivo digital; nenhum item físico será enviado.",
+    "fullDescription": "Kit com 10 cartões digitais de Natal. Arquivo digital; nenhum item físico será enviado.",
+    "category": "cartoes-digitais",
+    "subcategory": "natal",
+    "price": 14.9,
+    "image": "assets/images/products/cards/natal-13-esperanca-mockup.webp",
+    "imageAlt": "Capa oficial do kit de 10 cartões digitais Kit Natal 13 esperança.",
+    "previewImages": ["assets/images/products/cards/natal-13-esperanca-preview.webp"],
+    "kitContents": [
+      "10 cartões digitais"
+    ],
+    "checkoutUrl": "https://pay.kiwify.com.br/VO93vv0",
+    "purchaseEnabled": true,
+    "status": "published",
+    "featured": true
+  },
+  {
+    "id": "a-luz-do-primeiro-natal",
+    "name": "Kit Natal A Luz do Primeiro Natal — 10 Cartões Digitais",
+    "shortDescription": "Kit com 10 cartões digitais de Natal.",
+    "description": "Kit com 10 cartões digitais de Natal. Arquivo digital; nenhum item físico será enviado.",
+    "fullDescription": "Kit com 10 cartões digitais de Natal. Arquivo digital; nenhum item físico será enviado.",
+    "category": "cartoes-digitais",
+    "subcategory": "natal",
+    "price": 14.9,
+    "image": "assets/images/products/cards/luz-primeiro-natal-mockup.webp",
+    "imageAlt": "Capa oficial da coleção A Luz do Primeiro Natal.",
+    "previewImages": ["assets/images/products/cards/luz-primeiro-natal-preview.webp"],
+    "kitContents": [
+      "10 cartões digitais"
+    ],
+    "checkoutUrl": "https://pay.kiwify.com.br/iVHpCQc",
+    "purchaseEnabled": true,
+    "status": "published",
+    "featured": true
+  },
+  {
+    "id": "mulheres-tecnologia",
+    "name": "Mulheres que Coloriram a Tecnologia — Livro de Colorir Educativo",
+    "shortDescription": "Livro digital em PDF para baixar, imprimir e colorir, com conteúdo sobre 20 mulheres que ajudaram a transformar o mundo.",
+    "description": "Livro digital em PDF para baixar, imprimir e colorir, com conteúdo educativo sobre 20 mulheres que ajudaram a transformar o mundo, incluindo Ada Lovelace e Katherine Johnson. Nenhum item físico será enviado.",
+    "fullDescription": "Livro digital em PDF para baixar, imprimir e colorir, com conteúdo educativo sobre 20 mulheres que ajudaram a transformar o mundo, incluindo Ada Lovelace e Katherine Johnson. Nenhum item físico será enviado.",
+    "category": "livros-colorir",
+    "subcategory": "infantil",
+    "price": 19.9,
+    "image": "assets/images/products/coloring-books/mulheres-tecnologia-mockup.webp",
+    "imageAlt": "Capa do livro Mulheres que Coloriram a Tecnologia, com páginas ilustradas de Ada Lovelace e Katherine Johnson.",
+    "previewImages": [],
+    "kitContents": ["Livro digital em PDF para download", "Conteúdo educativo sobre 20 mulheres que ajudaram a transformar o mundo"],
+    "checkoutUrl": "https://pay.kiwify.com.br/nAochtS",
+    "format": "PDF digital",
+    "purchaseEnabled": true,
+    "status": "published",
+    "featured": true
+  },
+  {
+    "id": "jardim-cosmico",
+    "name": "Jardim Cósmico — Livro de Colorir para Adultos",
+    "shortDescription": "Livro de colorir para adultos.",
+    "description": "Livro de colorir para adultos. Arquivo digital; nenhum item físico será enviado.",
+    "fullDescription": "Livro de colorir para adultos. Arquivo digital; nenhum item físico será enviado.",
+    "category": "livros-colorir",
+    "subcategory": "antiestresse",
+    "price": 14.9,
+    "image": "assets/images/products/coloring-books/jardim-cosmico-mockup.webp",
+    "imageAlt": "Capa oficial do livro Jardim Cósmico.",
+    "previewImages": ["assets/images/products/coloring-books/jardim-cosmico-preview.webp"],
+    "kitContents": [],
+    "checkoutUrl": "https://pay.kiwify.com.br/eo73Ptj",
+    "purchaseEnabled": true,
+    "status": "published",
+    "featured": true
+  },
+  {
+    "id": "natal-das-pequenas-coisas",
+    "name": "O Natal das Pequenas Coisas — Livro de Colorir com História",
+    "shortDescription": "Livro digital de colorir com história e atividades de Natal.",
+    "description": "Livro digital de colorir com história e atividades de Natal. Nenhum item físico será enviado.",
+    "fullDescription": "Livro digital de colorir com história e atividades de Natal. Nenhum item físico será enviado.",
+    "category": "livros-colorir",
+    "subcategory": "infantil",
+    "price": 14.9,
+    "image": "assets/images/products/coloring-books/natal-pequenas-coisas-mockup.webp",
+    "imageAlt": "Capa oficial de O Natal das Pequenas Coisas.",
+    "previewImages": ["assets/images/products/coloring-books/natal-pequenas-coisas-preview.webp"],
+    "kitContents": ["História de Natal", "Atividades de Natal"],
+    "checkoutUrl": "https://pay.kiwify.com.br/8KzU6kb",
+    "purchaseEnabled": true,
+    "status": "published",
+    "featured": true
+  },
+  {
+    "id": "calendario-poster-2027-brasilidades",
+    "name": "Calendário Pôster 2027 — Brasilidades",
+    "shortDescription": "Um ano inteiro de criatividade com o tema Brasilidades. Imprima e transforme seu cantinho.",
+    "description": "Um ano inteiro de criatividade com o tema Brasilidades. Imprima e transforme seu cantinho. Calendário de 2027 com os 12 meses em uma única página. Arquivos para impressão em dois tamanhos: A4 e A2. Inclui guia de impressão e cartão de agradecimento. Cada tema é vendido separadamente por R$ 9,90. Produto exclusivamente digital. Nenhum produto físico será enviado. Moldura não inclusa.",
+    "fullDescription": "Um ano inteiro de criatividade com o tema Brasilidades. Imprima e transforme seu cantinho. Calendário de 2027 com os 12 meses em uma única página. Arquivos para impressão em dois tamanhos: A4 e A2. Inclui guia de impressão e cartão de agradecimento. Cada tema é vendido separadamente por R$ 9,90. Produto exclusivamente digital. Nenhum produto físico será enviado. Moldura não inclusa.",
+    "category": "calendarios-organizacao",
+    "image": "assets/images/products/calendars/calendario-brasilidades-2027.webp",
+    "imageAlt": "Calendário Pôster 2027 — Brasilidades, em mockup individual com ilustração vibrante inspirada no Brasil.",
+    "previewImages": [],
+    "kitContents": ["Calendário 2027 — 12 meses em uma única página", "Arquivos para impressão A4 e A2", "Guia de impressão", "Cartão de agradecimento", "Moldura não inclusa"],
+    "price": 9.9,
+    "format": "A4 e A2",
+    "fileCount": 4,
+    "checkoutUrl": "https://pay.kiwify.com.br/bLpKxSS",
+    "purchaseEnabled": true,
+    "status": "published",
+    "featured": true
+  },
+  {
+    "id": "calendario-poster-2027-alma-praiana",
+    "name": "Calendário Pôster 2027 — Alma Praiana",
+    "shortDescription": "Leve o clima de praia para o seu cantinho com o calendário Alma Praiana. Um ano inteiro em uma única página.",
+    "description": "Leve o clima de praia para o seu cantinho com o calendário Alma Praiana. Um ano inteiro em uma única página. Calendário de 2027 com os 12 meses em uma única página. Arquivos para impressão em dois tamanhos: A4 e A2. Inclui guia de impressão e cartão de agradecimento. Cada tema é vendido separadamente por R$ 9,90. Produto exclusivamente digital. Nenhum produto físico será enviado. Moldura não inclusa.",
+    "fullDescription": "Leve o clima de praia para o seu cantinho com o calendário Alma Praiana. Um ano inteiro em uma única página. Calendário de 2027 com os 12 meses em uma única página. Arquivos para impressão em dois tamanhos: A4 e A2. Inclui guia de impressão e cartão de agradecimento. Cada tema é vendido separadamente por R$ 9,90. Produto exclusivamente digital. Nenhum produto físico será enviado. Moldura não inclusa.",
+    "category": "calendarios-organizacao",
+    "image": "assets/images/products/calendars/calendario-alma-praiana-2027.webp",
+    "imageAlt": "Calendário Pôster 2027 — Alma Praiana, em mockup individual com ilustração costeira em tons de azul.",
+    "previewImages": [],
+    "kitContents": ["Calendário 2027 — 12 meses em uma única página", "Arquivos para impressão A4 e A2", "Guia de impressão", "Cartão de agradecimento", "Moldura não inclusa"],
+    "price": 9.9,
+    "format": "A4 e A2",
+    "fileCount": 4,
+    "checkoutUrl": "https://pay.kiwify.com.br/xciZ379",
+    "purchaseEnabled": true,
+    "status": "published",
+    "featured": true
+  },
+  {
+    "id": "calendario-poster-2027-universo-mistico",
+    "name": "Calendário Pôster 2027 — Universo Místico",
+    "shortDescription": "Um toque de encanto para acompanhar o seu ano. Escolha o Universo Místico, imprima e decore seu cantinho.",
+    "description": "Um toque de encanto para acompanhar o seu ano. Escolha o Universo Místico, imprima e decore seu cantinho. Calendário de 2027 com os 12 meses em uma única página. Arquivos para impressão em dois tamanhos: A4 e A2. Inclui guia de impressão e cartão de agradecimento. Cada tema é vendido separadamente por R$ 9,90. Produto exclusivamente digital. Nenhum produto físico será enviado. Moldura não inclusa.",
+    "fullDescription": "Um toque de encanto para acompanhar o seu ano. Escolha o Universo Místico, imprima e decore seu cantinho. Calendário de 2027 com os 12 meses em uma única página. Arquivos para impressão em dois tamanhos: A4 e A2. Inclui guia de impressão e cartão de agradecimento. Cada tema é vendido separadamente por R$ 9,90. Produto exclusivamente digital. Nenhum produto físico será enviado. Moldura não inclusa.",
+    "category": "calendarios-organizacao",
+    "image": "assets/images/products/calendars/calendario-universo-mistico-2027.webp",
+    "imageAlt": "Calendário Pôster 2027 — Universo Místico, em mockup individual com ilustração cósmica em tons de roxo.",
+    "previewImages": [],
+    "kitContents": ["Calendário 2027 — 12 meses em uma única página", "Arquivos para impressão A4 e A2", "Guia de impressão", "Cartão de agradecimento", "Moldura não inclusa"],
+    "price": 9.9,
+    "format": "A4 e A2",
+    "fileCount": 4,
+    "checkoutUrl": "https://pay.kiwify.com.br/74oKUjM",
+    "purchaseEnabled": true,
+    "status": "published",
+    "featured": true
+  }
+  ,{
+    "id": "a-sementinha-que-nao-tinha-pressa", "name": "A Sementinha que Nao Tinha Pressa", "shortDescription": "Uma historia delicada sobre respeitar o proprio tempo.", "description": "Conheca uma historia delicada sobre respeitar o proprio tempo.", "fullDescription": "Uma historia delicada sobre crescer, florescer e respeitar o proprio tempo.", "category": "livros-infantis", "image": "", "previewImages": [], "price": 19.9, "checkoutUrl": "https://pay.kiwify.com.br/SgIYqeP", "purchaseEnabled": false, "status": "draft", "featured": false
+  },{
+    "id": "planner-de-mesa-essencial", "name": "Planner de Mesa - Essencial", "shortDescription": "Um planner de mesa para organizar a rotina com criatividade e leveza.", "description": "Organize sua rotina com praticidade, criatividade e leveza.", "fullDescription": "Um planner de mesa para acompanhar seus planos e pequenos passos do dia a dia.", "category": "planners-organizacao", "image": "", "previewImages": [], "price": 14.9, "checkoutUrl": "https://pay.kiwify.com.br/ByqDKV5", "purchaseEnabled": false, "status": "draft", "featured": false
+  },{
+    "id": "calendario-mesa-2027-universo-mistico", "name": "Calendario de Mesa 2027 - Universo Mistico", "shortDescription": "Um calendario triangular para deixar a mesa mais mistica e especial.", "description": "Calendario de mesa 2027, modelo triangular, inspirado no Universo Mistico.", "fullDescription": "Um calendario triangular para acompanhar seu ano com encanto e imaginacao.", "category": "calendarios-mesa", "image": "", "previewImages": [], "price": 14.9, "format": "Calendario de mesa triangular", "checkoutUrl": "https://pay.kiwify.com.br/5zVSk3h", "purchaseEnabled": false, "status": "draft", "featured": false
+  },{
+    "id": "calendario-mesa-2027-alma-praiana", "name": "Calendario de Mesa 2027 - Alma Praiana", "shortDescription": "Um calendario triangular para levar leveza e clima de praia para a sua mesa.", "description": "Calendario de mesa 2027, modelo triangular, com a leveza da Alma Praiana.", "fullDescription": "Um calendario triangular para acompanhar seu ano com cores e energia da praia.", "category": "calendarios-mesa", "image": "", "previewImages": [], "price": 12.9, "format": "Calendario de mesa triangular", "checkoutUrl": "https://pay.kiwify.com.br/TcuF8a1", "purchaseEnabled": false, "status": "draft", "featured": false
+  },{
+    "id": "planner-semanal-mimo-organiza", "name": "Planner Semanal - Mimo Organiza | Colecao Minha Semana", "shortDescription": "Um planner semanal para organizar seus dias do seu jeitinho.", "description": "Pequenos passos, grandes planos: organize sua semana com criatividade e leveza.", "fullDescription": "Um planner semanal da colecao Minha Semana para deixar a rotina mais leve e organizada.", "category": "planners-organizacao", "image": "", "previewImages": [], "price": 14.9, "checkoutUrl": "https://pay.kiwify.com.br/xLhcvqZ", "purchaseEnabled": false, "status": "draft", "featured": false
+  },{
+    "id": "mimo-astral-livro-de-colorir", "name": "Mimo Astral - Seu Universo nas Estrelas", "shortDescription": "Um livro de colorir adulto para transformar os signos em arte.", "description": "Descubra um pouquinho mais sobre seu universo astral e transforme os signos em arte.", "fullDescription": "Misticismo com uma pitada de caos: um livro de colorir adulto para explorar seu universo astral.", "category": "livros-colorir", "image": "", "previewImages": [], "price": 24.9, "checkoutUrl": "https://pay.kiwify.com.br/PK9s3CD", "purchaseEnabled": false, "status": "draft", "featured": false
+  }
+]

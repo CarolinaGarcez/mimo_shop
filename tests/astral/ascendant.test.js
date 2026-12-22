@@ -2,8 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as Astronomy from 'astronomy-engine';
 import moment from 'moment-timezone';
-import { createAscendantService } from '../../js/astral/services/ascendant.js';
-import { createTimeZoneConverter } from '../../js/astral/services/timezone-conversion.js';
+import { createAscendantService } from '../../src/js/astral/services/ascendant.js';
+import { createTimeZoneConverter } from '../../src/js/astral/services/timezone-conversion.js';
 
 const service = createAscendantService(Astronomy);
 const converter = createTimeZoneConverter(moment);

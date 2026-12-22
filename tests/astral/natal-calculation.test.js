@@ -3,17 +3,17 @@ import { readFile } from 'node:fs/promises';
 import { test } from 'node:test';
 import moment from 'moment-timezone';
 import * as Astronomy from 'astronomy-engine';
-import { createNatalCalculationService } from '../../js/astral/core/natal-calculation.js';
-import { createCelestialPositionService } from '../../js/astral/services/celestial-positions.js';
-import { CityDataService } from '../../js/astral/services/city-data.js';
-import { createTimeZoneConverter } from '../../js/astral/services/timezone-conversion.js';
-import { createAscendantService } from '../../js/astral/services/ascendant.js';
+import { createNatalCalculationService } from '../../src/js/astral/core/natal-calculation.js';
+import { createCelestialPositionService } from '../../src/js/astral/services/celestial-positions.js';
+import { CityDataService } from '../../src/js/astral/services/city-data.js';
+import { createTimeZoneConverter } from '../../src/js/astral/services/timezone-conversion.js';
+import { createAscendantService } from '../../src/js/astral/services/ascendant.js';
 
-const index = JSON.parse(await readFile(new URL('../../data/astral/cities/index.json', import.meta.url), 'utf8'));
+const index = JSON.parse(await readFile(new URL('../../src/data/astral/cities/index.json', import.meta.url), 'utf8'));
 const countries = new Map();
 for (const code of ['BR', 'US', 'NP']) {
   const descriptor = index.countries.find((country) => country.code === code);
-  if (descriptor) countries.set(code, JSON.parse(await readFile(new URL(`../../data/astral/cities/${descriptor.file}`, import.meta.url), 'utf8')));
+  if (descriptor) countries.set(code, JSON.parse(await readFile(new URL(`../../src/data/astral/cities/${descriptor.file}`, import.meta.url), 'utf8')));
 }
 
 const localFetch = async (url) => {

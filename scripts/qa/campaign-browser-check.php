@@ -137,7 +137,7 @@ if (isset($_GET['fixture-frame'])) {
           };
         })();
       <\/script>`;
-      const injectionPoint = '<script defer src="js/product-data.js"><\/script>';
+      const injectionPoint = '<script defer src="js/store/products/product-data.js"><\/script>';
       if (!page.includes(injectionPoint)) throw new Error('No encontrei o ponto atual de inicializao na pgina inicial.');
       trace('fixture-html-injected', { injectionPointFound: page.includes(injectionPoint), htmlBytes: page.length });
       const siteBase = new URL('/', window.location.href).href;

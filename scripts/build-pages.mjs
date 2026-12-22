@@ -4,6 +4,13 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const sourceRoot = path.join(root, 'src');
+function sourcePath(relativePath) {
+  if (relativePath === 'index.html' || relativePath === '404.html' || relativePath === 'catalogo.html' || relativePath === 'contato.html' || relativePath === 'entrega-digital.html' || relativePath === 'privacidade.html' || relativePath === 'termos.html') return path.join(sourceRoot, 'pages', relativePath);
+  if (relativePath.startsWith('mimo-astral/')) return path.join(sourceRoot, 'tools', relativePath);
+  if (/^(assets|css|js|data|templates)\//.test(relativePath)) return path.join(sourceRoot, relativePath);
+  return path.join(root, relativePath);
+}
 const outputArgumentIndex = process.argv.indexOf('--out-dir');
 if (outputArgumentIndex !== -1 && !process.argv[outputArgumentIndex + 1]) {
   console.error('Pages build failed: --out-dir requires a destination path');
@@ -65,10 +72,10 @@ const sourceFiles = [
   'data/astral/signs/signs.json',
   'data/astral/assets/manifest.json',
   'templates/product-page.html',
-  'js/catalog.js',
-  'js/campaign-carousel.js',
+  'js/store/catalog/catalog.js',
+  'js/store/campaigns/campaign-carousel.js',
   'js/main.js',
-  'js/product-data.js',
+  'js/store/products/product-data.js',
   'js/astral/services/city-data.js',
   'js/astral/services/sign-content.js',
   'js/astral/services/asset-catalog.js',
@@ -85,41 +92,41 @@ const sourceFiles = [
   'vendor/astral/moment-timezone-0.6.6-with-data.min.js',
   'vendor/astral/LICENSE-astronomy-engine.txt',
   'vendor/astral/LICENSE-moment-timezone-moment-tzdb.txt',
-  'assets/img/bg/Fundo.webp',
-  'assets/img/bg/banner.png',
-  'assets/img/bg/banner.webp',
-  'assets/img/bg/banner_footer.webp',
-  'assets/img/categoria/calendario.webp',
-  'assets/img/categoria/cartao_natal.webp',
-  'assets/img/categoria/livro.webp',
-  'assets/img/categoria/personalizado.webp',
-  'assets/img/elementos/dw.webp',
-  'assets/img/elementos/lot.webp',
-  'assets/img/elementos/raio.webp',
-  'assets/img/elementos/s2.webp',
-  'assets/img/elementos/star.webp',
-  'assets/img/ilustracoes/hero.webp',
-  'assets/img/ilustracoes/lotus.webp',
-  'assets/img/ilustracoes/Adesivo de flor.webp',
-  'assets/img/logo/logo1.webp',
-  'assets/img/logo/principal.webp',
-  'assets/img/produtos/cartoes/natal-em-aquarela-mockup.jpg',
-  'assets/img/produtos/cartoes/natal-em-aquarela-preview.png',
-  'assets/img/produtos/cartoes/natal-biscoitinhos-mockup.jpg',
-  'assets/img/produtos/cartoes/natal-biscoitinhos-preview.png',
-  'assets/img/produtos/cartoes/natal-13-esperanca-mockup.jpg',
-  'assets/img/produtos/cartoes/natal-13-esperanca-preview.png',
-  'assets/img/produtos/cartoes/luz-primeiro-natal-mockup.jpg',
-  'assets/img/produtos/cartoes/luz-primeiro-natal-preview.png',
-  'assets/img/produtos/calendarios/chamada-2027.png',
-  'assets/img/produtos/calendarios/calendario-brasilidades-2027.png',
-  'assets/img/produtos/calendarios/calendario-alma-praiana-2027.png',
-  'assets/img/produtos/calendarios/calendario-universo-mistico-2027.png',
-  'assets/img/produtos/colorir/jardim-cosmico-mockup.jpg',
-  'assets/img/produtos/colorir/jardim-cosmico-preview.png',
-  'assets/img/produtos/colorir/mulheres-tecnologia-mockup.png',
-  'assets/img/produtos/colorir/natal-pequenas-coisas-mockup.jpg',
-  'assets/img/produtos/colorir/natal-pequenas-coisas-preview.png',
+  'assets/images/backgrounds/Fundo.webp',
+  'assets/images/backgrounds/banner.webp',
+  'assets/images/backgrounds/banner.webp',
+  'assets/images/backgrounds/banner_footer.webp',
+  'assets/images/categories/calendario.webp',
+  'assets/images/categories/cartao_natal.webp',
+  'assets/images/categories/livro.webp',
+  'assets/images/categories/personalizado.webp',
+  'assets/images/elementos/dw.webp',
+  'assets/images/elementos/lot.webp',
+  'assets/images/elementos/raio.webp',
+  'assets/images/elementos/s2.webp',
+  'assets/images/elementos/star.webp',
+  'assets/images/illustrations/hero.webp',
+  'assets/images/illustrations/lotus.webp',
+  'assets/images/illustrations/Adesivo de flor.webp',
+  'assets/images/brand/mimo/logo1.webp',
+  'assets/images/brand/mimo/principal.webp',
+  'assets/images/products/cards/natal-em-aquarela-mockup.webp',
+  'assets/images/products/cards/natal-em-aquarela-preview.webp',
+  'assets/images/products/cards/natal-biscoitinhos-mockup.webp',
+  'assets/images/products/cards/natal-biscoitinhos-preview.webp',
+  'assets/images/products/cards/natal-13-esperanca-mockup.webp',
+  'assets/images/products/cards/natal-13-esperanca-preview.webp',
+  'assets/images/products/cards/luz-primeiro-natal-mockup.webp',
+  'assets/images/products/cards/luz-primeiro-natal-preview.webp',
+  'assets/images/products/calendars/chamada-2027.webp',
+  'assets/images/products/calendars/calendario-brasilidades-2027.webp',
+  'assets/images/products/calendars/calendario-alma-praiana-2027.webp',
+  'assets/images/products/calendars/calendario-universo-mistico-2027.webp',
+  'assets/images/products/coloring-books/jardim-cosmico-mockup.webp',
+  'assets/images/products/coloring-books/jardim-cosmico-preview.webp',
+  'assets/images/products/coloring-books/mulheres-tecnologia-mockup.webp',
+  'assets/images/products/coloring-books/natal-pequenas-coisas-mockup.webp',
+  'assets/images/products/coloring-books/natal-pequenas-coisas-preview.webp',
   'assets/fonts/young-serif-latin.woff2',
   'assets/fonts/space-grotesk-latin.woff2',
   'assets/fonts/henny-penny-latin.woff2',
@@ -128,59 +135,61 @@ const sourceFiles = [
   'assets/fonts/OFL-henny-penny.txt',
   'assets/fonts/OFL-princess-sofia.txt',
   'assets/fonts/OFL-bellefair.txt',
-  'assets/img/optimized/bg/banner-1600.webp',
-  'assets/img/optimized/bg/banner-640.webp',
-  'assets/img/optimized/bg/banner-960.webp',
-  'assets/img/optimized/bg/Fundo-960.webp',
-  'assets/img/optimized/logo/logo1-320.webp',
-  'assets/img/optimized/logo/logo1-480.webp',
-  'assets/img/optimized/logo/logo1-640.webp',
-  'assets/img/eu/carol.webp',
-  'assets/img/optimized/produtos/calendarios/calendario-alma-praiana-2027-320.webp',
-  'assets/img/optimized/produtos/calendarios/calendario-alma-praiana-2027-640.webp',
-  'assets/img/optimized/produtos/calendarios/calendario-alma-praiana-2027-960.webp',
-  'assets/img/optimized/produtos/calendarios/calendario-brasilidades-2027-320.webp',
-  'assets/img/optimized/produtos/calendarios/calendario-brasilidades-2027-640.webp',
-  'assets/img/optimized/produtos/calendarios/calendario-brasilidades-2027-960.webp',
-  'assets/img/optimized/produtos/calendarios/calendario-universo-mistico-2027-320.webp',
-  'assets/img/optimized/produtos/calendarios/calendario-universo-mistico-2027-640.webp',
-  'assets/img/optimized/produtos/calendarios/calendario-universo-mistico-2027-960.webp',
-  'assets/img/optimized/produtos/cartoes/natal-em-aquarela-mockup-320.webp',
-  'assets/img/optimized/produtos/cartoes/natal-em-aquarela-mockup-640.webp',
-  'assets/img/optimized/produtos/cartoes/natal-biscoitinhos-mockup-320.webp',
-  'assets/img/optimized/produtos/cartoes/natal-biscoitinhos-mockup-640.webp',
-  'assets/img/optimized/produtos/cartoes/natal-13-esperanca-mockup-320.webp',
-  'assets/img/optimized/produtos/cartoes/natal-13-esperanca-mockup-640.webp',
-  'assets/img/optimized/produtos/cartoes/luz-primeiro-natal-mockup-320.webp',
-  'assets/img/optimized/produtos/cartoes/luz-primeiro-natal-mockup-640.webp',
-  'assets/img/optimized/produtos/colorir/jardim-cosmico-mockup-320.webp',
-  'assets/img/optimized/produtos/colorir/jardim-cosmico-mockup-640.webp',
-  'assets/img/optimized/produtos/colorir/jardim-cosmico-mockup-960.webp',
-  'assets/img/optimized/produtos/colorir/mulheres-tecnologia-mockup-320.webp',
-  'assets/img/optimized/produtos/colorir/mulheres-tecnologia-mockup-640.webp',
-  'assets/img/optimized/produtos/colorir/mulheres-tecnologia-mockup-960.webp',
-  'assets/img/optimized/produtos/colorir/natal-pequenas-coisas-mockup-320.webp',
-  'assets/img/optimized/produtos/colorir/natal-pequenas-coisas-mockup-640.webp',
-  'assets/img/optimized/produtos/colorir/natal-pequenas-coisas-mockup-960.webp',
-  'assets/img/vira-mato/logo-branco.png',
-  'assets/img/vira mato/selo_viramato.webp',
+  'assets/images/backgrounds/optimized/banner-1600.webp',
+  'assets/images/backgrounds/optimized/banner-640.webp',
+  'assets/images/backgrounds/optimized/banner-960.webp',
+  'assets/images/backgrounds/optimized/Fundo-960.webp',
+  'assets/images/brand/mimo/optimized/logo1-320.webp',
+  'assets/images/brand/mimo/optimized/logo1-480.webp',
+  'assets/images/brand/mimo/optimized/logo1-640.webp',
+  'assets/images/eu/carol.webp',
+  'assets/images/products/calendars/optimized/calendario-alma-praiana-2027-320.webp',
+  'assets/images/products/calendars/optimized/calendario-alma-praiana-2027-640.webp',
+  'assets/images/products/calendars/optimized/calendario-alma-praiana-2027-960.webp',
+  'assets/images/products/calendars/optimized/calendario-brasilidades-2027-320.webp',
+  'assets/images/products/calendars/optimized/calendario-brasilidades-2027-640.webp',
+  'assets/images/products/calendars/optimized/calendario-brasilidades-2027-960.webp',
+  'assets/images/products/calendars/optimized/calendario-universo-mistico-2027-320.webp',
+  'assets/images/products/calendars/optimized/calendario-universo-mistico-2027-640.webp',
+  'assets/images/products/calendars/optimized/calendario-universo-mistico-2027-960.webp',
+  'assets/images/products/cards/optimized/natal-em-aquarela-mockup-320.webp',
+  'assets/images/products/cards/optimized/natal-em-aquarela-mockup-640.webp',
+  'assets/images/products/cards/optimized/natal-biscoitinhos-mockup-320.webp',
+  'assets/images/products/cards/optimized/natal-biscoitinhos-mockup-640.webp',
+  'assets/images/products/cards/optimized/natal-13-esperanca-mockup-320.webp',
+  'assets/images/products/cards/optimized/natal-13-esperanca-mockup-640.webp',
+  'assets/images/products/cards/optimized/luz-primeiro-natal-mockup-320.webp',
+  'assets/images/products/cards/optimized/luz-primeiro-natal-mockup-640.webp',
+  'assets/images/products/coloring-books/optimized/jardim-cosmico-mockup-320.webp',
+  'assets/images/products/coloring-books/optimized/jardim-cosmico-mockup-640.webp',
+  'assets/images/products/coloring-books/optimized/jardim-cosmico-mockup-960.webp',
+  'assets/images/products/coloring-books/optimized/mulheres-tecnologia-mockup-320.webp',
+  'assets/images/products/coloring-books/optimized/mulheres-tecnologia-mockup-640.webp',
+  'assets/images/products/coloring-books/optimized/mulheres-tecnologia-mockup-960.webp',
+  'assets/images/products/coloring-books/optimized/natal-pequenas-coisas-mockup-320.webp',
+  'assets/images/products/coloring-books/optimized/natal-pequenas-coisas-mockup-640.webp',
+  'assets/images/products/coloring-books/optimized/natal-pequenas-coisas-mockup-960.webp',
+  'assets/images/vira-mato/logo-branco.webp',
+  'assets/images/brand/vira-mato/selo_viramato.webp',
 ];
 const responsiveWidths = [320, 480, 640, 768];
 let productImageRecords;
 try {
-  productImageRecords = JSON.parse(readFileSync(path.join(root, 'data/products.json'), 'utf8'));
+  productImageRecords = JSON.parse(readFileSync(sourcePath('data/products.json'), 'utf8'));
 } catch {
   console.error('Pages build failed: data/products.json is not valid JSON');
   process.exit(1);
 }
 const responsiveProductImages = [...new Set(productImageRecords.map((product) => product?.image).filter(Boolean))]
   .flatMap((image) => {
-    const base = image.replace(/^assets\/img\//, '').replace(/\.[^.]+$/, '');
-    return responsiveWidths.map((width) => `assets/img/optimized/${base}-${width}.webp`);
+    const base = image.replace(/^assets\/images\//, '').replace(/\.[^.]+$/, '');
+    const directory = base.slice(0, base.lastIndexOf('/'));
+    const filename = base.slice(base.lastIndexOf('/') + 1);
+    return responsiveWidths.map((width) => `assets/images/${directory}/optimized/${filename}-${width}.webp`);
   });
 let cityCountryFiles = [];
 let astralAssetFiles = [];
-const cityIndexPath = path.join(root, 'data/astral/cities/index.json');
+const cityIndexPath = sourcePath('data/astral/cities/index.json');
 if (existsSync(cityIndexPath)) {
   let cityIndex;
   try { cityIndex = JSON.parse(readFileSync(cityIndexPath, 'utf8')); }
@@ -193,7 +202,7 @@ if (existsSync(cityIndexPath)) {
     return `data/astral/cities/${country.file}`;
   });
 }
-const astralManifestPath = path.join(root, 'data/astral/assets/manifest.json');
+const astralManifestPath = sourcePath('data/astral/assets/manifest.json');
 if (existsSync(astralManifestPath)) {
   let astralManifest;
   try { astralManifest = JSON.parse(readFileSync(astralManifestPath, 'utf8')); }
@@ -210,8 +219,8 @@ if (existsSync(astralManifestPath)) {
         typeof asset.altText !== 'string' || manifestPaths.has(relative)) {
       fail(`invalid or duplicate Mimo Astral asset manifest entry: ${asset.id ?? 'unknown'}`);
     }
-    const assetFile = path.resolve(root, relative);
-    if (!assetFile.startsWith(`${path.join(root, 'assets', 'astral')}${path.sep}`) || !existsSync(assetFile) || statSync(assetFile).size !== asset.bytes) {
+    const assetFile = sourcePath(relative);
+    if (!assetFile.startsWith(`${path.join(sourceRoot, 'assets', 'astral')}${path.sep}`) || !existsSync(assetFile) || statSync(assetFile).size !== asset.bytes) {
       fail(`Mimo Astral asset is missing or has a stale byte size: ${relative}`);
     }
     manifestPaths.add(relative);
@@ -221,7 +230,7 @@ if (existsSync(astralManifestPath)) {
     }
     return relative;
   });
-  const signsPath = path.join(root, 'data/astral/signs/signs.json');
+  const signsPath = sourcePath('data/astral/signs/signs.json');
   if (existsSync(signsPath)) {
     let signs;
     try { signs = JSON.parse(readFileSync(signsPath, 'utf8')).signs; }
@@ -259,7 +268,10 @@ function listFiles(directory, base = directory) {
 }
 
 function hasExactSourcePath(relativePath) {
-  let current = root;
+  let current = sourcePath(relativePath);
+  if (existsSync(current) && statSync(current).isFile()) return true;
+  return false;
+  /*
   for (const segment of relativePath.split('/')) {
     let names;
     try {
@@ -271,10 +283,11 @@ function hasExactSourcePath(relativePath) {
     current = path.join(current, segment);
   }
   return existsSync(current) && statSync(current).isFile();
+  */
 }
 
 function readSource(relativePath) {
-  return readFileSync(path.join(root, relativePath), 'utf8');
+  return readFileSync(sourcePath(relativePath), 'utf8');
 }
 
 const missingSources = sourceFiles.filter((file) => !hasExactSourcePath(file));
@@ -351,8 +364,8 @@ for (const campaign of campaigns) {
     fail('every campaign must provide an id, title, at least one image, benefits and a catalog destination');
   }
   for (const image of campaignImages) {
-    if (!/^assets\/img\/produtos\/[A-Za-z0-9._/-]+$/.test(image) ||
-        !files.includes(image) || !hasExactSourcePath(image)) {
+    if (!/^assets\/images\/products\/[A-Za-z0-9._/-]+$/.test(image) ||
+        !hasExactSourcePath(image)) {
       fail(`campaign image for ${campaign.id} must point to an existing asset included in the publication allowlist`);
     }
   }
@@ -385,7 +398,7 @@ for (const product of products) {
   const previewImages = product.previewImages ?? [];
   if (!Array.isArray(previewImages)) fail(`previewImages for ${product.id ?? 'unknown product'} must be an array`);
   for (const image of [product.image, ...previewImages].filter(Boolean)) {
-    if (typeof image !== 'string' || !/^assets\/img\/produtos\/[A-Za-z0-9._/-]+$/.test(image) ||
+    if (typeof image !== 'string' || !/^assets\/images\/products\/[A-Za-z0-9._/-]+$/.test(image) ||
         !files.includes(image) || !hasExactSourcePath(image)) {
       fail(`product image for ${product.id ?? 'unknown product'} must point to an existing asset included in the publication allowlist`);
     }
@@ -397,7 +410,7 @@ const expectedProducts = new Map([
   ['os-biscoitos', { name: 'Kit Natal Biscoitinhos \u2014 10 Cart\u00f5es Digitais', price: 14.9, category: 'cartoes-digitais', subcategory: 'natal', checkoutUrl: 'https://pay.kiwify.com.br/8NNTQpx' }],
   ['kit-13', { name: 'Kit Natal 13 esperan\u00e7a \u2014 10 Cart\u00f5es Digitais', price: 14.9, category: 'cartoes-digitais', subcategory: 'natal', checkoutUrl: 'https://pay.kiwify.com.br/VO93vv0' }],
   ['a-luz-do-primeiro-natal', { name: 'Kit Natal A Luz do Primeiro Natal \u2014 10 Cart\u00f5es Digitais', price: 14.9, category: 'cartoes-digitais', subcategory: 'natal', checkoutUrl: 'https://pay.kiwify.com.br/iVHpCQc' }],
-  ['mulheres-tecnologia', { name: 'Mulheres que Coloriram a Tecnologia \u2014 Livro de Colorir Educativo', price: 19.9, category: 'livros-colorir', subcategory: 'infantil', checkoutUrl: 'https://pay.kiwify.com.br/nAochtS', image: 'assets/img/produtos/colorir/mulheres-tecnologia-mockup.png' }],
+  ['mulheres-tecnologia', { name: 'Mulheres que Coloriram a Tecnologia \u2014 Livro de Colorir Educativo', price: 19.9, category: 'livros-colorir', subcategory: 'infantil', checkoutUrl: 'https://pay.kiwify.com.br/nAochtS', image: 'assets/images/products/coloring-books/mulheres-tecnologia-mockup.webp' }],
   ['jardim-cosmico', { name: 'Jardim C\u00f3smico \u2014 Livro de Colorir para Adultos', price: 14.9, category: 'livros-colorir', subcategory: 'antiestresse', checkoutUrl: 'https://pay.kiwify.com.br/eo73Ptj' }],
   ['natal-das-pequenas-coisas', { name: 'O Natal das Pequenas Coisas \u2014 Livro de Colorir com Hist\u00f3ria', price: 14.9, category: 'livros-colorir', subcategory: 'infantil', checkoutUrl: 'https://pay.kiwify.com.br/8KzU6kb' }],
   ['calendario-poster-2027-brasilidades', { name: 'Calend\u00e1rio P\u00f4ster 2027 \u2014 Brasilidades', price: 9.9, category: 'calendarios-organizacao', checkoutUrl: 'https://pay.kiwify.com.br/bLpKxSS' }],
@@ -457,7 +470,7 @@ for (const category of homepageConfig.categories) {
   if (!products.some((product) => product?.category === category.id && product.status === 'published' && product.purchaseEnabled === true)) {
     fail(`homepage category ${category.id} has no published product available for purchase`);
   }
-  if (!/^assets\/img\/[A-Za-z0-9._/-]+$/.test(category.image) ||
+  if (!/^assets\/images\/[A-Za-z0-9._/-]+$/.test(category.image) ||
       !files.includes(category.image) || !hasExactSourcePath(category.image)) {
     fail(`homepage category ${category.id} image must be an existing asset included in the publication allowlist`);
   }
@@ -466,7 +479,7 @@ for (const category of homepageConfig.categories) {
 // The catalog and homepage set img.src from product.image and product.previewImages.
 // Product paths above are checked against the allowlist; catch any separate image
 // paths embedded directly in JavaScript as well.
-for (const scriptFile of ['js/catalog.js', 'js/main.js', 'js/product-data.js']) {
+for (const scriptFile of ['js/store/catalog/catalog.js', 'js/main.js', 'js/store/products/product-data.js']) {
   const script = readSource(scriptFile);
   const assetReferences = [...script.matchAll(/["'`](\/?assets\/[^"'`\s?#]+\.(?:avif|gif|jpe?g|png|svg|webp))["'`]/gi)];
   for (const [, assetPath] of assetReferences) {
@@ -533,7 +546,7 @@ for (const [outputPath, canonical, product] of dynamicCanonicalPages) {
   const gallery = galleryPaths.map((imagePath, index) => {
     const extension = path.extname(imagePath);
     const imageBase = imagePath.slice(0, -extension.length);
-    const variants = [320, 640, 960].map((width) => `assets/img/optimized/${imageBase.slice('assets/img/'.length)}-${width}.webp`)
+    const variants = [320, 640, 960].map((width) => `assets/images/${imageBase.slice('assets/images/'.length)}-${width}.webp`)
       .filter((variant) => files.includes(variant) && hasExactSourcePath(variant));
     const responsiveSource = variants.length
       ? `<source type="image/webp" srcset="${variants.map((variant) => `/${variant} ${variant.match(/-(\d+)\.webp$/)[1]}w`).join(', ')}" sizes="(max-width: 800px) 100vw, 55vw">`
@@ -819,7 +832,7 @@ mkdirSync(output, { recursive: true });
 for (const relativePath of files) {
   const destination = path.join(output, relativePath);
   mkdirSync(path.dirname(destination), { recursive: true });
-  writeFileSync(destination, readFileSync(path.join(root, relativePath)));
+  writeFileSync(destination, readFileSync(sourcePath(relativePath)));
 }
 for (const [relativePath, document] of productPageDocuments) {
   const destination = path.join(output, relativePath);

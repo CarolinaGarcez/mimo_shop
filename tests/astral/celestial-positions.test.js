@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as Astronomy from 'astronomy-engine';
-import { classifyZodiac, createCelestialPositionService, normalizeLongitude, ZODIAC_SIGNS } from '../../js/astral/services/celestial-positions.js';
+import { classifyZodiac, createCelestialPositionService, normalizeLongitude, ZODIAC_SIGNS } from '../../src/js/astral/services/celestial-positions.js';
 
 const service = createCelestialPositionService(Astronomy);
 

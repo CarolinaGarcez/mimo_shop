@@ -3,12 +3,12 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const source = JSON.parse(readFileSync(path.join(root, 'data/astral/signs/signs.json'), 'utf8'));
+const source = JSON.parse(readFileSync(path.join(root, 'src/data/astral/signs/signs.json'), 'utf8'));
 const signs = source.signs;
-const products = JSON.parse(readFileSync(path.join(root, 'data/products.json'), 'utf8'));
+const products = JSON.parse(readFileSync(path.join(root, 'src/data/products.json'), 'utf8'));
 const universeProduct = products.find((product) => product.id === 'calendario-poster-2027-universo-mistico'
   && product.status === 'published' && product.purchaseEnabled === true
-  && Number.isFinite(product.price) && product.image && existsSync(path.join(root, product.image))
+  && Number.isFinite(product.price) && product.image && existsSync(path.join(root, 'src', product.image))
   && typeof product.checkoutUrl === 'string' && product.checkoutUrl);
 if (!universeProduct) throw new Error('Published Universo Místico catalog item not found');
 const origin = 'https://mimo-shop.pages.dev';
@@ -37,19 +37,19 @@ function page(sign, position) {
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="${escapeHtml(description)}">
   <link rel="canonical" href="${canonical}">
-  <link rel="icon" type="image/png" href="/assets/astral/favicon.png">
+  <link rel="icon" type="image/png" href="/assets/astral/favicon.webp">
   <link rel="stylesheet" href="/css/astral/mimo-astral.css">
   <meta property="og:type" content="article">
   <meta property="og:locale" content="pt_BR">
   <meta property="og:title" content="${escapeHtml(title)}">
   <meta property="og:description" content="${escapeHtml(description)}">
   <meta property="og:url" content="${canonical}">
-  <meta property="og:image" content="${origin}/assets/img/logo/principal.webp">
+  <meta property="og:image" content="${origin}/assets/images/brand/mimo/principal.webp">
   <meta property="og:image:alt" content="Mimo Astral — conteúdo simbólico sobre ${escapeHtml(sign.name)}">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="${escapeHtml(title)}">
   <meta name="twitter:description" content="${escapeHtml(description)}">
-  <meta name="twitter:image" content="${origin}/assets/img/logo/principal.webp">
+  <meta name="twitter:image" content="${origin}/assets/images/brand/mimo/principal.webp">
   <meta name="twitter:image:alt" content="Mimo Astral — conteúdo simbólico sobre ${escapeHtml(sign.name)}">
   <title>${escapeHtml(title)}</title>
 </head>
@@ -144,12 +144,12 @@ function indexPage() {
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="${description}"><link rel="canonical" href="${canonical}">
-  <link rel="icon" type="image/png" href="/assets/astral/favicon.png"><link rel="stylesheet" href="/css/astral/mimo-astral.css">
+  <link rel="icon" type="image/png" href="/assets/astral/favicon.webp"><link rel="stylesheet" href="/css/astral/mimo-astral.css">
   <meta property="og:type" content="website"><meta property="og:locale" content="pt_BR"><meta property="og:title" content="${title}">
   <meta property="og:description" content="${description}"><meta property="og:url" content="${canonical}">
-  <meta property="og:image" content="${origin}/assets/img/logo/principal.webp"><meta property="og:image:alt" content="Mimo Astral — doze signos do zodíaco">
+  <meta property="og:image" content="${origin}/assets/images/brand/mimo/principal.webp"><meta property="og:image:alt" content="Mimo Astral — doze signos do zodíaco">
   <meta name="twitter:card" content="summary"><meta name="twitter:title" content="${title}"><meta name="twitter:description" content="${description}">
-  <meta name="twitter:image" content="${origin}/assets/img/logo/principal.webp"><meta name="twitter:image:alt" content="Mimo Astral — doze signos do zodíaco">
+  <meta name="twitter:image" content="${origin}/assets/images/brand/mimo/principal.webp"><meta name="twitter:image:alt" content="Mimo Astral — doze signos do zodíaco">
   <title>${title}</title>
 </head>
 <body class="astral-page astral-sign-page astral-library-page">
@@ -185,11 +185,11 @@ function indexPage() {
 `;
 }
 
-const indexPath = path.join(root, 'mimo-astral/signos/index.html');
+const indexPath = path.join(root, 'src/tools/mimo-astral/signos/index.html');
 mkdirSync(path.dirname(indexPath), { recursive: true });
 writeFileSync(indexPath, indexPage());
 for (const sign of signs) {
-  const destination = path.join(root, 'mimo-astral/signos', sign.slug, 'index.html');
+  const destination = path.join(root, 'src/tools/mimo-astral/signos', sign.slug, 'index.html');
   mkdirSync(path.dirname(destination), { recursive: true });
   writeFileSync(destination, page(sign));
 }
