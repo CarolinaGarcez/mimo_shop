@@ -5,6 +5,10 @@
 .dev.vars
 .dev.vars.*
 *.pem
+*.pdf
+*.zip
+*.7z
+*.rar
 
 # Local development state and temporary files
 .wrangler/

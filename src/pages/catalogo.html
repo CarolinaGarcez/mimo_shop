@@ -21,6 +21,9 @@
   <meta name="twitter:image:alt" content="Fundo ilustrado oficial do Mimo Digital em tons de rosa, creme, laranja e verde.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" href="/assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/young-serif-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" as="image" href="/assets/images/products/coloring-books/optimized/mimo-astral-livro-de-colorir-mockup-640.webp" imagesrcset="/assets/images/products/coloring-books/optimized/mimo-astral-livro-de-colorir-mockup-320.webp 320w, /assets/images/products/coloring-books/optimized/mimo-astral-livro-de-colorir-mockup-480.webp 480w, /assets/images/products/coloring-books/optimized/mimo-astral-livro-de-colorir-mockup-640.webp 640w, /assets/images/products/coloring-books/optimized/mimo-astral-livro-de-colorir-mockup-768.webp 768w" imagesizes="(max-width: 560px) 88vw, (max-width: 900px) 44vw, (max-width: 1280px) 30vw, 23vw" fetchpriority="high">
   <link rel="icon" type="image/webp" href="/assets/images/brand/mimo/logo1.webp">
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/styles.css">
@@ -49,7 +52,7 @@
         </header>
         <section class="catalog-controls" aria-label="Buscar e filtrar produtos">
           <label class="catalog-search-label" for="catalog-search">Buscar produtos</label>
-          <input id="catalog-search" class="catalog-search" type="search" placeholder="Buscar por nome ou descrição..." autocomplete="off">
+          <input id="catalog-search" class="catalog-search" type="search" placeholder="Busque por produto, tema ou coleção…" autocomplete="off">
           <div class="catalog-filter-row">
             <fieldset class="catalog-category-filter">
               <legend>Categoria</legend>
@@ -58,7 +61,6 @@
                 <button type="button" class="catalog-filter-chip" data-category="cartoes-digitais" aria-pressed="false">Cartões</button>
                 <button type="button" class="catalog-filter-chip" data-category="livros-colorir" aria-pressed="false">Livros de colorir</button>
                 <button type="button" class="catalog-filter-chip" data-category="calendarios-organizacao" aria-pressed="false">Calendários</button>
-                <button type="button" class="catalog-filter-chip" data-category="livros-infantis" aria-pressed="false">Livros infantis</button>
                 <button type="button" class="catalog-filter-chip" data-category="calendarios-mesa" aria-pressed="false">Calendários de mesa</button>
                 <button type="button" class="catalog-filter-chip" data-category="planners-organizacao" aria-pressed="false">Planners e organização</button>
               </div>
@@ -72,6 +74,13 @@
           </div>
           <div class="catalog-results-bar">
             <p id="catalog-result-count" class="catalog-result-count" aria-live="polite">Carregando produtos…</p>
+            <label class="catalog-sort-label" for="catalog-sort">Ordenar por
+              <select id="catalog-sort" class="catalog-sort">
+                <option value="launches">Lançamentos</option>
+                <option value="price-asc">Menor preço</option>
+                <option value="price-desc">Maior preço</option>
+              </select>
+            </label>
             <button id="catalog-clear" class="catalog-clear" type="button">Limpar filtros</button>
           </div>
           <p id="catalog-error" class="catalog-error" role="alert" hidden>Não foi possível carregar o catálogo agora. Tente novamente mais tarde.</p>

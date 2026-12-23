@@ -12,22 +12,24 @@
     } catch { return null; }
   };
 
-  const renderFailure = () => {
+  const renderFailure = (text = 'N\u00e3o foi poss\u00edvel carregar as novidades. Explore os produtos no cat\u00e1logo.') => {
     const message = document.createElement('p');
     message.className = 'campaign-loading';
     message.setAttribute('role', 'status');
-    message.textContent = 'Não foi possível carregar as novidades. Explore os calendários no catálogo.';
+    message.textContent = text;
     const link = document.createElement('a');
     link.className = 'btn btn-primary calendar-launch-cta';
-    link.href = '/catalogo?categoria=calendarios-organizacao';
-    link.textContent = 'Ver calendários';
+    link.href = '/catalogo';
+    link.textContent = 'Explorar o catálogo';
     slidesElement.replaceChildren(message, link);
   };
 
   const makeSlide = (campaign, index, count, products) => {
-    const imageEntries = Array.isArray(campaign.images)
-      ? campaign.images
-      : campaign.image ? [{ src: campaign.image, alt: campaign.imageAlt }] : [];
+    const campaignProducts = (Array.isArray(campaign.productIds) ? campaign.productIds : [])
+      .map((id) => products.find((product) => product.id === id && product.status === 'published' && product.purchaseEnabled === true && Number.isFinite(product.price) && product.price > 0 && /^https:\/\/pay\.kiwify\.com\.br\/[A-Za-z0-9]+$/.test(product.checkoutUrl)))
+      .filter((product) => product && internalUrl(product.image));
+    if (!campaignProducts.length) return null;
+    const imageEntries = campaignProducts.map((product) => ({ src: product.image, alt: product.imageAlt || product.name, label: product.name, productId: product.id }));
     const images = imageEntries.map((entry) => {
       if (!entry || typeof entry.src !== 'string') return null;
       const url = internalUrl(entry.src);
@@ -35,11 +37,13 @@
       return { url, alt: typeof entry.alt === 'string' ? entry.alt : campaign.title, label: typeof entry.label === 'string' ? entry.label.trim() : '' };
     });
     const destination = internalUrl(campaign.buttonHref);
-    if (!images.length || images.some((image) => !image) || !destination || typeof campaign.title !== 'string' ||
-        !Array.isArray(campaign.benefits) || !campaign.benefits.length) return null;
+    if (!images.length || images.some((image) => !image) || !destination || typeof campaign.title !== 'string') return null;
 
-    const slide = document.createElement('article');
+    const slide = document.createElement('div');
     slide.className = 'campaign-slide';
+    slide.dataset.campaignVariant = /^[a-z-]+$/.test(campaign.variant || '') ? campaign.variant : 'default';
+    slide.dataset.campaignId = campaign.id;
+    slide.dataset.campaignProductCount = String(campaignProducts.length);
     slide.id = `campaign-slide-${index + 1}`;
     slide.setAttribute('role', 'group');
     slide.setAttribute('aria-roledescription', 'slide');
@@ -68,23 +72,19 @@
       item.append(sparkle, document.createTextNode(` ${benefit}`));
       benefits.append(item);
     });
-    let price = null;
-    if (typeof campaign.price === 'string' && campaign.price.trim()) {
-      price = document.createElement('p');
-      price.className = 'calendar-launch-price';
-      price.append(document.createTextNode(`${campaign.price.trim()} `));
-      const priceNote = document.createElement('span');
-      priceNote.textContent = campaign.priceNote || '';
-      price.append(priceNote);
-    }
+    const price = document.createElement('p');
+    price.className = 'calendar-launch-price';
+    const lowestPrice = Math.min(...campaignProducts.map((product) => product.price));
+    if (campaignProducts.length > 1) price.append(document.createTextNode('A partir de '));
+    price.append(document.createTextNode(new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(lowestPrice)));
+    const availability = document.createElement('p');
+    availability.className = 'campaign-availability';
+    availability.textContent = campaignProducts.length === 1 ? 'Disponível no catálogo' : `${campaignProducts.length} produtos disponíveis no catálogo`;
     const link = document.createElement('a');
     link.className = 'btn btn-primary calendar-launch-cta';
     link.dataset.mimoTouchpoint = 'launch_carousel';
     link.dataset.mimoCampaign = campaign.id || 'campaign';
-    const product = products.find((item) => item.id === campaign.productId);
-    const checkout = product && typeof product.checkoutUrl === 'string' && /^https:\/\/pay\.kiwify\.com\.br\/[A-Za-z0-9]+$/.test(product.checkoutUrl) ? product.checkoutUrl : null;
-    if (checkout) window.MimoProductData.setKiwifyCheckoutLink(link, checkout, { productId: product.id, placement: 'launch_carousel', campaign: campaign.id });
-    else link.href = destination.href;
+    link.href = destination.href;
     link.append(document.createTextNode(campaign.buttonText || 'Saiba mais'));
     const arrow = document.createElement('span');
     arrow.setAttribute('aria-hidden', 'true');
@@ -97,9 +97,11 @@
     signature.className = 'calendar-launch-signature';
     signature.textContent = campaign.signature || '';
 
-    copy.append(badge, title, description, benefits);
-    if (price) copy.append(price);
-    copy.append(link, notice, signature);
+    copy.append(badge, title, description);
+    if (benefits.childElementCount) copy.append(benefits);
+    copy.append(price, availability, link);
+    if (campaign.notice) copy.append(notice);
+    if (campaign.signature) copy.append(signature);
     const art = document.createElement('div');
     art.className = 'calendar-launch-art';
     const mockups = document.createElement('div');
@@ -110,7 +112,7 @@
       const picture = document.createElement('picture');
       const responsiveSource = window.MimoProductData.responsiveImageSource(image.url.href);
       if (responsiveSource) {
-        responsiveSource.sizes = '(max-width: 700px) 26vw, (max-width: 1050px) 15vw, 12vw';
+        responsiveSource.sizes = '(max-width: 700px) 72vw, (max-width: 1050px) 30vw, 24vw';
         picture.append(responsiveSource);
       }
       const imageElement = document.createElement('img');
@@ -122,11 +124,11 @@
       imageElement.fetchPriority = 'low';
       imageElement.decoding = 'async';
       picture.append(imageElement);
-      const product = imageEntries[imageIndex] && products.find((item) => item.id === imageEntries[imageIndex].productId && item.status === 'published');
+      const product = campaignProducts[imageIndex];
       if (product) {
         const detailLink = document.createElement('a');
         detailLink.className = 'campaign-product-detail';
-        detailLink.href = `/catalogo?categoria=${encodeURIComponent(product.category)}&produto=${encodeURIComponent(product.id)}`;
+        detailLink.href = `/produtos/${encodeURIComponent(product.id)}/`;
         detailLink.setAttribute('aria-label', `Ver detalhes de ${product.name}`);
         detailLink.append(picture);
         figure.append(detailLink);
@@ -158,19 +160,42 @@
   Promise.all(['/data/campaigns.json', '/data/products.json'].map((url) => fetch(url).then((response) => { if (!response.ok) throw new Error('Campaign data unavailable'); return response.json(); })))
     .then(([campaigns, products]) => {
       if (!Array.isArray(campaigns) || !Array.isArray(products)) throw new Error('Invalid campaign data');
-      const valid = campaigns.map((campaign, index) => makeSlide(campaign, index, campaigns.length, products));
-      if (!valid.length || valid.some((slide) => !slide)) throw new Error('Invalid campaign entry');
+      const now = Date.now();
+      const scheduled = campaigns.filter((campaign) => {
+        if (campaign?.enabled !== true) return false;
+        const starts = campaign.startsAt === null ? null : Date.parse(campaign.startsAt);
+        const ends = campaign.endsAt === null ? null : Date.parse(campaign.endsAt);
+        return (starts === null || (Number.isFinite(starts) && starts <= now)) &&
+          (ends === null || (Number.isFinite(ends) && now < ends));
+      }).sort((a, b) => Number(a.order) - Number(b.order));
+      const prepared = scheduled.map((campaign) => ({ campaign, slide: makeSlide(campaign, 0, scheduled.length, products) })).filter((item) => item.slide);
+      const valid = prepared.map(({ slide }) => slide);
+      const activeCampaigns = prepared.map(({ campaign }) => campaign);
+      if (!valid.length) {
+        controls.hidden = true;
+        carousel.removeAttribute('tabindex');
+        renderFailure('Novas campanhas chegam em breve. Enquanto isso, explore nossos produtos.');
+        return;
+      }
+      valid.forEach((slide, index) => {
+        slide.id = `campaign-slide-${index + 1}`;
+        slide.setAttribute('aria-label', `${index + 1} de ${valid.length}`);
+        const title = slide.querySelector('.campaign-title');
+        title.id = `campaign-title-${index + 1}`;
+        slide.setAttribute('aria-labelledby', title.id);
+      });
 
       let activeIndex = 0;
       const indicators = [];
       const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
       let timer = null;
       let manuallyPaused = false;
-      let userInteracting = false;
-      const stopTimer = () => { if (timer) window.clearInterval(timer); timer = null; };
+      let pointerHovering = false;
+      let focusWithin = false;
+      const stopTimer = () => { if (timer !== null) window.clearInterval(timer); timer = null; };
       const startTimer = () => {
         stopTimer();
-        if (valid.length > 1 && !reduceMotion.matches && !manuallyPaused && !userInteracting && !document.hidden) timer = window.setInterval(() => setActive(activeIndex + 1, false), 6500);
+        if (valid.length > 1 && !reduceMotion.matches && !manuallyPaused && !pointerHovering && !focusWithin && !document.hidden) timer = window.setInterval(() => setActive(activeIndex + 1, false), 6000);
       };
       const announcement = document.createElement('span');
       announcement.className = 'sr-only';
@@ -192,7 +217,7 @@
         indicators.forEach((indicator, indicatorIndex) => {
           indicator.setAttribute('aria-pressed', String(indicatorIndex === activeIndex));
         });
-        if (announce && valid.length > 1) announcement.textContent = `Novidade ${activeIndex + 1} de ${valid.length}: ${campaigns[activeIndex].title}`;
+        if (announce && valid.length > 1) announcement.textContent = `Novidade ${activeIndex + 1} de ${valid.length}: ${activeCampaigns[activeIndex].title}`;
       };
 
       slidesElement.replaceChildren(...valid);
@@ -220,7 +245,7 @@
           const indicator = document.createElement('button');
           indicator.className = 'campaign-indicator';
           indicator.type = 'button';
-          indicator.setAttribute('aria-label', `Mostrar novidade ${index + 1}: ${campaigns[index].title}`);
+          indicator.setAttribute('aria-label', `Mostrar novidade ${index + 1}: ${activeCampaigns[index].title}`);
           indicator.setAttribute('aria-controls', slide.id);
           indicator.addEventListener('click', () => setActive(index));
           indicators.push(indicator);
@@ -234,6 +259,7 @@
         pause.disabled = reduceMotion.matches;
         pause.addEventListener('click', () => {
           manuallyPaused = !manuallyPaused;
+          if (!manuallyPaused) focusWithin = false;
           pause.setAttribute('aria-pressed', String(manuallyPaused));
           pause.textContent = manuallyPaused ? 'Reproduzir' : 'Pausar';
           startTimer();
@@ -241,10 +267,10 @@
         controls.replaceChildren(previous, dots, next, pause, announcement);
         controls.hidden = false;
 
-        carousel.addEventListener('pointerenter', () => { userInteracting = true; stopTimer(); });
-        carousel.addEventListener('pointerleave', () => { userInteracting = false; startTimer(); });
-        carousel.addEventListener('focusin', () => { userInteracting = true; stopTimer(); });
-        carousel.addEventListener('focusout', (event) => { if (!carousel.contains(event.relatedTarget)) { userInteracting = false; startTimer(); } });
+        carousel.addEventListener('pointerenter', () => { pointerHovering = true; stopTimer(); });
+        carousel.addEventListener('pointerleave', () => { pointerHovering = false; startTimer(); });
+        carousel.addEventListener('focusin', () => { focusWithin = true; stopTimer(); });
+        carousel.addEventListener('focusout', (event) => { if (!carousel.contains(event.relatedTarget)) { focusWithin = false; startTimer(); } });
         carousel.addEventListener('keydown', (event) => {
           if (event.altKey || event.ctrlKey || event.metaKey) return;
           if (event.key === 'ArrowLeft') { event.preventDefault(); setActive(activeIndex - 1); }
@@ -256,21 +282,21 @@
         let touchStartX = null;
         let suppressSwipeClick = false;
         carousel.addEventListener('pointerdown', (event) => {
-          userInteracting = true; stopTimer();
+          pointerHovering = true; stopTimer();
           touchStartX = event.pointerType === 'touch' ? event.clientX : null;
         }, { passive: true });
         carousel.addEventListener('pointerup', (event) => {
           if (touchStartX === null) return;
           const distance = event.clientX - touchStartX;
           touchStartX = null;
-          userInteracting = false; startTimer();
+          pointerHovering = false; startTimer();
           if (Math.abs(distance) > 48) {
             suppressSwipeClick = true;
             setActive(activeIndex + (distance < 0 ? 1 : -1));
             window.setTimeout(() => { suppressSwipeClick = false; }, 400);
           }
         }, { passive: true });
-        carousel.addEventListener('pointercancel', () => { touchStartX = null; userInteracting = false; startTimer(); }, { passive: true });
+        carousel.addEventListener('pointercancel', () => { touchStartX = null; pointerHovering = false; startTimer(); }, { passive: true });
         document.addEventListener('visibilitychange', startTimer);
         reduceMotion.addEventListener?.('change', () => {
           pause.disabled = reduceMotion.matches;

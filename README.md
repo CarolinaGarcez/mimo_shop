@@ -1,184 +1,86 @@
 # Mimo Digital
 
-## Guia de manutenção
+Sou Carolina Garcez, criadora da Mimo Digital e da Vira Mato — Estúdio Criativo. Este repositório reúne a loja de produtos digitais autorais e o Mimo Astral. Mantenho aqui os dados, textos, imagens e código que geram o site.
 
-Este guia descreve a estrutura, validação local, catálogo e publicação da loja e do Mimo Astral.
+## Começar
 
-## Executar e auditar o Mimo Astral localmente
-
-Na raiz do repositório, em PowerShell, instale as versões do lock e gere uma saída isolada para revisão:
+Requisitos: Node.js e npm. Na raiz do projeto:
 
 ```powershell
 npm ci
 npm run test:astral
-npm audit
-node scripts/build-pages.mjs --out-dir dist
-$env:PAGES_ROOT = (Resolve-Path 'dist').Path
-node scripts/serve-pages-local.mjs
-```
-
-Abra `http://127.0.0.1:8788/mimo-astral/`. O servidor local serve a raiz e rotas sem extensão, mas não aplica `_headers`/`_redirects` do Cloudflare.
-
-
-
-Sou estudante de Análise e Desenvolvimento de Sistemas, desenvolvedora e criadora da Mimo Digital, uma loja de produtos digitais autorais da Vira Mato — Estúdio Criativo. Desenvolvi a loja para reunir em um só lugar materiais criativos que faço, apresentar cada produto com clareza e facilitar o caminho até a compra.
-
-O site é estático: as páginas são feitas com HTML, CSS e JavaScript, e as informações do catálogo ficam em arquivos JSON. O projeto é publicado no Cloudflare Pages. Este README explica como mantenho os produtos e preparo a saída do site.
-
-## Estrutura do projeto
-
-- Arquivos HTML na raiz: páginas da loja, catálogo, contato, entrega digital, privacidade, termos e página 404.
-- `src/css/`: estilos do site.
-- `src/js/`: catálogo, carrossel de campanhas, funções compartilhadas e integrações do site.
-- `src/data/products.json`: produtos, preços, imagens, conteúdo e links de checkout.
-- `src/data/campaigns.json`: campanhas e imagens exibidas no carrossel.
-- `src/data/homepage.json`: conteúdo configurável da página inicial.
-- `src/data/products.schema.json`: formato esperado para os registros de produto.
-- `src/assets/images/`: imagens WebP organizadas por finalidade, incluindo produtos, marca, banners e ilustrações.
-- `src/assets/images/**/optimized/`: variantes WebP responsivas geradas para produtos e áreas específicas.
-- `src/assets/fonts/`: fontes locais e respectivas licenças.
-- `templates/product-page.html`: modelo das páginas de produto.
-- `scripts/build-pages.mjs`: valida as fontes e gera as páginas individuais e a saída pública.
-- `scripts/qa/`: ferramentas auxiliares de verificação.
-- `public/`: saída regenerável do build; não edito manualmente nem incluo no Git.
-- `_headers` e `_redirects`: regras do Cloudflare Pages para cabeçalhos e redirecionamentos.
-- `README.md` e `DEPLOYMENT.md`: instruções de desenvolvimento e publicação.
-
-O repositório guarda os arquivos versionados e seu histórico de commits. A pasta local pode conter alterações ainda não commitadas e arquivos ignorados pelo Git. `public/` é a saída gerada para conferência local ou publicação; o script a reconstrói a partir dos arquivos permitidos. Ela não substitui o código-fonte.
-
-## Executar localmente
-
-Preciso do Node.js instalado. Na raiz do projeto, gero o site e inicio a prévia local do Cloudflare Pages:
-
-```powershell
 node scripts/build-pages.mjs
-npx wrangler pages dev public --ip 127.0.0.1
 ```
 
-O Wrangler pode pedir para baixar sua ferramenta na primeira execução. O modo `pages dev` serve a pasta gerada localmente; não publica o site. Para uma visualização estática simples, também posso usar:
+O build oficial valida as fontes e recria `public/`, a pasta de publicação do Cloudflare Pages. Não edite arquivos gerados dentro de `public/`.
+
+Para servir a saída localmente com as regras do Pages:
 
 ```powershell
-python -m http.server 4173 --directory public
+npx --yes wrangler pages dev public --ip 127.0.0.1
 ```
 
-O servidor Python não aplica as regras de `_headers` e `_redirects` do Cloudflare Pages.
-
-Para atualizar a única saída temporária `dist/`:
+O comando informa o endereço local. O Wrangler pode ser obtido pelo `npx` sem entrar nas dependências do projeto. Para uma saída isolada de revisão, gere e sirva `dist/`:
 
 ```powershell
 node scripts/build-pages.mjs --out-dir dist --replace-existing
+npx --yes wrangler pages dev dist --ip 127.0.0.1
 ```
 
-Esse comando substitui somente `dist/`; não altera `public/`.
+`dist/` é temporária e ignorada pelo Git. O servidor auxiliar `node scripts/serve-pages-local.mjs` também pode servir arquivos, mas não simula `_headers`, `_redirects` nem o status e a página 404 do Pages.
 
-## Cadastrar ou atualizar um produto
+## Onde encontro cada coisa
 
-1. Abro `src/data/products.json` e sigo o formato de `src/data/products.schema.json` e dos produtos já cadastrados.
-2. Informo um `id` único, nome, descrições, categoria, preço numérico, caminho de imagem e texto alternativo.
-3. Para incluir imagens adicionais, uso `previewImages`. Para informar itens entregues, uso `kitContents`. Só preencho `format`, `dimensions`, `fileCount`, `pageCount`, `printInstructions`, `deliveryMethod` ou `usageLicense` quando os materiais reais do produto confirmarem esses dados. Campos opcionais sem informação confirmada ficam de fora do registro.
-4. Coloco a URL oficial do checkout em `checkoutUrl`, habilito a compra com `purchaseEnabled: true` apenas quando o produto estiver pronto e uso `status: "published"` para exibi-lo.
-5. Confiro a oferta e o preço no painel Kiwify. O site não altera o valor da oferta na Kiwify.
-6. Executo o build e confiro a página em `/produtos/<id>/`.
+- `src/pages/`: páginas principais, catálogo, contato e páginas legais.
+- `src/templates/`: modelos usados para gerar páginas de produto.
+- `src/tools/mimo-astral/`: portal e páginas da biblioteca de signos.
+- `src/data/products.json`: cadastro de produtos; formato em `src/data/products.schema.json`.
+- `src/data/campaigns.json`: conteúdo dos banners de campanha e seus destinos.
+- `src/data/homepage.json`: destaques e categorias da página inicial.
+- `src/assets/images/`: marca, banners, campanhas, mockups e imagens de produtos.
+- `src/data/astral/`, `src/js/astral/`, `src/css/astral/` e `src/assets/astral/`: dados, lógica, estilos e ilustrações do Mimo Astral.
+- `scripts/build-pages.mjs`: valida dados e referências, monta a allowlist e gera `public/`.
+- `scripts/qa/`: ferramentas de verificação; capturas e relatórios de execução ficam fora do repositório.
+- `_headers` e `_redirects`: regras aplicadas pelo Cloudflare Pages.
 
-Para pausar a exibição, altero o estado do produto seguindo os valores e as regras já usados no catálogo. Não apago nem substituo IDs existentes sem verificar as rotas, campanhas e links que dependem deles.
+## Produtos
 
-### Exemplo de cadastro
+O passo a passo de cadastro está em [`GUIA-CADASTRO-PRODUTOS.md`](GUIA-CADASTRO-PRODUTOS.md). Os estados têm usos diferentes:
 
-Este é um modelo didático para um rascunho, não um produto real. Substituo os textos entre sinais de menor e maior e o caminho da imagem pelos dados e arquivos confirmados antes de salvar. Para publicar, também preciso definir o preço e o checkout reais:
+- `draft`: preparo interno; não aparece como produto no catálogo público.
+- `coming-soon`: aparece no catálogo como **Em breve**, sem compra e sem página individual publicada.
+- `published`: gera página individual. A compra só é habilitada quando `purchaseEnabled` é `true` e preço e checkout foram confirmados.
 
-```json
-{
-  "id": "produto-exemplo",
-  "name": "Nome confirmado do produto",
-  "category": "livros-colorir",
-  "description": "Descrição confirmada do produto.",
-  "image": "assets/images/products/exemplo/mockup.png",
-  "imageAlt": "Descrição objetiva do mockup",
-  "previewImages": [],
-  "kitContents": [],
-  "format": "<formato confirmado>",
-  "dimensions": "<dimensões confirmadas>",
-  "printInstructions": "<orientações confirmadas>",
-  "deliveryMethod": "<forma de entrega confirmada>",
-  "usageLicense": "<licença confirmada>",
-  "status": "draft",
-  "featured": false,
-  "purchaseEnabled": false
-}
-```
+Preços e checkout vêm dos dados confirmados da oferta. Confiro ambos no painel Kiwify e não disponibilizo arquivos reservados a compradores como imagens de prévia.
 
-Os textos entre sinais de menor e maior e o caminho da imagem são marcadores; substituo-os antes de usar o registro. O modelo fica como rascunho sem preço nem checkout. Para publicar, informo o preço confirmado e o checkout Kiwify. Se houver contagem de páginas ou arquivos, incluo `pageCount` ou `fileCount` com um inteiro positivo comprovado; se não houver informação confirmada, omito o campo. O caminho da imagem precisa apontar para um arquivo existente e ter as variantes responsivas exigidas pelo build. Campos não usados podem ser omitidos.
+## Imagens, banners e campanhas
 
-Não há campos separados de SEO no registro. A página usa `name` para o título e `fullDescription`, `description` ou `shortDescription` (nessa ordem) para a descrição de busca e compartilhamento. O build gera canonical, Open Graph, Twitter Cards e dados estruturados a partir dessas informações.
+Preservo os arquivos autorais e organizo imagens em `src/assets/images/` conforme seu uso. Mockups e prévias de produto ficam sob `products/`; banners e suas variantes ficam sob `backgrounds/`. Os caminhos cadastrados precisam corresponder a arquivos existentes e incluídos na publicação. Consulte o guia de produtos para as regras das variantes responsivas.
 
-### Checklist comercial
+Para atualizar uma campanha, edito `src/data/campaigns.json`: título, imagens, benefícios e destino do catálogo devem representar a campanha aprovada. Se o banner ou a imagem não for um asset de produto já incluído pelo cadastro, atualizo também a allowlist `sourceFiles` de `scripts/build-pages.mjs`. Depois executo o build e confiro a página inicial e o catálogo em desktop e mobile.
 
-Antes de publicar um produto, confiro:
+## Mimo Astral
 
-- nome, categoria e descrição revisados;
-- preço e checkout correspondentes à oferta atual no painel Kiwify;
-- mockup correto, texto alternativo e prévias autorizadas, sem disponibilizar o produto pago por inteiro;
-- formato, dimensões, páginas, arquivos e conteúdo conferidos nos arquivos originais;
-- instruções de impressão, forma de entrega e licença incluídas somente quando confirmadas;
-- informações `name` e descrição adequadas para busca e compartilhamento;
-- `status`, `purchaseEnabled` e `featured` compatíveis com a decisão de publicação;
-- JSON, caminhos de imagens, variantes responsivas, página gerada e build validados.
+O portal e as 12 páginas individuais têm conteúdo e ilustrações próprios. Para uma alteração, começo pelos arquivos correspondentes em `src/tools/mimo-astral/`, `src/js/astral/`, `src/css/astral/`, `src/data/astral/` ou `src/assets/astral/`. Não edito a saída gerada em `public/`. As páginas de signo aprovadas, identidade visual, tratamento de horário desconhecido e incerto e cálculos devem ser preservados. Alterações no gerador precisam manter os testes astronômicos.
 
-### Preços e checkouts
-
-O preço e o link do botão de compra vêm de `src/data/products.json`. Atualizo `price` e `checkoutUrl` com os dados confirmados no painel Kiwify. Se o preço também aparecer em descrições ou campanhas, atualizo esses textos para manter a informação coerente. Depois confiro o preço renderizado, a página individual e o destino do botão.
-
-`src/js/store/products/product-data.js` acrescenta dados de atribuição aos links Kiwify. Por isso, guardo em `checkoutUrl` a URL oficial recebida da plataforma, sem criar parâmetros por conta própria.
-
-### Imagens
-
-Guardo os originais em `src/assets/images/products/` e preservo os arquivos autorais. No JSON, uso caminhos relativos à raiz do projeto, por exemplo `assets/images/products/...`. Para uma imagem de produto, o build procura versões WebP responsivas em `assets/images/` nas larguras 320, 480, 640 e 768 pixels; os nomes seguem o caminho da imagem original com o sufixo da largura. Uma imagem nova precisa ter os arquivos necessários presentes para que o build passe.
-
-Imagens usadas diretamente por páginas ou campanhas também precisam constar na lista `sourceFiles` de `scripts/build-pages.mjs`. Para produtos, o build acrescenta as imagens indicadas no catálogo e suas variantes responsivas à lista final. Não adiciono materiais internos ou imagens que não devam ser públicas à allowlist.
-
-### Campanhas
-
-Cadastro campanhas em `src/data/campaigns.json`. Cada campanha precisa ter um ID, título, pelo menos uma imagem existente e permitida, benefícios e um destino iniciado por `/catalogo`. Posso usar `images` para uma campanha com várias imagens, incluindo os dados de cada produto relacionado, ou o campo `image` no formato compatível com os dados existentes. O build confere campos, caminhos e produtos associados. Mantenho preços, benefícios e características alinhados com a oferta real.
-
-## Build e organização
-
-Para validar e gerar o site, executo:
+Validação habitual:
 
 ```powershell
+npm run test:astral
 node scripts/build-pages.mjs
+npx --yes wrangler pages dev public --ip 127.0.0.1
 ```
 
-O script valida os dados, as imagens, os caminhos locais, as páginas, os dados estruturados, os redirects, a CSP e a composição final da allowlist. Em seguida, recria `public/`. Se o build falhar, leio a mensagem, corrijo o arquivo de origem e executo novamente. Não corrijo o resultado editando arquivos dentro de `public/`.
+No preview, confiro o fluxo completo em desktop e mobile, navegação por teclado, estados de movimento, grimório, compartilhamento e console. Antes de mudar lógica astronômica, revejo os testes em `tests/astral/` e as referências oficiais usadas pelo projeto.
 
-Mantenho o código e os materiais necessários nas pastas correspondentes, uso nomes claros e evito cópias de imagens ou builds antigos. Antes de remover qualquer material autoral ou de produto, verifico sua finalidade, referências e possibilidade de recuperação. Arquivos privados e credenciais ficam fora do repositório e da saída pública.
+## Publicação e recuperação
 
-## Trabalhar pelo Codex na nuvem e sincronizar
+O build local não publica o site. Antes de publicar, confirmo no painel Cloudflare Pages a integração ativa, branch de produção, comando e diretório de build e política de preview. O repositório não registra o estado atual do painel. Faço a revisão do diff, dos testes, do build e do preview conforme [`DEPLOYMENT.md`](DEPLOYMENT.md); não presumo projeto, branch ou credenciais.
 
-Quando trabalho em uma sessão do Codex na nuvem, confiro primeiro a branch e as alterações existentes:
+Em caso de problema, identifico o deployment e o commit correspondentes. A recuperação pode usar a opção de rollback do painel, se disponível e confirmada, ou um commit de reversão com `git revert` em branch apropriada. Não reescrevo o histórico.
 
-```powershell
-git status --short
-git branch --show-current
-```
+## Trabalho local e arquivos temporários
 
-Faço as alterações na branch de trabalho, executo o build e reviso cada diff. Para levar commits da branch compartilhada para o computador, salvo ou guardo com segurança qualquer trabalho local ainda não commitado e então atualizo a branch correspondente:
+Antes de trocar de branch ou sincronizar, verifico `git status --short --branch` e preservo alterações locais existentes. Não uso `git add -A` sem revisar o que será incluído. Relatórios de auditoria, capturas, vídeos e pacotes de evidência ficam em `%TEMP%` ou outra pasta de trabalho fora da raiz do projeto; não os copio para `src/`, `public/` nem para o Git.
 
-```powershell
-git fetch origin
-git switch main
-git pull --ff-only origin main
-git status --short
-```
-
-Se o trabalho estiver em outra branch, troco `main` pelo nome dessa branch. Antes de sincronizar mudanças do computador para a nuvem, faço commit apenas dos arquivos que revisei e envio a branch correspondente ao remoto configurado. Não misturo alterações locais pendentes nem uso `git add -A` sem conferir o que será incluído.
-
-As alterações no repositório não publicam necessariamente o site. O comportamento depende da integração e das opções configuradas no Cloudflare Pages; sigo o fluxo de preview e publicação descrito em `DEPLOYMENT.md`.
-
-## Publicação
-
-Antes de publicar, reviso a branch, o commit, os arquivos alterados e o conteúdo de `public/`. A publicação exige que eu confirme o projeto e o ambiente corretos no Cloudflare Pages. Os passos de preview, verificação em produção e recuperação estão em [`DEPLOYMENT.md`](DEPLOYMENT.md).
-
-
-## Estrutura física
-
-O código-fonte fica centralizado em src/: src/pages contém as páginas de origem, src/tools/mimo-astral contém o módulo Astral, e src/assets, src/css, src/js, src/data e src/templates contêm os recursos correspondentes. public/ é a saída oficial do Cloudflare Pages; dist/ é temporário e não é mantido.
+O build, o servidor local e os testes não precisam de dados pessoais de clientes. Credenciais, exports e arquivos privados ficam fora do repositório e da saída pública.

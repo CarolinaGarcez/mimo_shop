@@ -451,37 +451,39 @@ function node(tag, className, text) {
   return item;
 }
 
-const productBenefits = Object.freeze({
-  'calendario-poster-2027-universo-mistico': 'Doze meses em uma página, com arquivos para impressão A4 e A2.',
-  'jardim-cosmico': 'Uma proposta criativa para colorir no seu ritmo.',
-});
-
 function formatProductPrice(price) {
   return new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(price);
 }
 
 function appendProductEditorialCard(parent, product, { compact = false } = {}) {
-  if (!product || product.status !== 'published' || product.purchaseEnabled !== true ||
+  if (!product || !['published', 'coming-soon'].includes(product.status) ||
+      (product.status === 'published' && (product.purchaseEnabled !== true || typeof product.checkoutUrl !== 'string' || !product.checkoutUrl)) ||
+      (product.status === 'coming-soon' && product.purchaseEnabled !== false) ||
       !Number.isFinite(product.price) || typeof product.image !== 'string') return null;
   const card = node('article', `astral-shop-product${compact ? ' astral-shop-product-compact' : ''}`);
   card.dataset.productId = product.id;
   const figure = node('figure', 'astral-shop-product-image');
   const image = node('img');
   image.src = `/${product.image}`;
+  const imageBase = product.image.replace(/\.webp$/i, '');
+  image.srcset = [320, 480, 640, 768].map((width) => `/${imageBase.replace(/([^/]+)$/, 'optimized/$1')}-${width}.webp ${width}w`).join(', ');
+  image.sizes = '(max-width: 700px) 82vw, (max-width: 1200px) 46vw, 352px';
   image.alt = product.imageAlt || product.name;
   image.loading = 'lazy';
   image.decoding = 'async';
   figure.append(image);
   const content = node('div', 'astral-shop-product-copy');
-  content.append(node('p', 'astral-shop-product-byline', 'Produto digital · Mimo Digital'));
+  content.append(node('p', 'astral-shop-product-byline', product.collection || ({ 'cartoes-digitais': 'Cartões digitais', 'livros-colorir': 'Livros de colorir', 'calendarios-organizacao': 'Calendários pôster', 'calendarios-mesa': 'Calendários de mesa', 'planners-organizacao': 'Planners e organização' }[product.category] || 'Mimo Digital')));
   content.append(node('h3', '', product.name));
-  content.append(node('p', 'astral-shop-product-description', product.shortDescription || product.description || ''));
-  const benefit = productBenefits[product.id];
-  if (benefit) content.append(node('p', 'astral-shop-product-benefit', benefit));
+  if (product.shortDescription) content.append(node('p', 'astral-shop-product-description', product.shortDescription));
   content.append(node('p', 'astral-shop-product-price', formatProductPrice(product.price)));
-  const link = node('a', 'astral-shop-product-link', 'Conhecer o produto');
-  link.href = `/produtos/${encodeURIComponent(product.id)}/`;
-  content.append(link);
+  const available = product.status === 'published' && product.purchaseEnabled === true;
+  content.append(node('p', 'astral-shop-product-status ' + (available ? 'is-available' : 'is-coming-soon'), available ? 'Dispon\u00edvel' : 'Em breve'));
+  if (available) {
+    const link = node('a', 'astral-shop-product-link', 'Ver produto e comprar');
+    link.href = '/produtos/' + encodeURIComponent(product.id) + '/';
+    content.append(link);
+  }
   card.append(figure, content);
   parent.append(card);
   return card;
@@ -490,12 +492,39 @@ function appendProductEditorialCard(parent, product, { compact = false } = {}) {
 async function renderPortalProductEditorial() {
   const section = document.querySelector('#mimo-shop-editorial');
   const list = document.querySelector('#mimo-shop-portal-products');
+  const controls = document.querySelector('.astral-shop-carousel-controls');
+  const previous = document.querySelector('#mimo-shop-products-previous');
+  const next = document.querySelector('#mimo-shop-products-next');
   if (!section || !list) return;
   try {
     const products = await contentService.loadAstralProducts();
     if (!products.length) return;
     for (const product of products) appendProductEditorialCard(list, product, { compact: true });
-    if (list.childElementCount) section.hidden = false;
+    if (list.childElementCount) {
+      section.hidden = false;
+      if (controls && list.childElementCount > 1) controls.hidden = false;
+      const updateControls = () => {
+        const maxScroll = Math.max(0, list.scrollWidth - list.clientWidth - 2);
+        if (previous) previous.disabled = list.scrollLeft <= 2;
+        if (next) next.disabled = list.scrollLeft >= maxScroll;
+      };
+      const moveCarousel = (direction) => {
+        const card = list.querySelector('.astral-shop-product');
+        if (!card) return;
+        const gap = Number.parseFloat(getComputedStyle(list).columnGap) || 0;
+        list.scrollBy({ left: direction * (card.getBoundingClientRect().width + gap), behavior: reducedMotionQuery.matches ? 'auto' : 'smooth' });
+      };
+      previous?.addEventListener('click', () => moveCarousel(-1));
+      next?.addEventListener('click', () => moveCarousel(1));
+      list.addEventListener('keydown', (event) => {
+        if (event.target !== list || !['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+        event.preventDefault();
+        moveCarousel(event.key === 'ArrowRight' ? 1 : -1);
+      });
+      list.addEventListener('scroll', updateControls, { passive: true });
+      window.addEventListener('resize', updateControls, { passive: true });
+      updateControls();
+    }
   } catch { /* Shop promotion must never block the free Astral experience. */ }
 }
 
@@ -752,6 +781,7 @@ function turnToChapter(index) {
   removeCloneIds(back);
   turningPageFront.replaceChildren(front);
   turningPageBack.replaceChildren(back);
+  grimoireSection.classList.add('is-turning');
   turningPage.dataset.direction = direction;
   turningPage.hidden = false;
   turningChapter = true;
@@ -768,6 +798,7 @@ function turnToChapter(index) {
     turningPageBack.replaceChildren();
     delete turningPage.dataset.direction;
     turningChapter = false;
+    grimoireSection.classList.remove('is-turning');
     previousChapterButton.disabled = activeChapter === 0;
     nextChapterButton.disabled = activeChapter === GRIMOIRE_PAGE_COUNT - 1;
     restoreFocus();
@@ -998,14 +1029,13 @@ async function renderResult(result) {
   let positionAssets = {};
   try { signs = await contentService.loadSigns(); } catch { /* Keep the astronomical result available if editorial data cannot load. */ }
   try { positionAssets = await contentService.loadPositionAssets(); } catch { /* Keep results readable if local decorative assets cannot load. */ }
-  try { products = await contentService.loadCollectionProducts(); } catch { /* Product promotion must never block calculation results. */ }
+  try { products = await contentService.loadAstralProducts(); } catch { /* Product promotion must never block calculation results. */ }
   const signsByName = new Map(signs.map((sign) => [sign.name, sign]));
   latestResult = result;
   prepareGrimoire(result, signs);
   resultsContent.replaceChildren();
   resultsContent.classList.add('astral-dcf04-results');
   resultsTitle.textContent = 'A Revelação';
-  resultsIntroduction.textContent = 'Três cartas de leitura simbólica da tradição astrológica; não são fatos científicos sobre personalidade.';
   resultsIntroduction.hidden = false;
   resultsIntroduction.textContent = 'Três símbolos para contemplar, em leituras inspiradas pela tradição astrológica.';
   resultsTitle.previousElementSibling.textContent = 'Etapa 3 · A Revelação';
@@ -1025,11 +1055,23 @@ async function renderResult(result) {
   summary.append(summaryBody);
   resultsContent.append(summary);
 
+  const skipReveal = node('button', 'astral-reveal-skip', 'Pular revela\u00e7\u00e3o');
+  skipReveal.type = 'button';
+  skipReveal.addEventListener('click', () => {
+    resultsContent.classList.add('astral-reveal-complete');
+    skipReveal.hidden = true;
+  }, { once: true });
+  resultsContent.before(skipReveal);
+  resultsContent.classList.remove('astral-reveal-complete');
   const grid = node('div', 'astral-result-grid');
   appendBody(grid, 'sun', result.sun, signsByName, positionAssets);
   appendBody(grid, 'moon', result.moon, signsByName, positionAssets);
   appendBody(grid, 'ascendant', result.ascendant, signsByName, positionAssets);
   resultsContent.append(grid);
+  if (!effectsEnabled || reducedMotionQuery.matches) {
+    resultsContent.classList.add('astral-reveal-complete');
+    skipReveal.hidden = true;
+  }
 
   const notes = [...(result.uncertainties ?? []), ...(result.limitations ?? []), ...(result.errors ?? []).map((error) => error.message)];
   if (notes.length) {
@@ -1040,15 +1082,17 @@ async function renderResult(result) {
     resultsContent.append(section);
   }
   if (products.length) {
-    const product = products.find((item) => item.id === 'calendario-poster-2027-universo-mistico');
+    const product = products.find((item) => item.id === 'mimo-astral-livro-de-colorir');
     if (product) {
       const collection = node('section', 'astral-collection-callout astral-results-product-callout');
       const intro = node('div', 'astral-results-product-intro');
-      intro.append(node('p', 'astral-kicker', 'Da Mimo Digital · Coleção Universo Místico'));
-      intro.append(node('h3', '', 'Uma criação para levar o céu ao seu espaço'));
-      intro.append(node('p', '', 'Se quiser continuar explorando esse imaginário, conheça o calendário pôster oficial da coleção.'));
+      intro.append(node('p', 'astral-kicker', 'Mimo Astral · Mimo Digital'));
+      const heading = node('h2', '', 'Continue a explorar');
+      heading.id = 'astral-results-product-title';
+      intro.append(heading);
+      collection.setAttribute('aria-labelledby', heading.id);
       collection.append(intro);
-      appendProductEditorialCard(collection, product);
+      appendProductEditorialCard(collection, product, { compact: true });
       resultsContent.append(collection);
     }
   }

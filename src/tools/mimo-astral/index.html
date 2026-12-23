@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Descubra os signos solar, lunar e ascendente com cálculos astronômicos e fuso histórico.">
+  <meta name="description" content="Descubra seu signo solar, seu signo lunar e seu ascendente com cálculos astronômicos e conversão do fuso horário correspondente à data e ao local.">
   <link rel="canonical" href="https://mimo-shop.pages.dev/mimo-astral/">
   <link rel="icon" type="image/png" href="/assets/astral/favicon.webp">
   <meta property="og:type" content="website">
@@ -19,6 +19,12 @@
   <meta name="twitter:image" content="https://mimo-shop.pages.dev/assets/images/brand/mimo/principal.webp">
   <meta name="twitter:image:alt" content="Mimo Digital">
   <title>Mimo Astral — Seu universo nas estrelas</title>
+  <link rel="preload" href="/assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/young-serif-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/henny-penny-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/princess-sofia-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/bellefair-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" as="image" href="/assets/astral/celestial/mandala-zodiacal-480.webp" imagesrcset="/assets/astral/celestial/mandala-zodiacal-480.webp 480w, /assets/astral/celestial/mandala-zodiacal-768.webp 768w, /assets/astral/celestial/mandala-zodiacal-1024.webp 1024w" imagesizes="(max-width: 720px) calc(100vw - 2rem), 43vw" fetchpriority="high">
   <link rel="stylesheet" href="/css/astral/mimo-astral.css">
   <script defer src="/vendor/astral/astronomy-engine-2.1.19.min.js"></script>
   <script defer src="/vendor/astral/moment-2.31.0.min.js"></script>
@@ -57,7 +63,7 @@
         <p class="astral-privacy-note">Gratuito. Sem cadastro. Seus dados permanecem privados.</p>
       </div>
       <div class="astral-hero-art" aria-label="Roda zodiacal dourada com os doze signos">
-        <img class="astral-mandala" src="/assets/astral/celestial/mandala-zodiacal.webp" width="1254" height="1254" alt="Mandala dourada com os doze símbolos zodiacais e o Sol e a Lua integrados ao centro">
+        <img class="astral-mandala" src="/assets/astral/celestial/mandala-zodiacal.webp" srcset="/assets/astral/celestial/mandala-zodiacal-480.webp 480w, /assets/astral/celestial/mandala-zodiacal-768.webp 768w, /assets/astral/celestial/mandala-zodiacal-1024.webp 1024w" sizes="(max-width: 720px) calc(100vw - 2rem), 43vw" width="1254" height="1254" alt="Mandala dourada com os doze símbolos zodiacais e o Sol e a Lua integrados ao centro" fetchpriority="high" decoding="async">
       </div>
       <div class="astral-intro-underlay" aria-label="Sol, Lua e Ascendente">
         <article class="astral-concept">
@@ -79,7 +85,11 @@
           <h2 id="mimo-shop-portal-title">Um pouco de magia para além das estrelas.</h2>
           <p>Produtos digitais para levar um toque cósmico ao seu espaço e ao seu tempo criativo.</p>
         </div>
-        <div id="mimo-shop-portal-products" class="astral-shop-portal-products"></div>
+        <div class="astral-shop-carousel-controls" role="group" aria-label="Navegação dos produtos" hidden>
+          <button class="astral-button astral-button-secondary" id="mimo-shop-products-previous" type="button" aria-controls="mimo-shop-portal-products" aria-label="Produtos anteriores">‹</button>
+          <button class="astral-button astral-button-secondary" id="mimo-shop-products-next" type="button" aria-controls="mimo-shop-portal-products" aria-label="Próximos produtos">›</button>
+        </div>
+        <div id="mimo-shop-portal-products" class="astral-shop-portal-products" role="region" aria-label="Produtos para explorar" tabindex="0"></div>
       </aside>
     </section>
 
@@ -91,7 +101,7 @@
         <p>Informe seus dados de nascimento para descobrir seu universo astral.</p>
       </div>
       <aside class="astral-calculator-editorial" aria-label="Apresentação da etapa">
-        <img src="/assets/astral/icons/moon-ornamental.webp" width="1310" height="1200" alt="" decoding="async">
+        <img src="/assets/astral/icons/moon-ornamental.webp" width="1310" height="1200" alt="" loading="lazy" decoding="async">
         <p>O céu guardava uma configuração única quando você nasceu.</p>
         <span aria-hidden="true">✧</span>
       </aside>
@@ -100,12 +110,12 @@
       <form id="natal-form" novalidate>
         <div class="astral-form-grid">
           <div class="astral-field">
-        <label for="birth-date"><img class="astral-field-icon" src="/assets/astral/icons/calendar.webp" width="24" height="24" alt="" decoding="async">Data de nascimento</label>
+        <label for="birth-date"><img class="astral-field-icon" src="/assets/astral/icons/calendar.webp" width="24" height="24" alt="" loading="lazy" decoding="async">Data de nascimento</label>
             <input id="birth-date" type="date" required aria-describedby="birth-date-hint">
             <small id="birth-date-hint">Faixa computacional: 1900 a 2400. Datas futuras não são aceitas.</small>
           </div>
           <div class="astral-field">
-        <label for="birth-time"><img class="astral-field-icon" src="/assets/astral/icons/time.webp" width="24" height="24" alt="" decoding="async">Horário de nascimento</label>
+        <label for="birth-time"><img class="astral-field-icon" src="/assets/astral/icons/time.webp" width="24" height="24" alt="" loading="lazy" decoding="async">Horário de nascimento</label>
             <input id="birth-time" type="time" step="60" required>
           </div>
         </div>
@@ -227,9 +237,10 @@
         <p class="astral-disclaimer">O Mimo Astral é uma ferramenta de entretenimento e exploração simbólica. Embora utilize cálculos astronômicos para determinar posições celestes, as interpretações astrológicas não possuem comprovação científica.</p>
       </section>
       <section class="astral-footer-area astral-footer-credit-area" aria-label="Créditos autorais">
-        <p class="astral-footer-credits">© 2026 Carolina Garcez | Desenvolvido por Vira Mato — Estúdio Criativo.</p>
+        <p class="astral-footer-credits">© <span data-current-year>2026</span> Carolina Garcez | Desenvolvido por Vira Mato — Estúdio Criativo.</p>
       </section>
     </div>
   </footer>
+  <script>document.querySelectorAll('[data-current-year]').forEach((element) => { element.textContent = new Date().getFullYear(); });</script>
 </body>
 </html>

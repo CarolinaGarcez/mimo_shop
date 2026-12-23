@@ -180,7 +180,7 @@
   };
 
   const isDisplayable = (product) => {
-    if (!product || !['published', 'draft'].includes(product.status) || typeof product.id !== 'string' || !product.id.trim() ||
+    if (!product || !['published', 'coming-soon', 'draft'].includes(product.status) || typeof product.id !== 'string' || !product.id.trim() ||
         typeof product.name !== 'string' || !product.name.trim() ||
         typeof (product.shortDescription || product.description) !== 'string' || !(product.shortDescription || product.description).trim() ||
         (product.price !== undefined && (typeof product.price !== 'number' || !Number.isFinite(product.price) || product.price <= 0)) ||
@@ -207,8 +207,127 @@
     return source;
   };
 
+  const productCategoryNames = Object.freeze({
+    'cartoes-digitais': 'Cartões digitais',
+    'livros-colorir': 'Livros de colorir',
+    'livros-infantis': 'Livros infantis',
+    'calendarios-organizacao': 'Calendários pôster',
+    'calendarios-mesa': 'Calendários de mesa',
+    'planners-organizacao': 'Planners e organização',
+    personalizados: 'Personalizados',
+  });
+
+  const createEditorialCard = (product, { className = 'editorial-product-card', categoryLabel = '', placement = 'catalog', headingTag = 'h3' } = {}) => {
+    if (!isDisplayable(product)) return null;
+    const article = document.createElement('article');
+    article.className = className;
+    article.dataset.productId = product.id;
+    const detailsUrl = `/produtos/${encodeURIComponent(product.id)}/`;
+    const figure = document.createElement('figure');
+    figure.className = 'editorial-product-media';
+    const image = document.createElement('img');
+    image.alt = product.imageAlt || product.name;
+    image.loading = 'lazy';
+    image.decoding = 'async';
+    const imageUrl = safeImageUrl(product.image);
+    if (imageUrl) {
+      image.src = imageUrl.href;
+      const picture = document.createElement('picture');
+      const source = responsiveImageSource(imageUrl.href, [320, 480, 640, 768]);
+      if (source) {
+        source.sizes = '(max-width: 560px) 88vw, (max-width: 900px) 44vw, (max-width: 1280px) 30vw, 23vw';
+        picture.append(source);
+      }
+      picture.append(image);
+      if (product.status === 'published') {
+        const link = document.createElement('a');
+        link.className = 'editorial-product-image-link';
+        link.href = detailsUrl;
+        link.setAttribute('aria-label', `Ver ${product.name}`);
+        link.append(picture);
+        figure.append(link);
+      } else figure.append(picture);
+    } else {
+      const placeholder = document.createElement('div');
+      placeholder.className = 'editorial-product-placeholder';
+      placeholder.textContent = 'Prévia em preparação';
+      figure.append(placeholder);
+    }
+
+    const body = document.createElement('div');
+    body.className = 'editorial-product-copy';
+    const eyebrow = document.createElement('p');
+    eyebrow.className = 'editorial-product-eyebrow';
+    eyebrow.textContent = product.collection || categoryLabel || productCategoryNames[product.category] || product.category;
+    const title = document.createElement(headingTag === 'h2' ? 'h2' : 'h3');
+    title.className = 'editorial-product-title';
+    if (product.status === 'published') {
+      const link = document.createElement('a');
+      link.href = detailsUrl;
+      link.textContent = product.name;
+      title.append(link);
+    } else title.textContent = product.name;
+    body.append(eyebrow, title);
+
+    if (typeof product.shortDescription === 'string' && product.shortDescription.trim()) {
+      const description = document.createElement('p');
+      description.className = 'editorial-product-description';
+      description.textContent = product.shortDescription.trim();
+      body.append(description);
+    }
+
+    const bottom = document.createElement('div');
+    bottom.className = 'editorial-product-bottom';
+    const meta = document.createElement('div');
+    meta.className = 'editorial-product-meta';
+    const price = document.createElement('p');
+    price.className = 'editorial-product-price';
+    price.textContent = typeof product.price === 'number'
+      ? new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(product.price)
+      : '';
+    const status = document.createElement('span');
+    status.className = `editorial-product-status${product.status === 'coming-soon' ? ' is-coming-soon' : ''}`;
+    status.textContent = product.status === 'coming-soon' ? 'Em breve' : 'Disponível';
+    meta.append(price, status);
+    const action = product.status === 'published' ? document.createElement('a') : document.createElement('button');
+    action.className = 'editorial-product-action';
+    action.textContent = product.status === 'published' ? 'Ver produto' : 'Em breve';
+    if (product.status === 'published') {
+      action.href = detailsUrl;
+      action.dataset.mimoTouchpoint = placement;
+      action.dataset.mimoCampaign = product.id;
+    } else {
+      action.type = 'button';
+      action.disabled = true;
+    }
+    const actions = document.createElement('div');
+    actions.className = 'editorial-product-actions';
+    actions.append(action);
+    const checkout = product.status === 'published' && product.purchaseEnabled === true
+      ? buildKiwifyCheckoutUrl(product.checkoutUrl, { productId: product.id, placement, campaign: product.id })
+      : null;
+    if (checkout) {
+      const buy = document.createElement('a');
+      buy.className = 'editorial-product-buy';
+      buy.textContent = 'Comprar';
+      buy.dataset.mimoBuy = '';
+      buy.dataset.productId = product.id;
+      buy.dataset.mimoPlacement = placement;
+      buy.dataset.mimoCampaign = product.id;
+      buy.href = checkout;
+      buy.target = '_blank';
+      buy.rel = 'noopener noreferrer';
+      actions.append(buy);
+    }
+    bottom.append(meta, actions);
+    body.append(bottom);
+    article.append(figure, body);
+    return article;
+  };
+
   window.MimoProductData = Object.freeze({
     displayable: (products) => (Array.isArray(products) ? products : []).filter(isDisplayable),
+    createEditorialCard,
     hasPreview: (product) => Boolean(safeImageUrl(product?.image) || (Array.isArray(product?.previewImages) && product.previewImages.some(safeImageUrl))),
     responsiveImageSource,
     buildKiwifyCheckoutUrl,

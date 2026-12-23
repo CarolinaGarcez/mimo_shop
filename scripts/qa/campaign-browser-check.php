@@ -280,8 +280,8 @@ if (isset($_GET['fixture-frame'])) {
       const cta = slides[0].querySelector('.calendar-launch-cta');
       assert(cta && new URL(cta.href).origin === win.location.origin, 'CTA principal ausente ou fora do domnio local.');
       const productLinks = [...slides[0].querySelectorAll('.campaign-product-detail')];
-      const publishedProductImages = source.campaigns[0]?.images?.filter((image) => source.products.some((product) => product.id === image.productId && product.status === 'published')).length ?? 0;
-      assert(productLinks.length === publishedProductImages && productLinks.every((link) => link.href.includes('produto=') && link.getAttribute('aria-label')?.startsWith('Ver detalhes de ')), `Product detail links mismatch: ${productLinks.map(link => link.href)}`);
+      const publishedProductImages = source.campaigns[0]?.productIds?.filter((id) => source.products.some((product) => product.id === id && product.status === 'published' && product.purchaseEnabled === true)).length ?? 0;
+      assert(productLinks.length === publishedProductImages && productLinks.every((link) => link.href.includes('/produtos/') && link.getAttribute('aria-label')?.startsWith('Ver detalhes de ')), `Product detail links mismatch: ${productLinks.map(link => link.href)}`);
       if (count === 1) {
         assert(!carousel.hasAttribute('tabindex'), 'Um nico slide no deve tornar o carrossel focvel como controle.');
         return { campaigns: count, result: 'passou', state: 'slide nico; sem controles', responsive: await checkResponsive(frame) };
@@ -312,7 +312,7 @@ if (isset($_GET['fixture-frame'])) {
       assert(visibleSlideIndex(slides) === 0, 'O gesto de deslizar no avanou ciclicamente.');
       await wait(420);
 
-      const activeTimers = () => win.__mimoQaTimers.filter((timer) => timer.active && timer.delay === 6500);
+      const activeTimers = () => win.__mimoQaTimers.filter((timer) => timer.active && timer.delay === 6000);
       if (reducedMotion) {
         assert(pause.disabled, 'Com movimento reduzido, o controle de autoplay deve ficar desativado.');
         assert(activeTimers().length === 0, 'Autoplay no deve iniciar com movimento reduzido.');

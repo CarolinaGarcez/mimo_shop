@@ -30,11 +30,21 @@ menuButton?.addEventListener('click', () => {
   menuButton.setAttribute('aria-label', open ? 'Abrir menu' : 'Fechar menu');
   nav.classList.toggle('is-open', !open);
 });
-nav?.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => {
+nav?.querySelectorAll('a').forEach((link) => link.addEventListener('click', (event) => {
+  const mobileNavigation = window.matchMedia('(max-width: 840px)').matches;
   menuButton?.setAttribute('aria-expanded', 'false');
   menuButton?.setAttribute('aria-label', 'Abrir menu');
   nav.classList.remove('is-open');
-  if (window.matchMedia('(max-width: 840px)').matches) menuButton?.focus({ preventScroll: true });
+  if (mobileNavigation) {
+    const target = link.hash ? document.getElementById(link.hash.slice(1)) : null;
+    if (target) {
+      event.preventDefault();
+      if (!target.hasAttribute('tabindex')) target.tabIndex = -1;
+      window.history.pushState(null, '', link.hash);
+      target.focus({ preventScroll: true });
+      target.scrollIntoView({ block: 'start', behavior: 'instant' });
+    } else menuButton?.focus({ preventScroll: true });
+  }
 }));
 document.addEventListener('keydown', (event) => {
   if (event.key === 'Escape' && menuButton?.getAttribute('aria-expanded') === 'true') {
@@ -59,14 +69,13 @@ if (personalizedContact) {
   }
 }
 
-const HOMEPAGE_PRODUCT_LIMIT = 12;
 async function loadProducts() {
   const viewport=document.querySelector('#products-grid'); if(!viewport)return;
   const filterBar=document.querySelector('#products-filters'), sortSelect=document.querySelector('#products-sort');
   const checkoutUrl=(value)=>{try{const url=new URL(value);return url.protocol==='https:'&&(url.hostname==='kiwify.com.br'||url.hostname.endsWith('.kiwify.com.br'))?url:null}catch{return null}};
   const safeImage=(value)=>{try{const url=new URL(value,location.href);return url.origin===location.origin&&['http:','https:'].includes(url.protocol)?url:null}catch{return null}};
   const money=(value)=>typeof value==='number'&&Number.isFinite(value)?new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'}).format(value):'';
-  const labels={'cartoes-digitais':'Cart\u00f5es','livros-colorir':'Livros de colorir','calendarios-organizacao':'Calend\u00e1rios'};
+  const labels={'cartoes-digitais':'Cart\u00f5es','livros-colorir':'Livros de colorir','calendarios-organizacao':'Calend\u00e1rios p\u00f4ster','calendarios-mesa':'Calend\u00e1rios de mesa','planners-organizacao':'Planners e organiza\u00e7\u00e3o'};
   const displayName=(value)=>labels[value]||String(value||'').replace(/[-_]/g,' ').replace(/\b\p{L}/gu,(letter)=>letter.toLocaleUpperCase('pt-BR'));
   let products=[], activeCategory='all'; const dialog=document.querySelector('#featured-product-preview');
   const openDetails=(product,trigger)=>{if(!dialog)return;const area=dialog.querySelector('.featured-preview-image');area.replaceChildren();const src=safeImage(product.image);if(src){const picture=document.createElement('picture');const source=window.MimoProductData.responsiveImageSource(src.href);if(source){source.sizes='(max-width: 700px) 90vw, 45vw';picture.append(source)}const image=document.createElement('img');image.alt=product.imageAlt||product.name;image.decoding='async';picture.append(image);area.append(picture);image.src=src.href}
@@ -75,16 +84,28 @@ async function loadProducts() {
     contents.textContent=[included,files,format].filter(Boolean).join(' \u00b7 ');contents.hidden=!contents.textContent;dialog.querySelector('.featured-preview-price').textContent=money(product.price);
     const action=dialog.querySelector('.featured-preview-action');action.replaceChildren();const checkout=product.purchaseEnabled===true?checkoutUrl(product.checkoutUrl):null;if(checkout){const buy=document.createElement('a');buy.className='btn btn-primary';window.MimoProductData.setKiwifyCheckoutLink(buy,checkout.href,{productId:product.id,placement:'home_showcase'});buy.textContent='Comprar agora';action.append(buy)}dialog.showModal();dialog.querySelector('.featured-preview-close').focus();dialog.addEventListener('close',()=>trigger&&trigger.focus(),{once:true});};
   dialog?.querySelector('.featured-preview-close')?.addEventListener('click',()=>dialog.close());dialog?.addEventListener('click',(event)=>{if(event.target===dialog)dialog.close()});
-  const render=()=>{const ordered=products.filter(p=>activeCategory==='all'||p.category===activeCategory);if(sortSelect?.value==='price-asc')ordered.sort((a,b)=>a.price-b.price);else if(sortSelect?.value==='price-desc')ordered.sort((a,b)=>b.price-a.price);else ordered.sort((a,b)=>b.sourceOrder-a.sourceOrder);
-    const cards=ordered.map((product)=>{const card=document.createElement('article');card.className='card product-card';card.dataset.productId=product.id;const frame=document.createElement('div');frame.className='product-image-frame';const productUrl=`/produtos/${encodeURIComponent(product.id)}/`;const src=safeImage(product.image);
-      if(src){const imageLink=document.createElement('a');imageLink.className='product-image-link';imageLink.href=productUrl;imageLink.setAttribute('aria-label','Ver detalhes de '+product.name);const picture=document.createElement('picture');const source=window.MimoProductData.responsiveImageSource(src.href,[320,480,640,768]);if(source){source.sizes='(max-width: 700px) 90vw, (max-width: 1050px) 42vw, 25vw';picture.append(source)}const image=document.createElement('img');image.dataset.originalSrc=src.href;image.alt=product.imageAlt||product.name;image.loading='lazy';image.fetchPriority='low';image.decoding='async';image.addEventListener('error',()=>{frame.classList.add('is-image-error');frame.setAttribute('role','img');frame.setAttribute('aria-label','Imagem indispon\u00edvel: '+product.name);const error=document.createElement('span');error.className='product-image-error';error.textContent='Mockup indispon\u00edvel';frame.replaceChildren(error)},{once:true});picture.append(image);imageLink.append(picture);frame.append(imageLink)}else{frame.classList.add('is-image-error');const imageLink=document.createElement('a');imageLink.className='product-image-link';imageLink.href=productUrl;imageLink.setAttribute('aria-label','Ver detalhes de '+product.name);const error=document.createElement('span');error.className='product-image-error';error.textContent='Mockup n\u00e3o cadastrado';imageLink.append(error);frame.append(imageLink)}
-      const info=document.createElement('div');info.className='product-info';const category=document.createElement('span');category.className='product-category';category.textContent=displayName(product.category);const title=document.createElement('h3');const titleLink=document.createElement('a');titleLink.className='product-title-link';titleLink.href=productUrl;titleLink.textContent=product.name;title.append(titleLink);const description=document.createElement('p');description.className='product-description';description.textContent=product.shortDescription||product.description||'';info.append(category,title,description);
-      if(typeof product.format==='string'&&product.format.trim()){const item=document.createElement('p');item.className='product-format';item.textContent=product.format.trim();info.append(item)}else if(['cartoes-digitais','livros-colorir'].includes(product.category)){const item=document.createElement('p');item.className='product-format';item.textContent='Produto digital';info.append(item)}
-      const price=document.createElement('p');price.className='product-price';price.textContent=money(product.price);const actions=document.createElement('div');actions.className='product-actions';const buyUrl=product.purchaseEnabled===true?checkoutUrl(product.checkoutUrl):null;
-      if(buyUrl){const buy=document.createElement('a');buy.className='product-link product-checkout-link';window.MimoProductData.setKiwifyCheckoutLink(buy,buyUrl.href,{productId:product.id,placement:'home_showcase'});buy.textContent='Comprar agora';actions.append(buy)}
-      const details=document.createElement('a');details.className='product-link product-preview-link';details.href=productUrl;details.textContent='Ver detalhes';details.setAttribute('aria-label','Ver detalhes de '+product.name);actions.append(details);info.append(price,actions);card.append(frame,info);return card});viewport.replaceChildren(...cards);viewport.querySelectorAll('img[data-original-src]').forEach(image=>{image.src=image.dataset.originalSrc;delete image.dataset.originalSrc});viewport.setAttribute('aria-busy','false')};
-  try{const response=await fetch('/data/products.json');if(!response.ok)throw Error('products request failed');const data=await response.json();if(!Array.isArray(data))throw Error('invalid products');const published=window.MimoProductData.displayable(data.filter(p=>p?.status==='published'&&p.purchaseEnabled===true&&checkoutUrl(p.checkoutUrl)));products=published.slice(0,HOMEPAGE_PRODUCT_LIMIT).map((p,index)=>({...p,sourceOrder:index}));window.mimoProducts=data;
-    const categoryGrid=document.querySelector('#homepage-categories');if(categoryGrid){const available=new Set(products.map(p=>p.category));const shortcuts=[{title:'Calendários',category:'calendarios-organizacao',icon:'▦',tone:'calendar'},{title:'Planners e organização',comingSoon:true,icon:'✎',tone:'planner'},{title:'Cartões digitais',category:'cartoes-digitais',icon:'♡',tone:'cards'},{title:'Livros de colorir',category:'livros-colorir',icon:'✿',tone:'coloring'},{title:'Personalizados',href:'/contato',icon:'✳',tone:'custom'}];const cards=shortcuts.filter(item=>item.comingSoon||item.href||available.has(item.category)).map(item=>{const link=document.createElement(item.comingSoon?'div':'a');link.className=`category-shortcut category-shortcut-${item.tone}${item.comingSoon?' is-coming-soon':''}`;if(item.href)link.href=item.href;else if(item.category)link.href=`/catalogo?categoria=${encodeURIComponent(item.category)}`;if(item.comingSoon){link.setAttribute('aria-label',`${item.title}, em breve`);link.setAttribute('aria-disabled','true')}else link.setAttribute('aria-label',item.href?`${item.title}: solicitar um produto personalizado. Fale conosco`:`Explorar ${item.title}`);const icon=document.createElement('span');icon.className='category-shortcut-icon';icon.setAttribute('aria-hidden','true');icon.textContent=item.icon;const title=document.createElement('span');title.className='category-shortcut-title';title.textContent=item.title;link.append(icon,title);if(item.comingSoon){const status=document.createElement('span');status.className='category-shortcut-status';status.textContent='Em breve';link.append(status)}return link});categoryGrid.replaceChildren(...cards)}
+  const render=()=>{
+    const ordered=products.filter((product)=>activeCategory==='all'||product.category===activeCategory);
+    if(sortSelect?.value==='price-asc')ordered.sort((a,b)=>a.price-b.price);
+    else if(sortSelect?.value==='price-desc')ordered.sort((a,b)=>b.price-a.price);
+    else ordered.sort((a,b)=>b.sourceOrder-a.sourceOrder);
+    const cards=ordered.map((product)=>window.MimoProductData.createEditorialCard(product,{className:'editorial-product-card product-card',categoryLabel:displayName(product.category),placement:'home_showcase'})).filter(Boolean);
+    viewport.replaceChildren(...cards);
+    viewport.setAttribute('aria-busy','false');
+  };
+  try{const response=await fetch('/data/products.json');if(!response.ok)throw Error('products request failed');const data=await response.json();if(!Array.isArray(data))throw Error('invalid products');const visible=data.filter(p=>['published','coming-soon'].includes(p?.status)&&(p.status==='coming-soon'||(p.purchaseEnabled===true&&checkoutUrl(p.checkoutUrl))));products=window.MimoProductData.displayable(visible).map((p,index)=>({...p,sourceOrder:index}));window.mimoProducts=data;
+    const astralBook=data.find((product)=>product?.id==='mimo-astral-livro-de-colorir');
+    const astralPrice=document.querySelector('#astral-book-price'),astralStatus=document.querySelector('#astral-book-status'),astralAction=document.querySelector('#astral-book-action');
+    if(astralBook&&astralPrice&&astralStatus&&astralAction){
+      astralPrice.textContent=money(astralBook.price);
+      const astralCheckout=astralBook.status==='published'&&astralBook.purchaseEnabled===true?checkoutUrl(astralBook.checkoutUrl):null;
+      const available=Boolean(astralCheckout);
+      astralStatus.textContent=available?'Disponível no catálogo':'Indisponível';
+      astralStatus.dataset.status=available?'published':'unavailable';
+      astralAction.replaceChildren();
+      if(astralCheckout){const buy=document.createElement('a');buy.className='astral-home-buy';window.MimoProductData.setKiwifyCheckoutLink(buy,astralCheckout.href,{productId:astralBook.id,placement:'homepage_astral_feature'});buy.textContent='Conhecer o livro';astralAction.append(buy)}
+    }
+    const categoryGrid=document.querySelector('#homepage-categories');if(categoryGrid){const available=new Set(data.filter(p=>['published','coming-soon'].includes(p.status)).map(p=>p.category));const shortcuts=[{title:'Calendários',category:'calendarios-organizacao',icon:'▦',tone:'calendar'},{title:'Planners e organização',category:'planners-organizacao',icon:'✎',tone:'planner'},{title:'Cartões digitais',category:'cartoes-digitais',icon:'♡',tone:'cards'},{title:'Livros de colorir',category:'livros-colorir',icon:'✿',tone:'coloring'},{title:'Personalizados',href:'/contato',icon:'✳',tone:'custom'}];const cards=shortcuts.filter(item=>item.comingSoon||item.href||available.has(item.category)).map(item=>{const link=document.createElement(item.comingSoon?'div':'a');link.className=`category-shortcut category-shortcut-${item.tone}${item.comingSoon?' is-coming-soon':''}`;if(item.href)link.href=item.href;else if(item.category)link.href=`/catalogo?categoria=${encodeURIComponent(item.category)}`;if(item.comingSoon){link.setAttribute('aria-label',`${item.title}, em breve`);link.setAttribute('aria-disabled','true')}else link.setAttribute('aria-label',item.href?`${item.title}: solicitar um produto personalizado. Fale conosco`:`Explorar ${item.title}`);const icon=document.createElement('span');icon.className='category-shortcut-icon';icon.setAttribute('aria-hidden','true');icon.textContent=item.icon;const title=document.createElement('span');title.className='category-shortcut-title';title.textContent=item.title;link.append(icon,title);if(item.comingSoon){const status=document.createElement('span');status.className='category-shortcut-status';status.textContent='Em breve';link.append(status)}return link});categoryGrid.replaceChildren(...cards)}
     if(filterBar){const categories=[...new Set(products.map(p=>p.category))];const makeFilter=(id,label)=>{const button=document.createElement('button');button.type='button';button.className='products-filter';button.textContent=label;button.setAttribute('aria-pressed',String(activeCategory===id));button.addEventListener('click',()=>{activeCategory=id;filterBar.querySelectorAll('button').forEach(item=>item.setAttribute('aria-pressed',String(item===button)));render()});return button};filterBar.replaceChildren(makeFilter('all','Todos'),...categories.map(id=>makeFilter(id,displayName(id))));filterBar.hidden=false}
     sortSelect?.addEventListener('change',render);render();
   }catch(error){console.error('A vitrine n\u00e3o p\u00f4de carregar os produtos.',error);viewport.setAttribute('aria-busy','false');viewport.replaceChildren(Object.assign(document.createElement('p'),{className:'products-loading',textContent:'N\u00e3o foi poss\u00edvel carregar os produtos.'}))}

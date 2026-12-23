@@ -32,7 +32,7 @@
   <link rel="stylesheet" href="css/homepage-v2.css">
 </head>
 <body class="home-v2">
-  <div class="announcement-bar"><span>Pequenos mimos, muitas possibilidades</span><a href="#produtos">Veja os produtos <span aria-hidden="true">↗</span></a></div>
+  <aside class="announcement-bar" aria-label="Aviso da loja"><span>Pequenos mimos, muitas possibilidades</span><a href="#produtos">Veja os produtos <span aria-hidden="true">↗</span></a></aside>
   <header class="site-header home-header">
     <div class="container header-inner">
       <a class="brand" href="#inicio" aria-label="Mimo Digital, início"><img src="assets/images/brand/mimo/logo1.webp" srcset="/assets/images/brand/mimo/optimized/logo1-320.webp 320w, /assets/images/brand/mimo/optimized/logo1-480.webp 480w, /assets/images/brand/mimo/optimized/logo1-640.webp 640w" sizes="(max-width: 700px) 150px, 166px" alt="Mimo Digital — Arquivos Criativos" width="1536" height="1024"></a>
@@ -77,7 +77,7 @@
           <span class="store-benefit-decoration store-benefit-decoration-left" aria-hidden="true">✿</span>
           <ul class="store-benefit-grid">
             <li class="store-benefit"><span class="store-benefit-icon" aria-hidden="true">▧</span><div><h2>Arquivos digitais</h2><p>Para imprimir ou usar digitalmente, conforme cada arquivo.</p></div></li>
-            <li class="store-benefit"><span class="store-benefit-icon" aria-hidden="true">↗</span><div><h2>Sem envio físico</h2><p>Você recebe seus arquivos digitalmente, sem esperar entrega.</p></div></li>
+            <li class="store-benefit"><span class="store-benefit-icon" aria-hidden="true">↗</span><div><h2>Sem envio físico</h2><p>Você recebe seus arquivos digitalmente, conforme as instruções da oferta.</p></div></li>
             <li class="store-benefit"><span class="store-benefit-icon" aria-hidden="true">✳</span><div><h2>Feito com criatividade</h2><p>Produtos autorais com atenção aos detalhes.</p></div></li>
             <li class="store-benefit"><span class="store-benefit-icon" aria-hidden="true">✎</span><div><h2>Personalização</h2><p>Possibilidade de solicitar produtos personalizados.</p></div></li>
           </ul>
@@ -87,7 +87,7 @@
 
     <section id="novidades" class="launch-section" aria-labelledby="launch-section-title">
       <div class="container launch-container">
-        <header class="section-heading-v2 launch-heading"><p class="eyebrow">Acabou de sair do nosso cantinho criativo</p><h2 id="launch-section-title">Lançamentos da Mimo Digital</h2></header>
+        <header class="section-heading-v2 launch-heading"><p class="eyebrow">Criações para descobrir no nosso cantinho criativo</p><h2 id="launch-section-title">Lançamentos da Mimo Digital</h2></header>
         <div id="campaign-carousel" class="campaign-carousel" role="region" aria-roledescription="carrossel" aria-label="Lançamentos e novidades">
           <div id="campaign-slides" class="campaign-slides" aria-live="polite"><p class="campaign-loading" role="status">Carregando novidades...</p></div>
           <div id="campaign-controls" class="campaign-controls" hidden></div>
@@ -98,17 +98,31 @@
     <section id="mimo-astral-destaque" class="astral-home-feature section" aria-labelledby="astral-home-title">
       <div class="container astral-home-feature-inner">
         <div class="astral-home-copy">
-          <p class="astral-home-eyebrow">UM UNIVERSO DE POSSIBILIDADES</p>
+          <p class="astral-home-brand"><img src="/assets/astral/logos/mimo-digital.webp" alt="" width="782" height="706" loading="lazy" decoding="async"><span>Mimo Astral</span></p>
+          <p class="astral-home-eyebrow">Um universo de possibilidades</p>
           <h2 id="astral-home-title">Descubra seu universo nas estrelas</h2>
-          <p>O que o Sol, a Lua e o Ascendente representam no seu mapa astral? Explore gratuitamente seu universo e descubra uma nova forma de se conectar com a criatividade.</p>
+          <p>Conheça seu Sol, sua Lua e seu Ascendente com a calculadora astral gratuita.</p>
           <a class="astral-home-primary" href="/mimo-astral/">Descobrir meu universo astral</a>
+          <p class="astral-home-free-note"><span aria-hidden="true">✦</span> Calculadora astral gratuita</p>
         </div>
-        <div class="astral-home-book" aria-label="Livro de colorir Mimo Astral em breve">
-          <p class="astral-home-eyebrow">MIMO ASTRAL</p>
-          <h3>Transforme seu universo em arte</h3>
-          <p>Conheça o livro de colorir Mimo Astral, uma experiência criativa inspirada nos doze signos e no universo celestial.</p>
-          <p class="astral-home-price">R$ 24,90</p>
-          <span class="astral-home-soon">Em breve</span>
+
+        <figure class="astral-home-book-art">
+          <a href="/produtos/mimo-astral-livro-de-colorir/" aria-label="Conhecer o livro Mimo Astral — Seu Universo nas Estrelas">
+            <picture>
+              <source type="image/webp" srcset="/assets/images/products/coloring-books/optimized/mimo-astral-livro-de-colorir-mockup-320.webp 320w, /assets/images/products/coloring-books/optimized/mimo-astral-livro-de-colorir-mockup-480.webp 480w, /assets/images/products/coloring-books/optimized/mimo-astral-livro-de-colorir-mockup-640.webp 640w, /assets/images/products/coloring-books/optimized/mimo-astral-livro-de-colorir-mockup-768.webp 768w" sizes="(max-width: 680px) 76vw, (max-width: 1000px) 42vw, 31vw">
+              <img src="/assets/images/products/coloring-books/mimo-astral-livro-de-colorir-mockup.webp" alt="Mockup oficial do livro Mimo Astral, com capa, páginas para colorir e cartas dos signos" width="1200" height="1200" loading="lazy" decoding="async">
+            </picture>
+          </a>
+          <figcaption>Seu universo nas estrelas, pronto para colorir</figcaption>
+        </figure>
+
+        <div class="astral-home-book-copy" aria-labelledby="astral-book-title">
+          <p class="astral-home-eyebrow">Livro de colorir</p>
+          <h3 id="astral-book-title">Transforme seu universo em arte</h3>
+          <p>Uma experiência criativa para colorir inspirada no universo astral e nos signos do zodíaco.</p>
+          <p class="astral-home-price" id="astral-book-price" aria-live="polite"></p>
+          <p class="astral-home-status" id="astral-book-status" role="status">Disponível no catálogo</p>
+          <div id="astral-book-action"></div>
           <p class="astral-home-signature">Misticismo com uma pitada de caos.</p>
         </div>
       </div>
@@ -117,7 +131,7 @@
     <section id="categorias" class="category-v2 section" aria-labelledby="categories-title">
       <div class="container">
         <header class="section-heading-v2"><p class="eyebrow">Escolha o seu caminho</p><h2 id="categories-title">Qual vai ser seu mimo de hoje?</h2><p>Um presente para alguém, uma pausa para colorir ou um plano para os próximos dias.</p></header>
-        <div id="homepage-categories" class="category-showcase-grid category-v2-grid" aria-label="Atalhos de categorias e serviços"></div>
+        <div id="homepage-categories" class="category-showcase-grid category-v2-grid" role="group" aria-label="Atalhos de categorias e serviços"></div>
       </div>
     </section>
 
@@ -160,20 +174,40 @@
         <div class="personalized-v2-copy">
           <p class="eyebrow">Criações sob encomenda</p>
           <h2 id="personalized-v2-title">Sua ideia vira um mimo.</h2>
-          <p class="personalized-v2-description">Tem uma ideia especial? A gente transforma em arte. Criamos produtos digitais personalizados para presentear, organizar e celebrar momentos do seu jeito.</p>
+          <p class="personalized-v2-description">Tem uma ideia especial? A Mimo transforma suas referências e histórias em criações digitais feitas com carinho.</p>
           <ul class="personalized-v2-services" aria-label="Servi&ccedil;os personalizados oferecidos">
-            <li>Cart&otilde;es personalizados</li><li>Livros de colorir personalizados</li><li>Calend&aacute;rios</li><li>Artes digitais</li><li>Ensaios fotogr&aacute;ficos com intelig&ecirc;ncia artificial</li>
+            <li>Cart&otilde;es personalizados</li><li>Artes e materiais criativos</li><li>Livros de colorir personalizados</li><li>Planners e calend&aacute;rios</li>
           </ul>
+          <ol class="personalized-v2-process" aria-label="Como funciona uma encomenda personalizada">
+            <li><span>01</span> Conte sua ideia pelo WhatsApp.</li>
+            <li><span>02</span> A Mimo avalia a viabilidade e prepara um or&ccedil;amento com escopo, valor, prazo, formatos e ajustes.</li>
+            <li><span>03</span> A encomenda come&ccedil;a depois que os detalhes forem combinados.</li>
+          </ol>
           <a class="btn btn-primary personalized-v2-cta" href="https://api.whatsapp.com/send/?phone=5513991065598&amp;text=Ol%C3%A1%21+Gostaria+de+pedir+um+or%C3%A7amento+para+um+servi%C3%A7o+personalizado+do+Mimo+Digital.&amp;type=phone_number&amp;app_absent=0" target="_blank" rel="noopener noreferrer">Quero meu mimo personalizado <span aria-hidden="true">↗</span></a>
-          <p class="personalized-v2-quote-note">Cada or&ccedil;amento &eacute; feito para a ideia: escopo e valor s&atilde;o definidos ap&oacute;s avalia&ccedil;&atilde;o; prazo e ajustes s&atilde;o combinados antes da contrata&ccedil;&atilde;o.</p>
+          <p class="personalized-v2-privacy-note">Se a ideia envolver fotografias, <a href="/privacidade#privacy-custom-data">consulte as orienta&ccedil;&otilde;es de privacidade</a> e combine os detalhes antes de envi&aacute;-las.</p>
         </div>
-        <div class="personalized-v2-art" role="group" aria-label="Exemplos de criações digitais da Mimo">
+        <div class="personalized-v2-art" role="group" aria-label="Mockups de produtos e formatos criativos da Mimo Digital">
+          <p class="personalized-v2-examples-label">Refer&ecirc;ncias visuais de produtos e formatos</p>
           <span class="personalized-v2-paper-shape" aria-hidden="true"></span>
-          <p class="personalized-v2-examples-label">Trabalhos reais do cat&aacute;logo</p>
-          <figure class="personalized-v2-sample personalized-v2-sample-calendar"><picture><source type="image/webp" srcset="assets/images/products/calendars/optimized/calendario-alma-praiana-2027-320.webp 320w, assets/images/products/calendars/optimized/calendario-alma-praiana-2027-480.webp 480w, assets/images/products/calendars/optimized/calendario-alma-praiana-2027-640.webp 640w, assets/images/products/calendars/optimized/calendario-alma-praiana-2027-768.webp 768w, assets/images/products/calendars/optimized/calendario-alma-praiana-2027-960.webp 960w" sizes="(max-width: 700px) 46vw, (max-width: 900px) 258px, 285px"><img src="assets/images/products/calendars/calendario-alma-praiana-2027.webp" alt="Mockup do Calendário Pôster 2027 Alma Praiana" width="1024" height="1536" loading="lazy" decoding="async"></picture><figcaption>Alma Praiana 2027</figcaption></figure>
-          <figure class="personalized-v2-sample personalized-v2-sample-book"><picture><source type="image/webp" srcset="assets/images/products/coloring-books/optimized/jardim-cosmico-mockup-320.webp 320w, assets/images/products/coloring-books/optimized/jardim-cosmico-mockup-480.webp 480w, assets/images/products/coloring-books/optimized/jardim-cosmico-mockup-640.webp 640w, assets/images/products/coloring-books/optimized/jardim-cosmico-mockup-768.webp 768w, assets/images/products/coloring-books/optimized/jardim-cosmico-mockup-960.webp 960w" sizes="(max-width: 700px) 38vw, (max-width: 900px) 213px, 236px"><img src="assets/images/products/coloring-books/jardim-cosmico-mockup.webp" alt="Mockup do livro de colorir Jardim Cósmico" width="1000" height="750" loading="lazy" decoding="async"></picture><figcaption>Jardim C&oacute;smico</figcaption></figure>
-          <figure class="personalized-v2-sample personalized-v2-sample-card"><picture><source type="image/webp" srcset="assets/images/products/cards/optimized/natal-em-aquarela-mockup-320.webp 320w, assets/images/products/cards/optimized/natal-em-aquarela-mockup-480.webp 480w, assets/images/products/cards/optimized/natal-em-aquarela-mockup-640.webp 640w, assets/images/products/cards/optimized/natal-em-aquarela-mockup-768.webp 768w" sizes="(max-width: 700px) 37vw, (max-width: 900px) 207px, 229px"><img src="assets/images/products/cards/natal-em-aquarela-mockup.webp" alt="Mockup de cartões digitais Natal em Aquarela" width="800" height="1000" loading="lazy" decoding="async"></picture><figcaption>Natal em Aquarela</figcaption></figure>
-          <span class="personalized-v2-sticker" aria-hidden="true">feito<br>com carinho</span>
+          <div class="personalized-v2-idea-board">
+            <figure class="personalized-v2-sample personalized-v2-sample-art">
+              <img src="/assets/images/categories/personalizado.webp" alt="Ilustra&ccedil;&atilde;o criativa de uma girafa com &oacute;culos e chiclete sobre fundo listrado" width="1122" height="1402" loading="lazy" decoding="async">
+              <figcaption>Artes e materiais criativos</figcaption>
+            </figure>
+            <figure class="personalized-v2-sample personalized-v2-sample-sementinha">
+              <picture><source type="image/webp" srcset="/assets/images/products/coloring-books/optimized/a-sementinha-que-nao-tinha-pressa-mockup-320.webp 320w, /assets/images/products/coloring-books/optimized/a-sementinha-que-nao-tinha-pressa-mockup-480.webp 480w, /assets/images/products/coloring-books/optimized/a-sementinha-que-nao-tinha-pressa-mockup-640.webp 640w, /assets/images/products/coloring-books/optimized/a-sementinha-que-nao-tinha-pressa-mockup-768.webp 768w" sizes="(max-width: 560px) 40vw, (max-width: 900px) 30vw, 17vw"><img src="/assets/images/products/coloring-books/a-sementinha-que-nao-tinha-pressa-mockup.webp" alt="Mockup oficial do livro A Sementinha que N&atilde;o Tinha Pressa, com capa e exemplos de p&aacute;ginas para colorir" width="1200" height="1200" loading="lazy" decoding="async"></picture>
+              <figcaption>Livros de colorir</figcaption>
+            </figure>
+            <figure class="personalized-v2-sample personalized-v2-sample-women">
+              <picture><source type="image/webp" srcset="/assets/images/products/coloring-books/optimized/mulheres-tecnologia-mockup-320.webp 320w, /assets/images/products/coloring-books/optimized/mulheres-tecnologia-mockup-480.webp 480w, /assets/images/products/coloring-books/optimized/mulheres-tecnologia-mockup-640.webp 640w, /assets/images/products/coloring-books/optimized/mulheres-tecnologia-mockup-768.webp 768w" sizes="(max-width: 560px) 40vw, (max-width: 900px) 30vw, 17vw"><img src="/assets/images/products/coloring-books/mulheres-tecnologia-mockup.webp" alt="Mockup oficial do livro Mulheres que Coloriram a Tecnologia, com capa e p&aacute;ginas ilustradas" width="1254" height="1254" loading="lazy" decoding="async"></picture>
+              <figcaption>Hist&oacute;rias para colorir</figcaption>
+            </figure>
+            <figure class="personalized-v2-sample personalized-v2-sample-planner">
+              <picture><source type="image/webp" srcset="/assets/images/products/planners/optimized/planner-semanal-mimo-organiza-minha-semana-mockup-320.webp 320w, /assets/images/products/planners/optimized/planner-semanal-mimo-organiza-minha-semana-mockup-480.webp 480w, /assets/images/products/planners/optimized/planner-semanal-mimo-organiza-minha-semana-mockup-640.webp 640w, /assets/images/products/planners/optimized/planner-semanal-mimo-organiza-minha-semana-mockup-768.webp 768w" sizes="(max-width: 560px) 40vw, (max-width: 900px) 30vw, 17vw"><img src="/assets/images/products/planners/planner-semanal-mimo-organiza-minha-semana-mockup.webp" alt="Mockup oficial do Planner Mimo Organiza — Minha Semana, com p&aacute;ginas de planejamento semanal" width="1200" height="1200" loading="lazy" decoding="async"></picture>
+              <figcaption>Planners e organiza&ccedil;&atilde;o</figcaption>
+            </figure>
+          </div>
+          <p class="personalized-v2-examples-note">Os mockups mostram produtos da Mimo e possibilidades criativas. N&atilde;o representam necessariamente encomendas de clientes.</p>
         </div>
       </div>
     </section>
@@ -241,9 +275,9 @@
                 <span class="newsletter-stamp" aria-hidden="true">♡</span>
                 <div class="newsletter-copy">
                   <h2 id="newsletter-title">Cartinhas do ateliê</h2>
-                  <p class="newsletter-subtitle">Um pouquinho de criatividade na sua caixa de entrada.</p>
-                  <p class="newsletter-description">De vez em quando, vou compartilhar novidades, lançamentos, inspirações e um pouquinho dos bastidores da Mimo com você.</p>
-                  <p class="newsletter-note"><span aria-hidden="true">♡</span> Com carinho e sem spam.</p>
+                  <p class="newsletter-subtitle">Novidades, ideias criativas e bastidores do ateliê.</p>
+                  <p class="newsletter-description">Acompanhe lançamentos da Mimo Digital, inspirações para seus projetos e um pouco do processo de criação. As mensagens não seguem uma frequência definida.</p>
+                  <p class="newsletter-note"><span aria-hidden="true">♡</span> Cancele sua inscrição quando quiser.</p>
                 </div>
                 <div class="newsletter-form-area">
         <div id="sib-form-container" class="sib-form-container">
@@ -268,7 +302,7 @@
               </div>
               <button class="btn btn-primary newsletter-submit sib-form-block__button sib-form-block__button-with-loader" type="submit">
                 <svg class="progress-indicator__icon sib-hide-loader-icon" viewBox="0 0 512 512" aria-hidden="true"><path d="M460 374l-21-12c-6-3-8-10-5-16 30-60 28-132-5-190-34-58-95-96-162-100-7 0-12-5-12-12V20c0-7 6-12 13-12 84 4 160 51 202 124 42 73 44 162 6 237-3 6-11 8-16 5z"/></svg>
-                <span>Quero receber ♡</span>
+                <span>Quero receber novidades ♡</span>
               </button>
             </div>
             <div class="sib-optin sib-form-block" data-required="true">

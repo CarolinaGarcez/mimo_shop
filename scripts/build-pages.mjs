@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { closeSync, existsSync, mkdirSync, openSync, readdirSync, readFileSync, readSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -42,6 +42,10 @@ const sourceFiles = [
   'index.html',
   'mimo-astral/index.html',
   'assets/astral/backgrounds/galaxia.webp',
+  'assets/astral/celestial/mandala-zodiacal-480.webp',
+  'assets/astral/celestial/mandala-zodiacal-768.webp',
+  'assets/astral/celestial/mandala-zodiacal-1024.webp',
+  'assets/astral/logos/mimo-digital.webp',
   'mimo-astral/signos/index.html',
   'mimo-astral/signos/aries/index.html',
   'mimo-astral/signos/touro/index.html',
@@ -76,6 +80,7 @@ const sourceFiles = [
   'js/store/campaigns/campaign-carousel.js',
   'js/main.js',
   'js/store/products/product-data.js',
+  'js/store/products/product-gallery.js',
   'js/astral/services/city-data.js',
   'js/astral/services/sign-content.js',
   'js/astral/services/asset-catalog.js',
@@ -96,6 +101,7 @@ const sourceFiles = [
   'assets/images/backgrounds/banner.webp',
   'assets/images/backgrounds/banner.webp',
   'assets/images/backgrounds/banner_footer.webp',
+  'assets/images/mimo-astral-banner-bg.webp',
   'assets/images/categories/calendario.webp',
   'assets/images/categories/cartao_natal.webp',
   'assets/images/categories/livro.webp',
@@ -109,12 +115,12 @@ const sourceFiles = [
   'assets/images/illustrations/lotus.webp',
   'assets/images/illustrations/Adesivo de flor.webp',
   'assets/images/brand/mimo/logo1.webp',
+  'assets/images/brand/vira-mato/logo-completa-transparente.webp',
   'assets/images/brand/mimo/principal.webp',
   'assets/images/products/cards/natal-em-aquarela-mockup.webp',
   'assets/images/products/cards/natal-em-aquarela-preview.webp',
   'assets/images/products/cards/natal-biscoitinhos-mockup.webp',
   'assets/images/products/cards/natal-biscoitinhos-preview.webp',
-  'assets/images/products/cards/natal-13-esperanca-mockup.webp',
   'assets/images/products/cards/natal-13-esperanca-preview.webp',
   'assets/images/products/cards/luz-primeiro-natal-mockup.webp',
   'assets/images/products/cards/luz-primeiro-natal-preview.webp',
@@ -127,6 +133,12 @@ const sourceFiles = [
   'assets/images/products/coloring-books/mulheres-tecnologia-mockup.webp',
   'assets/images/products/coloring-books/natal-pequenas-coisas-mockup.webp',
   'assets/images/products/coloring-books/natal-pequenas-coisas-preview.webp',
+  'assets/images/products/coloring-books/a-sementinha-que-nao-tinha-pressa-mockup.webp',
+  'assets/images/products/coloring-books/mimo-astral-livro-de-colorir-mockup.webp',
+  'assets/images/products/calendars/calendario-mesa-alma-praiana-2027-mockup.webp',
+  'assets/images/products/calendars/calendario-mesa-universo-mistico-2027-mockup.webp',
+  'assets/images/products/planners/planner-de-mesa-essencial-mockup.webp',
+  'assets/images/products/planners/planner-semanal-mimo-organiza-minha-semana-mockup.webp',
   'assets/fonts/young-serif-latin.woff2',
   'assets/fonts/space-grotesk-latin.woff2',
   'assets/fonts/henny-penny-latin.woff2',
@@ -139,6 +151,7 @@ const sourceFiles = [
   'assets/images/backgrounds/optimized/banner-640.webp',
   'assets/images/backgrounds/optimized/banner-960.webp',
   'assets/images/backgrounds/optimized/Fundo-960.webp',
+  'assets/images/backgrounds/optimized/Fundo-640.webp',
   'assets/images/brand/mimo/optimized/logo1-320.webp',
   'assets/images/brand/mimo/optimized/logo1-480.webp',
   'assets/images/brand/mimo/optimized/logo1-640.webp',
@@ -156,8 +169,6 @@ const sourceFiles = [
   'assets/images/products/cards/optimized/natal-em-aquarela-mockup-640.webp',
   'assets/images/products/cards/optimized/natal-biscoitinhos-mockup-320.webp',
   'assets/images/products/cards/optimized/natal-biscoitinhos-mockup-640.webp',
-  'assets/images/products/cards/optimized/natal-13-esperanca-mockup-320.webp',
-  'assets/images/products/cards/optimized/natal-13-esperanca-mockup-640.webp',
   'assets/images/products/cards/optimized/luz-primeiro-natal-mockup-320.webp',
   'assets/images/products/cards/optimized/luz-primeiro-natal-mockup-640.webp',
   'assets/images/products/coloring-books/optimized/jardim-cosmico-mockup-320.webp',
@@ -180,12 +191,17 @@ try {
   console.error('Pages build failed: data/products.json is not valid JSON');
   process.exit(1);
 }
-const responsiveProductImages = [...new Set(productImageRecords.map((product) => product?.image).filter(Boolean))]
+const responsiveProductImages = [...new Set(productImageRecords.flatMap((product) => [
+  product?.image,
+  ...(Array.isArray(product?.previewImages) ? product.previewImages : []),
+].filter(Boolean)))]
   .flatMap((image) => {
     const base = image.replace(/^assets\/images\//, '').replace(/\.[^.]+$/, '');
     const directory = base.slice(0, base.lastIndexOf('/'));
     const filename = base.slice(base.lastIndexOf('/') + 1);
-    return responsiveWidths.map((width) => `assets/images/${directory}/optimized/${filename}-${width}.webp`);
+    return responsiveWidths
+      .map((width) => `assets/images/${directory}/optimized/${filename}-${width}.webp`)
+      .filter((variant) => existsSync(sourcePath(variant)));
   });
 let cityCountryFiles = [];
 let astralAssetFiles = [];
@@ -267,6 +283,19 @@ function listFiles(directory, base = directory) {
   return result.sort();
 }
 
+function hasPrivateProductArchiveSignature(filePath) {
+  const descriptor = openSync(filePath, 'r');
+  try {
+    const header = Buffer.alloc(8);
+    const read = readSync(descriptor, header, 0, header.length, 0);
+    return (read >= 5 && header.subarray(0, 5).toString('ascii') === '%PDF-') ||
+      (read >= 4 && header[0] === 0x50 && header[1] === 0x4b &&
+        ((header[2] === 0x03 && header[3] === 0x04) || (header[2] === 0x05 && header[3] === 0x06) || (header[2] === 0x07 && header[3] === 0x08)));
+  } finally {
+    closeSync(descriptor);
+  }
+}
+
 function hasExactSourcePath(relativePath) {
   let current = sourcePath(relativePath);
   if (existsSync(current) && statSync(current).isFile()) return true;
@@ -286,8 +315,45 @@ function hasExactSourcePath(relativePath) {
   */
 }
 
+function validateProductImage(relativePath, owner) {
+  const bytes = readFileSync(sourcePath(relativePath));
+  const failImage = () => fail(`image ${relativePath} for ${owner} must be a non-empty, intact WebP with positive dimensions`);
+  if (bytes.length < 30 || bytes.toString('ascii', 0, 4) !== 'RIFF' || bytes.toString('ascii', 8, 12) !== 'WEBP' || bytes.readUInt32LE(4) + 8 !== bytes.length) failImage();
+
+  let width = 0;
+  let height = 0;
+  for (let offset = 12; offset + 8 <= bytes.length;) {
+    const chunkType = bytes.toString('ascii', offset, offset + 4);
+    const chunkSize = bytes.readUInt32LE(offset + 4);
+    const dataOffset = offset + 8;
+    if (dataOffset + chunkSize > bytes.length) failImage();
+    if (chunkType === 'VP8X' && chunkSize >= 10) {
+      width = 1 + bytes.readUIntLE(dataOffset + 4, 3);
+      height = 1 + bytes.readUIntLE(dataOffset + 7, 3);
+      break;
+    }
+    if (chunkType === 'VP8L' && chunkSize >= 5 && bytes[dataOffset] === 0x2f) {
+      width = 1 + bytes[dataOffset + 1] + ((bytes[dataOffset + 2] & 0x3f) << 8);
+      height = 1 + (bytes[dataOffset + 2] >> 6) + (bytes[dataOffset + 3] << 2) + ((bytes[dataOffset + 4] & 0x0f) << 10);
+      break;
+    }
+    if (chunkType === 'VP8 ' && chunkSize >= 10 && bytes[dataOffset + 3] === 0x9d && bytes[dataOffset + 4] === 0x01 && bytes[dataOffset + 5] === 0x2a) {
+      width = bytes.readUInt16LE(dataOffset + 6) & 0x3fff;
+      height = bytes.readUInt16LE(dataOffset + 8) & 0x3fff;
+      break;
+    }
+    offset = dataOffset + chunkSize + (chunkSize & 1);
+  }
+  if (!width || !height) failImage();
+  return { width, height, bytes: bytes.length };
+}
+
 function readSource(relativePath) {
-  return readFileSync(sourcePath(relativePath), 'utf8');
+  try {
+    return new TextDecoder('utf-8', { fatal: true }).decode(readFileSync(sourcePath(relativePath)));
+  } catch {
+    fail(`${relativePath} must contain valid UTF-8 text`);
+  }
 }
 
 const missingSources = sourceFiles.filter((file) => !hasExactSourcePath(file));
@@ -354,24 +420,18 @@ try {
   fail('data/campaigns.json is not valid JSON');
 }
 if (!Array.isArray(campaigns)) fail('data/campaigns.json must contain a campaign array');
+const campaignIds = new Set();
 for (const campaign of campaigns) {
-  const campaignImages = Array.isArray(campaign?.images)
-    ? campaign.images.map((image) => image?.src)
-    : [campaign?.image];
-  if (!campaign || typeof campaign.id !== 'string' || typeof campaign.title !== 'string' ||
-      !campaignImages.length || campaignImages.some((image) => typeof image !== 'string') || !Array.isArray(campaign.benefits) ||
-      typeof campaign.buttonHref !== 'string' || !campaign.buttonHref.startsWith('/catalogo')) {
-    fail('every campaign must provide an id, title, at least one image, benefits and a catalog destination');
+  if (!campaign || typeof campaign.id !== 'string' || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(campaign.id) || campaignIds.has(campaign.id) ||
+      typeof campaign.enabled !== 'boolean' || !Number.isFinite(campaign.order) || typeof campaign.title !== 'string' || !campaign.title.trim() ||
+      !Array.isArray(campaign.productIds) || !campaign.productIds.length || campaign.productIds.some((id) => typeof id !== 'string') ||
+      typeof campaign.buttonText !== 'string' || typeof campaign.buttonHref !== 'string' || !campaign.buttonHref.startsWith('/') ||
+      (campaign.benefits !== undefined && (!Array.isArray(campaign.benefits) || campaign.benefits.some((benefit) => typeof benefit !== 'string' || !benefit.trim()))) ||
+      (campaign.startsAt !== null && (!Number.isFinite(Date.parse(campaign.startsAt)) || new Date(campaign.startsAt).toISOString() !== campaign.startsAt)) ||
+      (campaign.endsAt !== null && (!Number.isFinite(Date.parse(campaign.endsAt)) || new Date(campaign.endsAt).toISOString() !== campaign.endsAt))) {
+    fail('every campaign must have unique id, enabled state, order, title, product ids, destination and valid optional schedule dates');
   }
-  for (const image of campaignImages) {
-    if (!/^assets\/images\/products\/[A-Za-z0-9._/-]+$/.test(image) ||
-        !hasExactSourcePath(image)) {
-      fail(`campaign image for ${campaign.id} must point to an existing asset included in the publication allowlist`);
-    }
-  }
-  if (campaign.themes !== undefined && (!Array.isArray(campaign.themes) || campaign.themes.some((theme) => typeof theme !== 'string' || !theme.trim()))) {
-    fail(`themes for ${campaign.id} must be a list of non-empty labels`);
-  }
+  campaignIds.add(campaign.id);
 }
 
 let products;
@@ -381,6 +441,17 @@ try {
   fail('data/products.json is not valid JSON');
 }
 if (!Array.isArray(products) || products.length < 10) fail('data/products.json must contain at least the ten approved products');
+for (const campaign of campaigns) {
+  if (new Set(campaign.productIds).size !== campaign.productIds.length || campaign.productIds.some((id) => !products.some((product) => product.id === id))) {
+    fail(`campaign ${campaign.id} must reference unique product ids from the catalog`);
+  }
+  let campaignDestination;
+  try { campaignDestination = new URL(campaign.buttonHref, productionBase); } catch { fail(`campaign ${campaign.id} has an invalid button destination`); }
+  if (campaignDestination.origin !== productionBase) fail(`campaign ${campaign.id} destination must remain on the Mimo Digital site`);
+  if (campaign.startsAt && campaign.endsAt && Date.parse(campaign.startsAt) >= Date.parse(campaign.endsAt)) {
+    fail(`campaign ${campaign.id} must end after its start date`);
+  }
+}
 const productIds = new Set();
 
 // Product image paths are assigned dynamically by the homepage and catalog.
@@ -390,7 +461,9 @@ for (const product of products) {
   if (!product || typeof product !== 'object') fail('every product record must be an object');
   if (typeof product.id !== 'string' || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(product.id) || productIds.has(product.id)) fail(`product id ${product.id ?? 'unknown'} must be unique and URL-safe`);
   productIds.add(product.id);
-  for (const field of ['dimensions', 'printInstructions', 'deliveryMethod', 'usageLicense']) {
+  if (!['draft', 'coming-soon', 'published'].includes(product.status)) fail(`status for ${product.id} must be draft, coming-soon or published`);
+  if (product.status !== 'published' && product.purchaseEnabled === true) fail(`${product.id} cannot enable purchase unless it is published`);
+  for (const field of ['dimensions', 'printInstructions', 'deliveryMethod', 'usageLicense', 'tagline']) {
     if (product[field] !== undefined && (typeof product[field] !== 'string' || !product[field].trim())) {
       fail(`${field} for ${product.id} must be a non-empty string when provided; omit it when unconfirmed`);
     }
@@ -402,13 +475,14 @@ for (const product of products) {
         !files.includes(image) || !hasExactSourcePath(image)) {
       fail(`product image for ${product.id ?? 'unknown product'} must point to an existing asset included in the publication allowlist`);
     }
+    validateProductImage(image, `product ${product.id}`);
   }
 }
 
 const expectedProducts = new Map([
   ['natal-em-aquarela', { name: 'Kit Natal em Aquarela \u2014 10 Cart\u00f5es Digitais', price: 14.9, category: 'cartoes-digitais', subcategory: 'natal', checkoutUrl: 'https://pay.kiwify.com.br/uiqNrZi' }],
   ['os-biscoitos', { name: 'Kit Natal Biscoitinhos \u2014 10 Cart\u00f5es Digitais', price: 14.9, category: 'cartoes-digitais', subcategory: 'natal', checkoutUrl: 'https://pay.kiwify.com.br/8NNTQpx' }],
-  ['kit-13', { name: 'Kit Natal 13 esperan\u00e7a \u2014 10 Cart\u00f5es Digitais', price: 14.9, category: 'cartoes-digitais', subcategory: 'natal', checkoutUrl: 'https://pay.kiwify.com.br/VO93vv0' }],
+  ['kit-13', { name: 'Kit Natal 13 Esperan\u00e7a \u2014 10 Cart\u00f5es Digitais', price: 14.9, category: 'cartoes-digitais', subcategory: 'natal', checkoutUrl: 'https://pay.kiwify.com.br/VO93vv0' }],
   ['a-luz-do-primeiro-natal', { name: 'Kit Natal A Luz do Primeiro Natal \u2014 10 Cart\u00f5es Digitais', price: 14.9, category: 'cartoes-digitais', subcategory: 'natal', checkoutUrl: 'https://pay.kiwify.com.br/iVHpCQc' }],
   ['mulheres-tecnologia', { name: 'Mulheres que Coloriram a Tecnologia \u2014 Livro de Colorir Educativo', price: 19.9, category: 'livros-colorir', subcategory: 'infantil', checkoutUrl: 'https://pay.kiwify.com.br/nAochtS', image: 'assets/images/products/coloring-books/mulheres-tecnologia-mockup.webp' }],
   ['jardim-cosmico', { name: 'Jardim C\u00f3smico \u2014 Livro de Colorir para Adultos', price: 14.9, category: 'livros-colorir', subcategory: 'antiestresse', checkoutUrl: 'https://pay.kiwify.com.br/eo73Ptj' }],
@@ -416,17 +490,23 @@ const expectedProducts = new Map([
   ['calendario-poster-2027-brasilidades', { name: 'Calend\u00e1rio P\u00f4ster 2027 \u2014 Brasilidades', price: 9.9, category: 'calendarios-organizacao', checkoutUrl: 'https://pay.kiwify.com.br/bLpKxSS' }],
   ['calendario-poster-2027-alma-praiana', { name: 'Calend\u00e1rio P\u00f4ster 2027 \u2014 Alma Praiana', price: 9.9, category: 'calendarios-organizacao', checkoutUrl: 'https://pay.kiwify.com.br/xciZ379' }],
   ['calendario-poster-2027-universo-mistico', { name: 'Calend\u00e1rio P\u00f4ster 2027 \u2014 Universo M\u00edstico', price: 9.9, category: 'calendarios-organizacao', checkoutUrl: 'https://pay.kiwify.com.br/74oKUjM' }],
+  ['a-sementinha-que-nao-tinha-pressa', { name: 'A Sementinha que N\u00e3o Tinha Pressa', price: 19.9, category: 'livros-colorir', checkoutUrl: 'https://pay.kiwify.com.br/SgIYqeP', image: 'assets/images/products/coloring-books/a-sementinha-que-nao-tinha-pressa-mockup.webp', status: 'published', purchaseEnabled: true }],
+  ['planner-de-mesa-essencial', { name: 'Planner de Mesa \u2014 Essencial', price: 14.9, category: 'planners-organizacao', checkoutUrl: 'https://pay.kiwify.com.br/ByqDKV5', image: 'assets/images/products/planners/planner-de-mesa-essencial-mockup.webp', status: 'published', purchaseEnabled: true }],
+  ['calendario-mesa-2027-universo-mistico', { name: 'Calend\u00e1rio de Mesa 2027 \u2014 Universo M\u00edstico', price: 14.9, category: 'calendarios-mesa', checkoutUrl: 'https://pay.kiwify.com.br/5zVSk3h', image: 'assets/images/products/calendars/calendario-mesa-universo-mistico-2027-mockup.webp', status: 'published', purchaseEnabled: true }],
+  ['calendario-mesa-2027-alma-praiana', { name: 'Calend\u00e1rio de Mesa 2027 \u2014 Alma Praiana', price: 12.9, category: 'calendarios-mesa', checkoutUrl: 'https://pay.kiwify.com.br/TcuF8a1', image: 'assets/images/products/calendars/calendario-mesa-alma-praiana-2027-mockup.webp', status: 'published', purchaseEnabled: true }],
+  ['planner-semanal-mimo-organiza', { name: 'Planner Semanal \u2014 Mimo Organiza | Cole\u00e7\u00e3o Minha Semana', price: 14.9, category: 'planners-organizacao', checkoutUrl: 'https://pay.kiwify.com.br/xLhcvqZ', image: 'assets/images/products/planners/planner-semanal-mimo-organiza-minha-semana-mockup.webp', status: 'published', purchaseEnabled: true }],
+  ['mimo-astral-livro-de-colorir', { name: 'Mimo Astral \u2014 Seu Universo nas Estrelas', price: 24.9, category: 'livros-colorir', checkoutUrl: 'https://pay.kiwify.com.br/PK9s3CD', image: 'assets/images/products/coloring-books/mimo-astral-livro-de-colorir-mockup.webp', status: 'published', purchaseEnabled: true }],
 ]);
 for (const [id, expected] of expectedProducts) {
   const matches = products.filter((product) => product?.id === id);
   if (matches.length !== 1) fail(`expected one product record for ${id}`);
   const [product] = matches;
   const cards = (product.kitContents ?? []).join(' ').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
-  if (product.name !== expected.name || product.category !== expected.category ||
-      (expected.subcategory && product.subcategory !== expected.subcategory) || product.checkoutUrl !== expected.checkoutUrl ||
-      product.purchaseEnabled !== true || product.price !== expected.price ||
-      (expected.image && product.image !== expected.image)) {
-    fail(`price, category, subcategory, checkout and enabled purchase state must match the approved data for ${id}`);
+  const approvedFields = ['name', 'category', ...(expected.subcategory ? ['subcategory'] : []), 'checkoutUrl', 'purchaseEnabled', 'price', ...(expected.image ? ['image'] : []), ...(expected.status ? ['status'] : [])];
+  for (const field of approvedFields) {
+    if (product[field] !== (field === 'purchaseEnabled' ? (expected.purchaseEnabled ?? true) : expected[field])) {
+      fail(`${field} for ${id} must match the approved commercial data`);
+    }
   }
   if (typeof product.image !== 'string' || !Array.isArray(product.previewImages)) {
     fail(`image and previewImages fields for ${id} must use the published product schema`);
@@ -479,7 +559,7 @@ for (const category of homepageConfig.categories) {
 // The catalog and homepage set img.src from product.image and product.previewImages.
 // Product paths above are checked against the allowlist; catch any separate image
 // paths embedded directly in JavaScript as well.
-for (const scriptFile of ['js/store/catalog/catalog.js', 'js/main.js', 'js/store/products/product-data.js']) {
+for (const scriptFile of ['js/store/catalog/catalog.js', 'js/main.js', 'js/store/products/product-data.js', 'js/store/products/product-gallery.js']) {
   const script = readSource(scriptFile);
   const assetReferences = [...script.matchAll(/["'`](\/?assets\/[^"'`\s?#]+\.(?:avif|gif|jpe?g|png|svg|webp))["'`]/gi)];
   for (const [, assetPath] of assetReferences) {
@@ -493,7 +573,12 @@ for (const scriptFile of ['js/store/catalog/catalog.js', 'js/main.js', 'js/store
 function assertSeoMetadata(html, page, canonical) {
   const headings = html.match(/<h1\b/gi) ?? [];
   if (!/<html\b[^>]*\blang="pt-BR"/i.test(html) || headings.length !== 1) fail(`${page} must declare pt-BR and exactly one H1`);
-  if ([...html.matchAll(/<title\b[^>]*>[\s\S]*?<\/title>/gi)].length !== 1) fail(`${page} must have one page title`);
+  const titles = [...html.matchAll(/<title\b[^>]*>([\s\S]*?)<\/title>/gi)];
+  if (titles.length !== 1 || !titles[0][1].replace(/<[^>]+>/g, '').trim()) fail(`${page} must have one non-empty page title`);
+  const headingLevels = [...html.matchAll(/<h([1-6])\b/gi)].map(([, level]) => Number(level));
+  for (let index = 1; index < headingLevels.length; index += 1) {
+    if (headingLevels[index] > headingLevels[index - 1] + 1) fail(`${page} skips a heading level from H${headingLevels[index - 1]} to H${headingLevels[index]}`);
+  }
   for (const [, attributes] of html.matchAll(/<img\b([^>]*)>/gi)) {
     if (!/\balt\s*=/i.test(attributes)) fail(`${page} contains an image without an alt attribute`);
   }
@@ -506,6 +591,8 @@ function assertSeoMetadata(html, page, canonical) {
     ['property', 'og:url'], ['property', 'og:image'], ['property', 'og:image:alt'], ['name', 'twitter:card'],
     ['name', 'twitter:title'], ['name', 'twitter:description'], ['name', 'twitter:image'], ['name', 'twitter:image:alt'],
   ].map(([, key]) => key)) if (!metaContent(value)) fail(`${page} is missing a non-empty ${value} metadata value`);
+  const description = metaContent('description');
+  if (description.length < 40 || description.length > 180) fail(`${page} meta description must be between 40 and 180 characters`);
   const canonicalMatch = html.match(/<link\b[^>]*\brel="canonical"[^>]*\bhref="([^"]+)"/i);
   if (canonicalMatch?.[1] !== canonical) fail(`canonical URL is missing or inconsistent in ${page}`);
   if (metaContent('og:url') !== canonical) fail(`og:url does not match the canonical URL in ${page}`);
@@ -513,10 +600,36 @@ function assertSeoMetadata(html, page, canonical) {
 
 for (const [page, canonical] of canonicalPages) assertSeoMetadata(readSource(page), page, canonical);
 
+const indexableMetadata = [...canonicalPages.entries()].map(([page]) => {
+  const html = readSource(page);
+  const title = html.match(/<title\b[^>]*>([\s\S]*?)<\/title>/i)?.[1].replace(/<[^>]+>/g, '').trim();
+  const description = html.match(/<meta\b[^>]*name="description"[^>]*content="([^"]*)"/i)?.[1]?.trim();
+  return { page, title, description };
+});
+const titlesSeen = new Set();
+const descriptionsSeen = new Set();
+for (const { page, title, description } of indexableMetadata) {
+  if (titlesSeen.has(title)) fail(`${page} duplicates a public page title`);
+  if (descriptionsSeen.has(description)) fail(`${page} duplicates a public meta description`);
+  titlesSeen.add(title);
+  descriptionsSeen.add(description);
+}
+
 const productPageTemplate = readSource('templates/product-page.html');
-const homepageHtml = readSource('index.html');
+const sharedFooterTemplate = readSource('templates/site-footer.html').trim();
+const institutionalHeaderTemplate = readSource('templates/institutional-header.html').trim();
+const withSharedFooter = (html) => /<footer\b(?=[^>]*\b(?:site-footer|footer-v2)\b)[^>]*>[\s\S]*?<\/footer>/i.test(html)
+  ? html.replace(/<footer\b(?=[^>]*\b(?:site-footer|footer-v2)\b)[^>]*>[\s\S]*?<\/footer>/i, sharedFooterTemplate)
+  : html;
+const institutionalPages = new Set(['privacidade.html', 'termos.html', 'entrega-digital.html']);
+const withInstitutionalShell = (html, relativePath) => {
+  const filename = path.posix.basename(relativePath);
+  if (!institutionalPages.has(filename)) return html;
+  return html.replace(/<header\b(?=[^>]*\bsite-header\b)[^>]*>[\s\S]*?<\/header>/i, institutionalHeaderTemplate);
+};
+const homepageHtml = withSharedFooter(readSource('index.html'));
 const productPages = products.filter((product) => product.status === 'published' && product.purchaseEnabled === true && typeof product.checkoutUrl === 'string' && product.checkoutUrl);
-if (productPages.length < 10) fail('the ten approved products with enabled purchases are required');
+if (productPages.length !== 16) fail('all 16 approved products with enabled purchases are required');
 const dynamicCanonicalPages = productPages.map((product) => [
   `produtos/${product.id}/index.html`, `${productionBase}/produtos/${product.id}/`, product,
 ]);
@@ -525,7 +638,7 @@ const publishedOutputPaths = new Set([...files, ...dynamicCanonicalPages.map(([p
 const staticPageShell = homepageHtml;
 const headerStart = staticPageShell.indexOf('<header class="site-header home-header">');
 const headerEnd = staticPageShell.indexOf('</header>', headerStart) + '</header>'.length;
-const footerStart = staticPageShell.indexOf('<footer id="contato" class="site-footer footer-v2">');
+const footerStart = staticPageShell.indexOf('<footer id="contato" class="site-footer site-footer-standard">');
 const footerEnd = staticPageShell.indexOf('</footer>', footerStart) + '</footer>'.length;
 if (headerStart < 0 || headerEnd < '</header>'.length || footerStart < 0 || footerEnd < '</footer>'.length) fail('approved homepage header/footer could not be reused for product pages');
 const productHeader = staticPageShell.slice(headerStart, headerEnd).replace(/href="#([^\"]+)"/g, 'href="/#$1"').replace(/src="assets\//g, 'src="/assets/');
@@ -533,28 +646,60 @@ const productFooter = staticPageShell.slice(footerStart, footerEnd).replace(/hre
 const htmlEscape = (value) => String(value ?? '').replace(/[&<>\"']/g, (character) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[character]);
 const jsonEscape = (value) => JSON.stringify(value).replace(/</g, '\\u003c').replace(/>/g, '\\u003e').replace(/&/g, '\\u0026');
 const money = (value) => new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(value);
-const productCategoryLabels = { 'cartoes-digitais': 'Cartões digitais', 'livros-colorir': 'Livros de colorir', 'calendarios-organizacao': 'Calendários e organização', personalizados: 'Personalizados' };
+const metaDescription = (value) => {
+  const normalized = String(value ?? '').replace(/\s+/g, ' ').trim();
+  if (normalized.length <= 160) return normalized;
+  const shortened = normalized.slice(0, 157);
+  const lastSpace = shortened.lastIndexOf(' ');
+  return `${shortened.slice(0, lastSpace > 80 ? lastSpace : 157).trimEnd()}…`;
+};
+const productCategoryLabels = { 'cartoes-digitais': 'Cartões digitais', 'livros-colorir': 'Livros de colorir', 'livros-infantis': 'Livros infantis', 'calendarios-organizacao': 'Calendários pôster', 'calendarios-mesa': 'Calendários de mesa', 'planners-organizacao': 'Planners e organização', personalizados: 'Personalizados' };
 const productPageDocuments = new Map();
 for (const [outputPath, canonical, product] of dynamicCanonicalPages) {
   const description = [product.fullDescription, product.description, product.shortDescription]
     .find((value) => typeof value === 'string' && value.trim());
+  const seoDescription = metaDescription(`${product.name}. ${product.shortDescription || description}`);
   if (!description || typeof product.name !== 'string' || typeof product.price !== 'number' || typeof product.image !== 'string' || !product.image) {
     fail(`published product ${product.id} is missing indexable sales information or its main mockup`);
   }
   const galleryPaths = [product.image, ...(product.previewImages ?? [])]
     .filter((imagePath) => typeof imagePath === 'string' && imagePath.trim());
-  const gallery = galleryPaths.map((imagePath, index) => {
+  const galleryImage = (imagePath, alt, loading = 'lazy') => {
     const extension = path.extname(imagePath);
     const imageBase = imagePath.slice(0, -extension.length);
-    const variants = [320, 640, 960].map((width) => `assets/images/${imageBase.slice('assets/images/'.length)}-${width}.webp`)
+    const imageRelativePath = imageBase.slice('assets/images/'.length);
+    const imageDirectory = path.posix.dirname(imageRelativePath);
+    const imageFilename = path.posix.basename(imageRelativePath);
+    const variants = [320, 480, 640, 768, 960]
+      .map((width) => `assets/images/${imageDirectory}/optimized/${imageFilename}-${width}.webp`)
       .filter((variant) => files.includes(variant) && hasExactSourcePath(variant));
     const responsiveSource = variants.length
-      ? `<source type="image/webp" srcset="${variants.map((variant) => `/${variant} ${variant.match(/-(\d+)\.webp$/)[1]}w`).join(', ')}" sizes="(max-width: 800px) 100vw, 55vw">`
+      ? `<source type="image/webp" srcset="${variants.map((variant) => `/${variant} ${variant.match(/-(\d+)\.webp$/)[1]}w`).join(', ')}" sizes="(max-width: 800px) calc(100vw - 36px), 55vw">`
       : '';
-    return `<figure class="product-detail-gallery-item${index === 0 ? ' is-primary' : ''}"><picture>${responsiveSource}<img src="/${htmlEscape(imagePath)}" alt="${htmlEscape(index === 0 ? (typeof product.imageAlt === 'string' && product.imageAlt.trim() ? product.imageAlt.trim() : product.name) : `${product.name} — prévia ${index}`)}" ${index === 0 ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"></picture><figcaption>${index === 0 ? 'Mockup oficial' : `Prévia ${index}`}</figcaption></figure>`;
-  }).join('');
+    return `<picture>${responsiveSource}<img src="/${htmlEscape(imagePath)}" alt="${htmlEscape(alt)}" ${loading === 'eager' ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"></picture>`;
+  };
+  const galleryAlts = galleryPaths.map((imagePath, index) => index === 0
+    ? (typeof product.imageAlt === 'string' && product.imageAlt.trim() ? product.imageAlt.trim() : product.name)
+    : `${product.name} — prévia ${index}`);
+  const gallery = `<figure class="product-detail-gallery-item is-primary"><div class="product-detail-gallery-stage" data-gallery-stage>${galleryImage(galleryPaths[0], galleryAlts[0], 'eager')}</div><figcaption data-gallery-caption>Mockup oficial</figcaption></figure>${galleryPaths.length > 1 ? `<div class="product-detail-gallery-thumbnails" role="group" aria-label="Miniaturas do produto">${galleryPaths.map((imagePath, index) => `<button class="product-gallery-thumb${index === 0 ? ' is-active' : ''}" type="button" data-gallery-thumb data-gallery-index="${index}" data-gallery-caption="${index === 0 ? 'Mockup oficial' : `Prévia ${index}`}" data-gallery-alt="${htmlEscape(galleryAlts[index])}" aria-label="Ver imagem ${index + 1} de ${galleryPaths.length}: ${htmlEscape(galleryAlts[index])}" aria-pressed="${index === 0}">${galleryImage(imagePath, '', 'lazy')}</button>`).join('')}</div>` : ''}`;
+  const previewButton = galleryPaths.length > 1
+    ? `<button class="product-detail-preview-button" type="button" data-gallery-open aria-haspopup="dialog">Ver prévia</button>`
+    : '';
+  const viewer = galleryPaths.length > 1
+    ? `<dialog class="product-gallery-viewer" data-gallery-dialog aria-label="Visualização das imagens de ${htmlEscape(product.name)}"><button class="product-gallery-viewer-close" type="button" data-gallery-close aria-label="Fechar visualização">×</button><div class="product-gallery-viewer-content"><div class="product-gallery-viewer-stage" data-gallery-viewer-stage><figure><div data-gallery-viewer-image></div><figcaption data-gallery-viewer-caption></figcaption></figure><button class="product-gallery-viewer-nav is-previous" type="button" data-gallery-previous aria-label="Imagem anterior">‹</button><button class="product-gallery-viewer-nav is-next" type="button" data-gallery-next aria-label="Próxima imagem">›</button></div><p class="product-gallery-viewer-position" data-gallery-position aria-live="polite"></p><div class="product-gallery-viewer-thumbnails" data-gallery-viewer-thumbnails role="group" aria-label="Miniaturas da galeria"></div></div></dialog>`
+    : '';
+  const shortDescription = [product.shortDescription, product.description, product.fullDescription]
+    .find((value) => typeof value === 'string' && value.trim()) || '';
+  const tagline = typeof product.tagline === 'string' && product.tagline.trim()
+    ? `<p class="product-detail-tagline">${htmlEscape(product.tagline.trim())}</p>`
+    : '';
+  const aboutText = [product.fullDescription, product.description]
+    .find((value) => typeof value === 'string' && value.trim() && value.trim() !== shortDescription.trim()) || '';
+  const about = aboutText
+    ? `<section class="product-detail-section"><h2>Conheça seu mimo</h2><p>${htmlEscape(aboutText.trim())}</p></section>`
+    : '';
   const kitContents = (product.kitContents ?? []).filter((item) => typeof item === 'string' && item.trim());
-  const contents = kitContents.length ? `<section class="product-detail-section"><h2>O que vem no arquivo</h2><ul>${kitContents.map((item) => `<li>${htmlEscape(item.trim())}</li>`).join('')}</ul></section>` : '';
+  const contents = kitContents.length ? `<section class="product-detail-section"><h2>O que você recebe</h2><ul>${kitContents.map((item) => `<li>${htmlEscape(item.trim())}</li>`).join('')}</ul></section>` : '';
   const fileDetails = [
     typeof product.format === 'string' && product.format.trim() ? product.format.trim() : '',
     typeof product.dimensions === 'string' && product.dimensions.trim() ? `Dimensões: ${product.dimensions.trim()}` : '',
@@ -562,8 +707,23 @@ for (const [outputPath, canonical, product] of dynamicCanonicalPages) {
     Number.isInteger(product.fileCount) && product.fileCount > 0 ? `${product.fileCount} arquivos` : '',
   ].filter(Boolean);
   const format = fileDetails.length ? `<section class="product-detail-section"><h2>Formato, dimensões e arquivos</h2><p>${fileDetails.map(htmlEscape).join(' · ')}</p></section>` : '';
-  const related = productPages.filter((other) => other.id !== product.id && other.category === product.category).slice(0, 3);
-  const relatedHtml = related.length ? `<section class="product-related" aria-labelledby="product-related-title"><h2 id="product-related-title">Você também pode gostar</h2><div class="product-related-grid">${related.map((other) => `<a class="product-related-card" href="/produtos/${encodeURIComponent(other.id)}/"><img src="/${htmlEscape(other.image)}" alt="" loading="lazy" decoding="async"><span>${htmlEscape(other.name)}</span><strong>${money(other.price)}</strong></a>`).join('')}</div></section>` : '';
+  const sameCategoryRelated = productPages.filter((other) => other.id !== product.id && other.category === product.category);
+  const related = [...sameCategoryRelated, ...productPages.filter((other) => other.id !== product.id && other.category !== product.category)].slice(0, 3);
+  const relatedHtml = related.length ? `<section class="product-related" aria-labelledby="product-related-title"><h2 id="product-related-title">Você também pode gostar</h2><div class="product-related-grid">${related.map((other) => {
+    const extension = path.extname(other.image);
+    const relative = other.image.slice('assets/images/'.length, -extension.length);
+    const directory = path.posix.dirname(relative);
+    const filename = path.posix.basename(relative);
+    const variants = [320, 480, 640, 768, 960]
+      .map((width) => `assets/images/${directory}/optimized/${filename}-${width}.webp`)
+      .filter((variant) => files.includes(variant) && hasExactSourcePath(variant));
+    const imageSource = variants.length
+      ? `<source type="image/webp" srcset="${variants.map((variant) => `/${variant} ${variant.match(/-(\d+)\.webp$/)[1]}w`).join(', ')}" sizes="(max-width: 700px) 44vw, (max-width: 1200px) 30vw, 360px">`
+      : '';
+    const url = `/produtos/${encodeURIComponent(other.id)}/`;
+    const category = htmlEscape(other.collection || other.category.replace(/[-_]/g, ' '));
+    return `<article class="editorial-product-card product-related-card" data-product-id="${htmlEscape(other.id)}"><figure class="editorial-product-media"><a class="editorial-product-image-link" href="${url}" aria-label="Ver ${htmlEscape(other.name)}"><picture>${imageSource}<img src="/${htmlEscape(other.image)}" alt="" loading="lazy" decoding="async"></picture></a></figure><div class="editorial-product-copy"><p class="editorial-product-eyebrow">${category}</p><h3 class="editorial-product-title"><a href="${url}">${htmlEscape(other.name)}</a></h3><div class="editorial-product-bottom"><div class="editorial-product-meta"><p class="editorial-product-price">${money(other.price)}</p><span class="editorial-product-status">Disponível</span></div><a class="editorial-product-action" href="${url}">Ver produto</a></div></div></article>`;
+  }).join('')}</div></section>` : '';
   const checkout = new URL(product.checkoutUrl);
   if (checkout.protocol !== 'https:' || !(checkout.hostname === 'kiwify.com.br' || checkout.hostname.endsWith('.kiwify.com.br'))) fail(`checkoutUrl for ${product.id} must be a Kiwify HTTPS URL`);
   const title = `${product.name} | Mimo Digital`;
@@ -579,7 +739,13 @@ for (const [outputPath, canonical, product] of dynamicCanonicalPages) {
   const usageLicense = typeof product.usageLicense === 'string' && product.usageLicense.trim()
     ? `<p>${htmlEscape(product.usageLicense.trim())}</p>`
     : '';
-  const usage = `<section class="product-detail-section"><h2>Orientações de utilização</h2>${printInstructions}${usageLicense}<p>As condições aplicáveis estão nos <a href="/termos">Termos de Uso</a>.</p></section>`;
+  const usage = printInstructions || usageLicense
+    ? `<section class="product-detail-section"><h2>${printInstructions ? 'Como utilizar e imprimir' : 'Como utilizar'}</h2>${printInstructions ? `<p>${htmlEscape(printInstructions)}</p>` : ''}${usageLicense ? `<p>${htmlEscape(usageLicense)}</p>` : ''}<p>As condições aplicáveis estão nos <a href="/termos">Termos de Uso</a>.</p></section>`
+    : '';
+  const credits = `<section class="product-detail-section product-detail-credits"><h2>Créditos</h2><p>Criação e desenvolvimento: Carolina Garcez.</p><p>Produção criativa: Vira Mato — Estúdio Criativo.</p><p>Comercialização: Mimo Digital.</p></section>`;
+  const relatedTool = product.id === 'mimo-astral-livro-de-colorir'
+    ? '<p class="product-detail-related-tool"><a href="/mimo-astral/">Experimente a calculadora Mimo Astral gratuita</a>.</p>'
+    : '';
   const productSchema = {
     '@context': 'https://schema.org',
     '@graph': [
@@ -587,7 +753,9 @@ for (const [outputPath, canonical, product] of dynamicCanonicalPages) {
         '@type': 'Product', name: product.name, description,
         image: galleryPaths.map((imagePath) => `${productionBase}/${imagePath}`),
         brand: { '@type': 'Brand', name: 'Mimo Digital' },
-        offers: { '@type': 'Offer', url: checkout.href, priceCurrency: 'BRL', price: product.price.toFixed(2), availability: 'https://schema.org/InStock' },
+        creator: { '@type': 'Person', name: 'Carolina Garcez' },
+        manufacturer: { '@type': 'Organization', name: 'Vira Mato — Estúdio Criativo' },
+        offers: { '@type': 'Offer', url: checkout.href, priceCurrency: 'BRL', price: product.price.toFixed(2), availability: 'https://schema.org/InStock', seller: { '@type': 'Organization', name: 'Mimo Digital' } },
       },
       {
         '@type': 'BreadcrumbList',
@@ -600,13 +768,14 @@ for (const [outputPath, canonical, product] of dynamicCanonicalPages) {
     ],
   };
   const substitutions = {
-    '{{TITLE}}': htmlEscape(title), '{{DESCRIPTION}}': htmlEscape(description), '{{CANONICAL}}': canonical,
+    '{{TITLE}}': htmlEscape(title), '{{DESCRIPTION}}': htmlEscape(seoDescription), '{{CANONICAL}}': canonical,
     '{{IMAGE}}': `${productionBase}/${htmlEscape(product.image)}`, '{{HEADER}}': productHeader,
     '{{IMAGE_ALT}}': htmlEscape(product.imageAlt || product.name),
     '{{CATEGORY}}': htmlEscape(productCategoryLabels[product.category] || product.category), '{{NAME}}': htmlEscape(product.name),
-    '{{PRICE}}': htmlEscape(money(product.price)), '{{DESCRIPTION_HTML}}': htmlEscape(description), '{{GALLERY}}': gallery,
+    '{{PRICE}}': htmlEscape(money(product.price)), '{{DESCRIPTION_HTML}}': htmlEscape(shortDescription.trim()), '{{TAGLINE}}': tagline, '{{GALLERY}}': gallery,
+    '{{PREVIEW_BUTTON}}': previewButton, '{{VIEWER}}': viewer, '{{ABOUT}}': about, '{{CREDITS}}': credits,
     '{{CONTENTS}}': contents, '{{FORMAT}}': format, '{{DELIVERY}}': delivery, '{{USAGE}}': usage, '{{RELATED}}': relatedHtml,
-    '{{CHECKOUT}}': htmlEscape(checkout.href), '{{ID}}': htmlEscape(product.id), '{{FOOTER}}': productFooter,
+    '{{CHECKOUT}}': htmlEscape(checkout.href), '{{ID}}': htmlEscape(product.id), '{{FOOTER}}': productFooter, '{{RELATED_TOOL}}': relatedTool,
     '{{SCHEMA}}': jsonEscape(productSchema), '{{DIGITAL_FORMAT}}': product.format?.toLowerCase().includes('pdf') ? 'PDF digital' : 'Produto digital',
   };
   let document = productPageTemplate;
@@ -638,6 +807,11 @@ if (mimoOrganization?.name !== 'Mimo Digital' || mimoOrganization?.url !== `${pr
 for (const [outputPath, canonical, product] of dynamicCanonicalPages) {
   const html = productPageDocuments.get(outputPath);
   assertSeoMetadata(html, outputPath, canonical);
+  const pageTitle = html.match(/<title\b[^>]*>([\s\S]*?)<\/title>/i)?.[1].replace(/<[^>]+>/g, '').trim();
+  const pageDescription = html.match(/<meta\b[^>]*name="description"[^>]*content="([^"]*)"/i)?.[1]?.trim();
+  if (titlesSeen.has(pageTitle) || descriptionsSeen.has(pageDescription)) fail(`${outputPath} duplicates public SEO metadata`);
+  titlesSeen.add(pageTitle);
+  descriptionsSeen.add(pageDescription);
   const blocks = parseJsonLd(html, outputPath);
   const entries = blocks.flatMap((block) => block['@graph'] ?? [block]);
   const schemaProduct = entries.find((entry) => entry['@type'] === 'Product');
@@ -645,9 +819,23 @@ for (const [outputPath, canonical, product] of dynamicCanonicalPages) {
   const breadcrumb = entries.find((entry) => entry['@type'] === 'BreadcrumbList');
   if (schemaProduct?.name !== product.name || schemaProduct?.description !== (product.fullDescription || product.description || product.shortDescription) ||
       offer?.price !== product.price.toFixed(2) || offer?.priceCurrency !== 'BRL' || offer?.url !== product.checkoutUrl ||
-      offer?.availability !== 'https://schema.org/InStock' || !breadcrumb || breadcrumb.itemListElement?.length !== 3 ||
+      offer?.availability !== 'https://schema.org/InStock' || offer?.seller?.name !== 'Mimo Digital' ||
+      schemaProduct?.creator?.name !== 'Carolina Garcez' || schemaProduct?.manufacturer?.name !== 'Vira Mato — Estúdio Criativo' ||
+      !breadcrumb || breadcrumb.itemListElement?.length !== 3 ||
       entries.some((entry) => ['AggregateRating', 'Review'].includes(entry['@type']))) {
     fail(`Product, Offer or BreadcrumbList structured data does not match confirmed catalog information for ${product.id}`);
+  }
+}
+for (const sign of astralSignData.signs) {
+  const signPage = `mimo-astral/signos/${sign.slug}/index.html`;
+  const entries = parseJsonLd(readSource(signPage), signPage).flatMap((block) => block['@graph'] ?? [block]);
+  const breadcrumb = entries.find((entry) => entry['@type'] === 'BreadcrumbList');
+  const items = breadcrumb?.itemListElement ?? [];
+  if (items.length !== 3 || items[0].item !== `${productionBase}/mimo-astral/` ||
+      items[1].item !== `${productionBase}/mimo-astral/signos/` ||
+      items[2].item !== `${productionBase}/mimo-astral/signos/${sign.slug}/` ||
+      items[2].name !== sign.name || entries.some((entry) => entry['@type'] === 'Offer')) {
+    fail(`${signPage} must have a matching visible breadcrumb and no commercial offer schema`);
   }
 }
 
@@ -670,14 +858,18 @@ if (robotsSitemaps.length !== 1 || robotsSitemaps[0] !== `${productionBase}/site
 }
 const sitemapCanonicalUrls = [
   ...[...canonicalPages.entries()]
-    .filter(([page]) => !page.startsWith('mimo-astral/'))
     .filter(([page]) => !/\bnoindex\b/i.test(readSource(page).match(/<meta\b[^>]*name="robots"[^>]*content="([^"]+)"/i)?.[1] ?? ''))
     .map(([, canonical]) => canonical),
   ...dynamicCanonicalPages.map(([, canonical]) => canonical),
 ].sort();
 if (new Set(sitemapCanonicalUrls).size !== sitemapCanonicalUrls.length) fail('public canonical URLs must be unique before sitemap generation');
-if (sitemapCanonicalUrls.some((url) => new URL(url).pathname.startsWith('/mimo-astral/'))) {
-  fail('all Mimo Astral pages must remain out of the production sitemap until launch approval');
+const sourceSitemapUrls = [...sitemapText.matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, url]) => url).sort();
+if (sourceSitemapUrls.length !== sitemapCanonicalUrls.length || sourceSitemapUrls.some((url, index) => url !== sitemapCanonicalUrls[index])) {
+  fail('source sitemap.xml must match all canonical, indexable pages and published product pages');
+}
+const astralIndexableRoutes = ['/mimo-astral/', '/mimo-astral/signos/', ...astralSignData.signs.map((sign) => `/mimo-astral/signos/${sign.slug}/`)];
+for (const route of astralIndexableRoutes) {
+  if (!sitemapCanonicalUrls.includes(`${productionBase}${route}`)) fail(`public Mimo Astral route is missing from the generated sitemap: ${route}`);
 }
 
 const notFound = readSource('404.html');
@@ -824,6 +1016,74 @@ for (const [, target] of redirectRules) {
   if (!files.includes(targetFile)) fail(`redirect target ${target} does not exist in the published allowlist`);
 }
 
+const publicProducts = products
+  .filter((product) => product.status !== 'draft')
+  .map((product) => {
+    const publicFields = new Set([
+      'id', 'name', 'collection', 'shortDescription', 'description', 'fullDescription', 'category', 'subcategory',
+      'image', 'imageAlt', 'previewImages', 'kitContents', 'price', 'format', 'dimensions', 'pageCount',
+      'fileCount', 'printInstructions', 'deliveryMethod', 'usageLicense', 'tagline', 'status', 'featured', 'purchaseEnabled',
+    ]);
+    const publicProduct = Object.fromEntries(Object.entries(product).filter(([key]) => publicFields.has(key)));
+    if (product.status === 'published' && product.purchaseEnabled === true) publicProduct.checkoutUrl = product.checkoutUrl;
+    return publicProduct;
+  });
+if (products.length !== 16 || products.filter((product) => product.status === 'published' && product.purchaseEnabled === true).length !== 16 ||
+    products.some((product) => product.status !== 'published' || product.purchaseEnabled !== true) || publicProducts.length !== 16) {
+  fail('the public catalog must contain 16 published products with enabled purchases; drafts and unconfirmed offers stay internal');
+}
+for (const product of publicProducts) {
+  if (product.status === 'coming-soon' && Object.hasOwn(product, 'checkoutUrl')) fail(`coming-soon product ${product.id} must not publish a checkout URL`);
+  if (product.status === 'published' && product.purchaseEnabled === true && !product.checkoutUrl) fail(`published product ${product.id} is missing its checkout URL`);
+}
+
+const catalogCategoryNames = {
+  'cartoes-digitais': 'Cartões digitais',
+  'livros-colorir': 'Livros de colorir',
+  'livros-infantis': 'Livros infantis',
+  'calendarios-organizacao': 'Calendários pôster',
+  'calendarios-mesa': 'Calendários de mesa',
+  'planners-organizacao': 'Planners e organização',
+  personalizados: 'Personalizados',
+};
+const catalogCardsHtml = publicProducts
+  .filter((product) => ['published', 'coming-soon'].includes(product.status))
+  .reverse()
+  .map((product, index) => {
+    const url = `/produtos/${encodeURIComponent(product.id)}/`;
+    const category = htmlEscape(product.collection || [catalogCategoryNames[product.category] || product.category,
+      ...(product.subcategory ? [product.subcategory === 'antiestresse' ? 'Adulto' : product.subcategory === 'infantil' ? 'Infantil' : product.subcategory] : [])].join(' · '));
+    const base = product.image.replace(/^assets\/images\//, '').replace(/\.[^.]+$/, '');
+    const directory = path.posix.dirname(base);
+    const filename = path.posix.basename(base);
+    const variants = [320, 480, 640, 768]
+      .map((width) => `assets/images/${directory}/optimized/${filename}-${width}.webp`)
+      .filter((variant) => files.includes(variant) && hasExactSourcePath(variant));
+    const source = variants.length
+      ? `<source type="image/webp" srcset="${variants.map((variant) => `/${variant} ${variant.match(/-(\d+)\.webp$/)[1]}w`).join(', ')}" sizes="(max-width: 560px) 88vw, (max-width: 900px) 44vw, (max-width: 1280px) 30vw, 23vw">`
+      : '';
+    const image = `<picture>${source}<img src="/${htmlEscape(product.image)}" alt="${htmlEscape(product.imageAlt || product.name)}" loading="${index < 4 ? 'eager' : 'lazy'}" decoding="async"${index === 0 ? ' fetchpriority="high"' : ''}></picture>`;
+    const media = product.status === 'published'
+      ? `<a class="editorial-product-image-link" href="${url}" aria-label="Ver ${htmlEscape(product.name)}">${image}</a>`
+      : image;
+    const title = product.status === 'published'
+      ? `<a href="${url}">${htmlEscape(product.name)}</a>`
+      : htmlEscape(product.name);
+    const description = typeof product.shortDescription === 'string' && product.shortDescription.trim()
+      ? `<p class="editorial-product-description">${htmlEscape(product.shortDescription.trim())}</p>`
+      : '';
+    const status = product.status === 'coming-soon' ? 'Em breve' : 'Disponível';
+    const action = product.status === 'published' && product.purchaseEnabled === true
+      ? `<div class="editorial-product-actions"><a class="editorial-product-action" href="${url}" data-mimo-touchpoint="catalog" data-mimo-campaign="${htmlEscape(product.id)}">Ver produto</a><a class="editorial-product-buy" href="${htmlEscape(product.checkoutUrl)}" data-mimo-buy data-product-id="${htmlEscape(product.id)}" data-mimo-placement="catalog" data-mimo-campaign="${htmlEscape(product.id)}" target="_blank" rel="noopener noreferrer">Comprar</a></div>`
+      : '<button class="editorial-product-action" type="button" disabled>Em breve</button>';
+    return `<article class="editorial-product-card catalog-card" data-product-id="${htmlEscape(product.id)}"><figure class="editorial-product-media">${media}</figure><div class="editorial-product-copy"><p class="editorial-product-eyebrow">${category}</p><h2 class="editorial-product-title">${title}</h2>${description}<div class="editorial-product-bottom"><div class="editorial-product-meta"><p class="editorial-product-price">${money(product.price)}</p><span class="editorial-product-status${product.status === 'coming-soon' ? ' is-coming-soon' : ''}">${status}</span></div>${action}</div></div></article>`;
+  }).join('');
+const catalogCardsMarker = '<section id="catalog-grid" class="catalog-grid" aria-label="Produtos do catálogo" aria-live="polite"></section>';
+const catalogSource = readSource('catalogo.html');
+if (!catalogSource.includes(catalogCardsMarker)) fail('catalog markup is missing the static catalog card insertion point');
+const catalogPageWithCards = catalogSource.replace(catalogCardsMarker,
+  `<section id="catalog-grid" class="catalog-grid" aria-label="Produtos do catálogo" aria-live="polite" aria-busy="false">${catalogCardsHtml}</section>`);
+
 if (!customOutput && output !== path.join(root, 'public')) fail('refusing to clean an unexpected output directory');
 if (!customOutput || (replaceTemporaryBuild && output === path.join(root, 'dist'))) {
   rmSync(output, { recursive: true, force: true });
@@ -832,7 +1092,10 @@ mkdirSync(output, { recursive: true });
 for (const relativePath of files) {
   const destination = path.join(output, relativePath);
   mkdirSync(path.dirname(destination), { recursive: true });
-  writeFileSync(destination, readFileSync(sourcePath(relativePath)));
+  if (relativePath === 'data/products.json') writeFileSync(destination, `${JSON.stringify(publicProducts, null, 2)}\n`);
+  else if (relativePath === 'catalogo.html') writeFileSync(destination, withSharedFooter(catalogPageWithCards));
+  else if (relativePath.endsWith('.html') && !relativePath.startsWith('mimo-astral/')) writeFileSync(destination, withSharedFooter(withInstitutionalShell(readSource(relativePath), relativePath)));
+  else writeFileSync(destination, readFileSync(sourcePath(relativePath)));
 }
 for (const [relativePath, document] of productPageDocuments) {
   const destination = path.join(output, relativePath);
@@ -854,8 +1117,22 @@ if (actualOutput.length !== expectedOutput.length || actualOutput.some((file, in
 }
 
 const internalFiles = actualOutput.filter((file) =>
-  /^(?:DEPLOYMENT\.md|\.env(?:\.|$)|\.dev\.vars|auditoria-mimo\/|backups\/|artifacts\/|docs\/|emails\/|scripts\/|tests\/|node_modules\/|mimo-astral\/referencias_mimo_astral\/)/i.test(file) ||
+  /^(?:DEPLOYMENT\.md|\.env(?:\.|$)|\.dev\.vars|auditoria-mimo\/|backups\/|artifacts\/|docs\/|emails\/|private-delivery\/|customer-data\/|contact-exports\/|contacts\/|exports\/|scripts\/|tests\/|node_modules\/|mimo-astral\/referencias_mimo_astral\/)/i.test(file) ||
   /(?:^|\/)\.git(?:\/|$)/i.test(file));
 if (internalFiles.length) fail(`internal files must never be published: ${internalFiles.join(', ')}`);
+
+const privateProductFiles = actualOutput.filter((file) => /\.(?:pdf|zip|7z|rar)$/i.test(file));
+if (privateProductFiles.length) fail(`private product documents or archives must never be published: ${privateProductFiles.join(', ')}`);
+for (const file of actualOutput) {
+  const fullPath = path.join(output, file);
+  if (hasPrivateProductArchiveSignature(fullPath)) fail(`private PDF or ZIP payload detected in public output: ${file}`);
+  if (!/\.(?:html|json|xml|txt|js|css)$/i.test(file)) continue;
+  const text = readFileSync(fullPath, 'utf8');
+  if (/(?:href|src)\s*=\s*["'][^"']+\.(?:pdf|zip|7z|rar)(?:[?#][^"']*)?["']/i.test(text) ||
+      /data:application\/(?:pdf|zip|x-7z-compressed|x-rar-compressed);base64,/i.test(text) ||
+      /(?:^|[^A-Za-z0-9+/])(?:JVBERi0x|UEsDB[A-Za-z0-9+/]{8,})/.test(text)) {
+    fail(`a public file links to or embeds a private product document: ${file}`);
+  }
+}
 
 console.log(`Built and validated ${files.length} allowlisted files into ${output}`);

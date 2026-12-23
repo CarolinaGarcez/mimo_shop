@@ -1,61 +1,85 @@
 # Guia de cadastro de produtos
 
-Eu cadastro os produtos em `src/data/products.json` e uso apenas campos previstos em `src/data/products.schema.json`.
+Eu mantenho o catálogo em `src/data/products.json`. O formato aceito está em `src/data/products.schema.json`, e o build confere os dados e os arquivos de imagem antes de gerar o site.
 
-## Estados
+## Estados de publicação
 
-- `status: "draft"` e `purchaseEnabled: false`: produto em preparação, exibido como **Em breve** no catálogo, sem página pública nem oferta estruturada.
-- `status: "published"` e `purchaseEnabled: true`: produto disponível para compra, com página individual e checkout.
-- Para retirar um produto do catálogo, uso `status: "draft"` e `purchaseEnabled: false`.
+- `draft`: rascunho interno. Não aparece como produto no catálogo público.
+- `coming-soon`: produto anunciado no catálogo como **Em breve**. Não recebe checkout nem página individual de produto.
+- `published`: produto lançado e com página individual. Para permitir compra, também preciso definir `purchaseEnabled: true` e confirmar preço e checkout.
 
-Hoje o sistema não separa rascunho interno de “Em breve” público. Portanto, mantenho os produtos incompletos em draft e confirmo essa ambiguidade antes de criar um terceiro estado.
+Para tirar um item do público, altero seu estado de acordo com a decisão: `draft` para voltar à preparação interna; `coming-soon` para manter o anúncio sem compra. Não apago registros ou IDs sem conferir links, campanhas e rotas dependentes.
 
-## Como cadastro
+## Cadastro
 
-1. Escolho um `id` único em kebab-case.
-2. Preencho `name`, `category`, `description`, `image`, `status` e `featured`.
-3. Adiciono `shortDescription`, `fullDescription`, `kitContents`, `format`, `dimensions`, `pageCount`, `fileCount`, `printInstructions` e `deliveryMethod` somente quando confirmados.
-4. Coloco as imagens públicas em `src/assets/images/products/`, usando nomes minúsculos em kebab-case e WebP. O mockup principal vai em `image`; as prévias autorizadas vão em `previewImages`.
-5. Informo o checkout Kiwify em `checkoutUrl`, exatamente como recebido. Nunca publico PDFs completos ou materiais exclusivos de compradores.
-6. Deixo `purchaseEnabled` como `false` até conferir imagem, descrição, preço, checkout e informações comerciais.
-7. Para publicar, mudo `status` para `published`, ativo `purchaseEnabled`, confirmo o checkout e executo o build.
-8. Para destacar um lançamento, uso `featured: true` somente quando o produto já estiver publicado e incluído na campanha aprovada.
+1. Escolho um `id` único em kebab-case. Ele participa da rota `/produtos/<id>/`; preservo IDs já usados.
+2. Preencho os campos obrigatórios do schema: `id`, `name`, `category`, `description`, `image`, `status` e `featured`.
+3. Uso uma categoria aceita pelo schema e reutilizo as existentes. Não crio grafias ou categorias duplicadas.
+4. Informo `imageAlt` com uma descrição objetiva do mockup. Acrescento `previewImages` somente para imagens autorizadas e que não revelem os arquivos completos entregues após a compra.
+5. Preencho preço, conteúdo do kit, formato, dimensões, quantidade de páginas ou arquivos, instruções, entrega e licença somente com dados confirmados nos arquivos e na oferta.
+6. Enquanto preparo o cadastro, mantenho `status: "draft"` e `purchaseEnabled: false`. Para anunciar sem compra, uso `coming-soon`. Para lançar, confirmo a oferta e só então uso `published` e habilito a compra.
+7. Confiro preço e URL oficial no painel Kiwify. Copio `checkoutUrl` como recebido; os parâmetros de atribuição são acrescentados pelo site.
+8. Rodo o build e confiro o estado no catálogo, a página individual quando publicada, o preço, o checkout e as imagens no preview.
 
-## Categorias
+Não registro informações de produto por inferência. Se um dado opcional ainda não foi confirmado, deixo o campo de fora.
 
-Uso `cartoes-digitais`, `livros-infantis`, `livros-colorir`, `calendarios-organizacao`, `calendarios-mesa` ou `planners-organizacao`. Reutilizo subcategorias existentes e não crio categorias duplicadas.
+## Exemplo de rascunho
 
-## Padrão visual de imagens
-
-Eu preservo a arte original e preparo o mockup em WebP, mantendo a proporção atual do card (4:3 como referência), sem cortar informações. Recomendo largura de 1200 px ou mais para a imagem principal, variantes otimizadas de 320, 480, 640 e 768 px, qualidade WebP entre 78 e 84 e tamanho preferencial abaixo de 400 KB por variante. Uso texto alternativo descritivo, sem repetir “imagem de”.
-
-## Créditos
-
-Quando o layout ou a página do produto exigir autoria, uso: **Criação e desenvolvimento: Carolina Garcez. Produção criativa: Vira Mato — Estúdio Criativo. Comercialização: Mimo Digital.** Não duplico créditos nem altero logos oficiais.
-
-## Exemplo válido
+Este é apenas um modelo didático. Substituo os textos e o caminho de imagem por dados reais antes de salvar. O cadastro permanece interno até mudar de estado:
 
 ```json
 {
   "id": "produto-exemplo",
-  "name": "Produto Exemplo",
-  "shortDescription": "Uma descrição curta e confirmada.",
-  "description": "Descrição comercial confirmada do produto.",
-  "fullDescription": "Detalhes confirmados sobre o produto e seu uso.",
-  "category": "planners-organizacao",
-  "image": "assets/images/products/planners/produto-exemplo.webp",
-  "imageAlt": "Mockup do Produto Exemplo.",
+  "name": "Nome confirmado do produto",
+  "category": "livros-colorir",
+  "description": "Descrição confirmada do produto.",
+  "image": "assets/images/products/coloring-books/produto-exemplo-mockup.webp",
+  "imageAlt": "Mockup do produto Exemplo",
   "previewImages": [],
-  "kitContents": ["Arquivo digital em PDF"],
-  "price": 14.9,
-  "format": "PDF digital",
-  "checkoutUrl": "https://pay.kiwify.com.br/EXEMPLO",
-  "purchaseEnabled": false,
+  "kitContents": [],
   "status": "draft",
-  "featured": false
+  "featured": false,
+  "purchaseEnabled": false
 }
 ```
 
-## Validação
+O exemplo não representa produto, oferta, preço ou checkout reais. Campos comerciais só entram quando confirmados.
 
-Eu executo `node scripts/build-pages.mjs` e `node --test tests/astral/*.test.js`. Também confiro o card, o preço, o estado, as imagens, o checkout e a página individual no preview local antes de publicar.
+## Imagens e mockups
+
+Preservo os originais autorais. Organizo imagens em `src/assets/images/products/` por tipo de produto, por exemplo `cards/`, `coloring-books/`, `calendars/` e `planners/`. Uso nomes minúsculos em kebab-case e WebP para as imagens de catálogo. O caminho em `image` deve existir e começar por `assets/images/products/`.
+
+Os produtos usam variantes responsivas organizadas na pasta `optimized/` da respectiva categoria. O build valida os arquivos referenciados pelo catálogo; não renomeio apenas o original nem adiciono caminhos inexistentes. Para banners de campanha, sigo a seção de campanhas abaixo e a allowlist do build.
+
+O mockup representa o produto sem substituir os arquivos entregues ao comprador. Mantenho o texto alternativo útil e não repito “imagem de”. Evito inserir textos, selos ou informações comerciais no mockup que não façam parte da arte aprovada.
+
+## Banners e campanhas
+
+As campanhas ficam em `src/data/campaigns.json`. Cada registro precisa manter ID, título, ao menos uma imagem existente, benefícios e destino do catálogo iniciado por `/catalogo`. A estrutura existente admite `images` para várias imagens ou `image` no formato usado pelos registros legados.
+
+Para atualizar um banner, substituo ou acrescento o arquivo em `src/assets/images/`, atualizo a referência da campanha e confiro que o asset entra na allowlist `sourceFiles` de `scripts/build-pages.mjs` quando não for incluído dinamicamente como imagem de produto. Reviso texto, texto alternativo, benefícios, links e compatibilidade mobile. Se a campanha citar preço ou característica, confiro o dado com a oferta confirmada.
+
+## Busca e compartilhamento
+
+Não há campos SEO separados no registro. O nome alimenta o título da página; a descrição usada para busca e compartilhamento segue a disponibilidade de `fullDescription`, `description` e `shortDescription`. O build gera canonical, Open Graph, Twitter Cards e dados estruturados. Escrevo nome e descrição para informar o produto com clareza, sem acrescentar promessas não confirmadas.
+
+## Checklist antes de lançar
+
+- ID único e categoria aceita;
+- descrição, conteúdo e características conferidos no material original;
+- mockup correto, texto alternativo e prévias autorizadas;
+- variantes responsivas e allowlist válidas;
+- preço e checkout verificados no painel Kiwify;
+- estado `published` e `purchaseEnabled: true` somente para oferta pronta;
+- página, card, preço, links e imagens conferidos no preview;
+- build aprovado.
+
+Para validar:
+
+```powershell
+node scripts/build-pages.mjs
+npm run test:astral
+npx --yes wrangler pages dev public --ip 127.0.0.1
+```
+
+O processo de preview, publicação e rollback está em [`DEPLOYMENT.md`](DEPLOYMENT.md). O build não publica o site por si só.

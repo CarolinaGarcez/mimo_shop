@@ -1,38 +1,82 @@
 [
   {
     "id": "calendarios-poster-2027",
-    "badge": "COLEÇÃO DE CALENDÁRIOS PÔSTER 2027",
-    "title": "Seu 2027 merece mais cor!",
-    "description": "Escolha o calendário que combina com você.",
-    "benefits": [
-      "Três modelos autorais: Brasilidades, Alma Praiana e Universo Místico.",
-      "Arquivos digitais nos formatos A4 e A2."
-    ],
-    "price": "R$ 9,90",
-    "priceNote": "cada",
-    "buttonText": "Escolher meu calendário",
+    "enabled": true,
+    "order": 10,
+    "startsAt": null,
+    "endsAt": null,
+    "variant": "color",
+    "badge": "CALENDÁRIOS PÔSTER 2027",
+    "title": "Seu 2027 merece mais cor.",
+    "description": "Escolha o calendário pôster que combina com você.",
+    "benefits": ["Os 12 meses em uma página.", "Arquivos digitais nos formatos A4 e A2."],
+    "productIds": ["calendario-poster-2027-brasilidades", "calendario-poster-2027-alma-praiana", "calendario-poster-2027-universo-mistico"],
+    "buttonText": "Explorar calendários",
     "buttonHref": "/catalogo?categoria=calendarios-organizacao",
-    "notice": "Produtos digitais. Nenhum item físico será enviado.",
-    "signature": "",
-    "images": [
-      {
-        "src": "assets/images/products/calendars/calendario-brasilidades-2027.webp",
-        "alt": "Calendário Pôster 2027 Brasilidades, mockup oficial do produto digital em formatos A4 e A2.",
-        "label": "Brasilidades",
-        "productId": "calendario-poster-2027-brasilidades"
-      },
-      {
-        "src": "assets/images/products/calendars/calendario-alma-praiana-2027.webp",
-        "alt": "Calendário Pôster 2027 Alma Praiana, mockup oficial do produto digital em formatos A4 e A2.",
-        "label": "Alma Praiana",
-        "productId": "calendario-poster-2027-alma-praiana"
-      },
-      {
-        "src": "assets/images/products/calendars/calendario-universo-mistico-2027.webp",
-        "alt": "Calendário Pôster 2027 Universo Místico, mockup oficial do produto digital em formatos A4 e A2.",
-        "label": "Universo Místico",
-        "productId": "calendario-poster-2027-universo-mistico"
-      }
-    ]
+    "signature": ""
+  },
+  {
+    "id": "mimo-organiza-semana",
+    "enabled": true,
+    "order": 20,
+    "startsAt": null,
+    "endsAt": null,
+    "variant": "organiza",
+    "badge": "MIMO ORGANIZA",
+    "title": "Organize do seu jeito.",
+    "description": "Planner semanal da coleção Minha Semana.",
+    "benefits": ["Uma forma criativa de organizar os dias da semana."],
+    "productIds": ["planner-semanal-mimo-organiza"],
+    "buttonText": "Conhecer o planner",
+    "buttonHref": "/catalogo?categoria=planners-organizacao",
+    "signature": ""
+  },
+  {
+    "id": "sementinha-historia",
+    "enabled": true,
+    "order": 30,
+    "startsAt": null,
+    "endsAt": null,
+    "variant": "historias",
+    "badge": "UMA HISTÓRIA PARA COLORIR",
+    "title": "Pequenas histórias, grandes descobertas.",
+    "description": "Uma história delicada sobre crescer e respeitar o próprio tempo.",
+    "benefits": ["A Sementinha que Não Tinha Pressa."],
+    "productIds": ["a-sementinha-que-nao-tinha-pressa"],
+    "buttonText": "Conhecer a Sementinha",
+    "buttonHref": "/produtos/a-sementinha-que-nao-tinha-pressa/",
+    "signature": ""
+  },
+  {
+    "id": "mimo-astral-universo-para-colorir",
+    "enabled": true,
+    "order": 40,
+    "startsAt": null,
+    "endsAt": null,
+    "variant": "astral",
+    "badge": "MIMO ASTRAL",
+    "title": "Um universo para colorir.",
+    "description": "Livro de colorir para adultos com tema astral e os signos do zodíaco.",
+    "benefits": ["Seu universo nas estrelas, em páginas para colorir."],
+    "productIds": ["mimo-astral-livro-de-colorir"],
+    "buttonText": "Conhecer o livro",
+    "buttonHref": "/produtos/mimo-astral-livro-de-colorir/",
+    "signature": "Misticismo com uma pitada de caos."
+  },
+  {
+    "id": "calendarios-de-mesa-2027",
+    "enabled": true,
+    "order": 50,
+    "startsAt": null,
+    "endsAt": null,
+    "variant": "mesa",
+    "badge": "CALENDÁRIOS DE MESA 2027",
+    "title": "Um mimo para sua mesa.",
+    "description": "Calendários de mesa triangulares para acompanhar 2027.",
+    "benefits": ["Universo Místico e Alma Praiana."],
+    "productIds": ["calendario-mesa-2027-universo-mistico", "calendario-mesa-2027-alma-praiana"],
+    "buttonText": "Ver calendários de mesa",
+    "buttonHref": "/catalogo?categoria=calendarios-mesa",
+    "signature": ""
   }
 ]

@@ -99,7 +99,8 @@ test('each generated sign page and the zodiac library use the official illustrat
     assert.ok(html.includes(`/assets/astral/zodiac/${sign.slug}.webp`));
     assert.match(html, new RegExp(`<link rel="canonical" href="https://mimo-shop\\.pages\\.dev/mimo-astral/signos/${sign.slug}/">`));
     assert.ok(html.includes('property="og:title"') && html.includes('name="description"'));
-    assert.ok(html.includes('/produtos/calendario-poster-2027-universo-mistico/'));
+    assert.ok(html.includes('/produtos/mimo-astral-livro-de-colorir/'));
+    assert.ok(!html.includes('/produtos/calendario-poster-2027-universo-mistico/'));
     assert.ok(html.includes('O Mimo Astral é uma ferramenta de entretenimento e exploração simbólica.'));
     const internalSignLinks = [...html.matchAll(/href="\/mimo-astral\/signos\/([a-z]+)\/"/g)].map(([, slug]) => slug);
     assert.ok(internalSignLinks.length >= 2);

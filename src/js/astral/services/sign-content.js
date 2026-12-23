@@ -3,8 +3,10 @@ import { createAstralAssetCatalog } from './asset-catalog.js';
 const SIGNS_PATH = '/data/astral/signs/signs.json';
 const PRODUCTS_PATH = '/data/products.json';
 const ASTRAL_PRODUCT_IDS = Object.freeze([
-  'calendario-poster-2027-universo-mistico',
+  'mimo-astral-livro-de-colorir',
   'jardim-cosmico',
+  'calendario-poster-2027-universo-mistico',
+  'calendario-mesa-2027-universo-mistico',
 ]);
 
 function normalizedText(value) {
@@ -56,7 +58,7 @@ export function createAstralContentService({ fetchImpl = globalThis.fetch?.bind(
             const catalogText = normalizedText([
               product.name, product.shortDescription, product.description, product.fullDescription,
             ].join(' '));
-            return product.status === 'published' && product.purchaseEnabled === true
+            return product.status === 'published' && product.purchaseEnabled === true && product.category === 'calendarios-organizacao'
               && typeof product.id === 'string' && catalogText.includes('universo mistico');
           });
         })
@@ -79,10 +81,12 @@ export function createAstralContentService({ fetchImpl = globalThis.fetch?.bind(
         const byId = new Map(products.map((product) => [product.id, product]));
         return ASTRAL_PRODUCT_IDS.flatMap((id) => {
           const product = byId.get(id);
-          if (!product || product.status !== 'published' || product.purchaseEnabled !== true ||
+          if (!product || !['published', 'coming-soon'].includes(product.status) ||
+              (product.status === 'published' && product.purchaseEnabled !== true) ||
+              (product.status === 'coming-soon' && product.purchaseEnabled !== false) ||
               !Number.isFinite(product.price) || product.price < 0 ||
               typeof product.image !== 'string' || !product.image.startsWith('assets/images/products/') ||
-              typeof product.checkoutUrl !== 'string' || !product.checkoutUrl) return [];
+              (product.status === 'published' && (typeof product.checkoutUrl !== 'string' || !product.checkoutUrl))) return [];
           return [product];
         });
       });

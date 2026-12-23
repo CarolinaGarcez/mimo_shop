@@ -26,39 +26,49 @@
   <link rel="stylesheet" href="/css/styles.css">
   <link rel="stylesheet" href="/css/homepage-v2.css">
   <script defer src="/js/store/products/product-data.js"></script>
+  <script defer src="/js/store/products/product-gallery.js"></script>
   <script defer src="/js/main.js"></script>
   <script type="application/ld+json">{{SCHEMA}}</script>
 </head>
 <body class="home-v2 product-detail-page" data-product-id="{{ID}}">
-  <div class="announcement-bar"><span>Pequenos mimos, muitas possibilidades</span><a href="/catalogo">Veja os produtos <span aria-hidden="true">↗</span></a></div>
+  <aside class="announcement-bar" aria-label="Aviso da loja"><span>Pequenos mimos, muitas possibilidades</span><a href="/catalogo">Veja os produtos <span aria-hidden="true">↗</span></a></aside>
   {{HEADER}}
   <main class="product-detail-main">
     <div class="container product-detail-container">
       <nav class="product-breadcrumbs" aria-label="Trilha de navegação"><a href="/">Início</a><span aria-hidden="true">/</span><a href="/catalogo">Catálogo</a><span aria-hidden="true">/</span><span aria-current="page">{{NAME}}</span></nav>
       <div class="product-detail-layout">
-        <div class="product-detail-gallery" aria-label="Mockups e prévias do produto">
+        <div class="product-detail-gallery" aria-label="Mockup e imagens do produto">
           {{GALLERY}}
         </div>
         <article class="product-detail-summary">
           <p class="product-detail-kicker">{{CATEGORY}} <span aria-hidden="true">·</span> {{DIGITAL_FORMAT}}</p>
           <h1>{{NAME}}</h1>
           <p class="product-detail-description">{{DESCRIPTION_HTML}}</p>
-          <p class="product-detail-digital-note"><span aria-hidden="true">✦</span> Produto digital. Nenhum item físico será enviado.</p>
+          {{TAGLINE}}
+          <p class="product-detail-status"><span aria-hidden="true"></span> Disponível para compra</p>
           <p class="product-detail-price">{{PRICE}}</p>
           <a class="btn btn-primary product-detail-buy" href="{{CHECKOUT}}" data-mimo-buy data-product-id="{{ID}}" data-mimo-placement="product_detail" target="_blank" rel="noopener noreferrer">Comprar agora <span aria-hidden="true">↗</span></a>
+          {{PREVIEW_BUTTON}}
+          <p class="product-detail-support">Ficou com d&uacute;vidas? <a href="/contato">Fale com a Mimo Digital</a>.</p>
+          {{RELATED_TOOL}}
+          <p class="product-detail-digital-note">Produto digital. Nenhum item físico será enviado.</p>
+          <p class="product-detail-payment">Pagamento processado pela Kiwify.</p>
           <a class="product-detail-back" href="/catalogo">← Voltar ao catálogo</a>
-          <p class="product-detail-delivery">A entrega é digital. <a href="/entrega-digital">Saiba como funciona</a>.</p>
+          <p class="product-detail-delivery">A compra e o acesso ao arquivo digital são realizados pela Kiwify. <a href="/entrega-digital">Saiba como funciona a entrega</a>.</p>
         </article>
       </div>
       <div class="product-detail-information">
+        {{ABOUT}}
         {{CONTENTS}}
         {{FORMAT}}
         {{DELIVERY}}
         {{USAGE}}
+        {{CREDITS}}
       </div>
       {{RELATED}}
     </div>
   </main>
+  {{VIEWER}}
   {{FOOTER}}
 </body>
 </html>

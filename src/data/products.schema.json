@@ -10,6 +10,7 @@
     "properties": {
       "id": { "type": "string", "minLength": 1 },
       "name": { "type": "string", "minLength": 1 },
+      "collection": { "type": "string", "minLength": 1 },
       "category": { "type": "string", "enum": ["livros-colorir", "livros-infantis", "cartoes-digitais", "calendarios-organizacao", "calendarios-mesa", "planners-organizacao", "personalizados"] },
       "subcategory": { "type": "string", "enum": ["natal", "infantil", "antiestresse"] },
       "shortDescription": { "type": "string" },
@@ -37,7 +38,8 @@
       "printInstructions": { "type": "string", "pattern": "\\S", "description": "Instruções de impressão confirmadas; omitir quando não houver." },
       "deliveryMethod": { "type": "string", "pattern": "\\S", "description": "Forma ou prazo de entrega confirmado; omitir detalhes não confirmados." },
       "usageLicense": { "type": "string", "pattern": "\\S", "description": "Licença de utilização confirmada para este produto." },
-      "status": { "type": "string", "enum": ["draft", "published"] },
+      "tagline": { "type": "string", "pattern": "\\S", "description": "Assinatura editorial aprovada para exibição na página do produto." },
+      "status": { "type": "string", "enum": ["draft", "coming-soon", "published"] },
       "featured": { "type": "boolean" },
       "purchaseEnabled": { "type": "boolean" },
       "detailsUrl": { "type": "string", "format": "uri-reference" },

@@ -12,7 +12,11 @@
   const categoryNames = {
     'cartoes-digitais': 'Cart\u00f5es',
     'livros-colorir': 'Livros de colorir',
-    'calendarios-organizacao': 'Calend\u00e1rios'
+    'livros-infantis': 'Livros infantis',
+    'calendarios-organizacao': 'Calend\u00e1rios p\u00f4ster',
+    'calendarios-mesa': 'Calend\u00e1rios de mesa',
+    'planners-organizacao': 'Planners',
+    personalizados: 'Personalizados'
   };
   const subcategoryOptions = {
     'cartoes-digitais': [{ value: 'natal', label: 'Natal' }],
@@ -66,7 +70,7 @@
   };
 
   const matches = (product) => {
-    if (!['published', 'draft'].includes(product.status)) return false;
+    if (!['published', 'coming-soon'].includes(product.status)) return false;
     if (state.category !== 'all' && product.category !== state.category) return false;
     if (state.subcategory && product.subcategory !== state.subcategory) return false;
     const query = normalize(state.search);
@@ -77,7 +81,10 @@
       product.description,
       product.fullDescription,
       product.category,
-      product.subcategory
+      categoryNames[product.category],
+      product.subcategory,
+      product.collection,
+      product.format
     ].filter(Boolean).join(' ')).includes(query);
   };
 
@@ -88,7 +95,7 @@
       button.className = `${className} is-disabled`;
       button.type = 'button';
       button.disabled = true;
-      button.textContent = 'Em breve';
+      button.textContent = product.status === 'coming-soon' ? 'Em breve' : 'Indisponível';
       return button;
     }
     const link = document.createElement('a');
@@ -99,12 +106,12 @@
   };
 
   const productDetailsLink = (product, className = 'catalog-details-link') => {
-    if (product.status !== 'published') {
+    if (product.status === 'coming-soon') {
       const button = document.createElement('button');
       button.className = `${className} is-disabled`;
       button.type = 'button';
       button.disabled = true;
-      button.textContent = 'Pagina em preparacao';
+      button.textContent = 'Detalhes em breve';
       return button;
     }
     const link = document.createElement('a');
@@ -115,22 +122,32 @@
     return link;
   };
 
-  const createImage = (src, alt, className) => {
+  const createImage = (src, alt, className, priority = false) => {
     const image = document.createElement('img');
     image.src = src;
     image.alt = alt || '';
-    image.loading = 'lazy';
+    image.loading = priority ? 'eager' : 'lazy';
+    image.fetchPriority = priority ? 'high' : 'low';
     image.decoding = 'async';
     image.className = className || '';
+    const picture = document.createElement('picture');
+    if (window.MimoProductData && src) {
+      const source = window.MimoProductData.responsiveImageSource(src, [320, 480, 640, 768]);
+      if (source) {
+        source.sizes = '(max-width: 700px) min(78vw, 330px), (max-width: 1000px) 42vw, 280px';
+        picture.append(source);
+      }
+    }
+    picture.append(image);
     image.addEventListener('error', () => {
       const placeholder = document.createElement('div');
       placeholder.className = 'catalog-image-placeholder';
       placeholder.setAttribute('role', 'img');
       placeholder.setAttribute('aria-label', alt || 'Imagem indisponível');
       placeholder.textContent = 'Prévia oficial em preparação';
-      image.replaceWith(placeholder);
+      picture.replaceWith(placeholder);
     }, { once: true });
-    return image;
+    return picture;
   };
 
   const openPreview = (product, trigger) => {
@@ -177,6 +194,7 @@
   };
 
   const render = (historyMethod = 'replaceState') => {
+    grid.dataset.ready = 'true';
     setSubcategoryOptions();
     categoryButtons.forEach((button) => {
       const selected = button.dataset.category === state.category;
@@ -185,6 +203,9 @@
     search.value = state.search;
     subcategory.value = state.subcategory;
     const results = products.filter(matches);
+    if (document.querySelector('#catalog-sort')?.value === 'price-asc') results.sort((a, b) => a.price - b.price || b.sourceOrder - a.sourceOrder);
+    else if (document.querySelector('#catalog-sort')?.value === 'price-desc') results.sort((a, b) => b.price - a.price || b.sourceOrder - a.sourceOrder);
+    else results.sort((a, b) => b.sourceOrder - a.sourceOrder);
     count.textContent = `${results.length} ${results.length === 1 ? 'produto encontrado' : 'produtos encontrados'}`;
     clearButton.disabled = state.category === 'all' && !state.subcategory && !state.search;
     grid.replaceChildren();
@@ -209,50 +230,13 @@
       return;
     }
     results.forEach((product) => {
-      const card = document.createElement('article');
-      card.className = 'catalog-card';
-      card.dataset.productId = product.id;
-      const media = document.createElement('div'); media.className = 'catalog-card-media';
-      if (product.image) {
-        const imageLink = document.createElement('a');
-        imageLink.href = `/produtos/${encodeURIComponent(product.id)}/`;
-        imageLink.setAttribute('aria-label', `Ver detalhes de ${product.name}`);
-        imageLink.append(createImage(product.image, product.imageAlt || product.name, 'catalog-card-image'));
-        media.append(imageLink);
-      }
-      else {
-        const placeholder = document.createElement('div');
-        placeholder.className = 'catalog-image-placeholder';
-        placeholder.textContent = 'Prévia oficial em preparação';
-        media.append(placeholder);
-      }
-      const body = document.createElement('div'); body.className = 'catalog-card-body';
-      const category = document.createElement('p'); category.className = 'catalog-card-category';
-      const subcategoryLabel = (subcategoryOptions[product.category] || []).find((option) => option.value === product.subcategory)?.label;
-      category.textContent = `${categoryNames[product.category] || ''}${subcategoryLabel ? ` · ${subcategoryLabel}` : ''}`;
-      const title = document.createElement('h2'); const titleLink = productDetailsLink(product, 'catalog-title-link'); titleLink.textContent = product.name; title.append(titleLink);
-      const description = document.createElement('p'); description.className = 'catalog-card-description'; description.textContent = product.shortDescription || product.description;
-      const digitalNote = document.createElement('p'); digitalNote.className = 'catalog-card-kit'; digitalNote.textContent = window.MimoProductData.digitalDeliveryNote;
-      const contents = document.createElement('p'); contents.className = 'catalog-card-kit';
-      contents.textContent = Array.isArray(product.kitContents) ? product.kitContents.filter((item) => typeof item === 'string' && item.trim()).map((item) => item.trim()).join(' · ') : '';
-      const files = document.createElement('p'); files.className = 'catalog-card-kit catalog-card-files';
-      files.textContent = [
-        typeof product.format === 'string' && product.format.trim() ? `Formato: ${product.format.trim()}` : '',
-        typeof product.dimensions === 'string' && product.dimensions.trim() ? `Dimensões: ${product.dimensions.trim()}` : '',
-        Number.isInteger(product.pageCount) && product.pageCount > 0 ? `${product.pageCount} páginas` : '',
-        Number.isInteger(product.fileCount) && product.fileCount > 0 ? `${product.fileCount} arquivos` : '',
-      ].filter(Boolean).join(' · ');
-      const price = document.createElement('p'); price.className = 'catalog-card-price';
-      price.textContent = typeof product.price === 'number' ? new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(product.price) : '';
-      const actions = document.createElement('div'); actions.className = 'catalog-card-actions';
-      actions.append(productDetailsLink(product));
-      actions.append(makeBuyControl(product));
-      body.append(category, title, description, digitalNote);
-      if (contents.textContent && !normalize(description.textContent).includes(normalize(contents.textContent))) body.append(contents);
-      if (files.textContent) body.append(files);
-      body.append(price, actions);
-      card.append(media, body);
-      grid.append(card);
+      const card = window.MimoProductData.createEditorialCard(product, {
+        className: 'editorial-product-card catalog-card',
+        categoryLabel: product.collection || categoryNames[product.category] || '',
+        placement: 'catalog',
+        headingTag: 'h2',
+      });
+      if (card) grid.append(card);
     });
     syncUrl(historyMethod);
     if (!requestedProductOpened && requestedProductId) {
@@ -272,7 +256,8 @@
   }));
   search.addEventListener('input', () => { state.search = search.value; render(); });
   subcategory.addEventListener('change', () => { state.subcategory = subcategory.value; render('pushState'); });
-  clearButton.addEventListener('click', () => { state = { category: 'all', subcategory: '', search: '' }; render('pushState'); search.focus(); });
+  document.querySelector('#catalog-sort')?.addEventListener('change', () => render());
+  clearButton.addEventListener('click', () => { state = { category: 'all', subcategory: '', search: '' }; const sort = document.querySelector('#catalog-sort'); if (sort) sort.value = 'launches'; render('pushState'); search.focus(); });
   addEventListener('popstate', () => { state = getState(); render(); });
   dialog.querySelector('.product-preview-close').addEventListener('click', () => dialog.close());
   dialog.addEventListener('click', (event) => { if (event.target === dialog) dialog.close(); });
@@ -292,7 +277,7 @@
   fetch(new URL('/data/products.json', window.location.origin))
     .then((response) => { if (!response.ok) throw new Error('Catalog unavailable'); return response.json(); })
     .then(async (data) => {
-      const eligible = Array.isArray(data) ? data.filter((product) => product && ['published', 'draft'].includes(product.status) && typeof product.id === 'string' && typeof product.name === 'string') : [];
+      const eligible = Array.isArray(data) ? data.filter((product, sourceOrder) => product && ['published', 'coming-soon'].includes(product.status) && typeof product.id === 'string' && typeof product.name === 'string').map((product, sourceOrder) => ({ ...product, sourceOrder })) : [];
       publishedProductCount = eligible.filter((product) => product.status === 'published').length;
       products = window.MimoProductData.displayable(eligible);
       error.hidden = true;
@@ -305,6 +290,8 @@
     .catch(() => {
       error.hidden = false;
       count.textContent = '';
+      grid.dataset.ready = 'true';
+      grid.setAttribute('aria-busy', 'false');
       grid.replaceChildren();
     });
 })();
