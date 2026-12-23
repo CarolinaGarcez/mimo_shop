@@ -10,3 +10,4 @@
 _headers text eol=lf
 _redirects text eol=lf
 *.md text eol=lf
+*.svg text eol=lf
