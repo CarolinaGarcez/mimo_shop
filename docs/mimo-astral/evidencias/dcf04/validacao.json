@@ -1,0 +1,266 @@
+{
+  "confirmed": {
+    "desktop": {
+      "cards": [
+        {
+          "position": "sun",
+          "state": "valid",
+          "sign": "Touro",
+          "possible": null,
+          "art": 1
+        },
+        {
+          "position": "moon",
+          "state": "valid",
+          "sign": "Leão",
+          "possible": null,
+          "art": 1
+        },
+        {
+          "position": "ascendant",
+          "state": "valid",
+          "sign": "Câncer",
+          "possible": null,
+          "art": 1
+        }
+      ],
+      "overflow": false
+    },
+    "tablet": {
+      "cards": [
+        {
+          "position": "sun",
+          "state": "valid",
+          "sign": "Touro",
+          "possible": null,
+          "art": 1
+        },
+        {
+          "position": "moon",
+          "state": "valid",
+          "sign": "Leão",
+          "possible": null,
+          "art": 1
+        },
+        {
+          "position": "ascendant",
+          "state": "valid",
+          "sign": "Câncer",
+          "possible": null,
+          "art": 1
+        }
+      ],
+      "overflow": false
+    },
+    "mobile": {
+      "cards": [
+        {
+          "position": "sun",
+          "state": "valid",
+          "sign": "Touro",
+          "possible": null,
+          "art": 1
+        },
+        {
+          "position": "moon",
+          "state": "valid",
+          "sign": "Leão",
+          "possible": null,
+          "art": 1
+        },
+        {
+          "position": "ascendant",
+          "state": "valid",
+          "sign": "Câncer",
+          "possible": null,
+          "art": 1
+        }
+      ],
+      "overflow": false
+    }
+  },
+  "uncertainSol": {
+    "desktop": {
+      "cards": [
+        {
+          "position": "sun",
+          "state": "uncertain",
+          "reason": "near-sign-boundary",
+          "sign": null,
+          "possible": "♓ Peixes · possível\n♈ Áries · possível",
+          "art": 2
+        },
+        {
+          "position": "moon",
+          "state": "valid",
+          "sign": "Leão",
+          "possible": null,
+          "art": 1
+        },
+        {
+          "position": "ascendant",
+          "state": "valid",
+          "sign": "Capricórnio",
+          "possible": null,
+          "art": 1
+        }
+      ],
+      "overflow": false
+    },
+    "tablet": {
+      "cards": [
+        {
+          "position": "sun",
+          "state": "uncertain",
+          "reason": "near-sign-boundary",
+          "sign": null,
+          "possible": "♓ Peixes · possível\n♈ Áries · possível",
+          "art": 2
+        },
+        {
+          "position": "moon",
+          "state": "valid",
+          "sign": "Leão",
+          "possible": null,
+          "art": 1
+        },
+        {
+          "position": "ascendant",
+          "state": "valid",
+          "sign": "Capricórnio",
+          "possible": null,
+          "art": 1
+        }
+      ],
+      "overflow": false
+    },
+    "mobile": {
+      "cards": [
+        {
+          "position": "sun",
+          "state": "uncertain",
+          "reason": "near-sign-boundary",
+          "sign": null,
+          "possible": "♓ Peixes · possível\n♈ Áries · possível",
+          "art": 2
+        },
+        {
+          "position": "moon",
+          "state": "valid",
+          "sign": "Leão",
+          "possible": null,
+          "art": 1
+        },
+        {
+          "position": "ascendant",
+          "state": "valid",
+          "sign": "Capricórnio",
+          "possible": null,
+          "art": 1
+        }
+      ],
+      "overflow": false
+    }
+  },
+  "unknownTime": {
+    "desktop": {
+      "cards": [
+        {
+          "position": "sun",
+          "state": "uncertain",
+          "reason": "unknown-time",
+          "sign": null,
+          "possible": "♈ Áries · possível\n♓ Peixes · possível",
+          "art": 2
+        },
+        {
+          "position": "moon",
+          "state": "uncertain",
+          "reason": "unknown-time",
+          "sign": null,
+          "possible": "♌ Leão · possível",
+          "art": 1
+        },
+        {
+          "position": "ascendant",
+          "state": "unavailable",
+          "reason": "unknown-time",
+          "sign": null,
+          "possible": null,
+          "art": 1
+        }
+      ],
+      "overflow": false
+    },
+    "tablet": {
+      "cards": [
+        {
+          "position": "sun",
+          "state": "uncertain",
+          "reason": "unknown-time",
+          "sign": null,
+          "possible": "♈ Áries · possível\n♓ Peixes · possível",
+          "art": 2
+        },
+        {
+          "position": "moon",
+          "state": "uncertain",
+          "reason": "unknown-time",
+          "sign": null,
+          "possible": "♌ Leão · possível",
+          "art": 1
+        },
+        {
+          "position": "ascendant",
+          "state": "unavailable",
+          "reason": "unknown-time",
+          "sign": null,
+          "possible": null,
+          "art": 1
+        }
+      ],
+      "overflow": false
+    },
+    "mobile": {
+      "cards": [
+        {
+          "position": "sun",
+          "state": "uncertain",
+          "reason": "unknown-time",
+          "sign": null,
+          "possible": "♈ Áries · possível\n♓ Peixes · possível",
+          "art": 2
+        },
+        {
+          "position": "moon",
+          "state": "uncertain",
+          "reason": "unknown-time",
+          "sign": null,
+          "possible": "♌ Leão · possível",
+          "art": 1
+        },
+        {
+          "position": "ascendant",
+          "state": "unavailable",
+          "reason": "unknown-time",
+          "sign": null,
+          "possible": null,
+          "art": 1
+        }
+      ],
+      "overflow": false
+    }
+  },
+  "screenshots": [
+    "dcf04-desktop-confirmed.png",
+    "dcf04-desktop-uncertain-sol.png",
+    "dcf04-desktop-unknown-time.png",
+    "dcf04-tablet-confirmed.png",
+    "dcf04-tablet-uncertain-sol.png",
+    "dcf04-tablet-unknown-time.png",
+    "dcf04-mobile-confirmed.png",
+    "dcf04-mobile-uncertain-sol.png",
+    "dcf04-mobile-unknown-time.png"
+  ],
+  "browserErrors": []
+}

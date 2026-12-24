@@ -112,7 +112,7 @@
       const picture = document.createElement('picture');
       const responsiveSource = window.MimoProductData.responsiveImageSource(image.url.href);
       if (responsiveSource) {
-        responsiveSource.sizes = '(max-width: 700px) 72vw, (max-width: 1050px) 30vw, 24vw';
+        responsiveSource.sizes = '(max-width: 700px) 44vw, (max-width: 1050px) 30vw, 24vw';
         picture.append(responsiveSource);
       }
       const imageElement = document.createElement('img');
@@ -185,7 +185,9 @@
         slide.setAttribute('aria-labelledby', title.id);
       });
 
-      let activeIndex = 0;
+      let activeIndex = -1;
+      let transitionTimer = null;
+      let transitionOutgoing = null;
       const indicators = [];
       const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
       let timer = null;
@@ -202,17 +204,63 @@
       announcement.setAttribute('aria-live', 'polite');
       announcement.setAttribute('aria-atomic', 'true');
 
-      const setActive = (index, announce = true) => {
-        activeIndex = (index + valid.length) % valid.length;
+      const finishTransition = () => {
+        if (transitionTimer !== null) window.clearTimeout(transitionTimer);
+        transitionTimer = null;
+        if (transitionOutgoing) {
+          transitionOutgoing = null;
+        }
         valid.forEach((slide, slideIndex) => {
           const active = slideIndex === activeIndex;
           slide.hidden = !active;
           slide.inert = !active;
+          slide.classList.toggle('is-active', active);
+          slide.classList.remove('is-leaving');
           slide.setAttribute('aria-hidden', String(!active));
-          if (active) slide.querySelectorAll('img[data-original-src]').forEach((image) => {
-            image.src = image.dataset.originalSrc;
-            delete image.dataset.originalSrc;
+        });
+        slidesElement.style.removeProperty('height');
+        slidesElement.style.removeProperty('overflow');
+      };
+
+      const setActive = (index, announce = true) => {
+        const nextIndex = (index + valid.length) % valid.length;
+        if (nextIndex === activeIndex) return;
+        finishTransition();
+        const previous = valid[activeIndex] || null;
+        activeIndex = nextIndex;
+        const nextSlide = valid[activeIndex];
+        const animate = previous && !reduceMotion.matches;
+        if (animate) {
+          slidesElement.style.height = `${previous.getBoundingClientRect().height}px`;
+          slidesElement.style.overflow = 'hidden';
+          nextSlide.hidden = false;
+          nextSlide.inert = false;
+          nextSlide.setAttribute('aria-hidden', 'false');
+          nextSlide.classList.remove('is-active', 'is-leaving');
+          previous.inert = true;
+          previous.setAttribute('aria-hidden', 'true');
+          previous.classList.remove('is-active');
+          previous.classList.add('is-leaving');
+          transitionOutgoing = previous;
+          const nextHeight = nextSlide.getBoundingClientRect().height;
+          window.requestAnimationFrame(() => {
+            slidesElement.style.height = `${nextHeight}px`;
+            nextSlide.classList.add('is-active');
           });
+          transitionTimer = window.setTimeout(finishTransition, 620);
+        } else {
+          valid.forEach((slide, slideIndex) => {
+            const active = slideIndex === activeIndex;
+            slide.hidden = !active;
+            slide.inert = !active;
+            slide.classList.toggle('is-active', active);
+            slide.classList.remove('is-leaving');
+            slide.setAttribute('aria-hidden', String(!active));
+          });
+        }
+        nextSlide.querySelectorAll('img[data-original-src]').forEach((image) => {
+          image.src = image.dataset.originalSrc;
+          delete image.dataset.originalSrc;
         });
         indicators.forEach((indicator, indicatorIndex) => {
           indicator.setAttribute('aria-pressed', String(indicatorIndex === activeIndex));

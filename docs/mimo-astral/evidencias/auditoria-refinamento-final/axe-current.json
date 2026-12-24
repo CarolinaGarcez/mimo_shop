@@ -1,0 +1,146 @@
+{
+  "axe": "4.14.1",
+  "previewUrl": "http://127.0.0.1:8822/mimo-astral/",
+  "viewport": "1440x900 CSS px",
+  "zoom": "100% viewport",
+  "scans": {
+    "portal-mobile-390": [],
+    "portal": [],
+    "calculadora": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "nodes": [
+          {
+            "target": [
+              ".astral-calculator-privacy"
+            ],
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.28 (foreground color: #77707e, background color: #f6f1fa, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [
+              "#calculate-button"
+            ],
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.98 (foreground color: #6b6475, background color: #e8d6ba, font size: 12.0pt (16px), font weight: bold). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [
+              "#back-to-portal-button"
+            ],
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.98 (foreground color: #6b6475, background color: #e8d6ba, font size: 12.0pt (16px), font weight: bold). Expected contrast ratio of 4.5:1"
+          }
+        ]
+      }
+    ],
+    "revelacao-unknown-time": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "nodes": [
+          {
+            "target": [
+              "#open-grimoire-button"
+            ],
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.28 (foreground color: #e0dee2, background color: #fdfaf2, font size: 12.0pt (16px), font weight: bold). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [
+              "#share-result-button"
+            ],
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.26 (foreground color: #fffefc, background color: #e5e3e7, font size: 12.0pt (16px), font weight: bold). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [
+              "#edit-data-button"
+            ],
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.26 (foreground color: #fffefc, background color: #e5e3e7, font size: 12.0pt (16px), font weight: bold). Expected contrast ratio of 4.5:1"
+          }
+        ]
+      }
+    ],
+    "grimorio": [],
+    "biblioteca-zodiacal": [],
+    "signo-aries": [],
+    "signo-touro": [],
+    "signo-gemeos": [],
+    "signo-cancer": [],
+    "signo-leao": [],
+    "signo-virgem": [],
+    "signo-libra": [],
+    "signo-escorpiao": [],
+    "signo-sagitario": [],
+    "signo-capricornio": [],
+    "signo-aquario": [],
+    "signo-peixes": []
+  },
+  "browserErrors": [],
+  "mobileLayout": {
+    ".astral-main": {
+      "left": 8,
+      "right": 382,
+      "width": 374,
+      "scrollWidth": 374,
+      "clientWidth": 374,
+      "minWidth": "0px",
+      "maxWidth": "none",
+      "transform": "none"
+    },
+    ".astral-intro": {
+      "left": 8,
+      "right": 382,
+      "width": 374,
+      "scrollWidth": 374,
+      "clientWidth": 374,
+      "minWidth": "auto",
+      "maxWidth": "none",
+      "transform": "matrix(1, 0, 0, 1, 0, 0)"
+    },
+    ".astral-hero-art": {
+      "left": 27,
+      "right": 363,
+      "width": 336,
+      "scrollWidth": 336,
+      "clientWidth": 336,
+      "minWidth": "0px",
+      "maxWidth": "none",
+      "transform": "none"
+    },
+    ".astral-mandala": {
+      "left": 30.23946762084961,
+      "right": 359.74489974975586,
+      "width": 329.50543212890625,
+      "scrollWidth": 323,
+      "clientWidth": 323,
+      "minWidth": "auto",
+      "maxWidth": "none",
+      "transform": "matrix(0.999762, 0.0218117, -0.0218117, 0.999762, 0, 0)"
+    }
+  },
+  "emptyFormValidation": {
+    "summaryVisible": true,
+    "summaryText": "Revise os dados:Informe a data de nascimento.Informe o horário ou marque que não sabe o horário.Selecione uma cidade válida nas sugestões.",
+    "focus": "birth-date"
+  },
+  "totals": {
+    "portal-mobile-390": 0,
+    "portal": 0,
+    "calculadora": 1,
+    "revelacao-unknown-time": 1,
+    "grimorio": 0,
+    "biblioteca-zodiacal": 0,
+    "signo-aries": 0,
+    "signo-touro": 0,
+    "signo-gemeos": 0,
+    "signo-cancer": 0,
+    "signo-leao": 0,
+    "signo-virgem": 0,
+    "signo-libra": 0,
+    "signo-escorpiao": 0,
+    "signo-sagitario": 0,
+    "signo-capricornio": 0,
+    "signo-aquario": 0,
+    "signo-peixes": 0
+  }
+}

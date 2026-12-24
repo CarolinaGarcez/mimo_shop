@@ -266,7 +266,7 @@
   },
   {
     "id": "planner-de-mesa-essencial",
-    "name": "Planner de Mesa — Essencial",
+    "name": "Mimo Organiza — Planner Semanal | Coleção Essencial",
     "shortDescription": "Uma coleção de planners semanais para deixar a rotina mais prática, organizada e leve.",
     "description": "Uma coleção de planners semanais para deixar a rotina mais prática, organizada e leve.",
     "fullDescription": "Uma coleção de planners semanais para deixar a rotina mais prática, organizada e leve.",
@@ -390,5 +390,68 @@
     "format": "PDF digital",
     "pageCount": 49,
     "tagline": "Misticismo com uma pitada de caos."
+  },
+  {
+    "id": "mimo-organiza-minha-vida-em-ordem",
+    "name": "Mimo Organiza — Minha Vida em Ordem",
+    "collection": "Mimo Organiza",
+    "edition": "Premium",
+    "category": "planners-organizacao",
+    "shortDescription": "Uma jornada de organização, autocuidado e evolução pessoal. São 65 páginas para planejar sua rotina, cultivar bons hábitos, organizar suas finanças e registrar suas pequenas conquistas, respeitando o seu próprio tempo.",
+    "description": "Uma jornada de organização, autocuidado e evolução pessoal. São 65 páginas para planejar sua rotina, cultivar bons hábitos, organizar suas finanças e registrar suas pequenas conquistas, respeitando o seu próprio tempo.",
+    "fullDescription": "Uma vida em ordem não precisa ser uma vida perfeita.\n\nO Minha Vida em Ordem nasceu para ser um espaço de organização, cuidado e evolução pessoal.\n\nMais do que um planner, este livro é um companheiro de registro e planejamento. Uma jornada de sete capítulos que convida você a conhecer seu momento atual, construir objetivos, cuidar da sua rotina e reconhecer sua própria evolução.\n\nCom uma estética botânica minimalista, ilustrações delicadas e uma linguagem acolhedora, cada página foi pensada para unir funcionalidade, criatividade e cuidado.\n\nComece quando quiser, escreva no seu ritmo e recomece quantas vezes precisar.\n\nOrganize sua rotina. Cuide de você. Respeite seu tempo.",
+    "image": "",
+    "imageAlt": "",
+    "previewImages": [],
+    "price": 24.9,
+    "checkoutUrl": "https://pay.kiwify.com.br/e3uDmYZ",
+    "purchaseEnabled": false,
+    "status": "draft",
+    "featured": false,
+    "format": "PDF A4",
+    "dimensions": "21 × 29,7 cm",
+    "pageCount": 65,
+    "language": "Português",
+    "undated": true,
+    "tagline": "Organize seus dias. Acolha suas emoções. Floresça no seu tempo.",
+    "launchDate": "2026-12-24",
+    "chapters": [
+      "Onde estou agora — Autoconhecimento, prioridades e roda da vida.",
+      "A vida que quero construir — Sonhos, objetivos, metas e planos de ação.",
+      "Organizando minha rotina — Planejamento anual, mensal, semanal e diário, casa e alimentação.",
+      "Cuidando de mim — Autocuidado, emoções, hábitos, descanso e limites pessoais.",
+      "Minha vida financeira — Receitas, despesas, dívidas e economia.",
+      "Pequenas evoluções — Gratidão, conquistas, cartas e memórias.",
+      "Florescendo no meu tempo — Desafio de 30 dias, reflexões e novos começos."
+    ],
+    "features": [
+      "Ilustrações botânicas.",
+      "Jardim de conquistas para colorir.",
+      "Pote de boas memórias.",
+      "Manual pessoal de autocuidado.",
+      "Cartas e registros afetivos.",
+      "Planejamentos sem datas fixas.",
+      "Sumário clicável.",
+      "Reimpressão para uso pessoal."
+    ],
+    "credits": {
+      "creation": "Carolina Garcez",
+      "production": "Vira Mato — Estúdio Criativo",
+      "commercialization": "Mimo Digital"
+    },
+    "seo": {
+      "title": "Minha Vida em Ordem | Planner Premium de Autocuidado — Mimo Digital",
+      "description": "Livro digital com 65 páginas de organização, planejamento, autocuidado e evolução pessoal. PDF A4 para imprimir e personalizar sua rotina.",
+      "tags": [
+        "planner digital",
+        "planner premium",
+        "organização pessoal",
+        "autocuidado",
+        "diário pessoal",
+        "planejamento financeiro",
+        "desenvolvimento pessoal",
+        "Mimo Organiza"
+      ]
+    }
   }
 ]

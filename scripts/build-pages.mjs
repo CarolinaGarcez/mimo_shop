@@ -491,18 +491,19 @@ const expectedProducts = new Map([
   ['calendario-poster-2027-alma-praiana', { name: 'Calend\u00e1rio P\u00f4ster 2027 \u2014 Alma Praiana', price: 9.9, category: 'calendarios-organizacao', checkoutUrl: 'https://pay.kiwify.com.br/xciZ379' }],
   ['calendario-poster-2027-universo-mistico', { name: 'Calend\u00e1rio P\u00f4ster 2027 \u2014 Universo M\u00edstico', price: 9.9, category: 'calendarios-organizacao', checkoutUrl: 'https://pay.kiwify.com.br/74oKUjM' }],
   ['a-sementinha-que-nao-tinha-pressa', { name: 'A Sementinha que N\u00e3o Tinha Pressa', price: 19.9, category: 'livros-colorir', checkoutUrl: 'https://pay.kiwify.com.br/SgIYqeP', image: 'assets/images/products/coloring-books/a-sementinha-que-nao-tinha-pressa-mockup.webp', status: 'published', purchaseEnabled: true }],
-  ['planner-de-mesa-essencial', { name: 'Planner de Mesa \u2014 Essencial', price: 14.9, category: 'planners-organizacao', checkoutUrl: 'https://pay.kiwify.com.br/ByqDKV5', image: 'assets/images/products/planners/planner-de-mesa-essencial-mockup.webp', status: 'published', purchaseEnabled: true }],
+  ['planner-de-mesa-essencial', { name: 'Mimo Organiza \u2014 Planner Semanal | Cole\u00e7\u00e3o Essencial', price: 14.9, category: 'planners-organizacao', checkoutUrl: 'https://pay.kiwify.com.br/ByqDKV5', image: 'assets/images/products/planners/planner-de-mesa-essencial-mockup.webp', status: 'published', purchaseEnabled: true }],
   ['calendario-mesa-2027-universo-mistico', { name: 'Calend\u00e1rio de Mesa 2027 \u2014 Universo M\u00edstico', price: 14.9, category: 'calendarios-mesa', checkoutUrl: 'https://pay.kiwify.com.br/5zVSk3h', image: 'assets/images/products/calendars/calendario-mesa-universo-mistico-2027-mockup.webp', status: 'published', purchaseEnabled: true }],
   ['calendario-mesa-2027-alma-praiana', { name: 'Calend\u00e1rio de Mesa 2027 \u2014 Alma Praiana', price: 12.9, category: 'calendarios-mesa', checkoutUrl: 'https://pay.kiwify.com.br/TcuF8a1', image: 'assets/images/products/calendars/calendario-mesa-alma-praiana-2027-mockup.webp', status: 'published', purchaseEnabled: true }],
   ['planner-semanal-mimo-organiza', { name: 'Planner Semanal \u2014 Mimo Organiza | Cole\u00e7\u00e3o Minha Semana', price: 14.9, category: 'planners-organizacao', checkoutUrl: 'https://pay.kiwify.com.br/xLhcvqZ', image: 'assets/images/products/planners/planner-semanal-mimo-organiza-minha-semana-mockup.webp', status: 'published', purchaseEnabled: true }],
   ['mimo-astral-livro-de-colorir', { name: 'Mimo Astral \u2014 Seu Universo nas Estrelas', price: 24.9, category: 'livros-colorir', checkoutUrl: 'https://pay.kiwify.com.br/PK9s3CD', image: 'assets/images/products/coloring-books/mimo-astral-livro-de-colorir-mockup.webp', status: 'published', purchaseEnabled: true }],
+  ['mimo-organiza-minha-vida-em-ordem', { name: 'Mimo Organiza \u2014 Minha Vida em Ordem', price: 24.9, category: 'planners-organizacao', checkoutUrl: 'https://pay.kiwify.com.br/e3uDmYZ', status: 'draft', purchaseEnabled: false }],
 ]);
 for (const [id, expected] of expectedProducts) {
   const matches = products.filter((product) => product?.id === id);
   if (matches.length !== 1) fail(`expected one product record for ${id}`);
   const [product] = matches;
   const cards = (product.kitContents ?? []).join(' ').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
-  const approvedFields = ['name', 'category', ...(expected.subcategory ? ['subcategory'] : []), 'checkoutUrl', 'purchaseEnabled', 'price', ...(expected.image ? ['image'] : []), ...(expected.status ? ['status'] : [])];
+  const approvedFields = ['name', 'category', 'purchaseEnabled', 'price', ...(expected.subcategory ? ['subcategory'] : []), ...(Object.hasOwn(expected, 'checkoutUrl') ? ['checkoutUrl'] : []), ...(expected.image ? ['image'] : []), ...(expected.status ? ['status'] : [])];
   for (const field of approvedFields) {
     if (product[field] !== (field === 'purchaseEnabled' ? (expected.purchaseEnabled ?? true) : expected[field])) {
       fail(`${field} for ${id} must match the approved commercial data`);
@@ -510,6 +511,9 @@ for (const [id, expected] of expectedProducts) {
   }
   if (typeof product.image !== 'string' || !Array.isArray(product.previewImages)) {
     fail(`image and previewImages fields for ${id} must use the published product schema`);
+  }
+  if (id === 'mimo-organiza-minha-vida-em-ordem' && (product.image !== '' || product.collection !== 'Mimo Organiza' || product.edition !== 'Premium' || product.pageCount !== 65 || product.format !== 'PDF A4' || product.dimensions !== '21 × 29,7 cm' || product.language !== 'Português' || product.undated !== true || product.launchDate !== '2026-12-24' || product.chapters?.length !== 7 || product.features?.length !== 8 || product.seo?.tags?.length !== 8 || !product.credits || product.checkoutUrl !== 'https://pay.kiwify.com.br/e3uDmYZ' || product.purchaseEnabled !== false || product.status !== 'draft')) {
+    fail('Minha Vida em Ordem must remain an internal draft with its supplied metadata, confirmed checkout and launch date, but no mockup or enabled purchase');
   }
   const checkout = product.checkoutUrl ?? '';
   if (checkout !== '') {
@@ -629,7 +633,7 @@ const withInstitutionalShell = (html, relativePath) => {
 };
 const homepageHtml = withSharedFooter(readSource('index.html'));
 const productPages = products.filter((product) => product.status === 'published' && product.purchaseEnabled === true && typeof product.checkoutUrl === 'string' && product.checkoutUrl);
-if (productPages.length !== 16) fail('all 16 approved products with enabled purchases are required');
+if (productPages.length !== 16) fail('the 16 existing approved products with enabled purchases are required');
 const dynamicCanonicalPages = productPages.map((product) => [
   `produtos/${product.id}/index.html`, `${productionBase}/produtos/${product.id}/`, product,
 ]);
@@ -1028,9 +1032,9 @@ const publicProducts = products
     if (product.status === 'published' && product.purchaseEnabled === true) publicProduct.checkoutUrl = product.checkoutUrl;
     return publicProduct;
   });
-if (products.length !== 16 || products.filter((product) => product.status === 'published' && product.purchaseEnabled === true).length !== 16 ||
-    products.some((product) => product.status !== 'published' || product.purchaseEnabled !== true) || publicProducts.length !== 16) {
-  fail('the public catalog must contain 16 published products with enabled purchases; drafts and unconfirmed offers stay internal');
+if (products.length !== 17 || products.filter((product) => product.status === 'published' && product.purchaseEnabled === true).length !== 16 ||
+    products.filter((product) => product.status === 'draft').length !== 1 || publicProducts.length !== 16) {
+  fail('the internal catalog must contain 17 products and the public catalog must retain the 16 existing published products');
 }
 for (const product of publicProducts) {
   if (product.status === 'coming-soon' && Object.hasOwn(product, 'checkoutUrl')) fail(`coming-soon product ${product.id} must not publish a checkout URL`);
