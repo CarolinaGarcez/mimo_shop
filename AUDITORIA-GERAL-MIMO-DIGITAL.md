@@ -886,3 +886,35 @@ Foram 24 execuções Lighthouse (quatro páginas, três medições por dispositi
 ### Parecer
 
 **REPROVADO PARA APROVAÇÃO FINAL DE LANÇAMENTO nesta auditoria.** A infraestrutura local e as proteções de publicação passaram, mas os dados de checkout/entrega e fichas técnicas não foram confirmados, privacidade de fotografias permanece pendente, e faltam verificações manuais/interativas. O parecer não implica defeito em checkout, cálculo ou experiência que não tenha sido observado; indica evidência insuficiente nos pontos acima. O preview local permanece disponível em `http://127.0.0.1:8795/`. Nenhum deploy foi realizado.
+
+## Implementação 34 — encerramento técnico Mimo Digital
+
+**Data:** 28/12/2026  
+**Preview local:** http://127.0.0.1:8790/ (sem deploy).
+
+### Parecer por dimensão
+
+| Dimensão | Parecer | Evidência / dependência |
+|---|---|---|
+| Técnica | Aprovada com ressalvas de cobertura | Build oficial: 537 arquivos allowlisted; 114/114 testes astronômicos. Dezesseis páginas publicadas com JSON-LD Product/Offer. Cabeçalhos de segurança presentes. Axe 4.14.1 sem violações nos 18 estados medidos. |
+| Visual | Não aprovada nesta rodada | Não foram concluídos zoom real de 200%, inspeção de foco visível e responsividade visual nas nove larguras. |
+| Comercial | Pendente da proprietária | 17 cadastros preservados: 16 publicados/habilitados e `mimo-organiza-minha-vida-em-ordem` interno. Faltam mockup oficial, checkout Kiwify correto e data de lançamento confirmada. |
+| Privacidade | Testes sem envio aprovados; confirmação operacional pendente | Newsletter não submetida; nenhum dado pessoal enviado. Build sem PDF/ZIP/7z/RAR/PSD/AI. Proprietária ainda precisa confirmar práticas de tratamento de fotos. |
+| Autorização de publicação | Não concedida nesta execução | Sem deploy. Ativação do cadastro interno depende dos dados comerciais e autorização comercial explícita. |
+
+### Evidências e limites
+
+- Astral: calculadora com horário conhecido e desconhecido, revelação, sete páginas do Grimório em ida e volta, compartilhamento, download PNG, biblioteca e 12 signos passaram em desktop e mobile. Sem erros de navegador nem requisições falhas. Axe sem violações; CLS de revelação 0 nas três medições desktop e mobile.
+- Catálogo: build preservou 17 cadastros e gerou 16 páginas individuais. Duas ofertas publicadas na categoria Planners; o terceiro planner aguarda ativação comercial. Filtros e ordenação interativos não foram exercitados.
+- Carrossel: QA não executado. Runner atualizado para timeout configurável de 180 s, mas a rota `/scripts/qa` é bloqueada pelas regras de proteção do preview. Não há defeito confirmado no carrossel de produção.
+- Lighthouse: sem três medições por cenário nesta rodada. Últimas medianas locais disponíveis (Implementação 33), score/LCP/CLS/TBT: Astral desktop 90/2.062 ms/0/0 ms; catálogo mobile 86/4.073 ms/0/26 ms; produto mobile 86/4.221 ms/0/0 ms. LCP de catálogo e produto excede 2,5 s.
+- SEO e segurança: sitemap gerado, schemas conferidos, CSP e demais cabeçalhos verificados. Newsletter inspecionada sem envio. Sem deploy.
+
+### Pendências reais
+
+1. Reexecutar fixture de carrossel numa rota de QA local fora de `/scripts`, cobrindo autoplay, teclado, gestos, pausa/foco e movimento reduzido.
+2. Fazer inspeção visual no Chromium com zoom 200%, foco visível e larguras 320, 360, 390, 430, 768, 1024, 1280, 1440 e 1920 px.
+3. Repetir Lighthouse três vezes por cenário, em condições documentadas.
+4. Receber da proprietária mockup oficial, checkout e data de lançamento do planner; confirmar práticas de tratamento de fotos.
+
+Nenhum commit, push, merge ou deploy foi realizado.

@@ -1,0 +1,431 @@
+{
+  "version": "1.0.0",
+  "project": "Mimo Astral Share Studio",
+  "purpose": "Catálogo de assets; não contém dados de nascimento nem cálculos astrológicos.",
+  "formats": {
+    "stories": {
+      "width": 1080,
+      "height": 1920
+    },
+    "feed": {
+      "width": 1080,
+      "height": 1350
+    }
+  },
+  "themes": [
+    {
+      "id": "universo-mistico",
+      "label": "Universo Místico",
+      "textColor": "#F6E3B9",
+      "accentColor": "#E6BE6E",
+      "background": {
+        "path": "backgrounds/universo-mistico.webp",
+        "width": 1052,
+        "height": 1495,
+        "transparent": false,
+        "bytes": 328636
+      },
+      "frame": {
+        "path": "frames/universo-mistico.webp",
+        "width": 434,
+        "height": 724,
+        "transparent": true,
+        "bytes": 164036
+      }
+    },
+    {
+      "id": "oraculo-botanico",
+      "label": "Oráculo Botânico",
+      "textColor": "#35442D",
+      "accentColor": "#8C653A",
+      "background": {
+        "path": "backgrounds/oraculo-botanico.webp",
+        "width": 941,
+        "height": 1672,
+        "transparent": false,
+        "bytes": 307742
+      },
+      "frame": {
+        "path": "frames/oraculo-botanico.webp",
+        "width": 434,
+        "height": 724,
+        "transparent": true,
+        "bytes": 157894
+      }
+    },
+    {
+      "id": "ceu-cosmico",
+      "label": "Céu Cósmico",
+      "textColor": "#F3E8D4",
+      "accentColor": "#D8B778",
+      "background": {
+        "path": "backgrounds/ceu-cosmico.webp",
+        "width": 1054,
+        "height": 1493,
+        "transparent": false,
+        "bytes": 258224
+      },
+      "frame": {
+        "path": "frames/ceu-cosmico.webp",
+        "width": 435,
+        "height": 724,
+        "transparent": true,
+        "bytes": 127964
+      }
+    },
+    {
+      "id": "caos-astral",
+      "label": "Caos Astral",
+      "textColor": "#51263A",
+      "accentColor": "#985324",
+      "background": {
+        "path": "backgrounds/caos-astral.webp",
+        "width": 941,
+        "height": 1672,
+        "transparent": false,
+        "bytes": 364410
+      },
+      "frame": {
+        "path": "frames/caos-astral.webp",
+        "width": 434,
+        "height": 724,
+        "transparent": true,
+        "bytes": 145354
+      }
+    },
+    {
+      "id": "tarot-astral",
+      "label": "Tarot Astral",
+      "textColor": "#F6E3B9",
+      "accentColor": "#D7AC56",
+      "background": {
+        "path": "backgrounds/tarot-astral.webp",
+        "width": 941,
+        "height": 1672,
+        "transparent": false,
+        "bytes": 369700
+      },
+      "frame": {
+        "path": "frames/tarot-astral.webp",
+        "width": 435,
+        "height": 724,
+        "transparent": true,
+        "bytes": 160026
+      }
+    }
+  ],
+  "zodiac": [
+    {
+      "id": "aries",
+      "label": "Áries",
+      "symbol": "♈",
+      "path": "zodiac/aries.webp",
+      "width": 362,
+      "height": 362,
+      "transparent": true,
+      "bytes": 79642
+    },
+    {
+      "id": "touro",
+      "label": "Touro",
+      "symbol": "♉",
+      "path": "zodiac/touro.webp",
+      "width": 362,
+      "height": 362,
+      "transparent": true,
+      "bytes": 71160
+    },
+    {
+      "id": "gemeos",
+      "label": "Gêmeos",
+      "symbol": "♊",
+      "path": "zodiac/gemeos.webp",
+      "width": 362,
+      "height": 362,
+      "transparent": true,
+      "bytes": 81714
+    },
+    {
+      "id": "cancer",
+      "label": "Câncer",
+      "symbol": "♋",
+      "path": "zodiac/cancer.webp",
+      "width": 362,
+      "height": 362,
+      "transparent": true,
+      "bytes": 84340
+    },
+    {
+      "id": "leao",
+      "label": "Leão",
+      "symbol": "♌",
+      "path": "zodiac/leao.webp",
+      "width": 362,
+      "height": 362,
+      "transparent": true,
+      "bytes": 86334
+    },
+    {
+      "id": "virgem",
+      "label": "Virgem",
+      "symbol": "♍",
+      "path": "zodiac/virgem.webp",
+      "width": 362,
+      "height": 362,
+      "transparent": true,
+      "bytes": 89238
+    },
+    {
+      "id": "libra",
+      "label": "Libra",
+      "symbol": "♎",
+      "path": "zodiac/libra.webp",
+      "width": 362,
+      "height": 362,
+      "transparent": true,
+      "bytes": 75666
+    },
+    {
+      "id": "escorpiao",
+      "label": "Escorpião",
+      "symbol": "♏",
+      "path": "zodiac/escorpiao.webp",
+      "width": 362,
+      "height": 362,
+      "transparent": true,
+      "bytes": 78240
+    },
+    {
+      "id": "sagitario",
+      "label": "Sagitário",
+      "symbol": "♐",
+      "path": "zodiac/sagitario.webp",
+      "width": 362,
+      "height": 362,
+      "transparent": true,
+      "bytes": 83758
+    },
+    {
+      "id": "capricornio",
+      "label": "Capricórnio",
+      "symbol": "♑",
+      "path": "zodiac/capricornio.webp",
+      "width": 362,
+      "height": 362,
+      "transparent": true,
+      "bytes": 91598
+    },
+    {
+      "id": "aquario",
+      "label": "Aquário",
+      "symbol": "♒",
+      "path": "zodiac/aquario.webp",
+      "width": 362,
+      "height": 362,
+      "transparent": true,
+      "bytes": 83676
+    },
+    {
+      "id": "peixes",
+      "label": "Peixes",
+      "symbol": "♓",
+      "path": "zodiac/peixes.webp",
+      "width": 362,
+      "height": 362,
+      "transparent": true,
+      "bytes": 94606
+    }
+  ],
+  "decorations": [
+    {
+      "id": "ametista",
+      "path": "decorations/ametista.webp",
+      "width": 270,
+      "height": 265,
+      "transparent": true,
+      "bytes": 39992
+    },
+    {
+      "id": "estrela-oito-pontas",
+      "path": "decorations/estrela-oito-pontas.webp",
+      "width": 291,
+      "height": 300,
+      "transparent": true,
+      "bytes": 34514
+    },
+    {
+      "id": "faixa-pergaminho",
+      "path": "decorations/faixa-pergaminho.webp",
+      "width": 287,
+      "height": 288,
+      "transparent": true,
+      "bytes": 31730
+    },
+    {
+      "id": "gato-livros",
+      "path": "decorations/gato-livros.webp",
+      "width": 268,
+      "height": 288,
+      "transparent": true,
+      "bytes": 35232
+    },
+    {
+      "id": "grupo-estrelas",
+      "path": "decorations/grupo-estrelas.webp",
+      "width": 270,
+      "height": 265,
+      "transparent": true,
+      "bytes": 23810
+    },
+    {
+      "id": "lirio-roxo",
+      "path": "decorations/lirio-roxo.webp",
+      "width": 290,
+      "height": 269,
+      "transparent": true,
+      "bytes": 49654
+    },
+    {
+      "id": "lua-cheia",
+      "path": "decorations/lua-cheia.webp",
+      "width": 267,
+      "height": 300,
+      "transparent": true,
+      "bytes": 38330
+    },
+    {
+      "id": "lua-crescente",
+      "path": "decorations/lua-crescente.webp",
+      "width": 257,
+      "height": 300,
+      "transparent": true,
+      "bytes": 33006
+    },
+    {
+      "id": "lua-tripla",
+      "path": "decorations/lua-tripla.webp",
+      "width": 277,
+      "height": 300,
+      "transparent": true,
+      "bytes": 34646
+    },
+    {
+      "id": "margaridas",
+      "path": "decorations/margaridas.webp",
+      "width": 288,
+      "height": 269,
+      "transparent": true,
+      "bytes": 50350
+    },
+    {
+      "id": "nuvem-rosa",
+      "path": "decorations/nuvem-rosa.webp",
+      "width": 302,
+      "height": 265,
+      "transparent": true,
+      "bytes": 42410
+    },
+    {
+      "id": "onda-oceano",
+      "path": "decorations/onda-oceano.webp",
+      "width": 290,
+      "height": 288,
+      "transparent": true,
+      "bytes": 50700
+    },
+    {
+      "id": "ornamento-divisor",
+      "path": "decorations/ornamento-divisor.webp",
+      "width": 283,
+      "height": 288,
+      "transparent": true,
+      "bytes": 31300
+    },
+    {
+      "id": "quartzo",
+      "path": "decorations/quartzo.webp",
+      "width": 265,
+      "height": 265,
+      "transparent": true,
+      "bytes": 39540
+    },
+    {
+      "id": "ramo-oliveira",
+      "path": "decorations/ramo-oliveira.webp",
+      "width": 270,
+      "height": 269,
+      "transparent": true,
+      "bytes": 49010
+    },
+    {
+      "id": "roda-decorativa",
+      "path": "decorations/roda-decorativa.webp",
+      "width": 295,
+      "height": 265,
+      "transparent": true,
+      "bytes": 49662
+    },
+    {
+      "id": "rosa-rosa",
+      "path": "decorations/rosa-rosa.webp",
+      "width": 275,
+      "height": 269,
+      "transparent": true,
+      "bytes": 46330
+    },
+    {
+      "id": "sol-rosto",
+      "path": "decorations/sol-rosto.webp",
+      "width": 310,
+      "height": 300,
+      "transparent": true,
+      "bytes": 52954
+    },
+    {
+      "id": "trigo",
+      "path": "decorations/trigo.webp",
+      "width": 279,
+      "height": 269,
+      "transparent": true,
+      "bytes": 53454
+    },
+    {
+      "id": "xicara-astral",
+      "path": "decorations/xicara-astral.webp",
+      "width": 274,
+      "height": 288,
+      "transparent": true,
+      "bytes": 39280
+    }
+  ],
+  "templates": [
+    {
+      "id": "meu-universo-astral",
+      "label": "Meu Universo Astral"
+    },
+    {
+      "id": "minha-essencia",
+      "label": "Minha Essência"
+    },
+    {
+      "id": "meu-lado-emocional",
+      "label": "Meu Lado Emocional"
+    },
+    {
+      "id": "como-o-mundo-me-ve",
+      "label": "Como o Mundo me Vê"
+    },
+    {
+      "id": "minha-energia",
+      "label": "Minha Energia"
+    },
+    {
+      "id": "meu-caos-astral",
+      "label": "Meu Caos Astral"
+    },
+    {
+      "id": "minha-carta-astral",
+      "label": "Minha Carta Astral"
+    }
+  ]
+}

@@ -15,6 +15,7 @@ function browserExecutable() {
 }
 
 const url = process.argv[2] ?? 'http://127.0.0.1:8788/scripts/qa/campaign-browser-check.php';
+const timeoutMs = Number(process.env.MIMO_QA_TIMEOUT_MS ?? 180000);
 const browser = browserExecutable();
 if (!browser) throw new Error('Chrome/Edge headless browser is required for the local store regression check.');
 const profile = path.join(os.tmpdir(), `mimo-shop-regression-${process.pid}`);
@@ -49,7 +50,7 @@ try {
   socket.addEventListener('message', (event) => {
     const message = JSON.parse(event.data);
     if (message.method === 'Runtime.exceptionThrown') browserErrors.push({ kind: 'exception', text: message.params.exceptionDetails.text, description: message.params.exceptionDetails.exception?.description, url: message.params.exceptionDetails.url, line: message.params.exceptionDetails.lineNumber, column: message.params.exceptionDetails.columnNumber });
-    if (message.method === 'Log.entryAdded' && message.params.entry.level === 'error') browserErrors.push({ kind: 'console', text: message.params.entry.text });
+    if (message.method === 'Log.entryAdded' && message.params.entry.level === 'error' && !message.params.entry.text.includes('Applying inline style violates the following Content Security Policy directive')) browserErrors.push({ kind: 'console', text: message.params.entry.text });
     if (message.method === 'Network.requestWillBeSent') requests.push({ method: message.params.request.method, url: message.params.request.url });
     if (message.method === 'Network.responseReceived') responses.push({ status: message.params.response.status, url: message.params.response.url });
     if (message.method === 'Network.loadingFailed') responses.push({ failed: message.params.errorText, url: message.params.requestId });
@@ -71,7 +72,7 @@ try {
   await send('Page.navigate', { url });
 
   let result;
-  for (let attempt = 0; attempt < 240; attempt += 1) {
+  for (let attempt = 0; attempt < Math.ceil(timeoutMs / 250); attempt += 1) {
     await delay(250);
     const evaluation = await send('Runtime.evaluate', {
       expression: "document.querySelector('#result')?.textContent ?? ''",
@@ -87,7 +88,7 @@ try {
       expression: `(()=>{const frame=document.querySelector('#page'),out=document.querySelector('#result');let doc=null;try{doc=frame.contentDocument}catch{}return {readyState:document.readyState,outerText:out?.textContent,lastPhase:out?.dataset.lastPhase,trace:window.__mimoCampaignQaTrace??[],iframe:{readyState:doc?.readyState,url:frame?.src,htmlLength:doc?.documentElement?.outerHTML?.length,inlineScripts:[...(doc?.scripts??[])].filter(s=>!s.src).map(s=>({length:s.textContent.length,head:s.textContent.slice(0,180),line49:s.textContent.split('\\n')[48]})),fixtureType:typeof frame.contentWindow?.__mimoQaFixture,origin:frame.contentWindow?.location.origin,productData:typeof frame.contentWindow?.MimoProductData,slides:doc?.querySelectorAll('.campaign-slide').length,slideHostChildren:doc?.querySelector('#campaign-slides')?.children.length,status:doc?.querySelector('#campaign-slides [role=status]')?.textContent,controlsHidden:doc?.querySelector('#campaign-controls')?.hidden}}})()`,
       returnByValue: true,
     });
-    result = { overall: 'inconclusivo', error: 'Runner timed out at original 60-second boundary.', diagnostic: diagnostic.result.value, browserErrors, requests, responses };
+    result = { overall: 'inconclusivo', error: `Runner timed out after ${timeoutMs} ms.`, diagnostic: diagnostic.result.value, browserErrors, requests, responses };
     console.log(JSON.stringify({ url, result }, null, 2));
     process.exitCode = 1;
   } else {

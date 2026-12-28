@@ -12,7 +12,7 @@ const previewOrigin = new URL(previewUrl).origin;
 const profile = path.join(os.tmpdir(), `astral-19-browser-${process.pid}`);
 const browser = ['C:/Program Files/Google/Chrome/Application/chrome.exe', 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'].find(existsSync);
 const pngNames = ['universo-mistico-stories', 'grimorio-celestial-stories', 'ceu-cosmico-stories', 'universo-mistico-feed', 'grimorio-celestial-feed', 'ceu-cosmico-feed'];
-if (!browser) throw new Error('Chrome ou Edge Ã© necessÃ¡rio para a validaÃ§Ã£o e as imagens de evidÃªncia.');
+if (!browser) throw new Error('Chrome ou Edge é necessário para a validação e as imagens de evidência.');
 mkdirSync(evidence, { recursive: true }); mkdirSync(profile, { recursive: true });
 const localFiles = createServer((request, response) => {
   response.setHeader('Access-Control-Allow-Origin', previewOrigin);
@@ -34,7 +34,7 @@ let socket; const browserErrors = []; const failedRequests = [];
 try {
   let port;
   for (let i = 0; i < 100; i += 1) { try { port = Number(readFileSync(path.join(profile, 'DevToolsActivePort'), 'utf8').split(/\r?\n/)[0]); if (port) break; } catch {} await delay(100); }
-  if (!port) throw new Error('Navegador nÃ£o abriu a porta DevTools.');
+  if (!port) throw new Error('Navegador não abriu a porta DevTools.');
   const [page] = (await (await fetch(`http://127.0.0.1:${port}/json/list`)).json()).filter((target) => target.type === 'page');
   socket = new WebSocket(page.webSocketDebuggerUrl);
   await new Promise((resolve, reject) => { socket.addEventListener('open', resolve, { once: true }); socket.addEventListener('error', reject, { once: true }); });
@@ -134,7 +134,7 @@ try {
   assert(mobile.scrollWidth <= mobile.width && mobile.dialog <= mobile.width && mobile.canvasWidth > 0 && mobile.canvasHeight > mobile.canvasWidth && mobile.caption, `Mobile share UI overflowed or failed: ${JSON.stringify(mobile)}`);
   const shot = await send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: false });
   writeFileSync(path.join(evidence, 'preview-mobile.png'), Buffer.from(shot.data, 'base64'));
-  const summary = { fixture: 'Dados fictÃ­cios de QA: combinaÃ§Ãµes sintÃ©ticas dos doze signos; nÃ£o correspondem a uma pessoa real.', files: sampleResult.files, allTwelveSignsRendered: sampleResult.signCoverage.map((item) => item.slug), uncertainConfirmedPositions: sampleResult.uncertain, unknownTimeConfirmedPositions: sampleResult.unknownTime, initialPreview, feedPreview, nativeShare, copiedCaptionPrivacy: true, downloadAction: downloaded, cancelledShareHandled: true, unsupportedShareFallback: true, mobile, browserErrors, failedRequests };
+  const summary = { fixture: 'Dados fictícios de QA: combinações sintéticas dos doze signos; não correspondem a uma pessoa real.', files: sampleResult.files, allTwelveSignsRendered: sampleResult.signCoverage.map((item) => item.slug), uncertainConfirmedPositions: sampleResult.uncertain, unknownTimeConfirmedPositions: sampleResult.unknownTime, initialPreview, feedPreview, nativeShare, copiedCaptionPrivacy: true, downloadAction: downloaded, cancelledShareHandled: true, unsupportedShareFallback: true, mobile, browserErrors, failedRequests };
   writeFileSync(path.join(evidence, 'validacao-compartilhamento.json'), `${JSON.stringify(summary, null, 2)}\n`);
   if (browserErrors.length || failedRequests.length) throw new Error(`Browser/asset errors: ${JSON.stringify({ browserErrors, failedRequests })}`);
   process.stdout.write(JSON.stringify(summary, null, 2));

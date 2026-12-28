@@ -1,65 +1,13 @@
 {
   "axe": "4.14.1",
-  "previewUrl": "http://127.0.0.1:8822/mimo-astral/",
+  "previewUrl": "http://127.0.0.1:8790/mimo-astral/",
   "viewport": "1440x900 CSS px",
   "zoom": "100% viewport",
   "scans": {
     "portal-mobile-390": [],
     "portal": [],
-    "calculadora": [
-      {
-        "id": "color-contrast",
-        "impact": "serious",
-        "help": "Elements must meet minimum color contrast ratio thresholds",
-        "nodes": [
-          {
-            "target": [
-              ".astral-calculator-privacy"
-            ],
-            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.28 (foreground color: #77707e, background color: #f6f1fa, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
-          },
-          {
-            "target": [
-              "#calculate-button"
-            ],
-            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.98 (foreground color: #6b6475, background color: #e8d6ba, font size: 12.0pt (16px), font weight: bold). Expected contrast ratio of 4.5:1"
-          },
-          {
-            "target": [
-              "#back-to-portal-button"
-            ],
-            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.98 (foreground color: #6b6475, background color: #e8d6ba, font size: 12.0pt (16px), font weight: bold). Expected contrast ratio of 4.5:1"
-          }
-        ]
-      }
-    ],
-    "revelacao-unknown-time": [
-      {
-        "id": "color-contrast",
-        "impact": "serious",
-        "help": "Elements must meet minimum color contrast ratio thresholds",
-        "nodes": [
-          {
-            "target": [
-              "#open-grimoire-button"
-            ],
-            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.28 (foreground color: #e0dee2, background color: #fdfaf2, font size: 12.0pt (16px), font weight: bold). Expected contrast ratio of 4.5:1"
-          },
-          {
-            "target": [
-              "#share-result-button"
-            ],
-            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.26 (foreground color: #fffefc, background color: #e5e3e7, font size: 12.0pt (16px), font weight: bold). Expected contrast ratio of 4.5:1"
-          },
-          {
-            "target": [
-              "#edit-data-button"
-            ],
-            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.26 (foreground color: #fffefc, background color: #e5e3e7, font size: 12.0pt (16px), font weight: bold). Expected contrast ratio of 4.5:1"
-          }
-        ]
-      }
-    ],
+    "calculadora": [],
+    "revelacao-unknown-time": [],
     "grimorio": [],
     "biblioteca-zodiacal": [],
     "signo-aries": [],
@@ -108,14 +56,14 @@
       "transform": "none"
     },
     ".astral-mandala": {
-      "left": 30.23946762084961,
-      "right": 359.74489974975586,
-      "width": 329.50543212890625,
+      "left": 29.55263900756836,
+      "right": 360.4317283630371,
+      "width": 330.87908935546875,
       "scrollWidth": 323,
       "clientWidth": 323,
       "minWidth": "auto",
       "maxWidth": "none",
-      "transform": "matrix(0.999762, 0.0218117, -0.0218117, 0.999762, 0, 0)"
+      "transform": "matrix(0.999657, 0.0261752, -0.0261752, 0.999657, 0, 0)"
     }
   },
   "emptyFormValidation": {
@@ -126,8 +74,8 @@
   "totals": {
     "portal-mobile-390": 0,
     "portal": 0,
-    "calculadora": 1,
-    "revelacao-unknown-time": 1,
+    "calculadora": 0,
+    "revelacao-unknown-time": 0,
     "grimorio": 0,
     "biblioteca-zodiacal": 0,
     "signo-aries": 0,

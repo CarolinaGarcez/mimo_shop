@@ -11,7 +11,7 @@ const browser = [
   path.join(process.env.PROGRAMFILES ?? 'C:/Program Files', 'Google/Chrome/Application/chrome.exe'),
   path.join(process.env['PROGRAMFILES(X86)'] ?? 'C:/Program Files (x86)', 'Microsoft/Edge/Application/msedge.exe'),
 ].find(existsSync);
-if (!browser) throw new Error('Chrome ou Edge Ã© necessÃ¡rio.');
+if (!browser) throw new Error('Chrome ou Edge é necessário.');
 
 mkdirSync(outputDir, { recursive: true });
 const profile = path.join(os.tmpdir(), `mimo-astral-16b-${process.pid}`);
@@ -23,7 +23,7 @@ try {
   for (let i = 0; i < 100; i += 1) {
     try { port = Number(readFileSync(path.join(profile, 'DevToolsActivePort'), 'utf8').split(/\r?\n/)[0]); if (port) break; } catch { await delay(100); }
   }
-  if (!port) throw new Error('Chrome nÃ£o abriu a porta DevTools.');
+  if (!port) throw new Error('Chrome não abriu a porta DevTools.');
   const [page] = (await (await fetch(`http://127.0.0.1:${port}/json/list`)).json()).filter((target) => target.type === 'page');
   socket = new WebSocket(page.webSocketDebuggerUrl);
   await new Promise((resolve, reject) => { socket.addEventListener('open', resolve, { once: true }); socket.addEventListener('error', reject, { once: true }); });

@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8">
@@ -22,13 +22,8 @@
   <link rel="preload" href="/assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/young-serif-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/henny-penny-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/assets/fonts/princess-sofia-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/assets/fonts/bellefair-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" as="image" href="/assets/astral/celestial/mandala-zodiacal-480.webp" imagesrcset="/assets/astral/celestial/mandala-zodiacal-480.webp 480w, /assets/astral/celestial/mandala-zodiacal-768.webp 768w, /assets/astral/celestial/mandala-zodiacal-1024.webp 1024w" imagesizes="(max-width: 720px) calc(100vw - 2rem), 43vw" fetchpriority="high">
   <link rel="stylesheet" href="/css/astral/mimo-astral.css">
-  <script defer src="/vendor/astral/astronomy-engine-2.1.19.min.js"></script>
-  <script defer src="/vendor/astral/moment-2.31.0.min.js"></script>
-  <script defer src="/vendor/astral/moment-timezone-0.6.6-with-data.min.js"></script>
   <script defer src="/js/astral/ui/mimo-astral-bootstrap.js"></script>
 </head>
 <body class="astral-page astral-home-page" data-astral-stage="intro">
@@ -63,7 +58,7 @@
         <p class="astral-privacy-note">Gratuito. Sem cadastro. Seus dados permanecem privados.</p>
       </div>
       <div class="astral-hero-art" aria-label="Roda zodiacal dourada com os doze signos">
-        <img class="astral-mandala" src="/assets/astral/celestial/mandala-zodiacal.webp" srcset="/assets/astral/celestial/mandala-zodiacal-480.webp 480w, /assets/astral/celestial/mandala-zodiacal-768.webp 768w, /assets/astral/celestial/mandala-zodiacal-1024.webp 1024w" sizes="(max-width: 720px) calc(100vw - 2rem), 43vw" width="1254" height="1254" alt="Mandala dourada com os doze símbolos zodiacais e o Sol e a Lua integrados ao centro" fetchpriority="high" decoding="async">
+          <img class="astral-mandala" src="/assets/astral/celestial/mandala-zodiacal.webp" srcset="/assets/astral/celestial/mandala-zodiacal-480.webp 480w, /assets/astral/celestial/mandala-zodiacal-768.webp 768w, /assets/astral/celestial/mandala-zodiacal-1024.webp 1024w" sizes="(max-width: 720px) calc(100vw - 2rem), 43vw" width="1254" height="1254" alt="Mandala dourada com os doze símbolos zodiacais e o Sol e a Lua integrados ao centro" fetchpriority="high" decoding="async">
       </div>
       <div class="astral-intro-underlay" aria-label="Sol, Lua e Ascendente">
         <article class="astral-concept">
@@ -79,18 +74,6 @@
           <div><h2>Ascendente <span>— Sua expressão</span></h2><p>Representa simbolicamente a maneira de se apresentar ao mundo.</p></div>
         </article>
       </div>
-      <aside id="mimo-shop-editorial" class="astral-shop-portal" aria-labelledby="mimo-shop-portal-title" hidden>
-        <div class="astral-shop-portal-heading">
-          <p class="astral-kicker">Criações da Mimo Digital · Estúdio Vira Mato</p>
-          <h2 id="mimo-shop-portal-title">Um pouco de magia para além das estrelas.</h2>
-          <p>Produtos digitais para levar um toque cósmico ao seu espaço e ao seu tempo criativo.</p>
-        </div>
-        <div class="astral-shop-carousel-controls" role="group" aria-label="Navegação dos produtos" hidden>
-          <button class="astral-button astral-button-secondary" id="mimo-shop-products-previous" type="button" aria-controls="mimo-shop-portal-products" aria-label="Produtos anteriores">‹</button>
-          <button class="astral-button astral-button-secondary" id="mimo-shop-products-next" type="button" aria-controls="mimo-shop-portal-products" aria-label="Próximos produtos">›</button>
-        </div>
-        <div id="mimo-shop-portal-products" class="astral-shop-portal-products" role="region" aria-label="Produtos para explorar" tabindex="0"></div>
-      </aside>
     </section>
 
     <section id="calculadora" class="astral-calculator" aria-labelledby="titulo-calculadora" hidden>
@@ -227,6 +210,18 @@
     </section>
   </main>
 
+      <aside id="mimo-shop-editorial" class="astral-shop-portal" aria-labelledby="mimo-shop-portal-title" hidden>
+        <div class="astral-shop-portal-heading">
+          <p class="astral-kicker">Criações da Mimo Digital · Estúdio Vira Mato</p>
+          <h2 id="mimo-shop-portal-title">Um pouco de magia para além das estrelas.</h2>
+          <p>Produtos digitais para levar um toque cósmico ao seu espaço e ao seu tempo criativo.</p>
+        </div>
+        <div class="astral-shop-carousel-controls" role="group" aria-label="Navegação dos produtos" hidden>
+          <button class="astral-button astral-button-secondary" id="mimo-shop-products-previous" type="button" aria-controls="mimo-shop-portal-products" aria-label="Produtos anteriores">‹</button>
+          <button class="astral-button astral-button-secondary" id="mimo-shop-products-next" type="button" aria-controls="mimo-shop-portal-products" aria-label="Próximos produtos">›</button>
+        </div>
+        <div id="mimo-shop-portal-products" class="astral-shop-portal-products" role="region" aria-label="Produtos para explorar" tabindex="0"></div>
+      </aside>
   <footer class="astral-footer" aria-label="Informações institucionais do Mimo Astral">
     <div class="astral-footer-layout">
       <section class="astral-footer-area astral-footer-brand-area" aria-label="Marcas">
@@ -246,6 +241,6 @@
       </section>
     </div>
   </footer>
-  <script>document.querySelectorAll('[data-current-year]').forEach((element) => { element.textContent = new Date().getFullYear(); });</script>
+  <script defer src="/js/astral/ui/astral-footer-year.js"></script>
 </body>
 </html>

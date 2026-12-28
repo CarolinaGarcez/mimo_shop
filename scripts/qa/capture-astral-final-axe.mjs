@@ -69,7 +69,13 @@ try {
   await scan('portal-mobile-390');
   await send('Emulation.setDeviceMetricsOverride', { width: 1440, height: 900, deviceScaleFactor: 1, mobile: false });
   await open(); await scan('portal');
-  await evaluate("document.querySelector('#start-astral-button').click()"); await delay(250); await scan('calculadora');
+  await evaluate("document.querySelector('#start-astral-button').click()");
+  for (let i = 0; i < 120; i += 1) {
+    await delay(100);
+    if (await evaluate("!document.querySelector('#calculadora').hidden && Boolean(window.Astronomy && window.moment?.tz)")) break;
+    if (i === 119) throw new Error('Astral calculator dependencies did not finish loading.');
+  }
+  await scan('calculadora');
   await evaluate("document.querySelector('#calculate-button').click()");
   report.emptyFormValidation = await evaluate("({summaryVisible:!document.querySelector('#form-errors').hidden,summaryText:document.querySelector('#form-errors').textContent.trim(),focus:document.activeElement.id})");
   await evaluate("document.querySelector('#advanced-location-fields input[type=\"checkbox\"]').click();document.querySelector('#time-unknown').click();const coords=document.querySelectorAll('#advanced-location-fields input[type=\"number\"]');for(const [index,[selector,value]] of [['#birth-date','1990-05-15'],['#birth-time','12:00'],[null,'-23.96'],[null,'-46.33'],['#advanced-location-fields input[type=\"text\"]','America/Sao_Paulo']].entries()){const e=selector?document.querySelector(selector):coords[index-2];e.value=value;e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}))}document.querySelector('#calculate-button').click()");

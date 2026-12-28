@@ -46,6 +46,10 @@ const sourceFiles = [
   'assets/astral/celestial/mandala-zodiacal-768.webp',
   'assets/astral/celestial/mandala-zodiacal-1024.webp',
   'assets/astral/logos/mimo-digital.webp',
+  ...(() => {
+    const manifest = JSON.parse(readFileSync(sourcePath('data/astral/assets/manifest.json'), 'utf8'));
+    return manifest.assets.map((asset) => asset.path.slice(1));
+  })(),
   'mimo-astral/signos/index.html',
   'mimo-astral/signos/aries/index.html',
   'mimo-astral/signos/touro/index.html',
@@ -91,6 +95,7 @@ const sourceFiles = [
   'js/astral/ui/city-picker.js',
   'js/astral/ui/share-art-canvas.js',
   'js/astral/ui/mimo-astral-page.js',
+  'js/astral/ui/astral-footer-year.js',
   'js/astral/ui/mimo-astral-bootstrap.js',
   'vendor/astral/astronomy-engine-2.1.19.min.js',
   'vendor/astral/moment-2.31.0.min.js',
@@ -669,6 +674,7 @@ for (const [outputPath, canonical, product] of dynamicCanonicalPages) {
   const galleryPaths = [product.image, ...(product.previewImages ?? [])]
     .filter((imagePath) => typeof imagePath === 'string' && imagePath.trim());
   const galleryImage = (imagePath, alt, loading = 'lazy') => {
+    const dimensions = validateProductImage(imagePath, product.id);
     const extension = path.extname(imagePath);
     const imageBase = imagePath.slice(0, -extension.length);
     const imageRelativePath = imageBase.slice('assets/images/'.length);
@@ -680,12 +686,22 @@ for (const [outputPath, canonical, product] of dynamicCanonicalPages) {
     const responsiveSource = variants.length
       ? `<source type="image/webp" srcset="${variants.map((variant) => `/${variant} ${variant.match(/-(\d+)\.webp$/)[1]}w`).join(', ')}" sizes="(max-width: 800px) calc(100vw - 36px), 55vw">`
       : '';
-    return `<picture>${responsiveSource}<img src="/${htmlEscape(imagePath)}" alt="${htmlEscape(alt)}" ${loading === 'eager' ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"></picture>`;
+    return `<picture>${responsiveSource}<img src="/${htmlEscape(imagePath)}" alt="${htmlEscape(alt)}" width="${dimensions.width}" height="${dimensions.height}" ${loading === 'eager' ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="${loading === 'eager' ? 'sync' : 'async'}"></picture>`;
   };
   const galleryAlts = galleryPaths.map((imagePath, index) => index === 0
     ? (typeof product.imageAlt === 'string' && product.imageAlt.trim() ? product.imageAlt.trim() : product.name)
     : `${product.name} — prévia ${index}`);
   const gallery = `<figure class="product-detail-gallery-item is-primary"><div class="product-detail-gallery-stage" data-gallery-stage>${galleryImage(galleryPaths[0], galleryAlts[0], 'eager')}</div><figcaption data-gallery-caption>Mockup oficial</figcaption></figure>${galleryPaths.length > 1 ? `<div class="product-detail-gallery-thumbnails" role="group" aria-label="Miniaturas do produto">${galleryPaths.map((imagePath, index) => `<button class="product-gallery-thumb${index === 0 ? ' is-active' : ''}" type="button" data-gallery-thumb data-gallery-index="${index}" data-gallery-caption="${index === 0 ? 'Mockup oficial' : `Prévia ${index}`}" data-gallery-alt="${htmlEscape(galleryAlts[index])}" aria-label="Ver imagem ${index + 1} de ${galleryPaths.length}: ${htmlEscape(galleryAlts[index])}" aria-pressed="${index === 0}">${galleryImage(imagePath, '', 'lazy')}</button>`).join('')}</div>` : ''}`;
+  const primaryBase = galleryPaths[0].slice(0, -path.extname(galleryPaths[0]).length);
+  const primaryRelative = primaryBase.slice('assets/images/'.length);
+  const primaryDirectory = path.posix.dirname(primaryRelative);
+  const primaryFilename = path.posix.basename(primaryRelative);
+  const primaryVariants = [320, 480, 640, 768, 960]
+    .map((width) => `assets/images/${primaryDirectory}/optimized/${primaryFilename}-${width}.webp`)
+    .filter((variant) => files.includes(variant) && hasExactSourcePath(variant));
+  const imagePreload = primaryVariants.length
+    ? `<link rel="preload" as="image" href="/${htmlEscape(galleryPaths[0])}" imagesrcset="${primaryVariants.map((variant) => `/${variant} ${variant.match(/-(\d+)\.webp$/)[1]}w`).join(', ')}" imagesizes="(max-width: 800px) calc(100vw - 36px), 55vw" fetchpriority="high">`
+    : `<link rel="preload" as="image" href="/${htmlEscape(galleryPaths[0])}" fetchpriority="high">`;
   const previewButton = galleryPaths.length > 1
     ? `<button class="product-detail-preview-button" type="button" data-gallery-open aria-haspopup="dialog">Ver prévia</button>`
     : '';
@@ -773,6 +789,7 @@ for (const [outputPath, canonical, product] of dynamicCanonicalPages) {
   };
   const substitutions = {
     '{{TITLE}}': htmlEscape(title), '{{DESCRIPTION}}': htmlEscape(seoDescription), '{{CANONICAL}}': canonical,
+    '{{IMAGE_PRELOAD}}': imagePreload,
     '{{IMAGE}}': `${productionBase}/${htmlEscape(product.image)}`, '{{HEADER}}': productHeader,
     '{{IMAGE_ALT}}': htmlEscape(product.imageAlt || product.name),
     '{{CATEGORY}}': htmlEscape(productCategoryLabels[product.category] || product.category), '{{NAME}}': htmlEscape(product.name),
@@ -1066,7 +1083,8 @@ const catalogCardsHtml = publicProducts
     const source = variants.length
       ? `<source type="image/webp" srcset="${variants.map((variant) => `/${variant} ${variant.match(/-(\d+)\.webp$/)[1]}w`).join(', ')}" sizes="(max-width: 560px) 88vw, (max-width: 900px) 44vw, (max-width: 1280px) 30vw, 23vw">`
       : '';
-    const image = `<picture>${source}<img src="/${htmlEscape(product.image)}" alt="${htmlEscape(product.imageAlt || product.name)}" loading="${index < 4 ? 'eager' : 'lazy'}" decoding="async"${index === 0 ? ' fetchpriority="high"' : ''}></picture>`;
+    const dimensions = validateProductImage(product.image, product.id);
+    const image = `<picture>${source}<img src="/${htmlEscape(product.image)}" alt="${htmlEscape(product.imageAlt || product.name)}" width="${dimensions.width}" height="${dimensions.height}" loading="${index === 0 ? 'eager' : 'lazy'}" decoding="async"${index === 0 ? ' fetchpriority="high"' : ''}></picture>`;
     const media = product.status === 'published'
       ? `<a class="editorial-product-image-link" href="${url}" aria-label="Ver ${htmlEscape(product.name)}">${image}</a>`
       : image;

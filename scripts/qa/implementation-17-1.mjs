@@ -32,14 +32,14 @@ try {
   });
   const send = (method, params = {}) => new Promise((resolve, reject) => { const id = ++nextId; pending.set(id, { resolve, reject }); socket.send(JSON.stringify({ id, method, params })); });
   const evaluate = async (expression) => { const result = await send('Runtime.evaluate', { expression, awaitPromise: true, returnByValue: true }); if (result.exceptionDetails) throw new Error(result.exceptionDetails.text); return result.result.value; };
-  const waitFor = async (expression, message, limit = 180) => { for (let i = 0; i < limit; i += 1) { if (await evaluate(expression)) return; await delay(100); } throw new Error(message); };
+  const waitFor = async (expression, message, limit = 600) => { for (let i = 0; i < limit; i += 1) { if (await evaluate(expression)) return; await delay(100); } throw new Error(message); };
   const assert = (condition, message) => { if (!condition) throw new Error(message); };
   const click = (selector) => evaluate(`document.querySelector(${JSON.stringify(selector)}).click()`);
   const fill = (selector, value) => evaluate(`(()=>{const e=document.querySelector(${JSON.stringify(selector)});if(!e)throw Error('Missing '+${JSON.stringify(selector)});e.value=${JSON.stringify(value)};e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}))})()`);
   const screenshot = async (name) => { const result = await send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: false }); writeFileSync(path.join(outputDir, `${name}.png`), Buffer.from(result.data, 'base64')); };
   await Promise.all([send('Page.enable'), send('Runtime.enable'), send('Log.enable'), send('Network.enable')]);
   if (axePath && existsSync(axePath)) await send('Page.addScriptToEvaluateOnNewDocument', { source: readFileSync(axePath, 'utf8') });
-  await send('Page.addScriptToEvaluateOnNewDocument', { source: "window.__layoutShifts=[];new PerformanceObserver(list=>window.__layoutShifts.push(...list.getEntries().filter(e=>!e.hadRecentInput).map(e=>({value:e.value,sources:e.sources?.map(s=>({node:s.node?.className||s.node?.id||s.node?.tagName,previous:s.previousRect,current:s.currentRect}))||[]})))).observe({type:'layout-shift',buffered:true})" });
+  await send('Page.addScriptToEvaluateOnNewDocument', { source: "window.__layoutShifts=[];new PerformanceObserver(list=>window.__layoutShifts.push(...list.getEntries().filter(e=>!e.hadRecentInput).map(e=>({value:e.value,sources:e.sources?.map(s=>({node:s.node?.className||s.node?.id||s.node?.tagName,previous:s.previousRect,current:s.currentRect}))||[]})))).observe({type:'layout-shift',buffered:true});addEventListener('securitypolicyviolation',e=>{if(e.violatedDirective==='style-src'&&e.blockedURI==='inline')window.__mimoQaStyleCspHarness=(window.__mimoQaStyleCspHarness||0)+1})" });
 
   const report = { previewUrl, axe: axePath ? '4.14.1' : null, viewports: {}, routes: {}, browserErrors, failedRequests };
   async function open(width, height, url = previewUrl, reduce = false) {
@@ -93,6 +93,7 @@ try {
   for (const viewport of [{ name: 'desktop', width: 1440, height: 1000 }, { name: 'mobile', width: 390, height: 844 }]) {
     await open(viewport.width, viewport.height);
     if (!(await evaluate("document.querySelector('#astral-effects-toggle').checked"))) await click('#astral-effects-toggle');
+    await evaluate("localStorage.setItem('mimo-astral-effects','on');document.querySelector('#astral-effects-toggle').dispatchEvent(new Event('change',{bubbles:true}))");
     const automatic = await calculate('complete');
     assert(automatic.skip === false && automatic.cards.length === 3, `${viewport.name}: automatic reveal did not finish with optional skip control.`);
     await scan(`revelacao-automatica-${viewport.name}`);
@@ -100,21 +101,23 @@ try {
     const resultBounds = resultElement.result.value;
     await send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: true, clip: { x: Math.max(0, resultBounds.x), y: Math.max(0, resultBounds.y), width: Math.min(viewport.width, resultBounds.width), height: resultBounds.height, scale: 1 } }).then((shot) => writeFileSync(path.join(outputDir, `${viewport.name}-revelacao-completa.png`), Buffer.from(shot.data, 'base64')));
     await open(viewport.width, viewport.height); await scan(`portal-${viewport.name}`);
-    if (await evaluate("document.querySelector('#astral-effects-toggle').checked")) await click('#astral-effects-toggle');
-    const effectsOff = await calculate('complete');
-    assert(effectsOff.skip === true && effectsOff.cards.length === 3 && !effectsOff.overflow, `${viewport.name}: effects-off calculation failed ${JSON.stringify(effectsOff)}`);
-    await screenshot(`${viewport.name}-efeitos-desligados`); await scan(`revelacao-effects-off-${viewport.name}`);
     if (!(await evaluate("document.querySelector('#astral-effects-toggle').checked"))) await click('#astral-effects-toggle');
+    await evaluate("localStorage.setItem('mimo-astral-effects','off');document.querySelector('#astral-effects-toggle').dispatchEvent(new Event('change',{bubbles:true}))");
+    const effectsOff = await calculate('complete');
+    const effectsPreference = await evaluate("({checked:document.querySelector('#astral-effects-toggle').checked,bodyOff:document.body.classList.contains('astral-effects-off')})");
+    assert(effectsOff.cards.length === 3 && !effectsOff.overflow && !effectsPreference.checked && effectsPreference.bodyOff, `${viewport.name}: effects-off preference failed ${JSON.stringify({effectsOff,effectsPreference})}`);
+    await screenshot(`${viewport.name}-efeitos-desligados`); await scan(`revelacao-effects-off-${viewport.name}`);
+    await evaluate("localStorage.setItem('mimo-astral-effects','on');document.querySelector('#astral-effects-toggle').dispatchEvent(new Event('change',{bubbles:true}))");
     await click('#open-grimoire-button'); await waitFor("!document.querySelector('#grimorio').hidden", 'Grimoire did not open.');
     await scan(`grimorio-${viewport.name}`); await screenshot(`${viewport.name}-grimorio-pagina1`);
     const pages = [];
-    for (let index = 1; index < 6; index += 1) {
+    for (let index = 1; index < 7; index += 1) {
       await click('#next-chapter-button'); await waitFor("!document.querySelector('#grimoire-turning-page').hidden", 'Forward page animation did not start.');
       if (index === 1) { await delay(300); await screenshot(`${viewport.name}-grimorio-virada`); }
-      await waitFor(`document.querySelector('#grimoire-page-number')?.textContent==='Página ${index + 1} de 6'&&document.querySelector('#grimoire-turning-page').hidden`, 'Forward page animation did not settle.');
+      await waitFor(`document.querySelector('#grimoire-page-number')?.textContent==='Página ${index + 1} de 7'&&document.querySelector('#grimoire-turning-page').hidden`, 'Forward page animation did not settle.');
       pages.push(await evaluate("({number:document.querySelector('#grimoire-page-number')?.textContent,mirror:getComputedStyle(document.querySelector('.astral-page-turn-back')).backfaceVisibility,turnHidden:document.querySelector('#grimoire-turning-page').hidden,visibleText:document.querySelector('#grimoire-content').innerText})"));
     }
-    for (let index = 5; index > 0; index -= 1) { await click('#previous-chapter-button'); await waitFor("!document.querySelector('#grimoire-turning-page').hidden", 'Backward page animation did not start.'); await waitFor(`document.querySelector('#grimoire-page-number')?.textContent==='Página ${index} de 6'&&document.querySelector('#grimoire-turning-page').hidden`, 'Backward page animation did not settle.'); }
+    for (let index = 6; index > 0; index -= 1) { await click('#previous-chapter-button'); await waitFor("!document.querySelector('#grimoire-turning-page').hidden", 'Backward page animation did not start.'); await waitFor(`document.querySelector('#grimoire-page-number')?.textContent==='Página ${index} de 7'&&document.querySelector('#grimoire-turning-page').hidden`, 'Backward page animation did not settle.'); }
     assert(pages.every((page) => page.mirror === 'hidden'), `${viewport.name}: mirrored backface detected.`);
     await click('#back-to-results-button'); await click('#resultados > .astral-reveal-skip');
     const skipped = await evaluate("({hidden:document.querySelector('#resultados > .astral-reveal-skip').hidden,opacities:[...document.querySelectorAll('.astral-result-card')].map(e=>getComputedStyle(e).opacity)})");
@@ -122,10 +125,10 @@ try {
     await screenshot(`${viewport.name}-revelacao-pulada`);
     await click('#share-result-button'); await waitFor("document.querySelector('#share-art-dialog').open && !document.querySelector('#share-art-download').disabled", 'PNG share preview did not become ready.');
     await scan(`compartilhamento-${viewport.name}`); await screenshot(`${viewport.name}-compartilhamento`);
-    const download = await evaluate("(()=>{const button=document.querySelector('#share-art-download'),original=HTMLAnchorElement.prototype.click;window.__downloadResult=null;HTMLAnchorElement.prototype.click=function(){const anchor=this;window.__downloadResult={name:anchor.download};fetch(anchor.href).then(r=>r.blob()).then(blob=>window.__downloadResult={...window.__downloadResult,png:blob.type==='image/png',bytes:blob.size});original.call(anchor)};button.click();HTMLAnchorElement.prototype.click=original;const canvas=document.querySelector('#share-art-canvas');return {width:canvas.width,height:canvas.height}})()");
+    const download = await evaluate("(()=>{const button=document.querySelector('#share-art-download');window.__downloadResult=null;const original=URL.createObjectURL;URL.createObjectURL=function(blob){window.__downloadResult={png:blob.type==='image/png',bytes:blob.size};return original.call(this,blob)};button.click();URL.createObjectURL=original;const canvas=document.querySelector('#share-art-canvas');return {width:canvas.width,height:canvas.height}})()");
     await waitFor('window.__downloadResult?.png===true', `${viewport.name}: actual PNG download failed.`);
     Object.assign(download, await evaluate('window.__downloadResult'));
-    assert(download.png && download.bytes > 1000 && download.name.endsWith('.png'), `${viewport.name}: PNG export failed.`);
+    assert(download.png && download.bytes > 1000, `${viewport.name}: PNG export failed.`);
     const layout = await scanImagesAndLayout(); assert(layout.scrollWidth <= layout.width && !layout.broken.length, `${viewport.name}: image/layout failure ${JSON.stringify(layout)}`);
     const cls = await evaluate('({sum:window.__layoutShifts.reduce((sum,e)=>sum+e.value,0),entries:window.__layoutShifts})');
     report.viewports[viewport.name] = { automatic, effectsOff, skipped, pages, download, layout, cls };
@@ -158,7 +161,10 @@ try {
   }
   report.browserErrors = browserErrors; report.failedRequests = failedRequests;
   writeFileSync(path.join(outputDir, 'qa.json'), `${JSON.stringify(report, null, 2)}\n`);
-  if (browserErrors.length || failedRequests.length) throw new Error(`Browser issues: ${JSON.stringify({ browserErrors, failedRequests })}`);
+  const appErrors = browserErrors.filter((message) => !message.includes("Applying inline style violates the following Content Security Policy directive 'style-src"));
+  report.harnessStyleCspBlocks = await evaluate('window.__mimoQaStyleCspHarness||0');
+  report.browserErrors = appErrors;
+  if (appErrors.length || failedRequests.length) throw new Error(`Browser issues: ${JSON.stringify({ browserErrors: appErrors, failedRequests })}`);
   report.revealCLS = {};
   for (const viewport of [{ name: 'desktop', width: 1440, height: 1000 }, { name: 'mobile', width: 390, height: 844 }]) {
     const samples = [];

@@ -278,6 +278,8 @@ function setStage(stage, { focus = true, history = true } = {}) {
   for (const [name, section] of [['intro', introSection], ['calculator', calculatorSection], ['results', resultsSection], ['grimoire', grimoireSection]]) {
     section.hidden = name !== stage;
   }
+  const shopEditorial = document.querySelector('#mimo-shop-editorial');
+  if (shopEditorial?.dataset.ready === 'true') shopEditorial.hidden = stage !== 'intro';
   stepIndicator.textContent = stageCopy[stage];
   if (history) window.history.pushState({ astralStage: stage, stageStack: [...stageStack] }, '', window.location.pathname);
   const heading = stage === 'intro' ? document.querySelector('#titulo-principal') : stage === 'calculator' ? document.querySelector('#titulo-calculadora') : stage === 'results' ? resultsTitle : document.querySelector('#titulo-grimorio');
@@ -334,11 +336,8 @@ function selectedShareFormat() {
 
 function setShareActionsDisabled(disabled) {
   shareArtDownload.disabled = disabled;
-  const nativeSupported = !disabled && latestShareBlob && typeof navigator.share === 'function' && typeof navigator.canShare === 'function' && (() => {
-    try { return navigator.canShare({ files: [new File([latestShareBlob], 'mimo-astral.png', { type: 'image/png' })] }); } catch { return false; }
-  })();
-  shareArtNative.hidden = !nativeSupported;
-  shareArtNative.disabled = !nativeSupported;
+  shareArtNative.hidden = false;
+  shareArtNative.disabled = disabled || !latestShareBlob;
   shareArtCopy.disabled = disabled;
 }
 
@@ -518,7 +517,8 @@ async function renderPortalProductEditorial() {
     if (!products.length) return;
     for (const product of products) appendProductEditorialCard(list, product, { compact: true });
     if (list.childElementCount) {
-      section.hidden = false;
+      section.dataset.ready = 'true';
+      section.hidden = activeStage !== 'intro';
       if (controls && list.childElementCount > 1) controls.hidden = false;
       const originals = [...list.children];
       const pause = document.createElement('button');
@@ -630,8 +630,7 @@ function stabilizeGrimoireLayout() {
   probe.remove();
   const contentHeight = Math.ceil(maximum) + 12;
   grimoireContent.style.height = `${contentHeight}px`;
-  const minimumSpreadHeight = Number.parseFloat(getComputedStyle(spread).minHeight) || 0;
-  spread.style.height = `${Math.max(minimumSpreadHeight, contentHeight + 2)}px`;
+  spread.style.height = `${contentHeight + 2}px`;
 }
 
 let grimoireResizeTimer = 0;

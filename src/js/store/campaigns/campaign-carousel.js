@@ -204,6 +204,16 @@
       announcement.setAttribute('aria-live', 'polite');
       announcement.setAttribute('aria-atomic', 'true');
 
+      // Measure every campaign at the current width once so navigation never
+      // resizes the viewport while two slides crossfade.
+      const stabilizeViewport = () => {
+        const visibleState = valid.map((slide) => slide.hidden);
+        valid.forEach((slide) => { slide.hidden = false; });
+        const height = Math.ceil(Math.max(...valid.map((slide) => slide.getBoundingClientRect().height)));
+        slidesElement.style.minHeight = `${height}px`;
+        valid.forEach((slide, index) => { slide.hidden = visibleState[index]; });
+      };
+
       const finishTransition = () => {
         if (transitionTimer !== null) window.clearTimeout(transitionTimer);
         transitionTimer = null;
@@ -218,8 +228,6 @@
           slide.classList.remove('is-leaving');
           slide.setAttribute('aria-hidden', String(!active));
         });
-        slidesElement.style.removeProperty('height');
-        slidesElement.style.removeProperty('overflow');
       };
 
       const setActive = (index, announce = true) => {
@@ -231,8 +239,6 @@
         const nextSlide = valid[activeIndex];
         const animate = previous && !reduceMotion.matches;
         if (animate) {
-          slidesElement.style.height = `${previous.getBoundingClientRect().height}px`;
-          slidesElement.style.overflow = 'hidden';
           nextSlide.hidden = false;
           nextSlide.inert = false;
           nextSlide.setAttribute('aria-hidden', 'false');
@@ -242,9 +248,7 @@
           previous.classList.remove('is-active');
           previous.classList.add('is-leaving');
           transitionOutgoing = previous;
-          const nextHeight = nextSlide.getBoundingClientRect().height;
           window.requestAnimationFrame(() => {
-            slidesElement.style.height = `${nextHeight}px`;
             nextSlide.classList.add('is-active');
           });
           transitionTimer = window.setTimeout(finishTransition, 620);
@@ -269,6 +273,11 @@
       };
 
       slidesElement.replaceChildren(...valid);
+      stabilizeViewport();
+      window.addEventListener('resize', () => {
+        window.clearTimeout(slidesElement._mimoResizeTimer);
+        slidesElement._mimoResizeTimer = window.setTimeout(stabilizeViewport, 120);
+      }, { passive: true });
       if (valid.length > 1) {
         carousel.tabIndex = 0;
         const previous = document.createElement('button');
