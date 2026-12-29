@@ -5,7 +5,7 @@ import { createAscendantService } from '../services/ascendant.js';
 import { createNatalCalculationService } from '../core/natal-calculation.js';
 import { createAstralContentService } from '../services/sign-content.js';
 import { createCityPicker } from './city-picker.js';
-import { renderShareArt, SHARE_ART_FORMATS } from './share-art-canvas.js';
+import { exportShareArtPng, renderShareArt, SHARE_ART_FORMATS } from './share-art-canvas.js';
 
 const form = document.querySelector('#natal-form');
 const dateInput = document.querySelector('#birth-date');
@@ -52,7 +52,6 @@ const openGrimoireButton = document.querySelector('#open-grimoire-button');
 const shareResultButton = document.querySelector('#share-result-button');
 const shareArtDialog = document.querySelector('#share-art-dialog');
 const shareArtCanvas = document.querySelector('#share-art-canvas');
-const shareArtTheme = document.querySelector('#share-art-theme');
 const shareArtCaption = document.querySelector('#share-art-caption');
 const shareArtStatus = document.querySelector('#share-art-status');
 const shareArtDownload = document.querySelector('#share-art-download');
@@ -315,19 +314,8 @@ document.querySelector('#back-to-portal-button').addEventListener('click', () =>
 document.querySelector('#edit-data-button').addEventListener('click', () => setStage('calculator'));
 document.querySelector('#back-to-results-button').addEventListener('click', () => setStage('results'));
 document.querySelector('#open-grimoire-button').addEventListener('click', () => setStage('grimoire'));
-function buildShareCaption(signs) {
-  const byName = new Map(signs.map((sign) => [sign.name, sign]));
-  const positions = [['sun', '☉ Meu Sol'], ['moon', '☾ Minha Lua'], ['ascendant', '↑ Meu Ascendente']];
-  const confirmed = positions.flatMap(([key, label]) => {
-    const body = latestResult?.[key];
-    const sign = body?.status === 'valid' ? byName.get(body.sign) : null;
-    return sign ? [`${label}: ${sign.name}`] : [];
-  });
-  const solar = latestResult?.sun?.status === 'valid' ? byName.get(latestResult.sun.sign) : null;
-  const lines = ['Descobri meu universo astral! ✨', '', ...confirmed, ''];
-  if (solar?.phrase) lines.push(solar.phrase, '');
-  lines.push('Descubra também o seu com o Mimo Astral.', '', '#MimoAstral #UniversoAstral #MimoDigital');
-  return lines.join('\n');
+function buildShareCaption() {
+  return ['Meu universo astral', '', 'Existe um universo inteiro em você.', '', 'Descubra gratuitamente o seu.', 'https://mimo-shop.pages.dev/mimo-astral/', '', '#MimoAstral #UniversoAstral'].join('\n');
 }
 
 function selectedShareFormat() {
@@ -336,8 +324,15 @@ function selectedShareFormat() {
 
 function setShareActionsDisabled(disabled) {
   shareArtDownload.disabled = disabled;
-  shareArtNative.hidden = false;
-  shareArtNative.disabled = disabled || !latestShareBlob;
+  let nativeAvailable = false;
+  if (!disabled && latestShareBlob) {
+    try {
+      const file = new File([latestShareBlob], 'mimo-astral.png', { type: 'image/png' });
+      nativeAvailable = typeof navigator.share === 'function' && typeof navigator.canShare === 'function' && navigator.canShare({ files: [file] });
+    } catch { nativeAvailable = false; }
+  }
+  shareArtNative.hidden = disabled || !nativeAvailable;
+  shareArtNative.disabled = disabled || !nativeAvailable;
   shareArtCopy.disabled = disabled;
 }
 
@@ -348,11 +343,11 @@ async function renderSharePreview() {
   shareArtStatus.textContent = 'Preparando a prévia local…';
   try {
     const signs = await contentService.loadSigns();
-    shareArtCaption.value = buildShareCaption(signs);
+    shareArtCaption.value = buildShareCaption();
     const format = selectedShareFormat();
     const dimensions = SHARE_ART_FORMATS[format];
     const renderCanvas = document.createElement('canvas');
-    const rendered = await renderShareArt(renderCanvas, { format, theme: shareArtTheme.value, chart: latestResult, signs });
+    const rendered = await renderShareArt(renderCanvas, { format, chart: latestResult, signs });
     if (revision !== shareRenderRevision) return;
     shareArtCanvas.width = renderCanvas.width;
     shareArtCanvas.height = renderCanvas.height;
@@ -361,13 +356,14 @@ async function renderSharePreview() {
       const label = key === 'sun' ? 'Sol' : key === 'moon' ? 'Lua' : 'Ascendente';
       return `${label} em ${latestResult[key].sign}`;
     });
-    shareArtCanvas.setAttribute('aria-label', `Prévia ${format === 'story' ? 'Stories' : 'Feed'}, ${dimensions.width} por ${dimensions.height} pixels. ${confirmedSummary.length ? confirmedSummary.join(', ') : 'Sem posições confirmadas.'}`);
-    const blob = await new Promise((resolve, reject) => shareArtCanvas.toBlob((value) => value ? resolve(value) : reject(new Error('O navegador não conseguiu exportar a imagem PNG.')), 'image/png'));
+    const unconfirmedSummary = rendered.unconfirmedPositions.map((key) => key === 'sun' ? 'Sol não confirmado' : key === 'moon' ? 'Lua não confirmada' : 'Ascendente não confirmado');
+    shareArtCanvas.setAttribute('aria-label', `Prévia ${format === 'story' ? 'Stories' : 'Feed'}, ${dimensions.width} por ${dimensions.height} pixels. ${[...confirmedSummary, ...unconfirmedSummary].join(', ')}.`);
+    const blob = await exportShareArtPng(shareArtCanvas);
     if (revision !== shareRenderRevision) return;
     latestShareBlob = blob;
     setShareActionsDisabled(false);
     shareArtStatus.dataset.shareMode = shareArtNative.hidden ? 'download-copy' : 'native-file';
-    shareArtStatus.textContent = `Prévia pronta · ${rendered.theme} · ${dimensions.width} × ${dimensions.height} px · PNG.`;
+    shareArtStatus.textContent = `Prévia pronta · identidade Mimo Astral · ${dimensions.width} × ${dimensions.height} px · PNG.${shareArtNative.hidden ? ' Baixe a imagem e publique manualmente onde desejar.' : ''}`;
   } catch (error) {
     if (revision !== shareRenderRevision) return;
     shareArtStatus.textContent = error?.message || 'Não foi possível preparar a imagem. Tente outra combinação.';
@@ -393,7 +389,6 @@ shareResultButton.addEventListener('click', async () => {
   await renderSharePreview();
 });
 for (const control of document.querySelectorAll('input[name="share-format"]')) control.addEventListener('change', renderSharePreview);
-shareArtTheme.addEventListener('change', renderSharePreview);
 shareArtDownload.addEventListener('click', downloadShareArt);
 shareArtNative.addEventListener('click', async () => {
   if (!latestShareBlob) return;
@@ -531,6 +526,7 @@ async function renderPortalProductEditorial() {
       let paused = reducedMotionQuery.matches;
       let scrollTimer = 0;
       let resizeTimer = 0;
+      let interactionTimer = 0;
       const placeAtFirst = () => {
         const first = list.querySelector('[data-shop-original="true"]');
         if (first) list.scrollTo({ left: first.offsetLeft - list.offsetLeft, behavior: 'instant' });
@@ -577,7 +573,7 @@ async function renderPortalProductEditorial() {
       const stopTimer = () => window.clearInterval(autoTimer);
       const resumeTimer = () => {
         stopTimer();
-        if (!paused && !document.hidden && originals.length > 1) autoTimer = window.setInterval(() => moveCarousel(1), 6000);
+        if (!paused && !document.hidden && originals.length > 1) autoTimer = window.setInterval(() => moveCarousel(1), 4800);
       };
       let autoTimer = 0;
       const moveCarousel = (direction) => {
@@ -590,10 +586,22 @@ async function renderPortalProductEditorial() {
       previous?.addEventListener('click', () => moveCarousel(-1));
       next?.addEventListener('click', () => moveCarousel(1));
       pause.addEventListener('click', () => { paused = !paused; updatePauseControl(); resumeTimer(); });
+      list.addEventListener('pointerdown', () => {
+        stopTimer();
+        window.clearTimeout(interactionTimer);
+      });
+      const resumeAfterGesture = () => {
+        window.clearTimeout(interactionTimer);
+        interactionTimer = window.setTimeout(resumeTimer, 3200);
+      };
+      list.addEventListener('pointerup', resumeAfterGesture);
+      list.addEventListener('pointercancel', resumeAfterGesture);
       list.addEventListener('keydown', (event) => {
         if (event.target !== list || !['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
         event.preventDefault();
+        stopTimer();
         moveCarousel(event.key === 'ArrowRight' ? 1 : -1);
+        resumeAfterGesture();
       });
       list.addEventListener('scroll', () => { updateControls(); window.clearTimeout(scrollTimer); scrollTimer = window.setTimeout(settleLoop, 160); }, { passive: true });
       section.addEventListener('pointerenter', () => { stopTimer(); });

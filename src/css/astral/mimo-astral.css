@@ -261,7 +261,8 @@
 .astral-home-page .astral-share-dialog-heading h2 { margin: 0; color: #fcf6ef; font: clamp(1.5rem, 3vw, 2rem)/1.2 "Young Serif", Georgia, serif; }
 .astral-home-page .astral-share-dialog #share-art-description { max-width: 55rem; margin: .5rem 0 1rem; color: #eadfce; }
 .astral-home-page .astral-share-close { flex: 0 0 2.75rem; width: 2.75rem; height: 2.75rem; border: 1px solid rgb(220 193 151 / 60%); border-radius: 50%; background: transparent; color: #fcf6ef; font-size: 1.65rem; line-height: 1; cursor: pointer; }
-.astral-home-page .astral-share-controls { display: grid; grid-template-columns: minmax(15rem, .85fr) minmax(12rem, .55fr); gap: 1rem; align-items: end; }
+.astral-home-page .astral-share-controls { display: grid; grid-template-columns: minmax(0, 1fr); gap: .45rem; align-items: end; }
+.astral-home-page .astral-share-art-direction { margin: 0; color: #e8c982; font-size: .86rem; letter-spacing: .025em; }
 .astral-home-page .astral-share-formats { display: flex; flex-wrap: wrap; gap: .6rem; min-width: 0; margin: 0; padding: 0; border: 0; }
 .astral-home-page .astral-share-formats legend,
 .astral-home-page .astral-share-theme-label,
@@ -3288,6 +3289,14 @@
 }
 @media(prefers-reduced-motion:reduce){.astral-home-page .astral-shop-portal-products{scroll-behavior:auto}.astral-home-page .astral-shop-product-image img{transition:none!important}}
 
+/* Implementação 38: acabamento de recomendações, revelação e páginas do Grimório. */
+.astral-home-page #resultados #results-content.astral-dcf04-results .astral-result-artwork{height:auto;min-height:0;margin:.25rem 0 .45rem;padding:.15rem}
+.astral-home-page #resultados #results-content.astral-dcf04-results .astral-result-artwork img{width:min(100%,13rem);max-height:14rem}
+.astral-home-page #grimorio #grimoire-content{grid-template-rows:minmax(100%,1fr)}
+.astral-home-page #grimorio #grimoire-content>.astral-book-illustration-page,
+.astral-home-page #grimorio #grimoire-content>.astral-book-text-page{height:100%;box-sizing:border-box}
+.astral-home-page #grimorio .astral-book-illustration-page::after,
+.astral-home-page #grimorio .astral-book-text-page::after{display:none}
 /* Shared sign-page recommendation, aligned with the Aries reference. */
 .astral-sign-page:not(.astral-library-page) .astral-sign-collection{grid-template-columns:minmax(13rem,.7fr) minmax(0,1.3fr);gap:clamp(1rem,2.2vw,1.8rem);align-items:center;margin-block:1.25rem 1.6rem;padding-block:1.1rem}
 .astral-sign-page:not(.astral-library-page) .astral-sign-collection-heading{max-width:27rem;margin:0}
@@ -3330,3 +3339,15 @@
   .astral-sign-page .astral-footer-brand-area{flex-wrap:wrap;gap:.5rem}
   .astral-sign-page:not(.astral-library-page) .astral-sign-product{grid-template-columns:minmax(0,1fr)}
 }
+/* Final sizing after shared sign-page breakpoints. */
+.astral-sign-page:not(.astral-library-page) .astral-sign-product{grid-template-columns:9rem minmax(0,1fr);gap:1.05rem}
+.astral-sign-page:not(.astral-library-page) .astral-sign-product-image{width:9rem;height:10rem}
+@media(max-width:760px){
+  .astral-sign-page:not(.astral-library-page) .astral-sign-product{grid-template-columns:7.25rem minmax(0,1fr)}
+  .astral-sign-page:not(.astral-library-page) .astral-sign-product-image{width:7.25rem;height:8.25rem}
+}
+@media(max-width:420px){
+  .astral-sign-page:not(.astral-library-page) .astral-sign-product{grid-template-columns:6.5rem minmax(0,1fr)}
+  .astral-sign-page:not(.astral-library-page) .astral-sign-product-image{width:6.5rem;height:7.5rem}
+}
+@media(max-width:240px){.astral-sign-page:not(.astral-library-page) .astral-sign-product{grid-template-columns:minmax(0,1fr)}}

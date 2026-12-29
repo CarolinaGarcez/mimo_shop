@@ -190,3 +190,41 @@ Escala de 0 a 10 para prontidão/qualidade observável da experiência, não par
 **Depois de iniciar:** medir cliques e pedidos reais, aprimorar conteúdo pelo que o público pergunta e organizar newsletter se a operação de consentimento/relacionamento for confirmada. Diferenciais a comunicar: criação autoral, variedade, instruções úteis e ferramenta gratuita Mimo Astral. O maior risco de abandono observável é dúvida sobre o que o arquivo inclui e como chega, agravada por discrepância ainda desconhecida entre página e checkout.
 
 **Privacidade e escopo:** não enviei dados pessoais à Brevo ou a qualquer outro serviço, não fiz compra, não alterei cadastro, preço, checkout ou campanha e não publiquei PDF. Não realizei commit, push, merge ou deploy.
+
+## Implementação 40 — validação final para lançamento
+
+**Data:** 29/12/2026. Revisão do build local e do cadastro; sem compra, alteração de oferta externa ou deploy.
+
+### Notas anteriores e atuais
+
+| Dimensão | Anterior | Atual | Motivo |
+|---|---:|---:|---|
+| Prontidão para lançamento | 6,0 | 6,0 | 17 páginas/cadastros agora estão publicados e habilitados localmente, incluindo Minha Vida em Ordem. Disponibilidade e entrega externas não foram conferidas. |
+| Apresentação comercial | 6,5 | 6,5 | A ficha foi estruturada e o mockup oficial foi incluído conforme Implementação 37; 12 produtos ainda não têm imagens adicionais em `previewImages`. |
+| Confiança | 7,0 | 7,0 | A proprietária confirmou o checkout de Minha Vida em Ordem e autorizou o lançamento. Isso não confirma no painel o preço vigente, disponibilidade, arquivo e licença entregues. |
+| Portfólio | 7,5 | 7,5 | Contagem atual: 17 publicados. Nenhuma nota foi elevada com base apenas na ativação local. |
+
+### Confirmado, reproduzido e pendente
+
+- **Confirmado localmente:** 17 produtos publicados e com compra habilitada, incluindo Minha Vida em Ordem em Planners e organização; páginas individuais, sitemap e recomendações são gerados pelo build. Checkout de Minha Vida em Ordem confirmado pela proprietária: `https://pay.kiwify.com.br/e3uDmYZ`.
+- **Não confirmado externamente:** preço e disponibilidade atuais de todos os produtos; arquivo entregue, licença e comportamento de cada checkout Kiwify. Nenhuma compra foi realizada e nenhuma oferta externa foi alterada. A conferência manual está em `docs/CONFERENCIA-COMERCIAL-KIWIFY.md`.
+- **Lacuna reproduzida no cadastro:** 12 de 17 produtos não têm `previewImages` adicionais. Não publicar páginas de PDFs como prévias.
+- **Dependência da proprietária:** conferir manualmente nome, preço, disponibilidade, arquivo, licença e checkout de cada oferta no painel/produto Kiwify. Para Minha Vida em Ordem, autorização e URL estão confirmadas; os demais atributos externos continuam pendentes.
+
+**Parecer comercial:** **não apto para lançamento comercial pleno** até reconciliar as ofertas e entregas no Kiwify. A autorização recebida para Minha Vida em Ordem foi aplicada ao cadastro local, mas não comprova a operação externa. Nota de prontidão mantida em 6,0/10.
+
+## Implementação 41 — efeito comercial da otimização mobile
+
+As alterações ficaram restritas ao caminho de renderização e entrega dos mesmos mockups. O original de Minha Vida em Ordem permanece; variantes responsivas selecionadas pelo navegador reduzem a transferência no mobile sem criar prévias de páginas do PDF. Checkout, preço, licença e oferta externa não foram alterados. Notas comerciais permanecem iguais.
+
+Lighthouse não atingiu 2,5 s de LCP em nenhum cenário mobile medido. O catálogo permaneceu em 4,219 s e os produtos entre 2,862 s e 4,324 s. O score de performance mediano dos produtos ficou em 88, e o do catálogo em 86. Isso reduz bytes de um mockup específico, mas não comprova aumento de conversão. Nenhuma compra, campanha ou publicação foi feita; sem deploy.
+
+## Implementação 42 — checagem UX com impacto comercial
+
+No Chromium local, os cards e a busca levaram a Minha Vida em Ordem; filtros e ordenação alteraram os resultados; o estado sem resultados ofereceu a ação de limpar. O botão de compra da página amostrada manteve um destino Kiwify HTTPS em nova aba, que não foi aberto. Os demais checkouts, preço vigente, disponibilidade e arquivo entregue não foram validados externamente, então nenhuma nota comercial muda.
+
+O formulário Brevo mantém campo de e-mail e consentimento obrigatórios. A validação vazia foi testada sem gerar evento submit ou transmitir dados. Não houve compra, inscrição, contato com serviço externo ou alteração de oferta. A prontidão comercial continua pendente das confirmações registradas acima e na tabela Kiwify; os pontos incompletos de zoom/teclado da implementação 42 são pendências de UX, não evidência de divergência comercial.
+
+## Implementação 43 — decisão de lançamento
+
+A candidata local tem 17 ofertas cadastradas, mas nenhuma conferência atual no painel Kiwify foi feita nesta implementação. A proprietária recebeu checklist por produto para confirmar nome, preço, disponibilidade, arquivo entregue, licença e checkout em `docs/CONFERENCIA-COMERCIAL-KIWIFY.md`; todas as caixas permanecem em branco até validação manual. A prontidão comercial continua pendente. A versão da saída local é identificada no relatório geral pela fingerprint SHA-256 `67e70a9f1bc2b5b1a37f8a11fc6a3f7a638884252fa4208c392e478cf122558f`; isso não representa deployment nem commit.

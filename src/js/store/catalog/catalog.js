@@ -285,6 +285,15 @@
         location.replace(`/produtos/${encodeURIComponent(requestedProductId)}/`);
         return;
       }
+      const hasInitialServerRenderedCards = grid.querySelector('.catalog-card');
+      const hasActiveFilters = state.category !== 'all' || state.subcategory || state.search.trim();
+      if (hasInitialServerRenderedCards && !hasActiveFilters && !requestedProductId) {
+        count.textContent = `${products.length} ${products.length === 1 ? 'produto encontrado' : 'produtos encontrados'}`;
+        clearButton.disabled = true;
+        grid.dataset.ready = 'true';
+        grid.setAttribute('aria-busy', 'false');
+        return;
+      }
       render();
     })
     .catch(() => {

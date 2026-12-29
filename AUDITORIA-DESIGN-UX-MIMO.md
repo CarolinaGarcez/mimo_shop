@@ -256,3 +256,55 @@ Capturas anteriores de estados Astral em `%TEMP%\mimo-17-1-final\` incluem `desk
 - **Novo redesign ou manutenção?** Manutenção focada. Não recomendo redesign geral nem alterações nas áreas já aprovadas.
 
 **Limitação central:** este parecer é do build local e do estado de working tree informado. Não atesta aparência em produção, dados de checkout externos, revisão jurídica, leitor de tela, zoom real ou todos os breakpoints.
+
+## Implementação 40 — validação final de lançamento
+
+**Data:** 29/12/2026. **Build:** 539 arquivos allowlisted; 17 páginas de produto publicadas. Sem deploy.
+
+### Notas anteriores e atuais
+
+| Nota anterior (auditoria de 28/12) | Atual | Evidência desta rodada |
+|---|---:|---|
+| Identidade visual: Mimo 8,1 / Astral 8,7 | Mantida | Revisão funcional e de rotas não substitui avaliação visual comparativa de todas as páginas. |
+| UX: Mimo 6,9 / Astral 7,2 | Mantida | Astral percorreu fluxos principais em 1440 e 390 px; busca, filtros, ordenação e carrosséis da loja não receberam matriz completa. |
+| Acessibilidade: Mimo 7,2 / Astral 7,7 | Mantida | Axe 4.14.1 sem violações em 44 estados de Astral/signos. Teclado foi exercitado em pontos do fluxo, sem inspeção manual completa em todos os componentes. |
+| Responsividade: Mimo 6,0 / Astral 5,9 | Mantida | Varredura geométrica: 333 combinações, 37 rotas × nove larguras, sem overflow horizontal. Ainda não cobre recortes internos nem zoom real de 200%. |
+
+### Evidência atual e limites
+
+- As 37 rotas do sitemap responderam HTTP 200 após redirecionamentos esperados. Build/allowlist passou. Não encontrei PDF em `public/`.
+- Em Chromium, portal/revelação, estados com efeitos desligados/reduzidos, horário desconhecido, ingresso incerto, Grimório de sete páginas, compartilhamento e PNG passaram em desktop 1440 e mobile 390. As 13 rotas da biblioteca/signos passaram em ambos os tamanhos; sem imagens quebradas ou overflow horizontal. Axe não reportou violações nos 44 estados.
+- A suíte astronômica passou 114/114; a suíte completa atual passou 118/118.
+- O relatório antigo de overflow em 99 combinações é evidência histórica de um conjunto menor de rotas. Não foi refeito como matriz de 9 larguras para todas as páginas publicadas.
+- A tentativa de usar o runner visual da Implementação 38 encontrou seletores de localização manual que não existem no HTML atual. Isso é incompatibilidade do runner antigo, não defeito funcional reproduzido no produto; os fluxos atuais foram cobertos pelo runner 17-1.
+- Uma varredura axe adicional nas 37 rotas a 390 e 1440 px produziu uma detecção de contraste no Astral desktop. Uma verificação focalizada posterior não reproduziu a detecção; registrar como resultado intermitente/inconclusivo, não como correção comprovada.
+
+### Parecer visual/UX
+
+Os achados anteriores de identidade e direção de arte permanecem. A experiência Astral recebeu evidência funcional atual mais ampla, mas nenhuma nota foi elevada: continuam pendentes a inspeção visual de recortes internos, zoom real de 200% e varredura manual abrangente de foco/teclado. A geometria sem overflow passou nas 333 combinações; houve uma detecção axe de contraste no portal desktop que não se repetiu na verificação focalizada. Parecer visual de lançamento: **pendente da revisão manual e da resolução da detecção intermitente**, sem novo defeito de clipping horizontal reproduzido.
+
+## Implementação 41 — performance mobile
+
+Sem mudança na identidade visual nem nas notas de design/UX. O catálogo mantém o HTML estático na primeira renderização e os scripts passam a `defer`; a galeria conserva o mockup prioritário até uma ação da pessoa. O novo mockup de Minha Vida em Ordem recebeu variantes WebP responsive com o original preservado. Busca, filtro, ordenação e troca de miniatura passaram na regressão Chromium; os 118 testes permaneceram aprovados.
+
+Lighthouse: CLS 0 em todos os cenários. LCP do catálogo foi de 4,183 s para 4,219 s; o percentil mediano dos 17 produtos foi de 3,842 s para 3,908 s, com resultados por página entre −548 ms e +146 ms. A meta de 2,5 s não foi atingida. O catálogo continua com LCP atribuído ao contêiner textual e CSS bloqueante; páginas de produto continuam com LCP no mockup, agora descoberto e priorizado. Não elevo notas nem proponho redesign. A manutenção visual preserva a composição, cores e tipografia aprovadas.
+
+## Implementação 42 — encerramento de design e UX
+
+**Data:** 29/12/2026. Revisão em Chromium local. Sem alterações no produto.
+
+| Nota anterior | Atual | Evidência comparativa |
+|---|---:|---|
+| Identidade visual Mimo 8,1 / Astral 8,7 | Mantida | Capturas da arte de compartilhamento em 1440 e 390 confirmam a paleta, tipografia, mockups e moldura aprovadas; não houve nova comparação integral de todas as páginas. |
+| UX Mimo 6,9 / Astral 7,2 | Mantida | Busca, filtro, ordenação, estado vazio, menu móvel, galeria, revelação, navegação do Grimório e PNG passaram nos fluxos observados; teclado/foco integral e autoplay sem hover/foco não foram confirmados. |
+| Acessibilidade Mimo 7,2 / Astral 7,7 (scorecard geral 7,5) | Mantida | Axe cobriu 26 estados Astral; uma detecção `color-contrast` intermitente no estado recém-revelado do ascendente exige nova medição estável. Validação de zoom real 200% não foi possível no Chrome headless; tentativa headful foi recusada pela política local. |
+| Responsividade Mimo 6,0 / Astral 5,9 (scorecard geral 8,5) | Mantida | Menu 390×844 e arte/diálogo Astral foram inspecionados visualmente; os controles permanecem na largura e a arte está proporcional. A matriz antiga de nove larguras comprova apenas overflow horizontal, não clipping interno; zoom e revisão de cada texto/controle continuam pendentes. |
+
+### Achados e classificação
+
+- **Reproduzidos como funcionais:** os 17 cards carregam; busca, filtro por categoria, estado vazio, limpeza e preço ordenado operam. O menu móvel abre; cinco campanhas carregam; navegação manual e gesto avançam. A galeria alterna thumbnails e funciona com seta do teclado dentro do diálogo. A revelação, Grimório de sete páginas e exportação PNG continuam funcionais nos dois viewports. A arte não inclui dados de nascimento.
+- **Sem bloqueador novo reproduzido:** não foi observada deformação da arte nem desbordamento horizontal nesses estados. Os textos dos cards têm truncamento visual intencional por line-clamp; isso não foi confundido com corte dos títulos da página do produto. Não se exige acabamento estético absoluto para publicar.
+- **Inconclusivos/pendentes:** autoplay quando o navegador está sem hover/foco; tabulação e restauração de foco real de ponta a ponta; zoom real de 200%; inspeção visual de cortes internos de todas as páginas nas nove larguras; contraste que apareceu uma vez no status de ascendente confirmado; autoria dos avisos CSP `style-src` antes/depois do axe.
+- **Melhorias opcionais:** não há redesign recomendado. Polimento de ritmo editorial e consolidação de regras CSS permanecem manutenção futura, sem precedência sobre evidência funcional.
+
+**Parecer:** as notas de design/UX continuam iguais às da Implementação 40. Não há evidência suficiente para elevar nota nem evidência reproduzida de regressão ampla. A revisão visual/UX fica parcialmente pendente das verificações headful e de clipping enumeradas; isso não é um bloqueio estético automático de publicação. Nenhum deploy foi realizado.

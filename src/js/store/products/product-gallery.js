@@ -103,5 +103,8 @@
     returnFocus = null;
   });
 
-  renderSelected(0);
+  // Keep the server-rendered primary image in place on the initial paint. It
+  // carries the responsive preload and high fetch priority; replacing it with
+  // the lazy thumbnail clone delays LCP. Thumbnail and dialog interactions
+  // still replace the stage through renderSelected/renderViewer.
 })();

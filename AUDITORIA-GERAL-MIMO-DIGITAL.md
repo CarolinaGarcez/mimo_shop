@@ -918,3 +918,193 @@ Foram 24 execuções Lighthouse (quatro páginas, três medições por dispositi
 4. Receber da proprietária mockup oficial, checkout e data de lançamento do planner; confirmar práticas de tratamento de fotos.
 
 Nenhum commit, push, merge ou deploy foi realizado.
+
+## Implementação 40 — validação final para lançamento
+
+**Data:** 29/12/2026. Preview local `http://127.0.0.1:8795/`. Nenhum deploy, compra, commit, push ou merge.
+
+### Notas anteriores e atuais
+
+| Área | Anterior (Implementação 29) | Atual | Alteração de nota |
+|---|---:|---:|---|
+| Comercial e catálogo | 7,0 | 7,0 | Nenhuma. 17 páginas agora estão publicadas localmente; a operação Kiwify não foi confirmada. |
+| UX e conteúdo | 7,5 | 7,5 | Nenhuma; falta cobertura completa da loja em nove larguras e dos fluxos de catálogo/carrossel. |
+| Mimo Astral | 8,5 | 8,5 | Nenhuma; fluxos e 44 estados axe atuais passam, mas não equivalem a auditoria integral. |
+| Responsividade | 8,5 | 8,5 | Nenhuma; 333 combinações (37 rotas × nove larguras) sem overflow horizontal, mas recortes internos e zoom real seguem pendentes. |
+| Acessibilidade | 7,5 | 7,5 | Nenhuma; axe sem violações nos estados medidos, inspeção manual completa pendente. |
+| SEO | 8,0 | 8,0 | Nenhuma; as 37 rotas do sitemap respondem localmente e o build validou os artefatos. |
+| Segurança e privacidade | 8,0 | 8,0 | Nenhuma; cabeçalhos presentes e zero PDF público; verificação de tratamento de fotos segue pendente da proprietária. |
+| Performance | 7,0 | 7,0 | Nenhuma. CLS do portal foi corrigido; LCP móvel segue acima da meta. |
+
+As notas da Implementação 34 também ficam como registradas. Nenhuma pontuação aumentou nesta validação.
+
+### Performance — três medições por cenário
+
+Lighthouse local 13.9.1, três execuções sequenciais por cenário. Valores abaixo são medianas de desempenho, LCP, CLS e TBT; LCP/TBT em ms.
+
+| Cenário | Anterior: nota/LCP/CLS/TBT | Atual: nota/LCP/CLS/TBT | Faixa de LCP das 3 execuções |
+|---|---:|---:|---:|
+| Portal Astral desktop | 90 / 2.062 / 0 / 0 | 91 / 1.948 / 0 / 0 | 1.936–1.951 |
+| Catálogo mobile | 86 / 4.073 / 0 / 26 | 86 / 4.183 / 0 / 0 | 4.062–4.205 |
+
+| Produto publicado (mobile) | Nota Lighthouse mediana | LCP mediano (ms) | CLS mediano |
+|---|---:|---:|---:|
+| Natal em Aquarela | 86 | 4.215 | 0 |
+| Os Biscoitos | 85 | 4.355 | 0 |
+| Kit 13 | 89 | 3.689 | 0 |
+| A Luz do Primeiro Natal | 87 | 4.000 | 0 |
+| Mulheres Tecnologia | 88 | 3.842 | 0 |
+| Jardim Cósmico | 85 | 4.384 | 0 |
+| Natal das Pequenas Coisas | 83 | 4.691 | 0 |
+| Calendário Pôster 2027 Brasilidades | 90 | 3.609 | 0 |
+| Calendário Pôster 2027 Alma Praiana | 88 | 3.909 | 0 |
+| Calendário Pôster 2027 Universo Místico | 87 | 3.980 | 0 |
+| A Sementinha que Não Tinha Pressa | 91 | 3.474 | 0 |
+| Planner de Mesa Essencial | 94 | 3.020 | 0 |
+| Calendário de Mesa 2027 Universo Místico | 93 | 3.166 | 0 |
+| Calendário de Mesa 2027 Alma Praiana | 90 | 3.618 | 0 |
+| Planner Semanal Mimo Organiza | 94 | 3.024 | 0 |
+| Mimo Astral — Livro de Colorir | 85 | 4.306 | 0 |
+| Mimo Organiza — Minha Vida em Ordem | 91 | 3.410 | 0 |
+
+**Conclusão de performance:** CLS desktop do portal está corrigido e reproduzível em 0. O bloqueio CSP do script de ano do rodapé foi corrigido: o HTML carrega `astral-footer-year.js` externo permitido por `script-src 'self'`. O LCP móvel do catálogo e de todas as 17 páginas de produto continua acima de 2,5 s; portanto, a performance não está apta para aprovação plena.
+
+O CLS de 0,241 citado na auditoria histórica anterior à correção não representa a última medição anterior: a Implementação 33 já registrava CLS 0. Esta rodada confirma 0 em três novas medições. O runner Astral também registrou mensagens `style-src` sobre estilos inline; elas foram filtradas do relatório de erros finais. A atribuição dessas mensagens entre DOM/aplicação e instrumentação axe não foi isolada. Não são o bloqueio do script externo do rodapé, que passou pelo carregamento CSP permitido.
+
+### QA executado
+
+- Build oficial aprovado: 539 arquivos allowlisted; 17 páginas individuais/publicadas; 37 rotas do sitemap responderam 200 localmente. `public/` não contém PDF. CSP, HSTS, X-Frame-Options, X-Content-Type-Options, Referrer-Policy e Permissions-Policy presentes.
+- Responsividade pública: 333 verificações Chromium (37 rotas do sitemap × 320, 360, 390, 430, 768, 1024, 1280, 1440 e 1920 px), sem overflow horizontal ou timeout. Não avalia recortes internos de texto.
+- Astral no Chromium: calculadora, revelação automática/sem efeitos/reduzida, estados indeterminados, sete páginas do Grimório em ambos os sentidos, compartilhamento, exportação PNG, biblioteca e 12 páginas individuais. 44 varreduras axe 4.14.1 desses estados, zero violações; zero requisições falhas e zero erros de aplicação no relatório final do runner. Uma rodada axe de 74 scans (37 rotas × 390/1440) encontrou 1 violação `color-contrast` no portal desktop; uma repetição focalizada não a reproduziu. O resultado geral é inconclusivo nesse ponto. Sem overflow horizontal e sem imagens quebradas nos estados Astral medidos. CLS de revelação: 0 nas três amostras desktop e mobile.
+- PNG de compartilhamento: Stories 1080×1920 e Feed 1080×1350; fontes e assets locais carregados. O teste automatizado confirmou posições indeterminadas como “Não confirmado”.
+- Testes astronômicos: suíte base 114/114; suíte completa atual 118/118.
+- Catálogo: todas as 37 rotas responderam, mas busca, filtros, ordenação e todos os carrosséis não foram percorridos nesta rodada.
+
+### Classificação dos achados
+
+| Classe | Resultado |
+|---|---|
+| Corrigido e validado | CLS do portal Astral desktop (0 em 3); CSP do script externo de ano do rodapé; 114 testes astronômicos mantidos e 118 testes totais aprovados; páginas e ativos públicos gerados pelo allowlist. |
+| Reproduzido | LCP mobile alto: catálogo 4.183 ms e páginas de produto 3.020–4.691 ms medianos; 12 produtos sem imagens adicionais de preview; dados externos das ofertas não verificados. |
+| Não reproduzido nos estados cobertos | Overflow horizontal nas 333 combinações públicas; erros de aplicação/requisições nos fluxos Astral; violações axe nas 44 varreduras interativas de Astral/signos e 73 das 74 varreduras públicas adicionais. A detecção isolada de contraste não repetiu na checagem focada. |
+| Não reproduzido como defeito do produto | Runner visual antigo da Implementação 38 falha porque procura seletores manuais removidos da interface atual. O fluxo atual passou pelo runner da Implementação 17.1. |
+| Pendente | Inspeção manual de cortes internos; zoom real 200%; teclado/foco manual em todas as jornadas; busca, filtros, ordenação, carrosséis; esclarecer a detecção axe intermitente; reconciliação Kiwify. |
+| Dependência da proprietária | Confirmar no painel Kiwify preço, disponibilidade, arquivo entregue e licença de cada oferta. Checkout e autorização local de Minha Vida em Ordem foram confirmados; isso não confirma os demais atributos externos. |
+| Opcional pós-lançamento | Melhorar LCP móvel, completar imagens comerciais autorizadas e aumentar cobertura de QA de catálogo. Não há redesign proposto. |
+
+### Parecer de prontidão
+
+| Dimensão | Parecer | Evidência/pendência |
+|---|---|---|
+| Técnica | **Apto com ressalvas** | Build/allowlist, rotas, cabeçalhos, 118/118 testes e fluxos Astral cobertos passaram. LCP móvel permanece alto; catálogo/loja não tiveram QA interativo completo. |
+| Visual | **Pendente** | Astral e signos passaram nos tamanhos testados, porém falta a matriz completa das nove larguras, cortes internos e zoom real de 200% em todas as páginas. |
+| Comercial | **Não apto para aprovação plena** | 17 cadastros publicados localmente; confirmação das ofertas e entrega no Kiwify permanece pendente. Não houve compra. |
+
+**Conclusão:** ainda não recomendo declarar o projeto pronto para lançamento integral. A base técnica e os fluxos Astral passaram nos testes executados; o CLS e o CSP específico do rodapé foram resolvidos. Ficam como bloqueadores de aprovação visual/comercial as verificações incompletas e a reconciliação externa das ofertas, enquanto o LCP móvel requer melhoria para atender a meta de 2,5 s. Nenhum deploy ou operação externa foi realizado.
+
+## Implementação 41 — otimização final de performance mobile
+
+**Data:** 29/12/2026. Build local final: 543 arquivos allowlisted. Sem deploy.
+
+### Causas investigadas
+
+- **Catálogo:** o primeiro card já estava renderizado em HTML, mas o JavaScript síncrono no fim do documento buscava os mesmos produtos e substituía todos os cards. A auditoria identifica o LCP como `body > div.institutional-shell`, o contêiner textual da página, sem URL de recurso de imagem associada. Nas amostras, TTFB do LCP ficou por volta de 20 ms e o backend local em torno de 50–70 ms, abaixo do custo do caminho de renderização. `styles.css` foi apontado com bloqueio estimado em aproximadamente 0,67–0,72 s; `tokens.css`, aproximadamente 0,22–0,27 s.
+- **Produtos:** nas 17 páginas, o elemento LCP é o mockup principal da galeria. O HTML já continha preload responsivo e prioridade alta, mas `product-gallery.js` substituía a imagem pela cópia lazy da miniatura no início. Depois da correção, o elemento medido mantém `fetchpriority=high`, é descoberto no HTML inicial e usa `srcset` quando há variantes. CSS segue no caminho crítico: `styles.css`, `tokens.css` e `homepage-v2.css` (esta última apenas nas páginas de produto) aparecem nas auditorias de bloqueio.
+- **Imagens:** os mockups existentes são WebP, têm dimensões intrínsecas e variantes responsivas para as larguras contempladas. O mockup recém-adicionado de Minha Vida em Ordem era a exceção: 1536×1024, 167.480 bytes, sem `srcset`. Foram geradas variantes locais em qualidade 0,96: 320×213 (29.364 bytes), 480×320 (54.830), 640×427 (83.918), 768×512 (104.442) e 960×640 (152.832). O original permanece intacto; em mobile, o navegador seleciona 480×320, reduzindo a transferência desse asset em aproximadamente 67% sem mudar a composição.
+- **Fontes:** as duas fontes da identidade são locais, preloaded e usam `font-display: swap`; não dependem de serviço externo. **JavaScript:** os scripts de produto já eram `defer`; os três scripts do catálogo foram movidos ao `<head>` com `defer` e ordem preservada. O catálogo conserva os cards estáticos no primeiro render e reconstrói a lista quando a pessoa usa busca, filtros ou ordenação. **Abaixo da dobra:** miniaturas, cards não iniciais e conteúdos relacionados continuam lazy. Não foi identificado background como elemento LCP destas páginas.
+
+### Alterações e comparação de medianas
+
+Lighthouse 13.9.1, três execuções por cenário antes e depois, no preview local com o mesmo comando. Valores: desempenho/LCP em ms/CLS/TBT em ms. Delta negativo é melhora de LCP.
+
+| Cenário | Implementação 40 | Implementação 41 | Δ LCP |
+|---|---:|---:|---:|
+| Portal Astral desktop (controle) | 90 / 1.948 / 0 / 0 | 91 / 1.965 / 0 / 0 | +17 |
+| Catálogo mobile | 86 / 4.183 / 0 / 0 | 86 / 4.219 / 0 / 0 | +36 |
+
+| Página de produto (mobile) | LCP anterior | LCP atual | Δ LCP | Performance anterior → atual |
+|---|---:|---:|---:|---:|
+| Natal em Aquarela | 4.215 | 4.151 | −64 | 86 → 86 |
+| Os Biscoitos | 4.355 | 4.302 | −53 | 85 → 85 |
+| Kit 13 | 3.689 | 3.698 | +9 | 89 → 89 |
+| A Luz do Primeiro Natal | 4.000 | 4.083 | +83 | 87 → 86 |
+| Mulheres Tecnologia | 3.842 | 3.988 | +146 | 88 → 87 |
+| Jardim Cósmico | 4.384 | 4.291 | −93 | 85 → 85 |
+| Natal das Pequenas Coisas | 4.691 | 4.324 | −367 | 83 → 85 |
+| Calendário Pôster 2027 Brasilidades | 3.609 | 3.602 | −7 | 90 → 90 |
+| Calendário Pôster 2027 Alma Praiana | 3.909 | 3.908 | −1 | 88 → 88 |
+| Calendário Pôster 2027 Universo Místico | 3.980 | 3.982 | +2 | 87 → 87 |
+| A Sementinha que Não Tinha Pressa | 3.474 | 3.456 | −18 | 91 → 91 |
+| Planner de Mesa Essencial | 3.020 | 2.942 | −78 | 94 → 94 |
+| Calendário de Mesa 2027 Universo Místico | 3.166 | 3.158 | −8 | 93 → 93 |
+| Calendário de Mesa 2027 Alma Praiana | 3.618 | 3.621 | +3 | 90 → 90 |
+| Planner Semanal Mimo Organiza | 3.024 | 3.001 | −23 | 94 → 94 |
+| Mimo Astral — Livro de Colorir | 4.306 | 4.222 | −84 | 85 → 86 |
+| Mimo Organiza — Minha Vida em Ordem | 3.410 | 2.862 | −548 | 91 → 95 |
+
+O percentil mediano de LCP entre os 17 produtos passou de **3.842 ms para 3.908 ms** (+66 ms); a mediana de score ficou em 88 nas duas rodadas. Há melhora grande em Minha Vida em Ordem e Natal das Pequenas Coisas, mas variação neutra/negativa em alguns produtos. O catálogo ficou praticamente estável e nenhum cenário mobile atingiu 2,5 s. CLS permaneceu **0** em todas as medianas.
+
+### Regressão e conclusão
+
+- Build final: 543 arquivos allowlisted. Suite completa: **118/118 testes passaram**. Chromium confirmou 17 cards no primeiro render, imagem inicial eager/priority high, categoria Planners com três produtos, ordenação de preço e troca de miniatura da galeria. A fonte não mudou cores, composição ou tipografia, não alterou CSP e não adicionou serviço/dependência paga.
+- **Metas:** CLS ≤ 0,1 atingida. LCP ≤ 2,5 s não atingida no catálogo (4,219 s) nem em produtos (2,862–4,324 s). Lighthouse mobile de produto variou entre 85 e 95; catálogo ficou em 86, abaixo do desejável >90.
+- **Limite real desta rodada:** o catálogo mantém LCP no contêiner textual mesmo depois de remover o repaint da lista; os CSS que definem o visual ainda bloqueiam a primeira renderização. Nas páginas de produto, a imagem está descoberta/priorizada e o novo mockup tem variante mobile, mas CSS e renderização continuam depois da resposta da imagem. Reestruturar CSS crítico ou a composição de renderização exigiria mudança mais ampla e revisão visual, fora de uma otimização pontual sem redesenho.
+
+**Parecer:** as correções comuns melhoram prioridade, descoberta e transferência do mockup novo sem regressão funcional, mas a comparação de medianas não demonstra redução consistente do LCP do catálogo/portfólio. Não elevo a nota de performance (7,0) nem inicio outro ciclo de otimização sem evidência de um gargalo novo e delimitado. Nenhum deploy foi realizado.
+
+## Implementação 42 — encerramento de design, UX e QA
+
+**Data:** 29/12/2026. Preview Chromium local em `http://127.0.0.1:8795/`. Nenhum código do produto foi modificado. Sem compra, submissão válida à Brevo ou deploy.
+
+### Evidência de navegador
+
+- **Loja:** Chromium confirmou 17 cards iniciais; busca por “Minha Vida em Ordem” retorna 1 item; filtro Planners fica selecionado e retorna o mesmo item; busca sem resultado exibe “Nenhum mimo por aqui” e habilita limpar; limpar restaura os 17; ordenação por menor preço altera o primeiro card para calendário pôster Universo Místico. Os botões de compra do catálogo e da página abrem links Kiwify em nova aba; seus destinos externos não foram visitados. Quatro páginas institucionais responderam 200.
+- **Menu móvel:** a 390×844, clique abre navegação e reflete `aria-expanded=true`; o retângulo do menu ocupa a largura de 390 px e permanece dentro da viewport. **Galeria:** abriu na imagem 2 de 2, botão seguinte e seta direita mudaram posição, e fechar encerrou o diálogo. O retorno de foco ao botão não foi observado com o clique DOM usado pelo roteiro; exige confirmação por teclado real.
+- **Brevo:** formulário e consentimento obrigatórios foram encontrados. Com campos vazios, a validação do navegador impediu o evento submit (zero eventos); não houve transmissão de dados.
+- **Carrossel de lançamentos:** cinco campanhas válidas foram carregadas, controle manual seguinte mudou do calendário pôster para Mimo Organiza, e gesto pointer do tipo touch avançou para Sementinha. A amostra automática de 6 s permaneceu no mesmo slide sob hover/foco simulado; repetir fora de foco e hover em navegador headful continua pendente, portanto autoplay não foi aprovado nem reprovado por esta amostra. A pausa por hover/foco é comportamento previsto no código.
+- **Mimo Astral:** runner Chromium 17.1 percorreu revelação completa, desligamento/retorno de efeitos, sete páginas do Grimório em ambos os sentidos e captura/exportação nos viewports 1440×1000 e 390×844. A arte Stories renderizou em 1080×1920 e Feed está disponível a 1080×1350; o PNG gerado tinha 2,456,600 bytes. As capturas foram inspecionadas visualmente: hierarquia e proporção preservadas, sem dado de nascimento na arte. 26 estados axe, zero erros JS e zero requisições falhas; uma violação `color-contrast` surgiu somente na revelação desktop do ascendente válido.
+- **Detecção de contraste:** o seletor é o status de “posição confirmada”. Após a aplicação do template, a regra fornece texto `#fff5e6` sobre `#21162f` (contraste aproximado 14,8:1); a execução direta e os outros estados axe não reproduziram a violação. Classificação: detecção intermitente/inconclusiva; a inspeção/headful de contraste no estado recém-montado continua pendente. Não houve ajuste de cor.
+- **CSP `style-src`:** a execução 17.1 emitiu zero erros de aplicação depois do filtro de harness e gravou zero bloqueios de estilo atribuídos ao harness; porém esse contador observa `securitypolicyviolation` apenas depois da navegação e o runner filtrava mensagens de estilo no log. A auditoria estática achou estilos inline dinâmicos intencionais na altura medida do carrossel, overflow do modal de catálogo, partículas/estrelas e dimensão de página do Grimório. Não há evidência nesta rodada de que essas mensagens sejam falhas funcionais nem de que sejam exclusivamente do axe. A atribuição por `sourceFile` em navegação limpa, antes e depois de injetar axe, permanece pendente; CSP não foi enfraquecida.
+- **Zoom e teclado:** Ctrl+mais via CDP headless não alterou `innerWidth` nem zoom do browser; tentativa de abrir Chrome headful foi rejeitada pela política local do ambiente antes de iniciar. Nenhuma simulação de viewport ou `deviceScaleFactor` foi contada como zoom. A matriz completa de nove larguras anteriormente medida continua válida somente para overflow horizontal; revisão de clipping interno de todas as 37 rotas e percurso integral de foco da loja seguem pendentes.
+
+### Parecer e notas
+
+Notas de UX e acessibilidade permanecem **7,5/10**; responsividade permanece **8,5/10**. A busca, filtro, ordenação, estado vazio, menu e galeria receberam evidência positiva adicional, mas não há evidência comparativa visual integral nem zoom real/teclado completo que sustente aumento. Identidade Mimo/Astral e performance também permanecem sem alteração em relação à Implementação 40 (8,1/8,7 e 7,0, respectivamente). A interação do portal e exportação reforçam as evidências anteriores, mas não justificam alterar a nota 8,5 de Mimo Astral.
+
+| Classe | Situação observada |
+|---|---|
+| Corrigido/reproduzido | O menu móvel abre e ocupa a largura disponível; busca, filtros, estado vazio e ordenação atuam; controles manuais e gesto de carrossel avançam; galeria abre/navega/fecha; quatro links institucionais retornam 200; validação vazia da Brevo não envia; Grimório, revelação e PNG continuam funcionais. |
+| Bloqueador de lançamento por esta rodada | Nenhum bloqueador técnico ou visual novo foi reproduzido. O parecer permanece condicionado pelas dependências comerciais Kiwify já registradas e pelo LCP mobile acima da meta nas medições da Implementação 41. |
+| Pendente/inconclusivo | Autoplay isolado de hover/foco em browser headful; foco de retorno/teclado real; zoom real de 200%; revisão visual de clipping interno em todas as nove larguras/rotas; repetição estável de contraste; atribuição precisa dos avisos `style-src`. |
+| Opcional pós-lançamento | Refinar detalhes de ritmo e manutenção CSS somente quando houver achado reproduzido. Perfeição estética não é requisito para publicar. |
+
+**Aptidão:** a rodada não identifica bloqueador novo de design/UX que imponha redesign ou impeça publicação técnica. O **lançamento visual/UX não recebe aprovação plena** até a checagem headful de zoom, teclado/foco e os pontos intermitentes acima; isso não equivale a constatação de defeito. A aptidão comercial segue **não confirmada** pelas ofertas externas Kiwify. Nenhum deploy foi realizado.
+
+## Implementação 43 — release Mimo Digital 2027
+
+**Data:** 29/12/2026. Preparação local; nenhum commit, push, merge ou deploy.
+
+### Candidata identificada
+
+- Branch `main`, `HEAD` existente `1f122b1eecc567735e09272562f5992e930bdb5c`.
+- Working tree sujo: 13 arquivos versionados modificados e 8 arquivos não rastreados; as alterações anteriores foram preservadas. A candidata não corresponde a um commit Git.
+- SHA-256 determinístico da árvore de arquivos de `public/`, após o build oficial: `67e70a9f1bc2b5b1a37f8a11fc6a3f7a638884252fa4208c392e478cf122558f`. Esse fingerprint identifica exatamente a saída local inspecionada, não uma publicação remota.
+- Build oficial: **543 arquivos allowlisted**; `public/` contém **560 arquivos**, sendo 17 páginas individuais derivadas pelo gerador. Suíte: **118/118 testes aprovados**. `git diff --check` passou; avisos de CRLF/LF não são erros de whitespace.
+
+### Verificações locais concluídas
+
+- Cadastro: 17 registros publicados, 17 páginas individuais, imagens principais existentes, preços positivos e links de checkout no padrão permitido pelo build. O mockup de Minha Vida em Ordem e variantes responsivas estão presentes. Nenhum arquivo comercial privado PDF/ZIP/7z/RAR entrou na saída.
+- Estrutura comercial: descrição curta/completa em 17/17; conteúdo de kit em 16/17; formato em 17/17; quantidade de páginas em 7/17; quantidade de arquivos em 3/17; dimensões em 8/17; instrução de impressão em 7/17; `deliveryMethod` explícito em 0/17; `usageLicense` explícita em 1/17; previews adicionais em 5/17. Campos ausentes continuam sem inferência. Créditos editoriais são renderizados pelo template e não dependem do campo individual `credits`.
+- SEO: 37 URLs no sitemap; rotas verificadas têm title, description, canonical e Open Graph. `robots.txt` permite rastreamento e referencia o sitemap. Build validou metadata e relações de rota.
+- Segurança e privacidade no preview Wrangler: CSP, HSTS, X-Frame-Options DENY, nosniff, Referrer-Policy e Permissions-Policy presentes; arquivos internos redirecionam para 404. Rotas institucionais e públicas amostradas responderam 200; rota inexistente respondeu 404. Não houve formulário válido, compra nem transmissão de dados pessoais.
+- Documentação: `GUIA-CADASTRO-PRODUTOS.md` cobre cadastro e manutenção; `DEPLOYMENT.md` documenta build, preview e rollback. Nome de projeto, branch de produção e integração Cloudflare precisam ser confirmados no painel, como já indicado nesses procedimentos. A tabela de aprovação da proprietária está em `docs/CONFERENCIA-COMERCIAL-KIWIFY.md`.
+
+### Dependências externas e parecer
+
+| Parecer | Estado |
+|---|---|
+| Técnico local | **Apto como build candidato**: build, testes e validações locais passaram. A integração e o SHA de produção do Cloudflare não foram verificados no painel. |
+| Visual e UX | **Sem bloqueador amplo reproduzido**, mas sem aprovação plena: zoom real, teclado/foco integral, clipping interno total, autoplay isolado de hover e duas detecções intermitentes da Implementação 42 ainda pedem confirmação. |
+| Comercial | **Pendente da proprietária**: preço vigente, disponibilidade, nome, arquivo entregue, licença e checkout real das 17 ofertas. A confirmação prévia da URL de Minha Vida em Ordem não atesta os demais atributos nem a disponibilidade atual. Nenhum checkout externo foi aberto. |
+
+A candidata local está preparada para aprovação, mas não está aprovada para publicação. A proprietária deve marcar os seis campos de cada produto e a autorização final na checklist comercial; o preview técnico e de UX deve também receber a aprovação humana pendente. Melhorias opcionais de acabamento ficam para manutenção futura. Só após aprovação explícita deve-se iniciar o procedimento já documentado de publicação. Nenhum deploy foi realizado.
