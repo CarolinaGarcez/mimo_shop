@@ -30,14 +30,13 @@ const grimoireContent = document.querySelector('#grimoire-content');
 const chapterLabel = document.querySelector('#grimoire-chapter-label');
 let pageNumber = null;
 const grimoireAnnouncement = document.querySelector('#grimoire-announcement');
-const turningPage = document.querySelector('#grimoire-turning-page');
-const turningPageFront = turningPage.querySelector('.astral-page-turn-front');
-const turningPageBack = turningPage.querySelector('.astral-page-turn-back');
 const previousChapterButton = document.querySelector('#previous-chapter-button');
 const nextChapterButton = document.querySelector('#next-chapter-button');
 const chapterNavigation = document.querySelector('.astral-chapter-navigation');
 const grimoireProgress = document.querySelector('#grimoire-progress');
 const grimoireProgressLabel = document.querySelector('#grimoire-progress-label');
+const grimoireChapterList = document.querySelector('#grimoire-chapter-list');
+const grimoireSummary = document.querySelector('#grimoire-summary');
 const GRIMOIRE_PAGE_LABELS = Object.freeze([
   'Abertura',
   'Meu universo astral',
@@ -69,7 +68,7 @@ let activeChapter = 0;
 let turningChapter = false;
 let turnTimeout = 0;
 let touchStart = null;
-const stageCopy = { intro: 'Etapa atual: O Portal', calculator: 'Etapa atual: Sua Origem', results: 'Etapa atual: A Revelação', grimoire: 'Etapa atual: Seu Grimório Astral' };
+const stageCopy = { intro: 'Etapa atual: O Portal', calculator: 'Etapa atual: Sua Origem', results: 'Etapa atual: A Revelação', grimoire: 'Etapa atual: Meu Diário Celestial' };
 const effectsToggle = document.querySelector('#astral-effects-toggle');
 const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
 const touchOnlyQuery = window.matchMedia('(pointer: coarse) and (hover: none)');
@@ -285,7 +284,6 @@ function setStage(stage, { focus = true, history = true } = {}) {
   if (focus) heading?.focus({ preventScroll: true });
   const contentTop = document.querySelector('.astral-header').getBoundingClientRect().bottom + window.scrollY;
   window.scrollTo({ top: Math.max(0, contentTop - 12), left: 0, behavior: 'instant' });
-  if (stage === 'grimoire') requestAnimationFrame(stabilizeGrimoireLayout);
   requestAnimationFrame(() => {
     const correctedTop = document.querySelector('.astral-header').getBoundingClientRect().bottom + window.scrollY;
     window.scrollTo({ top: Math.max(0, correctedTop - 12), left: 0, behavior: 'instant' });
@@ -619,35 +617,6 @@ async function renderPortalProductEditorial() {
   } catch { /* Shop promotion must never block the free Astral experience. */ }
 }
 
-function stabilizeGrimoireLayout() {
-  if (!grimoireContent || !grimoireChapters.length || grimoireSection.hidden) return;
-  const spread = document.querySelector('#grimoire-book');
-  if (!spread) return;
-  const width = grimoireContent.clientWidth;
-  if (!width) return;
-  const probe = document.createElement('div');
-  probe.className = 'astral-book-spread astral-grimoire-measurement';
-  Object.assign(probe.style, { position: 'absolute', inset: '0 auto auto 0', width: `${width}px`, height: 'auto', minHeight: '0', margin: '0', visibility: 'hidden', pointerEvents: 'none', overflow: 'visible' });
-  grimoireSection.append(probe);
-  let maximum = 0;
-  for (let index = 0; index < GRIMOIRE_PAGE_COUNT; index += 1) {
-    const { illustrationPage, textPage } = buildChapterPages(index);
-    probe.replaceChildren(illustrationPage, textPage);
-    maximum = Math.max(maximum, probe.scrollHeight, probe.getBoundingClientRect().height, textPage.scrollHeight + 2);
-  }
-  probe.remove();
-  const contentHeight = Math.ceil(maximum) + 12;
-  grimoireContent.style.height = `${contentHeight}px`;
-  spread.style.height = `${contentHeight + 2}px`;
-}
-
-let grimoireResizeTimer = 0;
-window.addEventListener('resize', () => {
-  if (activeStage !== 'grimoire') return;
-  window.clearTimeout(grimoireResizeTimer);
-  grimoireResizeTimer = window.setTimeout(stabilizeGrimoireLayout, 100);
-}, { passive: true });
-
 function parseCivilDate(value) {
   const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
   if (!match) return null;
@@ -882,10 +851,15 @@ function buildUniversalPages({ label, title, emblem, emblemAlt = '', emblemTitle
 }
 
 function announceChapter(index, { announce = true } = {}) {
-  chapterLabel.textContent = GRIMOIRE_PAGE_LABELS[index] ?? 'Página do Grimório';
+  const label = GRIMOIRE_PAGE_LABELS[index] ?? 'Capítulo';
+  chapterLabel.textContent = label;
   grimoireProgress.value = index + 1;
-  grimoireProgressLabel.textContent = `${String(index + 1).padStart(2, '0')} / ${String(GRIMOIRE_PAGE_COUNT).padStart(2, '0')} · ${chapterLabel.textContent}`;
-  if (announce) grimoireAnnouncement.textContent = `Capítulo ${chapterLabel.textContent}. Página ${index + 1} de ${GRIMOIRE_PAGE_COUNT}.`;
+  grimoireProgressLabel.textContent = `${String(index + 1).padStart(2, '0')} / ${String(GRIMOIRE_PAGE_COUNT).padStart(2, '0')}`;
+  for (const button of grimoireChapterList.querySelectorAll('button')) {
+    if (Number(button.dataset.chapterIndex) === index) button.setAttribute('aria-current', 'step');
+    else button.removeAttribute('aria-current');
+  }
+  if (announce) grimoireAnnouncement.textContent = `Capítulo ${index + 1} de ${GRIMOIRE_PAGE_COUNT}: ${label}.`;
 }
 
 function showChapter(index, { announce = true } = {}) {
@@ -899,11 +873,6 @@ function showChapter(index, { announce = true } = {}) {
   previousChapterButton.disabled = activeChapter === 0 || turningChapter;
   nextChapterButton.disabled = activeChapter === GRIMOIRE_PAGE_COUNT - 1 || turningChapter;
   announceChapter(activeChapter, { announce });
-}
-
-function removeCloneIds(element) {
-  element.removeAttribute('id');
-  element.querySelectorAll('[id]').forEach((child) => child.removeAttribute('id'));
 }
 
 function turnToChapter(index) {
@@ -923,42 +892,30 @@ function turnToChapter(index) {
     return;
   }
 
-  const currentTextPage = grimoireContent.querySelector('.astral-book-text-page');
-  const targetTextPage = buildChapterPages(index).textPage;
-  const front = currentTextPage.cloneNode(true);
-  const back = targetTextPage.cloneNode(true);
-  removeCloneIds(front);
-  removeCloneIds(back);
-  turningPageFront.replaceChildren(front);
-  turningPageBack.replaceChildren(back);
-  grimoireSection.classList.add('is-turning');
-  turningPage.dataset.direction = direction;
-  turningPage.hidden = false;
   turningChapter = true;
   previousChapterButton.disabled = true;
   nextChapterButton.disabled = true;
+  grimoireContent.classList.remove('is-entering-forward', 'is-entering-backward');
+  grimoireContent.classList.add(`is-changing-${direction}`);
 
   const finish = () => {
     clearTimeout(turnTimeout);
-    turningPage.removeEventListener('transitionend', onTransitionEnd);
+    grimoireContent.removeEventListener('transitionend', onTransitionEnd);
     showChapter(index);
-    turningPage.classList.remove('is-turning');
-    turningPage.hidden = true;
-    turningPageFront.replaceChildren();
-    turningPageBack.replaceChildren();
-    delete turningPage.dataset.direction;
     turningChapter = false;
-    grimoireSection.classList.remove('is-turning');
     previousChapterButton.disabled = activeChapter === 0;
     nextChapterButton.disabled = activeChapter === GRIMOIRE_PAGE_COUNT - 1;
+    grimoireContent.classList.remove(`is-changing-${direction}`);
+    grimoireContent.classList.add(`is-entering-${direction}`);
+    void grimoireContent.offsetWidth;
+    requestAnimationFrame(() => grimoireContent.classList.remove(`is-entering-${direction}`));
     restoreFocus();
   };
   const onTransitionEnd = (event) => {
-    if (event.target === turningPage && event.propertyName === 'transform') finish();
+    if (event.target === grimoireContent && event.propertyName === 'opacity') finish();
   };
-  turningPage.addEventListener('transitionend', onTransitionEnd);
-  requestAnimationFrame(() => turningPage.classList.add('is-turning'));
-  turnTimeout = window.setTimeout(finish, 1080);
+  grimoireContent.addEventListener('transitionend', onTransitionEnd);
+  turnTimeout = window.setTimeout(finish, 260);
 }
 
 function prepareGrimoire(result, signs) {
@@ -973,10 +930,82 @@ function prepareGrimoire(result, signs) {
     const sign = confirmedSign ?? signs[0];
     return [{ key: interpretation, position, topic, reflection, sign, confirmedSign, body }];
   });
+  renderDiarySummary(result, signs);
+  buildDiaryChapterIndex();
   activeChapter = 0;
   if (grimoireChapters.length) showChapter(0, { announce: false });
   else grimoireContent.textContent = 'Não há interpretações confirmadas para este cálculo.';
 }
+
+function renderDiarySummary(result, signs) {
+  const signsByName = new Map(signs.map((sign) => [sign.name, sign]));
+  const positions = [['sun', 'Sol'], ['moon', 'Lua'], ['ascendant', 'Ascendente']];
+  grimoireSummary.replaceChildren();
+  const heading = node('p', 'astral-diary-summary-heading', 'Seu mapa em três símbolos');
+  const list = node('div', 'astral-diary-summary-positions');
+  for (const [key, label] of positions) {
+    const body = result?.[key];
+    const sign = body?.status === 'valid' && body.sign ? signsByName.get(body.sign) : null;
+    const item = node('article', 'astral-diary-position');
+    item.setAttribute('aria-label', sign ? `${label}: ${sign.name}` : `${label}: posição não confirmada`);
+    item.append(node('span', 'astral-diary-position-label', label));
+    if (sign?.illustrationAsset?.path) {
+      const figure = node('figure', 'astral-diary-position-figure');
+      const image = node('img', 'astral-diary-position-art');
+      image.src = sign.illustrationAsset.path;
+      image.alt = `${label}: ${sign.illustrationAsset.altText}`;
+      image.width = sign.illustrationAsset.width;
+      image.height = sign.illustrationAsset.height;
+      image.loading = 'eager';
+      image.decoding = 'async';
+      const symbol = node('img', 'astral-diary-position-symbol');
+      symbol.src = `/assets/astral/symbols/${sign.slug}.webp`;
+      symbol.alt = '';
+      symbol.width = 36;
+      symbol.height = 36;
+      symbol.loading = 'eager';
+      symbol.decoding = 'async';
+      const name = node('p', 'astral-diary-position-name', sign.name);
+      name.prepend(symbol);
+      const meta = node('p', 'astral-diary-position-meta', [sign.element, sign.modality].filter(Boolean).join(' · '));
+      figure.append(image, name);
+      item.append(figure);
+      if (meta.textContent) item.append(meta);
+    } else {
+      item.append(node('p', 'astral-diary-position-unconfirmed', 'Posição não confirmada neste cálculo'));
+    }
+    list.append(item);
+  }
+  grimoireSummary.append(heading, list);
+}
+
+function buildDiaryChapterIndex() {
+  grimoireChapterList.replaceChildren();
+  GRIMOIRE_PAGE_LABELS.forEach((label, index) => {
+    const item = node('li', 'astral-diary-index-item');
+    const button = node('button', 'astral-diary-index-button');
+    button.type = 'button';
+    button.dataset.chapterIndex = String(index);
+    const number = node('span', 'astral-diary-index-number', String(index + 1).padStart(2, '0'));
+    const name = node('span', 'astral-diary-index-name', label);
+    button.append(number, name);
+    button.addEventListener('click', () => turnToChapter(index));
+    item.append(button);
+    grimoireChapterList.append(item);
+  });
+}
+
+grimoireChapterList.addEventListener('keydown', (event) => {
+  if (!['ArrowDown', 'ArrowRight', 'ArrowUp', 'ArrowLeft', 'Home', 'End'].includes(event.key)) return;
+  const buttons = [...grimoireChapterList.querySelectorAll('button')];
+  const current = buttons.indexOf(event.target.closest('button'));
+  if (current < 0) return;
+  event.preventDefault();
+  const next = event.key === 'Home' ? 0 : event.key === 'End' ? buttons.length - 1
+    : Math.max(0, Math.min(buttons.length - 1, current + (['ArrowDown', 'ArrowRight'].includes(event.key) ? 1 : -1)));
+  buttons[next]?.focus();
+  turnToChapter(next);
+});
 
 function appendSignArtwork(parent, sign, { compact = false, label = '' } = {}) {
   if (!sign?.illustrationAsset?.path) return;

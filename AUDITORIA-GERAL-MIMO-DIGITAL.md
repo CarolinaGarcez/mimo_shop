@@ -1108,3 +1108,318 @@ Notas de UX e acessibilidade permanecem **7,5/10**; responsividade permanece **8
 | Comercial | **Pendente da proprietária**: preço vigente, disponibilidade, nome, arquivo entregue, licença e checkout real das 17 ofertas. A confirmação prévia da URL de Minha Vida em Ordem não atesta os demais atributos nem a disponibilidade atual. Nenhum checkout externo foi aberto. |
 
 A candidata local está preparada para aprovação, mas não está aprovada para publicação. A proprietária deve marcar os seis campos de cada produto e a autorização final na checklist comercial; o preview técnico e de UX deve também receber a aprovação humana pendente. Melhorias opcionais de acabamento ficam para manutenção futura. Só após aprovação explícita deve-se iniciar o procedimento já documentado de publicação. Nenhum deploy foi realizado.
+
+## Implementação 42.5 — homologação visual e legibilidade
+
+**Data:** 30/12/2026. Revisão local da candidata, sem deploy.
+
+**Achado reproduzível e correção:** o template das páginas individuais dos signos usava uma grade de seis colunas, fazendo os três primeiros textos ocuparem apenas dois sextos da largura. No mobile a grade passava a duas colunas. O CSS compartilhado foi ajustado para duas colunas largas em desktop, coluna única abaixo de 760 px, linhas mais abertas e texto de leitura maior. Nenhum conteúdo nem página individual foi editado. A biblioteca aprovada permanece sem alterações.
+
+**Validação concluída:** `node scripts/build-pages.mjs` validou 543 arquivos; `npm run test:astral` passou 118/118; `git diff --check` passou. Isso cobre regressão de dados e cálculo, não a inspeção visual da matriz completa de nove larguras.
+
+**Validação não concluída:** a matriz 320–1920 px com inspeção visual, zoom real de 200%, revisão manual integral de teclado/foco, axe-core na versão corrente, CSP em navegador e Lighthouse em múltiplas repetições. O CLI axe encontrou ChromeDriver 154 incompatível com Chrome 159; o gerenciador não atualizou o driver e a tentativa CDP não produziu resultado válido. Não classificar como aprovação axe. Nenhuma conclusão visual sobre as 12 páginas após o ajuste pode ser generalizada sem capturas revistas.
+
+### Notas anteriores e atuais
+
+| Dimensão | Mimo anterior → atual | Astral anterior → atual | Evidência e decisão |
+|---|---:|---:|---|
+| Identidade visual | 8,1 → 8,1 | 8,7 → 8,7 | Mantida; nenhuma mudança na paleta, logos, ilustrações ou tipografia oficial. |
+| Direção de arte | 8,0 → 8,0 | 8,8 → 8,8 | Mantida; o ajuste de legibilidade no template não substitui revisão visual integral. |
+| UI | 7,5 → 7,5 | 7,8 → 7,8 | Mantida; build passou, porém a matriz completa de estados e viewports não foi revista. |
+| UX | 6,9 → 6,9 | 7,2 → 7,2 | Mantida; os fluxos visuais/teclado completos não foram homologados nesta etapa. |
+| Responsividade | 6,0 → 6,0 | 5,9 → 5,9 | Mantida; não elevar sem inspeção nas nove larguras solicitadas. |
+| Usabilidade | 6,8 → 6,8 | 6,9 → 6,9 | Mantida; zoom e teste manual de foco ainda pendentes. |
+| Acessibilidade | 7,2 → 7,2 | 7,7 → 7,7 | Mantida; suíte automatizada de domínio passou, axe corrente não foi concluído. |
+| Experiência emocional | 8,1 → 8,1 | 8,7 → 8,7 | Mantida; não houve avaliação comparativa completa. |
+| Apresentação comercial | — → — | 6,5 → 6,5 | Sem nova evidência comercial; oferta e checkout externos não foram testados. |
+| Potencial de conversão | — → — | 6,5 → 6,5 | Mantido como hipótese qualitativa; não há dados de funil ou venda observados. |
+
+**Classificação:** **aprovado com ressalvas** para continuidade da candidata local; a homologação visual completa solicitada não está concluída. Não há bloqueador técnico novo comprovado pelo build ou pela suíte. Os pontos pendentes de inspeção são lacunas de evidência, não defeitos presumidos. Os problemas Kiwify/entrega já documentados continuam impedindo afirmar prontidão comercial plena.
+
+**Depois do lançamento:** concluir a matriz visual, axe atualizado, zoom e Lighthouse repetido; monitorar LCP móvel sem sacrificar a composição; revisar a escala CSS extensa em trabalho de manutenção separado. Sem compras, inscrições, deploy ou alterações comerciais.
+
+### Adendo de medições concluídas após a captura inicial
+
+- **Inspeção visual do template:** capturas integrais da página de Áries a 390×844 e 1440×900 foram revistas. A regra para a seção Curiosidade inicialmente não vencia a especificidade CSS anterior; após corrigir o seletor, o Chromium confirmou `grid-column: 1 / -1` e largura de 1216 px para a grade de 1216 px em desktop. No mobile, o template usa uma coluna. As imagens estão em `%TEMP%\mimo42-5-visual`; não há captura de baseline equivalente, portanto servem como estado final, não como comparação antes/depois.
+- **axe-core 4.14.1, WCAG 2.1 A/AA:** 20 rotas estáticas (homepage, cinco institucionais/Astral, biblioteca e 12 signos) + 17 páginas publicadas = **37 rotas, zero violações reportadas**. Estados expandidos de modal, fluxo do formulário, leitor de tela e zoom não são cobertos por essa amostra estática.
+- **Lighthouse 13.9.1, catálogo mobile, três execuções:** performance 81 em todas; LCP 4.891/4.888/4.886 ms (mediana 4.888 ms); CLS 0 em todas; TBT 14/16/12 ms (mediana 14 ms). Em relação ao baseline 41 registrado (86, 4.219 ms, CLS 0, TBT 0), a amostra atual piorou 5 pontos e 669 ms de LCP; a causa não foi isolada e não deve ser atribuída ao ajuste tipográfico sem teste causal. Catálogo desktop: uma execução 97, LCP 1.252 ms, CLS 0,00005, TBT 0 ms, acessibilidade 100 e SEO 100; não comparar essa amostra desktop com baseline mobile.
+- **Classificação permanece:** aprovado com ressalvas para a candidata local. Eixo comercial segue sem homologação externa; eixo visual ainda não cobre os nove breakpoints, zoom real, estados interativos completos ou CSP em execução real.
+
+## Correção Final 04 — compartilhamento e candidata de homologação
+
+**Data:** 30/12/2026. Trabalho exclusivamente local; sem commit, push, merge ou deploy. O working tree já estava alterado no início desta etapa; as mudanças anteriores foram preservadas.
+
+### Compartilhamento Mimo Astral
+
+- Stories/Feed foram exercitados com arte PNG local em **1080 × 1920** e **1080 × 1350**. O download Feed concluiu como `meu-universo-astral-feed.png` (1.780.339 bytes). A legenda foi encaminhada ao mock da Clipboard API; a área de transferência real não foi alterada.
+- O ramo nativo foi testado com `navigator.canShare` e `navigator.share` simulados para confirmar a seleção do PNG e os dados entregues ao menu do dispositivo. Nenhuma janela nativa do Windows foi aberta nesta verificação; o comportamento real segue sob controle do navegador/SO e não foi classificado como erro.
+- Sem compartilhamento de arquivo, o botão nativo fica oculto; baixar e copiar continuam disponíveis. Foi incluída instrução para selecionar manualmente o PNG e o link **Abrir Instagram**. O link abre somente `instagram.com`; não anexa, carrega nem publica a imagem.
+- A renderização usa canvas e assets locais. A arte e legenda observadas não mostram data, hora ou cidade; no teste com horário desconhecido, Sol, Lua e Ascendente continuaram não confirmados. A captura de rede não observou requisições HTTP(S) fora de `127.0.0.1` durante o fluxo.
+- Escape fechou o diálogo e devolveu foco a `share-result-button`. axe-core 4.14.1, WCAG 2.1 A/AA no diálogo: **zero violações** desktop (15 regras aprovadas) e mobile (16 regras aprovadas). Clipboard e Web Share foram testados com stubs; permissões reais e janela nativa não foram exercitadas.
+- Capturas do diálogo: `%TEMP%\mimo-correction04\share-desktop.png` e `share-mobile.png`. Em 390 px, scrollWidth 375 px, sem overflow horizontal; o diálogo mantém rolagem vertical acessível.
+
+### Homologação local
+
+- Build oficial: **543 arquivos allowlisted**. A saída final limpa tem **560 arquivos**, incluindo **17 produtos publicados e 17 páginas individuais**. Todos os mockups principais existem, não há IDs repetidos e não foi encontrado PDF/ZIP/7z/RAR comercial na saída.
+- As **37 rotas do sitemap** responderam HTTP 200 no servidor estático local. Isso valida o build; não prova indexação, domínio, redirecionamentos ou headers na produção.
+- `npm run test:astral`: **118/118 aprovados**. `npm run qa:shop:campaign-browser`: aprovado nos cenários do carrossel e larguras 360, 390, 768 e 1440 px, sem overflow. O fixture temporário foi removido da saída após o teste.
+- `npm audit --json`: **0 vulnerabilidades**. CSP/headers foram conferidos em configuração e relatórios anteriores; headers de ambiente hospedado não foram revalidados nesta etapa.
+- Lighthouse 13.9.1, catálogo mobile, três execuções no mesmo build local: Performance **81/81/81**, LCP **4.897/4.889/4.891 s** (mediana **4.891 s**), CLS **0/0/0**, TBT **0/0/16 ms** (mediana **0 ms**), Accessibility/Best Practices/SEO **100** em cada amostra. Contra a rodada 42.5 comparável (81; LCP mediano 4.888 s; CLS 0; TBT 14 ms), a diferença de LCP é **+3 ms**, sem sinal de regressão causada pelo compartilhamento. O LCP permanece acima do alvo de qualidade de 2,5 s registrado anteriormente.
+
+### Artefato candidato e parecer
+
+- Fingerprint da árvore final `public/`: **SHA-256 `05b8e19735d6ad4e0d3a8b1dd1077373f13810a2791a255b493bc67818f0e910`**, calculado sobre caminhos relativos ordenados e bytes dos arquivos, com byte nulo entre caminho, conteúdo e próximo registro. Identifica o build local, não um commit ou publicação.
+- **Correções concluídas:** fallback manual, link do Instagram sem publicação automática, export/download/copiar, preservação dos resultados indeterminados, build allowlisted e testes locais acima.
+- **Bloqueador comercial comprovado:** checklist dos 17 produtos Kiwify aguarda confirmações da proprietária para nome, preço, disponibilidade, arquivo, licença e checkout. Não houve compra nem abertura de checkout.
+- **Pendência de qualidade técnica:** LCP mobile do catálogo permanece ~4,89 s, acima do alvo histórico de 2,5 s. Não é regressão nova desta etapa, mas impede declarar a meta de performance cumprida.
+- **Melhoria opcional:** refinamento das artes para Instagram fica para ciclo posterior; nenhum trabalho artístico foi iniciado.
+- **Verificações externas não realizadas:** ofertas/entrega Kiwify, submissão válida Brevo, janela nativa do Windows em equipamento real, domínio/Cloudflare e Search Console. Nenhuma transmissão real ocorreu.
+
+**Classificação da candidata:** **aprovada com ressalvas para aprovação local**. Compartilhamento não apresenta bloqueador local reproduzido. A candidata ainda não está aprovada para publicação comercial ou deploy até a proprietária concluir a checklist Kiwify; a meta LCP também permanece pendente. Nenhuma nota de design, UX ou potencial comercial foi elevada.
+
+## Correção Definitiva 05 — candidata consolidada
+
+**Data:** 30/12/2026. O working tree já continha alterações locais anteriores; elas foram preservadas. Após aprovação da proprietária, a versão apresentada de **Meu Diário Celestial** foi integrada ao portal. A arquitetura astronômica e os textos dos sete capítulos permaneceram; navegação forward/back/index, teclado, estados conhecidos e indeterminados e movimento reduzido foram exercitados. Evidências temporárias: `%TEMP%\mimo-lancamento-qa`.
+
+- **Build oficial:** `node scripts/build-pages.mjs` aprovou 551 arquivos allowlisted.
+- **Astronomia:** `npm run test:astral` — 118 aprovados, 0 falhas.
+- **Axe-core 4.14.1:** 18 varreduras de estados/rotas do Astral, incluindo portal mobile, calculadora, revelação indeterminada, diário, biblioteca e 12 signos — 0 violações após aguardar a conclusão das transições. Zoom real de 200% e leitor de tela não foram testados.
+- **Diário:** Chrome verificou 320, 360, 390, 430, 768, 1024, 1280, 1440 e 1920 px. Sem overflow da composição; imagens nas páginas de abertura, universo, elementos e encerramento carregaram. No capítulo Solar, há ilustrações referenciadas carregadas sob demanda fora do quadro visível. Sem exceções de console/rede no percurso exercitado. Axe do diário: zero violações.
+- **Catálogo/produtos:** o build manteve os 17 produtos e gerou as 17 páginas individuais. As 37 rotas do sitemap responderam HTTP 200 localmente; nenhum PDF/ZIP/7z/RAR comercial foi encontrado em `public/`.
+- **Dependências:** `npm audit` reportou 0 vulnerabilidades.
+- **Runner do carrossel:** após disponibilizar temporariamente o fixture PHP no runtime local e removê-lo ao terminar, QA passou nas campanhas de 0, 1, 2 e 5 slides, com e sem movimento reduzido, em 360, 390, 768 e 1440 px. Setas, indicadores, teclado, gestos, imagens, links, autoplay e fallback acessível passaram; nenhum overflow foi detectado.
+
+### Performance comparável
+
+Lighthouse 13.9.1 mobile simulado, mesmo build/URL local do catálogo, três execuções por condição. Antes do preload: score 81; LCP 4.885/4.889/4.885 s (mediana **4.885 s**); CLS 0; TBT 14/23/14,5 ms (mediana **14,5 ms**). Candidata com preload responsivo do fundo CSS: score 97; LCP 2.258/2.256/2.257 s (mediana **2.257 s**); CLS 0; TBT 11,5/16,5/12,5 ms (mediana **12,5 ms**). Diferença mediana de LCP: **−2.628 s (−53,8%)**, e +16 pontos no score laboratorial.
+
+O LCP auditado é `body > div.institutional-shell`, cujo fundo vinha de `image-set()` no CSS (`Fundo-960.webp` em DPR 2). A imagem era descoberta após a leitura do CSS; a auditoria local de resposta inicial reportou 1 ms. O preload com `imagesrcset` permite descobrir a imagem no HTML e é a alteração correlacionada à melhora reproduzida nas três medições. O recurso continuou otimizado e o mockup não foi reduzido. Lighthouse é laboratório local, não resultado de campo ou de preview remoto.
+
+### Segurança e Cloudflare
+
+O erro de conexão segura do vídeo não foi reproduzido: `https://mimo-shop.pages.dev/` respondeu 200, sem redirect, e a verificação TLS do curl foi válida (certificado Let's Encrypt para o host, validade observada de 12/11/2026 a 10/02/2027). URL exata, código e origem da navegação do vídeo não podem ser estabelecidos sem a gravação/log; proxy individual, antivírus e filtro do navegador não foram descartados. Proteções TLS não foram alteradas.
+
+O repositório documenta branch atual `main`, build `node scripts/build-pages.mjs`, saída `public/`, `_headers` e `_redirects`. `DEPLOYMENT.md` exige conferir no painel o projeto, branch real de produção, integração/deploy automático, domínio e política de previews; esses valores não estão disponíveis no repositório e não foram confirmados. Não foi criado preview remoto, nem houve commit, push ou deploy.
+
+### Notas finais, 0–10
+
+| Dimensão | Anterior → atual | Evidência/decisão |
+|---|---:|---|
+| Identidade visual | 8,1 → 8,1 | Artes, logos e fontes oficiais preservados. |
+| Direção de arte | 8,0 → 8,0 | Diário editorial integrado; sem homologação visual de cada rota. |
+| UI | 7,5 → 7,5 | Axe sem violações nos estados listados; sem zoom real. |
+| UX | 6,9 → 7,2 | Sete capítulos, índice, retorno e indeterminação testados localmente. |
+| Responsividade | 6,0 → 6,5 | Nove larguras cobertas no Diário; não equivale à revisão visual global. |
+| Acessibilidade | 7,2 → 7,4 | Axe em 18 estados/rotas sem violações; teclado do índice e movimento reduzido exercitados. |
+| Performance | 6,5 → 8,0 | LCP local do catálogo caiu 53,8%; falta medição remota/de campo. |
+| Apresentação comercial | 6,5 → 6,5 | Ofertas Kiwify não foram validadas externamente. |
+| Potencial de conversão | 6,5 → 6,5 | Estimativa qualitativa; sem funil ou vendas medidos. |
+| Experiência Mimo Astral | 7,2 → 7,5 | Diário aprovado e integrado; cálculos preservados e 118 testes passam. |
+
+**Fingerprint da árvore final `public/`:** SHA-256 `f81dbbbfb42a44d6576aee2f060658a48bfb8c8a7d04cd693a2c809e6e504640`, calculada por caminhos relativos ordenados e hashes dos bytes dos arquivos. É identificação do build local, não commit ou deployment.
+
+**P0 — impede publicação comercial plena:** checklist externa dos 17 produtos Kiwify aguarda confirmação da proprietária sobre preço/disponibilidade, arquivo, licença e checkout. **P1 — importante:** confirmar painel Cloudflare antes de selecionar o preview/publicação e medir o preview remoto após autorização. **P2 — manutenção:** métricas de campo, zoom 200%, leitor de tela e CSP em hospedagem. **P3 — opcional:** refinamento posterior das artes do Instagram, já deferido. Não foram iniciadas rodadas P2/P3.
+
+**Parecer:** **aprovado com ressalvas** para candidata local. Não está homologado para publicação comercial plena até a confirmação Kiwify. Preview Cloudflare e erro do vídeo não foram verificáveis. Nenhum checkout, compra, inscrição Brevo, commit, push, merge ou deploy foi realizado.
+
+## Auditoria Definitiva 2027 — avaliação independente da candidata local
+
+**Data:** 30/12/2026. Esta seção registra a auditoria solicitada após a integração do Meu Diário Celestial. As notas abaixo foram atribuídas a partir das evidências atuais antes da comparação com avaliações anteriores. O escopo é o repositório e o build local; não representa observação de usuários, vendas ou ambiente de produção.
+
+### Estado, método e cobertura
+
+- Branch `main`, HEAD `9aa1c84e59e9fd74ab7ab7b7ea76fbd63ecef744`. No começo da inspeção havia alterações locais nos três relatórios, build, CSS, JavaScript, dados/catálogo e páginas, mais oito imagens WebP de catálogo sem tracking. Tudo foi preservado; nenhum arquivo de aplicação foi modificado nesta auditoria.
+- Build oficial `node scripts/build-pages.mjs`: aprovado, **551 arquivos allowlisted**. Árvore gerada `public/`: **568 arquivos**, fingerprint SHA-256 `36e6436317ca08e968351ffa45f9a283b24cca75bc885437b6d8668200d26440` (caminhos relativos ordenados e bytes; fingerprint local do artefato, não de commit/deploy).
+- Chromium em 37 rotas (20 institucionais/Astral/signos e 17 produtos), cada uma nas larguras 320, 360, 390, 430, 768, 1024, 1280, 1440 e 1920 px; zoom do navegador **100%**. Nenhuma rota teve overflow horizontal ou exceção de JavaScript; nenhuma requisição de página falhou. Foram capturadas e inspecionadas homepage, catálogo, personalizados, portal, biblioteca e duas páginas de produto, além de evidências anteriores já registradas para o Diário e compartilhamento. Isto não equivale a inspeção visual integral de 333 combinações rota/largura.
+- Axe-core: **36/37 rotas sem violações**. Na homepage, uma regra `label-content-name-mismatch` aponta os dois controles de seta do carrossel. A diferença entre nome acessível e glifo renderizado foi reproduzida visualmente como caracteres corrompidos. Portanto, o resultado mais recente diverge do axe limpo registrado em rodadas anteriores; este achado atual prevalece para a candidata auditada.
+- Busca, categoria, estado vazio, limpeza e ordenação: testados no catálogo (17 → busca “MINHA VIDA” = 1; combinação sem resultado = 0; limpar = 17; menor preço primeiro). O botão de prévia não foi exercitado nessa rodada. Não foram feitos zoom real a 200%, leitor de tela, teste manual completo de foco em cada rota, sessão real de compartilhamento, submissão Brevo, compra ou checkout externo.
+- `npm run test:astral`: **118/118 aprovados**. `npm audit --json`: zero vulnerabilidades. As 37 URLs do sitemap responderam 200 no servidor estático. Há 17 produtos publicados, 17 páginas, 17 mockups principais presentes; não há PDF/ZIP/7z/RAR comercial no output.
+- Wrangler Pages local analisou 36 regras de redirect e uma regra de headers. Homepage, catálogo e portal responderam 200; `/mimo-astral` redirecionou para `/mimo-astral/`; rotas protegidas/redirecionadas foram para `/404.html`; rota desconhecida respondeu 404. CSP, `nosniff`, referrer policy, permissions policy e cache control estavam presentes. Isso é verificação local das configurações, não validação do painel, domínio ou hospedagem Cloudflare.
+
+### Parecer de marca e identidade
+
+1. **Memorável:** sim. O rosa da Mimo, tipografia expressiva, mockups autorais, personalidade verbal e o universo galáctico do Astral compõem sinais reconhecíveis, vistos na homepage, catálogo, portal e biblioteca.
+2. **Marca real/confiável:** transmite uma criadora real com a apresentação e fotografia da Carol, ligação explícita com Vira Mato, políticas, contato e explicação de produto digital. Confiança comercial ainda depende de validar externamente os 17 checkouts, arquivos, licenças e condições.
+3. **Loja profissional:** sim, no acabamento e na navegação observados. Catálogo responsivo, cards com preço e páginas individuais sustentam essa impressão. Dois problemas pequenos de conteúdo (caracteres `?` em texto visível/alt) e setas de carrossel corrompidas tiram polimento.
+4. **Artificial/genérica:** não há evidência visual suficiente para classificar o projeto como gerado por IA; a fotografia, textos, ativos e composição mostram autoria. Algumas estruturas comuns de e-commerce são convencionais, mas não apagam a personalidade. O bug de glifo é defeito técnico, não sinal de origem artificial.
+5. **Efeito sobre vendas:** identidade e mockups ajudam descoberta, diferenciação e compartilhamento. A conversão real não pode ser inferida sem tráfego, dados do funil, checkout e vendas.
+6. **Coerência entre marcas:** Mimo Digital apresenta produto e personalização; Mimo Astral oferece uma experiência celestial gratuita; Vira Mato identifica a dimensão de estúdio/criação. A relação é entendível sem fazer a proprietária parecer astróloga ou taróloga; os textos tratam a experiência como simbólica.
+
+### Homepage: notas por componente (design / UX / comercial)
+
+| Componente | Notas | Evidência, ponto forte e problema comprovado | Decisão |
+|---|---:|---|---|
+| Cabeçalho/menu | 8,0 / 7,6 / 7,2 | Marca e caminhos de navegação claros; comportamento visual coerente no mobile. | Preservar; validação manual de teclado ainda incompleta. |
+| Banner principal | 8,2 / 7,8 / 7,6 | Hierarquia, proposta e CTA aparecem cedo; mantém mockups e identidade. | Preservar. |
+| Letreiro rosa | 8,2 / 7,6 / 7,0 | Reforça reconhecimento e ritmo editorial. | Preservar; respeitar movimento reduzido. |
+| Lançamentos | 7,5 / 6,8 / 7,2 | Vitrine compacta permite campanha e produto. Defeito atual reproduzido: setas mostram glifos corrompidos e falham regra axe de nome acessível. | Corrigir depois de autorização; baixo esforço e critério objetivo: setas visíveis coerentes, nomes acessíveis iguais à função e axe sem essa violação. |
+| Escolha seu Mimo/categorias | 7,8 / 7,7 / 7,2 | Categorias e quantidade de oferta ajudam descoberta. | Preservar. |
+| Banner Mimo Astral | 8,4 / 8,0 / 7,2 | Destaca o produto gratuito e diferencia a loja; compra segue opcional. | Preservar. |
+| Escolhidos com carinho | 7,8 / 7,4 / 7,5 | Abre caminho direto a itens selecionados com preço e CTA. | Preservar; manter seleção editorial atualizada na operação. |
+| Sua ideia vira um mimo/personalizados | 8,1 / 7,8 / 7,7 | Composição assimétrica com uma protagonista e três apoios, CTA de contato e serviços; a ressalva de exemplos autorais evita alegar trabalhos de clientes. | Preservar. |
+| Como funciona/entrega | 7,6 / 7,5 / 7,2 | Ajuda a esclarecer natureza digital e uso. | Preservar. |
+| Dúvidas frequentes | 7,5 / 7,4 / 7,1 | Ajuda a resolver objeções comuns antes da compra. | Preservar; não duplicar informações. |
+| Apresentação da Carol | 8,4 / 8,0 / 7,5 | Foto, história e ligação com o estúdio dão rosto e contexto ao negócio. | Preservar. |
+| Cartinhas do Ateliê/newsletter | 7,8 / 7,3 / 6,8 | Tom consistente e consentimento/privacidade visíveis; não foi enviado formulário real. | Preservar; testar entrega/consentimento no ambiente de operação. |
+| Rodapé | 7,5 / 7,3 / 6,8 | Reúne caminhos institucionais e contato. | Preservar. |
+
+**Ordem e primeiros cinco segundos:** conteúdo observado começa com identidade/proposta, CTA de catálogo e esclarecimento visual dos produtos; depois alterna novidade, descoberta por categoria, ferramenta gratuita, recomendações, serviço e confiança. Em leitura heurística, fica claro que a loja vende arquivos digitais para baixar/imprimir. No portal Astral, o título/CTA e a informação de uso gratuito/sem cadastro aparecem sem exigir compra. Não houve teste com participantes.
+
+### Catálogo e produtos
+
+O catálogo em 1440 px apresenta quatro colunas e controles de busca, categoria, contagem e ordenação sem margens laterais excessivas. As 17 imagens principais carregaram; os dois mockups recentemente corrigidos (Minha Vida em Ordem e Calendário Mesa Universo Místico) aparentam presença proporcional e sem corte na captura. Cards preservam preço, títulos e CTA. Mobile não excedeu largura. Produto individual tem hero em duas colunas no desktop e imagem proporcional no mobile. Em Minha Vida em Ordem, conteúdo, 65 páginas e preço R$24,90 são identificáveis, mas o CTA/preço ficam abaixo do primeiro enquadramento mobile devido à imagem e ao texto; fricção moderada, sem bloqueio funcional.
+
+Problema confirmado de conteúdo: `src/data/products.json` contém **13 caracteres ASCII `?` indevidos em aproximadamente 13 campos de nove produtos**, atingindo formatos, instruções de impressão, descrição, conteúdo e texto alternativo. Exemplos renderizados incluem “cart?es”, “impress?o” e “Calend?rio”; o alt da imagem de Minha Vida também contém substituições. Isso prejudica revisão editorial e acessibilidade de conteúdo, mas não impede o clique/compra. A origem exata (digitação, conversão ou exportação) não foi atribuída. Recomendação após autorização: corrigir somente palavras confirmadas com a proprietária e verificar renderização/alt; não adivinhar o texto.
+
+Cobertura dos dados existentes: 17/17 publicados; 17/17 com preço local e URL Kiwify sintaticamente configurada; 16/17 possuem `kitContents`, 1/17 possui lista `features`, 8/17 dimensões, 7/17 número de páginas, 7/17 instruções de impressão, 0/17 campo explícito de uso e 5/17 galerias com imagens extras. A ausência de um campo não prova ausência de informação na descrição nem autoriza inventá-la. Nenhum checkout abriu e nenhum preço foi reconciliado com painel externo.
+
+### Mimo Astral e áreas especiais
+
+| Área | Nota /10 | Avaliação observada |
+|---|---:|---|
+| Portal | 8,4 | Fundo galáctico, mandala, marca e CTA formam uma entrada reconhecível; proposta gratuita/sem cadastro está explícita. |
+| Calculadora | 7,7 | Livro editorial e campos simples; 118 testes astronômicos passaram. Cobertura real com tecnologia assistiva/zoom ainda pendente. |
+| Revelação | 8,0 | Resultado e interpretações seguem a ambientação; caso indeterminado não inventa Sol/Lua/Ascendente. Compra do livro permanece convite. |
+| Diário Celestial | 8,3 | Sete capítulos, ilustrações, índice e navegação editoriais substituem a simulação 3D; estados conhecidos/indeterminados e movimento reduzido foram percorridos. |
+| Compartilhamento | 7,8 | PNG Stories 1080×1920 e Feed 1080×1350 gerados localmente; não incluem data/hora/cidade. Download/copy e APIs nativas testados com mocks, não com seletor real. |
+| Biblioteca dos signos | 8,4 | Composição e cards ilustrados preservam forte unidade visual. |
+| 12 páginas zodiacais | 7,8 | Template editorial e simbolismo legível na inspeção amostral; não há base para alterar textos/ilustrações. |
+
+O Diário resolve os problemas estruturais relatados do Grimório: removida a folha 3D; capítulos de altura natural e largura estável; transição discreta, navegação sequencial e índice acessível. As evidências locais anteriores registram passagem nos sete capítulos em ambos os sentidos, redimensionamento e movimento reduzido. Não foram encontrados novos bloqueadores, mas a conclusão não equivale a estudo de usabilidade.
+
+### Heurísticas, jornadas e marketing
+
+- **Visibilidade do estado:** contagem de resultados, filtros e progresso do Diário são perceptíveis; estado de filtro combinado é testado.
+- **Correspondência com o mundo real:** “digital”, preço e compra são explícitos. Checkout externo e entrega contratual aguardam conciliação.
+- **Controle/liberdade:** limpar busca/filtro, anterior/próximo e fechar modal funcionam nos cenários exercitados.
+- **Consistência:** identidade coesa; os glifos de seta corrompidos no carrossel são exceção real.
+- **Prevenção de erros:** mensagens/formulários e resultado astral indeterminado evitam afirmar dado inexistente.
+- **Reconhecimento em vez de memorização:** busca, categorias e links diretos apoiam descoberta.
+- **Eficiência:** filtros, preço e CTA reduzem passos; CTA de Minha Vida no mobile fica abaixo da dobra inicial.
+- **Estética mínima:** composição usa respiro e imagens fortes; alguns campos opcionais por produto variam, sem inventar especificações.
+- **Recuperação de erro:** estado vazio do catálogo e mensagens de formulário são presentes; experiências externas não foram executadas.
+- **Ajuda/documentação:** políticas/FAQ e explicação de entrega ajudam; especificações e licenças ainda dependem de confirmação comercial.
+
+Jornadas heurísticas (não observação de clientes): homepage→catálogo→busca/categoria→produto→Kiwify (3–4 ações); lançamento→produto→checkout externo (2–3); categoria de planners→Minha Vida em Ordem→CTA (2–3); categoria infantil→Sementinha→CTA (2–3); personalizados→CTA/WhatsApp (2); portal Astral→formulário→revelação (2 ativações mais preenchimento); revelação→Stories/Feed→download/compartilhamento manual (3–4); resultado→recomendação Mimo Astral→produto→Kiwify (3); rota de produto direta→CTA (1); mobile menu→catálogo→produto→CTA (3–4, com CTA potencialmente abaixo da primeira dobra). São contagens aproximadas de ação, não taxa de conversão.
+
+Três oportunidades de baixo custo com ativos existentes: (1) vídeos curtos mostrando mockups/usos sem revelar páginas completas de PDFs pagos; (2) pins de Pinterest para calendários/planners evergreen e páginas específicas; (3) conteúdo de Stories que leva ao Mimo Astral gratuito e convite opcional ao livro. Temporada: cartões de Natal são sazonais e estão fora do pico em 30/12; planners e atividades de colorir são perenes; calendários 2027 têm janela concentrada de virada/início de ano. Não se recomenda alterar status nem preço sem autorização.
+
+### Performance, SEO e integridade
+
+Lighthouse mobile local do catálogo, três medições comparáveis por condição: referência anterior sem preload **81**, LCP 4,885/4,889/4,885 s (mediana **4,885 s**), CLS 0, TBT mediano 14,5 ms; candidata com preload responsivo **97**, LCP 2,258/2,256/2,257 s (mediana **2,257 s**), CLS 0, TBT mediano 12,5 ms. Queda mediana de LCP: **2,628 s (53,8%)**. Elemento LCP `body > div.institutional-shell`; fundo CSS em `image-set()` antes descoberto após CSS; preload permite descoberta no HTML. Resposta inicial local observada ~1 ms. Resultado é laboratório local, sem dados de campo/preview. Score de catálogo não é nota geral de performance de todas as áreas.
+
+Sitemap tem 37 rotas; páginas locais respondem 200. Build aplica allowlist e não inclui formatos comerciais compactos/PDF. Local Pages emulou CSP e políticas de segurança, mas painel Cloudflare, branch de produção, domínio, deploy automático, política de indexação do preview e headers remotos permanecem desconhecidos. `npm audit` sem vulnerabilidades não é auditoria de segurança completa. Não foram identificados erros de JS ou requests quebradas nas rotas exercitadas. Brevo não recebeu formulário; não há confirmação de integração real nem consentimento final em produção.
+
+### Dashboard independente (0–10)
+
+Notas iguais por critério; média aritmética dos 17 critérios avaliados. Performance global fica “Não avaliado” (há somente cenário Lighthouse de catálogo). Potencial de conversão/marketing são estimativas qualitativas, não vendas ou pesquisa de mercado.
+
+| Critério | Mimo Digital | Mimo Astral | Base resumida |
+|---|---:|---:|---|
+| Branding | 8,1 | 8,3 | Sinais próprios e distinção de proposta. |
+| Identidade visual | 8,4 | 8,6 | Coerência de cores, tipos e ativos oficiais. |
+| Originalidade | 8,1 | 8,4 | Autoria percebida, não template genérico. |
+| Direção de arte | 8,0 | 8,5 | Mockups, composição e universo editorial. |
+| UI | 7,6 | 7,8 | Estado funcional; setas homepage e texto corrompido reduzem acabamento. |
+| UX | 7,2 | 7,8 | Busca/jornadas e capítulo; compra externa pendente. |
+| Tipografia | 8,1 | 8,2 | Fontes preservadas e hierarquia consistente. |
+| Composição | 7,7 | 8,1 | Mimo forte; Astral bem integrado. |
+| Hierarquia | 7,5 | 7,7 | CTAs claros, com produto mobile longo. |
+| Consistência | 7,8 | 8,3 | Famílias visuais reconhecíveis. |
+| Responsividade | 7,6 | 7,7 | Nove larguras e ausência de overflow em 37 rotas; inspeção visual é amostral. |
+| Acessibilidade | 7,1 | 7,5 | Axe atual e limites de teste manual. |
+| Performance | Não avaliado | Não avaliado | Só catálogo local medido: LCP 2,257 s, score 97. |
+| Experiência emocional | 8,2 | 8,6 | Humanização e experiência celestial. |
+| Confiança | 7,5 | 8,1 | Políticas e transparência; Astral explicita natureza gratuita/simbólica. |
+| Apresentação comercial | 7,0 | 7,2 | Preços e CTAs locais; Kiwify não conciliado. |
+| Potencial de conversão | 6,5 | 6,5 | Estimativa conservadora, sem dados de funil/vendas. |
+| Potencial de marketing | 7,5 | 8,3 | Conteúdo visual/compartilhável; tráfego não medido. |
+| **Média dos 17 avaliáveis** | **7,64** | **7,98** | **Sem performance; sem ponderação especial.** |
+
+### Comparação com as notas anteriores
+
+| Dimensão | Mimo anterior → independente atual | Astral anterior → independente atual | Justificativa |
+|---|---:|---:|---|
+| Identidade | 8,1 → 8,4 | 8,7 → 8,6 | A Mimo ganha nota pela coesão autoral observada; Astral fica praticamente estável, sem exagerar diferença. |
+| Direção de arte | 8,0 → 8,0 | 8,8 → 8,5 | Mantidas/reduzida por limites de inspeção integral; não há upgrade automático. |
+| UI | 7,5 → 7,6 | 7,8 → 7,8 | Pequena evidência positiva de layout; bug de setas permanece. |
+| UX | 6,9 → 7,2 | 7,2 → 7,8 | Busca, filtros e jornadas observadas; Diário percorre sete capítulos e estados. |
+| Responsividade | 6,0 → 7,6 | 5,9 → 7,7 | Cobertura geométrica real em nove larguras/37 rotas, sem overflow; visual ainda amostral. |
+| Acessibilidade | 7,2 → 7,1 | 7,7 → 7,5 | Redução cautelosa: axe homepage atual tem violação; zoom/leitor de tela ausentes. |
+| Performance | 6,5 → Não avaliado global | 8,0 → Não avaliado global | Atribuir nota global com apenas o catálogo seria falsa precisão; manter resultado do cenário abaixo. |
+| Comercial | 6,5 → 7,0 apresentação | 6,5 → 7,2 apresentação | Mais evidência de preço/CTA e caminhos locais; oferta/checkout externo segue pendente. |
+| Conversão | 6,5 → 6,5 | 6,5 → 6,5 | Nenhum dado novo de venda ou funil. |
+| Experiência emocional | 8,1 → 8,2 | 8,3 → 8,6 | Fotos, personalização e Diário observados; continuam notas qualitativas. |
+
+### Prioridades e parecer executivo
+
+- **P0 — bloqueador comprovado técnico:** nenhum bloqueador local de carregamento/fluxo foi reproduzido. **P0 operacional/comercial para liberar venda:** conciliar os 17 produtos com o painel Kiwify (nome, valor, disponibilidade, arquivo, licença, checkout/entrega). É dependência externa da proprietária; não há evidência de que URL configurada esteja ativa/correta.
+- **P1 — problema relevante:** setas corrompidas e mismatch axe no carrossel da homepage; caracteres `?` no conteúdo/alt de nove produtos. Aprovação objetiva após autorização: glifos íntegros e nomes acessíveis coerentes; remover substituições em conteúdo confirmado, validando renderização e alts. Esforço provável baixo; impacto em acabamento, confiança e leitores de tela, sem prova de perda efetiva de venda.
+- **P1 operacional:** confirmar Cloudflare (projeto/branch/domínio/preview/indexação/headers) e validar checkout/entrega em ambiente seguro pela proprietária antes de divulgar.
+- **P2 pós-lançamento:** zoom real 200%, leitor de tela, CSP no ambiente hospedado, dados Core Web Vitals de campo, envio Brevo controlado e reavaliar CTA abaixo da dobra em produto mobile. Não iniciados nesta auditoria.
+- **P3 opcional:** revisar microcopy/galerias quando conteúdo estiver confirmado e continuar refinamento artístico de Instagram somente no ciclo já deferido. Não são motivos isolados para redesign.
+
+Respostas executivas: **1)** sim, parece loja profissional; **2)** design é suficiente para lançamento após ressalvas P1 e comerciais; **3)** caminho até compra é claro localmente, destino externo não foi homologado; **4)** sim, mockups/categorias despertam exploração; **5)** apresentação é boa, mas conteúdo `?` e oferta externa precisam reconciliação; **6)** Astral é diferencial; **7)** Diário resolve instabilidade e espelhamento anteriores; **8)** sim, convite de compra é opcional; **9)** nenhum bloqueador funcional local, mas checkout comercial não confirmado; **10)** preservar identidade, homepage aprovada, catálogo, biblioteca, portal, textos e cálculos; **11)** demonstrar produtos em conteúdo orgânico, Pinterest perene, Astral/compartilhamento; **12)** completar checklist e iniciar divulgação, sem nova rodada estética ampla; **13)** pronta como candidata local, não para afirmar produção sem painel; **14)** pronta para receber tráfego somente após validar links/ofertas/entrega e corrigir P1 visíveis.
+
+**Classificação final: APROVADO COM RESSALVAS.** Não há motivo para outro redesign. Antes de divulgação comercial, a proprietária deve confirmar Kiwify/entrega e autorizar as correções pontuais de glifos e conteúdo. Erro de conexão TLS do vídeo não foi reproduzido; a URL/código/origem exatos permanecem desconhecidos. Nenhuma fonte da aplicação foi alterada, e não houve compra, inscrição real, commit, push, merge ou deploy.
+
+## Implementação Final — correções pontuais e congelamento
+
+**Data:** 30/12/2026. Referência recebida: fingerprint anterior `36e6436317ca08e968351ffa45f9a283b24cca75bc885437b6d8668200d26440`. A branch permaneceu `main`, HEAD `9aa1c84e59e9fd74ab7ab7b7ea76fbd63ecef744`. O working tree já continha alterações em relatórios e arquivos de homepage/Astral/catálogo antes desta etapa; preservei essas alterações. Nesta implementação mexi somente nas duas setas/camada CSS, 13 campos de texto de produto, dois checklists/documentos operacionais e os três relatórios. Não alterei identidade, preços, checkout, campanha, imagens, algoritmo ou conteúdo comercial técnico.
+
+### Origem e correção do carrossel
+
+Os caracteres quebrados estavam escritos literalmente no JavaScript como sequências mojibake (`â€¹`, `â€º`, `prÃ³xima` e `â†’`), junto de strings auxiliares “Explorar o catÃ¡logo”, “DisponÃ­vel”, “Temas dos calendÃ¡rios” e “ReproduÃ§Ã£o”. O arquivo é lido como UTF-8 e as páginas têm charset UTF-8; logo a causa encontrada é o conteúdo já corrompido salvo na fonte, não falta de charset no servidor nem fonte do ícone. Substituí os glifos laterais por SVGs inline locais, decorativos (`aria-hidden`/`focusable=false`), mantive a seta do CTA como seta UTF-8 e corrigi as strings. Os botões laterais têm rótulos “Mostrar novidade anterior” e “Mostrar próxima novidade”. As dimensões e aparência circular dos controles não mudaram.
+
+### Inventário dos textos corrigidos
+
+Recontagem fonte a fonte: são **13 campos em nove produtos, contendo 15 caracteres `?`** (o achado anterior chamou equivocadamente os 13 campos de 13 caracteres). Todos os casos são erros ortográficos de substituição comprováveis por campos irmãos do mesmo registro, nome do produto ou conteúdo paralelo no catálogo; não alterei especificações ausentes.
+
+| Produto | Arquivo | Campo | Texto atual antes da correção | Texto corrigido | Fonte para confirmar |
+|---|---|---|---|---|---|
+| Kit Natal em Aquarela | `src/data/products.json` | `format` | `10 cart?es digitais` | `10 cartões digitais` | `description`, `fullDescription` e `kitContents` do próprio produto. |
+| Kit Natal Biscoitinhos | `src/data/products.json` | `format` | `10 cart?es digitais` | `10 cartões digitais` | `description`, `fullDescription` e `kitContents` do próprio produto. |
+| Kit Natal 13 Esperança | `src/data/products.json` | `format` | `10 cart?es digitais` | `10 cartões digitais` | `description`, `fullDescription` e `kitContents` do próprio produto. |
+| Kit Natal A Luz do Primeiro Natal | `src/data/products.json` | `format` | `10 cart?es digitais` | `10 cartões digitais` | `description`, `fullDescription` e `kitContents` do próprio produto. |
+| Calendário Pôster 2027 — Brasilidades | `src/data/products.json` | `format` | `PDF digital para impress?o` | `PDF digital para impressão` | `description`/`fullDescription` identificam arquivos A4/A2 e guia de impressão. |
+| Calendário Pôster 2027 — Brasilidades | `src/data/products.json` | `printInstructions` | `Inclui guia de impress?o.` | `Inclui guia de impressão.` | `description`/`fullDescription` e `format` do próprio produto. |
+| Calendário Pôster 2027 — Alma Praiana | `src/data/products.json` | `format` | `PDF digital para impress?o` | `PDF digital para impressão` | `description`/`fullDescription` identificam arquivos A4/A2 e guia de impressão. |
+| Calendário Pôster 2027 — Alma Praiana | `src/data/products.json` | `printInstructions` | `Inclui guia de impress?o.` | `Inclui guia de impressão.` | `description`/`fullDescription` e `format` do próprio produto. |
+| Calendário Pôster 2027 — Universo Místico | `src/data/products.json` | `format` | `PDF digital para impress?o` | `PDF digital para impressão` | `description`/`fullDescription` identificam arquivos A4/A2 e guia de impressão. |
+| Calendário Pôster 2027 — Universo Místico | `src/data/products.json` | `printInstructions` | `Inclui guia de impress?o.` | `Inclui guia de impressão.` | `description`/`fullDescription` e `format` do próprio produto. |
+| Calendário de Mesa 2027 — Alma Praiana | `src/data/products.json` | `fullDescription` | `Calend?rio de mesa triangular para acompanhar o ano de 2027 com o tema Alma Praiana. Um produto digital para organizar a mesa durante 2027.` | `Calendário de mesa triangular para acompanhar o ano de 2027 com o tema Alma Praiana. Um produto digital para organizar a mesa durante 2027.` | Campo `name` do produto e nome/padrão do Calendário de Mesa Universo Místico; restante da descrição foi preservado. |
+| Calendário de Mesa 2027 — Alma Praiana | `src/data/products.json` | `kitContents[0]` | `Calend?rio de mesa triangular com tema Alma Praiana` | `Calendário de mesa triangular com tema Alma Praiana` | Campo `name` do produto e nome do outro calendário de mesa; nenhuma quantidade ou dimensão adicionada. |
+| Mimo Organiza — Minha Vida em Ordem | `src/data/products.json` | `imageAlt` | `Mockup oficial do PDF Mimo Organiza ? Minha Vida em Ordem, com capa bot?nica e p?ginas internas do planner.` | `Mockup oficial do PDF Mimo Organiza — Minha Vida em Ordem, com capa botânica e páginas internas do planner.` | `name` confirma o travessão; `fullDescription`/`kitContents` confirmam botânica e páginas do planner. |
+
+**Campos técnicos sem confirmação continuam em aberto no checklist:** especialmente quantidade/arquivos, dimensões e instruções de impressão do Calendário de Mesa Alma Praiana não foram inventados nem adicionados.
+
+### Validação após as correções
+
+- Build oficial `node scripts/build-pages.mjs`: **551 arquivos allowlisted**, aprovado. As 17 páginas individuais continuam presentes; todos os 17 produtos mantêm o status publicado, preço e checkout cadastrado sem mudança nesta etapa.
+- `npm run test:astral`: **118 aprovados, zero falhas**.
+- QA oficial `npm run qa:shop:campaign-browser`, com fixture PHP temporário local fora das fontes e removido ao terminar: **aprovado**, cinco cenários, quatro larguras (360, 390, 768 e 1440 px), incluindo movimento reduzido; zero erros de navegador. O runner cobre campanhas vazias/de 1/2/5 itens e controles, teclado, foco, pausa/autoplay e gestos.
+- Chromium/axe-core 4.14.1 nas **37 rotas** e larguras 320, 360, 390, 430, 768, 1024, 1280, 1440 e 1920 px: zero violações em todas as rotas atualizadas, incluindo homepage e os 17 produtos; zero exceções JS, falhas de requisição ou overflow horizontal. Os 17 blocos JSON-LD foram parseados, 17 produtos/17 páginas correspondem; buscas nos dados e no HTML gerado não acharam nenhuma das cadeias corrompidas nem `?` literal nos dados de produto.
+- Zoom real do Chrome configurado em **200%** por preferência de origem num perfil isolado e descartável. A viewport CSS passou de 764 para 382 px, sem overflow; axe ficou sem violações e Tab encontrou foco visível com contorno sólido de 3 px. Não foi usada apenas redução geométrica do viewport.
+- Saída `public/`: nenhum PDF, ZIP, 7z, RAR, PEM, KEY ou `.env` privado. O fixture de QA foi removido e a saída foi reconstruída oficialmente antes do fingerprint final.
+- Lighthouse 13.9.1, catálogo mobile local, três corridas após todas as correções: score **97/97/97**, LCP **2.259/2.258/2.256 ms** (mediana **2.258 ms**), CLS **0/0/0**, TBT **0/13/17 ms** (mediana **13 ms**). Em relação à última mediana **2.257 s**, diferença de +1 ms (aprox. 0,04%); sem regressão relevante no cenário medido.
+- `git diff --check`: sem erros de whitespace; Git apenas avisou sobre normalização de CRLF em arquivos que já estavam alterados.
+
+### Checklists operacionais
+
+O checklist Kiwify existente em `docs/CONFERENCIA-COMERCIAL-KIWIFY.md` foi reorganizado para distinguir nome/preço de referência local das confirmações da oferta; as caixas continuam vazias para a proprietária conferir nome, preço, disponibilidade, arquivo entregue, licença e destino de checkout de cada um dos 17 produtos. Não acessei painel nem abri checkout.
+
+O `DEPLOYMENT.md` recebeu um checklist Cloudflare Pages para projeto/domínio, integração, branch, SHA do preview, comando/diretório, variáveis, deploy automático, indexação, headers, redirects, rotas e Lighthouse. Os campos remotos seguem “a confirmar”; não houve login nem alteração externa.
+
+### Estado de congelamento
+
+**Correções concluídas:** setas legíveis e nomes acessíveis; 13 campos de produto normalizados; build/testes/QA/axe/200%/performance; listas operacionais preparadas.
+
+**Pendências da proprietária:** conciliar Kiwify em 17 ofertas (nome, preço, disponibilidade, arquivo, licença e checkout), aprovar publicação e confirmar no Cloudflare qual é projeto/domínio/branch/deploy automático e política de preview.
+
+**Verificações no preview, após autorização:** conferir SHA e noindex/controle de indexação, os 37 caminhos, CSP/headers/redirects, recursos de catálogo, erros de console/rede, integração Brevo sem envio real e três Lighthouse mobile comparáveis. O estado do painel remoto não foi presumido.
+
+**Melhorias futuras não bloqueadoras:** acompanhamento de Core Web Vitals de campo, validação de leitor de tela e refinamento de artes sociais já deferido. Nenhuma nova rodada estética foi iniciada.
+
+**Fingerprint atualizado da candidata local `public/`: SHA-256 `c5ac850138f3e659cfe4a9325729731a9418e94ddda89012d12abbeaccc231e9`**, sobre 568 arquivos, caminhos relativos ordenados e bytes. Identifica o build local; não é commit nem deployment.
+
+**Parecer atualizado: APROVADO COM RESSALVAS para a candidata local.** As correções pontuais foram verificadas; o bloqueio restante é operacional/comercial e depende das conferências da proprietária e do preview remoto autorizado. Não realizei commit, push, merge ou deploy. Aguardarei aprovação explícita da proprietária para iniciar publicação.

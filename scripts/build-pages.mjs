@@ -143,9 +143,14 @@ const sourceFiles = [
   'assets/images/products/coloring-books/mimo-astral-livro-de-colorir-mockup.webp',
   'assets/images/products/calendars/calendario-mesa-alma-praiana-2027-mockup.webp',
   'assets/images/products/calendars/calendario-mesa-universo-mistico-2027-mockup.webp',
+  'assets/images/products/calendars/catalog-calendario-mesa-universo-mistico-2027-square.webp',
   'assets/images/products/planners/planner-de-mesa-essencial-mockup.webp',
   'assets/images/products/planners/planner-semanal-mimo-organiza-minha-semana-mockup.webp',
   'assets/images/products/planners/minha-vida-em-ordem-mockup.webp',
+  'assets/images/products/planners/catalog-minha-vida-em-ordem-square.webp',
+  'assets/images/products/planners/optimized/catalog-minha-vida-em-ordem-square-320.webp',
+  'assets/images/products/planners/optimized/catalog-minha-vida-em-ordem-square-480.webp',
+  'assets/images/products/planners/optimized/catalog-minha-vida-em-ordem-square-640.webp',
   'assets/fonts/young-serif-latin.woff2',
   'assets/fonts/space-grotesk-latin.woff2',
   'assets/fonts/henny-penny-latin.woff2',
@@ -166,6 +171,9 @@ const sourceFiles = [
   'assets/images/products/calendars/optimized/calendario-alma-praiana-2027-320.webp',
   'assets/images/products/calendars/optimized/calendario-alma-praiana-2027-640.webp',
   'assets/images/products/calendars/optimized/calendario-alma-praiana-2027-960.webp',
+  'assets/images/products/calendars/optimized/catalog-calendario-mesa-universo-mistico-2027-square-320.webp',
+  'assets/images/products/calendars/optimized/catalog-calendario-mesa-universo-mistico-2027-square-480.webp',
+  'assets/images/products/calendars/optimized/catalog-calendario-mesa-universo-mistico-2027-square-640.webp',
   'assets/images/products/calendars/optimized/calendario-brasilidades-2027-320.webp',
   'assets/images/products/calendars/optimized/calendario-brasilidades-2027-640.webp',
   'assets/images/products/calendars/optimized/calendario-brasilidades-2027-960.webp',
@@ -1069,6 +1077,10 @@ const catalogCategoryNames = {
   'planners-organizacao': 'Planners e organização',
   personalizados: 'Personalizados',
 };
+const catalogImageOverrides = {
+  'mimo-organiza-minha-vida-em-ordem': 'assets/images/products/planners/catalog-minha-vida-em-ordem-square.webp',
+  'calendario-mesa-2027-universo-mistico': 'assets/images/products/calendars/catalog-calendario-mesa-universo-mistico-2027-square.webp',
+};
 const catalogCardsHtml = publicProducts
   .filter((product) => ['published', 'coming-soon'].includes(product.status))
   .reverse()
@@ -1076,17 +1088,21 @@ const catalogCardsHtml = publicProducts
     const url = `/produtos/${encodeURIComponent(product.id)}/`;
     const category = htmlEscape(product.collection || [catalogCategoryNames[product.category] || product.category,
       ...(product.subcategory ? [product.subcategory === 'antiestresse' ? 'Adulto' : product.subcategory === 'infantil' ? 'Infantil' : product.subcategory] : [])].join(' · '));
-    const base = product.image.replace(/^assets\/images\//, '').replace(/\.[^.]+$/, '');
+    const catalogImage = catalogImageOverrides[product.id] || product.image;
+    const base = catalogImage.replace(/^assets\/images\//, '').replace(/\.[^.]+$/, '');
     const directory = path.posix.dirname(base);
     const filename = path.posix.basename(base);
     const variants = [320, 480, 640, 768]
       .map((width) => `assets/images/${directory}/optimized/${filename}-${width}.webp`)
       .filter((variant) => files.includes(variant) && hasExactSourcePath(variant));
+    const imageSizes = catalogImageOverrides[product.id]
+      ? '(max-width: 380px) 88vw, (max-width: 560px) 42vw, (max-width: 759px) 44vw, (max-width: 1280px) 30vw, 22vw'
+      : '(max-width: 560px) 88vw, (max-width: 900px) 44vw, (max-width: 1280px) 30vw, 23vw';
     const source = variants.length
-      ? `<source type="image/webp" srcset="${variants.map((variant) => `/${variant} ${variant.match(/-(\d+)\.webp$/)[1]}w`).join(', ')}" sizes="(max-width: 560px) 88vw, (max-width: 900px) 44vw, (max-width: 1280px) 30vw, 23vw">`
+      ? `<source type="image/webp" srcset="${variants.map((variant) => `/${variant} ${variant.match(/-(\d+)\.webp$/)[1]}w`).join(', ')}" sizes="${imageSizes}">`
       : '';
-    const dimensions = validateProductImage(product.image, product.id);
-    const image = `<picture>${source}<img src="/${htmlEscape(product.image)}" alt="${htmlEscape(product.imageAlt || product.name)}" width="${dimensions.width}" height="${dimensions.height}" loading="${index === 0 ? 'eager' : 'lazy'}" decoding="async"${index === 0 ? ' fetchpriority="high"' : ''}></picture>`;
+    const dimensions = catalogImageOverrides[product.id] ? { width: 640, height: 640 } : validateProductImage(product.image, product.id);
+    const image = `<picture>${source}<img src="/${htmlEscape(catalogImage)}" alt="${htmlEscape(product.imageAlt || product.name)}" width="${dimensions.width}" height="${dimensions.height}" loading="${index === 0 ? 'eager' : 'lazy'}" decoding="async"${index === 0 ? ' fetchpriority="high"' : ''}></picture>`;
     const media = product.status === 'published'
       ? `<a class="editorial-product-image-link" href="${url}" aria-label="Ver ${htmlEscape(product.name)}">${image}</a>`
       : image;

@@ -217,6 +217,11 @@
     personalizados: 'Personalizados',
   });
 
+  const catalogImageOverrides = Object.freeze({
+    'mimo-organiza-minha-vida-em-ordem': 'assets/images/products/planners/catalog-minha-vida-em-ordem-square.webp',
+    'calendario-mesa-2027-universo-mistico': 'assets/images/products/calendars/catalog-calendario-mesa-universo-mistico-2027-square.webp',
+  });
+
   const createEditorialCard = (product, { className = 'editorial-product-card', categoryLabel = '', placement = 'catalog', headingTag = 'h3' } = {}) => {
     if (!isDisplayable(product)) return null;
     const article = document.createElement('article');
@@ -229,13 +234,20 @@
     image.alt = product.imageAlt || product.name;
     image.loading = 'lazy';
     image.decoding = 'async';
-    const imageUrl = safeImageUrl(product.image);
+    const catalogOverride = placement === 'catalog' ? catalogImageOverrides[product.id] : null;
+    const imageUrl = safeImageUrl(catalogOverride || product.image);
     if (imageUrl) {
+      if (catalogOverride) {
+        image.width = 640;
+        image.height = 640;
+      }
       image.src = imageUrl.href;
       const picture = document.createElement('picture');
-      const source = responsiveImageSource(imageUrl.href, [320, 480, 640, 768]);
+      const source = responsiveImageSource(imageUrl.href, catalogOverride ? [320, 480, 640] : [320, 480, 640, 768]);
       if (source) {
-        source.sizes = '(max-width: 560px) 88vw, (max-width: 900px) 44vw, (max-width: 1280px) 30vw, 23vw';
+        source.sizes = catalogOverride
+          ? '(max-width: 380px) 88vw, (max-width: 560px) 42vw, (max-width: 759px) 44vw, (max-width: 1280px) 30vw, 22vw'
+          : '(max-width: 560px) 88vw, (max-width: 900px) 44vw, (max-width: 1280px) 30vw, 23vw';
         picture.append(source);
       }
       picture.append(image);

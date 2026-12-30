@@ -20,7 +20,7 @@
     "purchaseEnabled": true,
     "status": "published",
     "featured": true,
-    "format": "10 cart?es digitais"
+    "format": "10 cartões digitais"
   },
   {
     "id": "os-biscoitos",
@@ -43,7 +43,7 @@
     "purchaseEnabled": true,
     "status": "published",
     "featured": true,
-    "format": "10 cart?es digitais"
+    "format": "10 cartões digitais"
   },
   {
     "id": "kit-13",
@@ -64,7 +64,7 @@
     "purchaseEnabled": true,
     "status": "published",
     "featured": true,
-    "format": "10 cart?es digitais"
+    "format": "10 cartões digitais"
   },
   {
     "id": "a-luz-do-primeiro-natal",
@@ -87,7 +87,7 @@
     "purchaseEnabled": true,
     "status": "published",
     "featured": true,
-    "format": "10 cart?es digitais"
+    "format": "10 cartões digitais"
   },
   {
     "id": "mulheres-tecnologia",
@@ -181,7 +181,7 @@
       "Moldura não inclusa"
     ],
     "price": 9.9,
-    "format": "PDF digital para impress?o",
+    "format": "PDF digital para impressão",
     "fileCount": 4,
     "checkoutUrl": "https://pay.kiwify.com.br/bLpKxSS",
     "purchaseEnabled": true,
@@ -189,7 +189,7 @@
     "featured": true,
     "collection": "Calendários Pôster 2027",
     "dimensions": "A4 e A2",
-    "printInstructions": "Inclui guia de impress?o."
+    "printInstructions": "Inclui guia de impressão."
   },
   {
     "id": "calendario-poster-2027-alma-praiana",
@@ -209,7 +209,7 @@
       "Moldura não inclusa"
     ],
     "price": 9.9,
-    "format": "PDF digital para impress?o",
+    "format": "PDF digital para impressão",
     "fileCount": 4,
     "checkoutUrl": "https://pay.kiwify.com.br/xciZ379",
     "purchaseEnabled": true,
@@ -217,7 +217,7 @@
     "featured": true,
     "collection": "Calendários Pôster 2027",
     "dimensions": "A4 e A2",
-    "printInstructions": "Inclui guia de impress?o."
+    "printInstructions": "Inclui guia de impressão."
   },
   {
     "id": "calendario-poster-2027-universo-mistico",
@@ -237,7 +237,7 @@
       "Moldura não inclusa"
     ],
     "price": 9.9,
-    "format": "PDF digital para impress?o",
+    "format": "PDF digital para impressão",
     "fileCount": 4,
     "checkoutUrl": "https://pay.kiwify.com.br/74oKUjM",
     "purchaseEnabled": true,
@@ -245,7 +245,7 @@
     "featured": true,
     "collection": "Calendários Pôster 2027",
     "dimensions": "A4 e A2",
-    "printInstructions": "Inclui guia de impress?o."
+    "printInstructions": "Inclui guia de impressão."
   },
   {
     "id": "a-sementinha-que-nao-tinha-pressa",
@@ -333,7 +333,7 @@
     "name": "Calendário de Mesa 2027 — Alma Praiana",
     "shortDescription": "Calendário de mesa triangular de 2027 com o tema Alma Praiana.",
     "description": "Calendário de mesa 2027, em modelo triangular, com o tema Alma Praiana.",
-    "fullDescription": "Calend?rio de mesa triangular para acompanhar o ano de 2027 com o tema Alma Praiana. Um produto digital para organizar a mesa durante 2027.",
+    "fullDescription": "Calendário de mesa triangular para acompanhar o ano de 2027 com o tema Alma Praiana. Um produto digital para organizar a mesa durante 2027.",
     "category": "calendarios-mesa",
     "image": "assets/images/products/calendars/calendario-mesa-alma-praiana-2027-mockup.webp",
     "imageAlt": "Mockup do Calendário de Mesa 2027 Alma Praiana, com base triangular e cartões mensais ilustrados.",
@@ -345,7 +345,7 @@
     "status": "published",
     "featured": false,
     "kitContents": [
-      "Calend?rio de mesa triangular com tema Alma Praiana"
+      "Calendário de mesa triangular com tema Alma Praiana"
     ]
   },
   {
@@ -416,7 +416,7 @@
     "description": "Uma jornada de organização, autocuidado e evolução pessoal. São 65 páginas para planejar sua rotina, cultivar bons hábitos, organizar suas finanças e registrar suas pequenas conquistas, respeitando o seu próprio tempo.",
     "fullDescription": "Uma vida em ordem não precisa ser uma vida perfeita.\n\nO Minha Vida em Ordem nasceu para ser um espaço de organização, cuidado e evolução pessoal.\n\nMais do que um planner, este livro é um companheiro de registro e planejamento. Uma jornada de sete capítulos que convida você a conhecer seu momento atual, construir objetivos, cuidar da sua rotina e reconhecer sua própria evolução.\n\nCom uma estética botânica minimalista, ilustrações delicadas e uma linguagem acolhedora, cada página foi pensada para unir funcionalidade, criatividade e cuidado.\n\nComece quando quiser, escreva no seu ritmo e recomece quantas vezes precisar.\n\nOrganize sua rotina. Cuide de você. Respeite seu tempo.",
     "image": "assets/images/products/planners/minha-vida-em-ordem-mockup.webp",
-    "imageAlt": "Mockup oficial do PDF Mimo Organiza ? Minha Vida em Ordem, com capa bot?nica e p?ginas internas do planner.",
+    "imageAlt": "Mockup oficial do PDF Mimo Organiza — Minha Vida em Ordem, com capa botânica e páginas internas do planner.",
     "previewImages": [],
     "price": 24.9,
     "checkoutUrl": "https://pay.kiwify.com.br/e3uDmYZ",

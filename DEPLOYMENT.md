@@ -79,3 +79,30 @@ Para manter o Mimo Astral, altero a fonte adequada em `src/tools/mimo-astral/`, 
 `_headers` e `_redirects` na raiz entram na allowlist de publicação. O build confere alguns aspectos estáticos, mas só o preview Pages demonstra o comportamento no runtime. Confiro CSP, cabeçalhos de segurança, redirects antigos e rotas bloqueadas no preview.
 
 O sitemap público é `/sitemap.xml`. A propriedade e a verificação do Search Console são administradas fora do repositório. Não adiciono um token de verificação sem o valor real fornecido para a propriedade correta; o envio do sitemap também depende de acesso e autorização.
+
+## Checklist de conferência do Cloudflare Pages
+
+Preencher no painel do projeto correto antes de criar/avaliar um preview. Os valores reais não são registrados neste repositório e nenhuma configuração externa deve ser alterada por esta lista.
+
+| Verificação | Valor observado / confirmação | Conferido |
+|---|---|---|
+| Nome do projeto Pages e domínio associado | A preencher no painel | [ ] |
+| Método de publicação (Git ou upload) | A confirmar | [ ] |
+| Repositório conectado, se houver | A confirmar | [ ] |
+| Branch de produção | A confirmar | [ ] |
+| Branch/commit usado no preview | A confirmar no deployment | [ ] |
+| Build command | `node scripts/build-pages.mjs` | [ ] |
+| Diretório de saída | `public/` | [ ] |
+| Build watch paths e variáveis de ambiente | Conferir no painel; registrar somente as não secretas necessárias | [ ] |
+| Deploy automático e branches que o acionam | A confirmar | [ ] |
+| URL e status do preview | A preencher após autorização/criação | [ ] |
+| Preview impedido de indexação (header/meta/controle disponível) | Verificar resposta real; não presumir | [ ] |
+| Domínio de produção não substituído pelo preview | Confirmar | [ ] |
+| `_headers`, CSP e políticas de segurança | Conferir headers servidos pelo preview | [ ] |
+| `_redirects`, rota 404 e redirects antigos | Percorrer no runtime Pages | [ ] |
+| Rotas sitemap, produtos, Astral e assets essenciais | Verificar no preview | [ ] |
+| Console, rede, formulário Brevo e navegação externa | Testar sem submissão real | [ ] |
+| Lighthouse mobile do catálogo e LCP | Três corridas comparáveis, registrar mediana | [ ] |
+| Responsável e data da conferência | A preencher | [ ] |
+
+Não criar, promover ou publicar deployment como parte do preenchimento. A conferência remota depende de acesso ao painel e de autorização para disponibilizar o preview.

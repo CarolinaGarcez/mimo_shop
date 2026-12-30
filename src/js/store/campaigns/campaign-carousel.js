@@ -1,4 +1,4 @@
-(() => {
+﻿(() => {
   const carousel = document.querySelector('#campaign-carousel');
   const slidesElement = document.querySelector('#campaign-slides');
   const controls = document.querySelector('#campaign-controls');
@@ -190,6 +190,7 @@
       let transitionOutgoing = null;
       const indicators = [];
       const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      const compactViewport = window.matchMedia('(max-width: 800px)');
       let timer = null;
       let manuallyPaused = false;
       let pointerHovering = false;
@@ -206,10 +207,14 @@
 
       // Measure every campaign at the current width once so navigation never
       // resizes the viewport while two slides crossfade.
-      const stabilizeViewport = () => {
+      const stabilizeViewport = (targetSlide = null) => {
         const visibleState = valid.map((slide) => slide.hidden);
-        valid.forEach((slide) => { slide.hidden = false; });
-        const height = Math.ceil(Math.max(...valid.map((slide) => slide.getBoundingClientRect().height)));
+        const measuringSlides = compactViewport.matches
+          ? [targetSlide ?? valid[activeIndex] ?? valid[0], ...(transitionOutgoing ? [transitionOutgoing] : [])]
+          : valid;
+        if (compactViewport.matches) slidesElement.style.minHeight = '0px';
+        measuringSlides.forEach((slide) => { slide.hidden = false; });
+        const height = Math.ceil(Math.max(...measuringSlides.map((slide) => slide.getBoundingClientRect().height)));
         slidesElement.style.minHeight = `${height}px`;
         valid.forEach((slide, index) => { slide.hidden = visibleState[index]; });
       };
@@ -228,6 +233,7 @@
           slide.classList.remove('is-leaving');
           slide.setAttribute('aria-hidden', String(!active));
         });
+        if (compactViewport.matches && activeIndex >= 0) stabilizeViewport();
       };
 
       const setActive = (index, announce = true) => {
@@ -266,6 +272,7 @@
           image.src = image.dataset.originalSrc;
           delete image.dataset.originalSrc;
         });
+        if (compactViewport.matches) stabilizeViewport(nextSlide);
         indicators.forEach((indicator, indicatorIndex) => {
           indicator.setAttribute('aria-pressed', String(indicatorIndex === activeIndex));
         });
@@ -273,6 +280,11 @@
       };
 
       slidesElement.replaceChildren(...valid);
+      valid.forEach((slide) => {
+        slide.hidden = true;
+        slide.inert = true;
+        slide.setAttribute('aria-hidden', 'true');
+      });
       stabilizeViewport();
       window.addEventListener('resize', () => {
         window.clearTimeout(slidesElement._mimoResizeTimer);
@@ -285,14 +297,14 @@
         previous.type = 'button';
         previous.setAttribute('aria-label', 'Mostrar novidade anterior');
         previous.setAttribute('aria-controls', 'campaign-slides');
-        previous.textContent = '‹';
+        previous.innerHTML = '<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg>';
         previous.addEventListener('click', () => setActive(activeIndex - 1));
         const next = document.createElement('button');
         next.className = 'campaign-arrow campaign-next';
         next.type = 'button';
         next.setAttribute('aria-label', 'Mostrar próxima novidade');
         next.setAttribute('aria-controls', 'campaign-slides');
-        next.textContent = '›';
+        next.innerHTML = '<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>';
         next.addEventListener('click', () => setActive(activeIndex + 1));
         const dots = document.createElement('div');
         dots.className = 'campaign-indicators';

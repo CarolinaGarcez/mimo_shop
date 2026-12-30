@@ -138,7 +138,7 @@
       <p id="results-placeholder" class="astral-results-placeholder">Seus resultados aparecerão aqui depois do cálculo.</p>
       <div id="results-content" hidden></div>
       <nav class="astral-results-actions" aria-label="Ações dos resultados">
-        <button id="open-grimoire-button" class="astral-button" type="button" hidden>Abrir meu grimório astral</button>
+        <button id="open-grimoire-button" class="astral-button" type="button" hidden>Abrir Meu Diário Celestial</button>
         <button id="share-result-button" class="astral-button astral-button-secondary" type="button" hidden>Compartilhar meu universo astral</button>
         <button class="astral-button astral-button-secondary" id="edit-data-button" type="button">Editar meus dados</button>
         <button id="new-calculation-button" class="astral-button astral-button-text" type="button" hidden>Realizar novo cálculo</button>
@@ -173,32 +173,44 @@
           <button id="share-art-download" class="astral-button astral-button-secondary" type="button" disabled>Baixar PNG</button>
           <button id="share-art-native" class="astral-button" type="button" disabled>Compartilhar imagem</button>
           <button id="share-art-copy" class="astral-button astral-button-text" type="button" disabled>Copiar legenda</button>
+          <a id="share-art-instagram" class="astral-button astral-button-text" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Abrir Instagram</a>
           <button id="share-art-back" class="astral-button astral-button-text" type="button">Voltar aos resultados</button>
         </div>
+        <p class="astral-share-manual-help">Para publicar manualmente, baixe o PNG e selecione o arquivo no Instagram. Abrir o Instagram não envia a imagem automaticamente.</p>
         <p class="astral-share-privacy">A arte e a legenda são geradas localmente. Nenhuma data, horário ou local de nascimento é incluído.</p>
       </div>
     </dialog>
-    <section id="grimorio" class="astral-grimoire" aria-labelledby="titulo-grimorio" hidden>
-      <div class="astral-book-page">
-        <p class="astral-kicker" id="grimoire-chapter-label">Capítulo I — O Sol: sua essência</p>
-        <h2 id="titulo-grimorio" tabindex="-1">Seu Grimório Astral</h2>
-        <div class="astral-book" id="grimoire-book" aria-describedby="grimoire-announcement">
-          <div id="grimoire-content" class="astral-book-spread"></div>
-          <div id="grimoire-turning-page" class="astral-page-turn" aria-hidden="true" hidden>
-            <div class="astral-page-turn-face astral-page-turn-front"></div>
-            <div class="astral-page-turn-face astral-page-turn-back"></div>
+    <section id="grimorio" class="astral-grimoire astral-diary" aria-labelledby="titulo-grimorio" hidden>
+      <header class="astral-diary-heading">
+        <div class="astral-diary-title-copy">
+          <p class="astral-kicker">Seu percurso pessoal</p>
+          <h2 id="titulo-grimorio" tabindex="-1">Meu Diário Celestial</h2>
+          <p class="astral-diary-subtitle">Uma jornada pelo universo que existe em você.</p>
+          <p class="astral-diary-intro">Um percurso pelos símbolos do seu mapa, reunido em capítulos para ler, pausar e descobrir no seu próprio ritmo.</p>
+        </div>
+        <section id="grimoire-summary" class="astral-diary-summary" aria-label="Resumo personalizado do Sol, da Lua e do Ascendente"></section>
+      </header>
+      <div class="astral-diary-layout">
+        <nav class="astral-diary-index" id="grimoire-index" aria-label="Índice do Diário Celestial">
+          <h2>Seu percurso</h2>
+          <ol id="grimoire-chapter-list"></ol>
+          <div class="astral-diary-progress" aria-label="Progresso da leitura">
+            <label class="astral-sr-only" for="grimoire-progress">Progresso do Diário Celestial</label>
+            <progress id="grimoire-progress" max="7" value="1">1 de 7</progress>
+            <span id="grimoire-progress-label" aria-hidden="true">01 / 07 · Abertura</span>
           </div>
-        </div>
-        <p id="grimoire-announcement" class="astral-sr-only" role="status" aria-live="polite" aria-atomic="true"></p>
-        <div class="astral-grimoire-progress" aria-label="Progresso do Grimório">
-          <label class="astral-sr-only" for="grimoire-progress">Progresso do Grimório Astral</label>
-          <progress id="grimoire-progress" max="7" value="1">1 de 7</progress>
-          <span id="grimoire-progress-label" aria-hidden="true">01 / 07 · Abertura</span>
-        </div>
-        <nav class="astral-chapter-navigation" aria-label="Navegação dos capítulos">
-          <button class="astral-button astral-button-secondary" id="previous-chapter-button" type="button" disabled>Página anterior</button>
-          <button class="astral-button astral-button-secondary" id="next-chapter-button" type="button">Próxima página</button>
         </nav>
+        <section class="astral-diary-reading" aria-label="Capítulo atual">
+          <div class="astral-diary-reading-label"><span id="grimoire-chapter-label">Abertura</span><span aria-hidden="true">✦</span></div>
+          <div class="astral-diary-page" id="grimoire-book" aria-describedby="grimoire-announcement">
+            <div id="grimoire-content" class="astral-diary-chapter" aria-live="polite" aria-atomic="false"></div>
+          </div>
+          <p id="grimoire-announcement" class="astral-sr-only" role="status" aria-live="polite" aria-atomic="true"></p>
+          <nav class="astral-chapter-navigation" aria-label="Navegação dos capítulos">
+            <button class="astral-button astral-button-secondary" id="previous-chapter-button" type="button" disabled>← Capítulo anterior</button>
+            <button class="astral-button astral-button-secondary" id="next-chapter-button" type="button">Próximo capítulo →</button>
+          </nav>
+        </section>
       </div>
       <button class="astral-button astral-button-text astral-back-button" id="back-to-results-button" type="button">Voltar à Revelação</button>
     </section>

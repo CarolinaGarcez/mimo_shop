@@ -228,3 +228,135 @@ O formulário Brevo mantém campo de e-mail e consentimento obrigatórios. A val
 ## Implementação 43 — decisão de lançamento
 
 A candidata local tem 17 ofertas cadastradas, mas nenhuma conferência atual no painel Kiwify foi feita nesta implementação. A proprietária recebeu checklist por produto para confirmar nome, preço, disponibilidade, arquivo entregue, licença e checkout em `docs/CONFERENCIA-COMERCIAL-KIWIFY.md`; todas as caixas permanecem em branco até validação manual. A prontidão comercial continua pendente. A versão da saída local é identificada no relatório geral pela fingerprint SHA-256 `67e70a9f1bc2b5b1a37f8a11fc6a3f7a638884252fa4208c392e478cf122558f`; isso não representa deployment nem commit.
+
+## Implementação 42.5 — revisão comercial e de conversão
+
+Nenhum dado comercial, produto, preço, checkout, categoria ou status foi alterado. A revisão de design não trouxe evidência de venda, funil ou disponibilidade externa; portanto as notas comerciais permanecem: apresentação comercial **6,5/10** e potencial de conversão **6,5/10**. A oferta Kiwify e a entrega real continuam dependendo da conferência externa documentada, que não foi executada aqui.
+
+Build local validou 543 arquivos e a suíte astronômica passou 118/118. Nenhuma compra, inscrição Brevo ou submissão real foi realizada. A candidata fica **aprovada com ressalvas para avaliação local**, não homologada comercialmente para publicação plena. As pendências de Kiwify permanecem bloqueios comerciais já conhecidos; a matriz visual/axe incompleta é uma ressalva de validação, não uma nova divergência de oferta.
+
+### Adendo 42.5 — evidência sem alteração de notas comerciais
+
+Axe-core reportou zero violações em 37 rotas estáticas e Lighthouse do catálogo móvel mediu performance 81 (mediana de três), LCP 4,888 s, CLS 0 e TBT 14 ms. O Lighthouse 41 comparável documentava 86 e 4,219 s: houve regressão observada nesta candidata local, cuja causa ainda não foi isolada. Isso recomenda investigação de performance antes de uma aprovação técnica plena, mas não comprova perda de conversão.
+
+Apresentação comercial (6,5) e potencial de conversão (6,5) continuam sem base para alteração: nenhuma visita, checkout ou compra foi medida; não houve interação externa. A revisão não realizou compra nem submissão Brevo.
+
+## Correção Final 04 — encerramento comercial local
+
+O compartilhamento mantém a arte oficial: Stories 1080 × 1920 e Feed 1080 × 1350, exportados localmente. A pessoa pode baixar o PNG, copiar legenda, usar o compartilhamento do dispositivo quando suportado ou abrir o Instagram e selecionar a imagem manualmente. Não há promessa de publicação automática; nenhum dado natal foi incluído ou transmitido no teste local. A arte final foi preservada conforme a orientação da proprietária; o refinamento visual fica para depois.
+
+A validação local confirmou 17 produtos publicados, 17 páginas individuais, mockups principais presentes e 37 rotas do sitemap respondendo 200. Nenhum arquivo comercial PDF/ZIP/7z/RAR foi encontrado na saída. Isso não confirma disponibilidade, preço vigente, licença, arquivo entregue nem correspondência de checkout Kiwify.
+
+### Notas anteriores e atuais
+
+| Critério | Anterior → atual | Evidência |
+|---|---:|---|
+| Apresentação comercial | 6,5 → 6,5 | Prévia/download verificados; ofertas e checkouts externos não foram conciliados. |
+| Potencial de conversão | 6,5 → 6,5 | Sem visita, funil, checkout concluído ou compra observada. |
+| Prontidão comercial | 6,0 → 6,0 | Checklist dos 17 produtos segue aguardando a proprietária. |
+
+**Pendências da proprietária:** conferir no Kiwify nome, valor, disponibilidade, material entregue, licença e checkout de cada produto; autorizar a publicação final. **Verificações externas não feitas:** nenhum checkout, compra, formulário válido Brevo ou publicação no Instagram foi executado. O link do Instagram foi verificado como destino, sem ser aberto. Lighthouse do catálogo mobile ficou em 81, com LCP mediano 4,891 s, CLS 0 e TBT mediano 0 ms; esse resultado de laboratório não prova conversão nem foi atribuído ao modal oculto.
+
+**Parecer comercial:** candidata apta para aprovação local, ainda **não homologada para venda/publicação plena** até a conferência externa da proprietária. Nenhuma oferta, preço, checkout, categoria ou status foi alterado nesta etapa.
+
+## Correção Definitiva 05 — parecer comercial de encerramento
+
+Nenhum produto, preço, checkout, categoria, status ou texto de oferta foi alterado nesta etapa. O build continuou a gerar as 17 páginas de produtos publicados e as 37 URLs do sitemap responderam 200 localmente. Nenhum arquivo comercial PDF/ZIP/7z/RAR foi encontrado no output. Essas verificações validam a publicação local, não o material/checkout real do Kiwify.
+
+Lighthouse 13.9.1 local mobile do catálogo subiu de score mediano 81 para 97; LCP mediano caiu de 4,885 s para 2,257 s, em três medições por estado. A imagem de fundo CSS passou a ser pré-carregada responsivamente. Isso reduz latência laboratorial de carregamento e é uma melhoria potencial para experiência/descoberta do catálogo; não mede receita nem demonstra aumento de conversão. Não houve compra, abertura de checkout, visita comercial monitorada ou submissão real do Brevo.
+
+### Notas anteriores → atuais
+
+| Dimensão | Nota | Evidência |
+|---|---:|---|
+| Apresentação comercial | 6,5 → 6,5 | Catálogo e páginas locais presentes; ofertas externas sem conciliação. |
+| Potencial de conversão | 6,5 → 6,5 | Hipótese qualitativa; nenhum funil ou venda observado. |
+| Prontidão comercial | 6,0 → 6,0 | Checklist Kiwify dos 17 produtos segue pendente para a proprietária. |
+| Performance com efeito potencial comercial | 6,5 → 8,0 | LCP local mediano −53,8%; ainda sem dado de campo/remoto. |
+
+**P0 comercial:** confirmar no painel Kiwify nome/preço/disponibilidade, arquivo, licença e checkout de cada oferta antes de declarar venda pronta. **P1:** confirmar configurações reais do painel Cloudflare e política de preview; executar medições remotas após autorização e disponibilização do preview. **P2:** acompanhar Core Web Vitals de campo depois de operar. **P3:** refinamento das artes de Instagram permanece opcional e deferido.
+
+**Parecer:** **aprovado com ressalvas para candidata local; não homologado para operação comercial plena** antes da reconciliação das ofertas. Sem alterações de oferta, compra, inscrição Brevo, commit, push, merge ou deploy.
+
+## Auditoria Definitiva 2027 — avaliação comercial independente
+
+**Escopo e limite:** avaliação qualitativa dos 17 produtos e caminhos de navegação no build local. As notas não são previsão financeira nem resultado de vendas. Não houve analytics, pesquisa de mercado, sessão real de checkout, compra, submissão Brevo ou confirmação de preço/arquivo/licença no painel Kiwify. Nenhuma oferta foi alterada.
+
+### Funil e primeira impressão
+
+Homepage comunica criação autoral, arquivos digitais, lançamentos, escolha por categoria, ferramenta gratuita, produtos, personalização e criadora. Em cinco segundos, um visitante provavelmente entende que pode explorar e comprar arquivos digitais, embora não seja possível confirmar compreensão sem teste com pessoas. O Astral explica que é gratuito/sem cadastro e conduz a uma experiência completa antes do convite opcional ao livro. A recomendação comercial não interrompe o uso gratuito.
+
+Jornadas heurísticas aproximadas: (1) home→catálogo→busca/categoria→produto→Kiwify: 3–4 ações; (2) lançamento→produto→checkout: 2–3; (3) categoria planner→Minha Vida em Ordem→compra: 2–3; (4) categoria colorir→Jardim Cósmico→compra: 2–3; (5) personalizado→contato: 2; (6) portal→preencher data/localidade→revelação: duas ativações mais campos; (7) resultado→modal→Story/Feed→download/copy/share manual: 3–4; (8) resultado Astral→recomendação do livro→produto→Kiwify: 3; (9) link direto de produto→CTA: uma ação; (10) mobile menu→catálogo→produto→CTA: 3–4, com botão/preço potencialmente abaixo da primeira dobra em Minha Vida em Ordem. São passos estimados, sem taxa observada.
+
+O catálogo contém 17 cards e resultados ativos. Busca case-insensitive por “MINHA VIDA” entrega um item; busca mais categoria resulta em vazio explícito; limpar filtros restaura 17; ordenação de menor preço posiciona os pôsteres de R$9,90 primeiro. O preço aparece no card/página e há CTA de compra. A URL Kiwify configurada é sintaticamente presente, mas não foi aberta: isso não comprova validade, arquivo nem oferta publicada.
+
+### Ranking de potencial comercial estimado — janeiro de 2027
+
+Escala interna relativa, não previsão. Considera utilidade, diferenciação, qualidade da apresentação local, facilidade de demonstrar, público provável e sazonalidade. Canal e conteúdo são sugestões de divulgação orgânica dos assets disponíveis; não implicam retorno garantido. Preços abaixo refletem somente os dados locais atuais.
+
+| Rank | Produto (preço local) | Nota | Sazonalidade/prioridade jan/27 | Força e objeção principal | Canal e conteúdo recomendado |
+|---:|---|---:|---|---|---|
+| 1 | Mimo Organiza — Minha Vida em Ordem (R$24,90) | 8,3 | Perene; alta | Planejamento abrangente e 65 páginas informadas; objeção: precisa demonstrar conteúdo/uso e corrigir alt/copy com `?`. | Reels/carrossel de mockup, mostrando organização e conteúdo confirmado sem expor PDF completo. |
+| 2 | Planner Semanal — Mimo Organiza, Minha Semana (R$14,90) | 8,0 | Perene; alta | Uso recorrente e fácil de explicar; comprador precisa saber formato e rotina contemplada. | Pinterest e vídeo curto de preenchimento de página autorizada/representativa. |
+| 3 | Mimo Astral — Seu Universo nas Estrelas (R$24,90) | 7,9 | Perene; alta | Diferenciação e ligação com ferramenta grátis; conteúdo/arquivo e checkout ainda não confirmados externamente. | Stories do resultado Astral, CTA opcional ao livro e demonstração de ilustração oficial. |
+| 4 | Calendário de Mesa 2027 — Universo Místico (R$14,90) | 7,8 | Sazonal anual; alta imediata | Mockup forte e tema visual compartilhável; utilidade concentrada no ano civil. | Pinterest/Stories na virada, close do mockup e organização mensal. |
+| 5 | A Sementinha que Não Tinha Pressa (R$19,90) | 7,7 | Perene; alta | História infantil e atividade em família; responsável precisa ver faixa/forma de uso se confirmadas. | Reels de leitura/atividade sem revelar arquivo pago; conteúdo para responsáveis/educadores. |
+| 6 | Calendário Pôster 2027 — Brasilidades (R$9,90) | 7,6 | Sazonal anual; alta imediata | Preço acessível e tema nacional; impressão/tamanho precisam ficar inequívocos e caracteres de texto estão corrompidos. | Pinterest, busca de calendário imprimível e demonstração do pôster. |
+| 7 | Calendário de Mesa 2027 — Alma Praiana (R$12,90) | 7,5 | Sazonal anual; alta imediata | Tema visual distinto; janela de venda curta e impressão/entrega externa pendentes. | Stories/Pinterest com ambientação de mesa e organização. |
+| 8 | Jardim Cósmico — Livro de Colorir para Adultos (R$14,90) | 7,4 | Perene; média-alta | Tema diferenciado e bom potencial visual; valor depende de mostrar amostras sem publicar o produto pago. | Reels de processo/colorização com arte demonstrativa autorizada; Pinterest. |
+| 9 | Planner de Mesa Essencial (R$14,90) | 7,3 | Perene; média-alta | Categoria acessível e simples de entender; diferenciação e formato necessitam explicação objetiva. | Pinterest e demonstração de uso cotidiano com mockup. |
+| 10 | Calendário Pôster 2027 — Universo Místico (R$9,90) | 7,2 | Sazonal anual; alta imediata | Tema conversa com Astral; formato de impressão e caracteres corrompidos são objeções. | Cross-link editorial Astral e pins de calendário para imprimir. |
+| 11 | Mulheres que Coloriram a Tecnologia (R$19,90) | 7,1 | Perene com datas/eventos; média | Tema educativo e potencial para presentes/instituições; público é mais específico e conteúdo precisa ser demonstrado. | Datas de tecnologia, educação e conteúdo editorial no Instagram/Pinterest. |
+| 12 | Calendário Pôster 2027 — Alma Praiana (R$9,90) | 7,0 | Sazonal anual; média | Preço baixo e apelo visual; temporada anual e texto de impressão com `?`. | Pinterest/Stories com foco em composição e uso imprimível confirmado. |
+| 13 | Kit Natal em Aquarela — 10 Cartões Digitais (R$14,90) | 6,8 | Sazonal Natal; baixa em janeiro | Quantidade/formato são fáceis de comunicar; demanda passou do pico e copy contém `cart?es`. | Guardar para campanha pré-Natal, mostrar mockups de cartões. |
+| 14 | Kit Natal Biscoitinhos — 10 Cartões Digitais (R$14,90) | 6,7 | Sazonal Natal; baixa em janeiro | Conceito presenteável e visual; sazonalidade e texto com `cart?es`. | Reels/Pinterest de cartões digitais antes do Natal, sem alegar impressão se não confirmado. |
+| 15 | Kit Natal 13 Esperança — 10 Cartões Digitais (R$14,90) | 6,6 | Sazonal Natal; baixa em janeiro | Tema emocional; compete em janela curta e a grafia de cartões está danificada. | Conteúdo de mensagem/presente digital na campanha sazonal. |
+| 16 | Kit Natal A Luz do Primeiro Natal — 10 Cartões Digitais (R$14,90) | 6,5 | Sazonal Natal; baixa em janeiro | Público de ocasião específico; copy danificada e sazonalidade reduzem prioridade imediata. | Campanha de dezembro e presente digital para família, após confirmar oferta. |
+| 17 | O Natal das Pequenas Coisas — Livro de Colorir com História (R$14,90) | 6,4 | Sazonal Natal; baixa em janeiro | Diferencia história + atividade, porém temporada natalina concentra procura. | Conteúdo de leitura/atividade em família no período pré-Natal. |
+
+**Leitura do ranking:** posições próximas são hipóteses de prioridade editorial, não previsão de unidades. Todos os produtos estão marcados publicados nos dados locais; nenhuma categoria, status, preço ou checkout deve ser modificado com base neste ranking. A prioridade janeiro favorece planners e calendários 2027 na janela de virada e mantém Astral como aquisição evergreen.
+
+### CRO, confiança e conteúdo
+
+Pontos favoráveis: CTA principal e preço estão presentes, variedade visível, categorias/filtros reduzem busca, personalização abre caminho de contato, entrega digital é explicada e Astral oferece valor gratuito antes de recomendar livro. Objeções ainda não plenamente resolvidas: validade do checkout, correspondência entre preço local e externo, arquivo/entrega, licença de uso e confirmação de detalhes de impressão. O topo mobile de uma página prioritária pode exigir rolagem antes do preço/CTA.
+
+Problemas confirmados de apresentação: setas do carrossel da homepage aparecem com caracteres corrompidos e axe aponta divergência nome/conteúdo; caracteres `?` aparecem em formatos, instruções e alts de nove produtos. Corrigir sob autorização, preservando o texto comercial confirmado. São defeitos de polimento/acessibilidade; não há evidência de que tenham causado abandono ou perda de venda.
+
+Três ações de marketing orgânico, sem desenvolver funcionalidade: (1) vídeos curtos de demonstração dos mockups e proposta de cada produto, sem publicar conteúdo integral de PDFs pagos; (2) pins evergreen para planners e conteúdo anual dos calendários com links de páginas específicas; (3) usar resultados compartilháveis do Mimo Astral para descoberta, convidando à ferramenta gratuita e apresentando o livro de colorir como opção. A newsletter pode sustentar relacionamento após confirmação da entrega Brevo; nenhuma submissão foi feita.
+
+### Dashboard comercial e comparação
+
+| Dimensão | Mimo anterior → atual | Astral anterior → atual | Fundamentação |
+|---|---:|---:|---|
+| Apresentação comercial | 6,5 → 7,0 | 6,5 → 7,2 | Mais evidência local de CTAs, preço, mockups e fluxo gratuito; Kiwify ainda não foi confirmado. |
+| Potencial de conversão | 6,5 → 6,5 | 6,5 → 6,5 | Mantido: não há funil, vendas ou pesquisa. |
+| Prontidão comercial | 6,0 → 6,0 | 6,0 → 6,0 | 17 ofertas precisam conciliação pela proprietária. |
+| Potencial de marketing | 7,5 | 8,3 | Estimativa baseada em demonstração visual, conteúdo evergreen e experiência compartilhável. |
+| Performance local com efeito potencial | 6,5 → 8,0 | Não avaliado | Catálogo Lighthouse mediano 81→97 e LCP 4,885→2,257 s. Não é aumento de conversão comprovado. |
+
+**Classificação operacional:** P0 para operação comercial plena: a proprietária deve verificar os 17 checkouts, valores, disponibilidade, arquivos/licenças e entrega no Kiwify; não houve validação externa. P1: revisar caracteres corrompidos e setas; confirmar Cloudflare/preview e política de indexação antes de publicação. P2: medir comportamento real do CTA mobile, Core Web Vitals de campo e entrega Brevo após operação. P3: novos refinamentos de artes sociais ficam opcionais e deferidos.
+
+### Parecer
+
+**APROVADO COM RESSALVAS para candidata local.** O projeto pode começar a divulgação depois de verificar ofertas/entrega/Cloudflare e tratar os dois defeitos de texto identificados. Não há base para prometer faturamento ou estimar conversão. Vale priorizar operação e conteúdo orgânico sobre novo desenvolvimento visual amplo. Nenhuma compra, inscrição ou alteração de produto foi feita nesta auditoria.
+
+## Implementação Final — preparação comercial e congelamento
+
+As falhas de copy reportadas foram corrigidas diretamente no cadastro: 13 campos em nove produtos tinham 15 `?` literais de substituição. Os quatro kits agora dizem “10 cartões digitais”; os pôsteres usam “impressão” nos campos de formato/instrução; Calendário de Mesa Alma Praiana usa “Calendário”; e o texto alternativo de Minha Vida em Ordem usa o nome com travessão e grafias botânica/páginas confirmadas pelo conteúdo existente. No JavaScript do carrossel também foram corrigidos fallback, disponibilidade, rótulo dos temas, texto de movimento reduzido e seta do CTA, além dos nomes das setas. Nenhuma especificação de produto foi inventada. Nomes, preços, status, URLs de checkout e campanhas não foram alterados.
+
+O build final contém 17 produtos e 17 páginas individuais. Os 17 blocos JSON-LD foram parseados; nenhum dos padrões corrompidos apareceu nos dados ou páginas geradas. Não há PDF, ZIP, 7z, RAR ou arquivo privado no output. A suíte Astral passou 118/118. O carrossel passou QA em cinco cenários, quatro larguras e movimento reduzido; axe passou sem violações nas 37 rotas.
+
+Performance local mobile do catálogo foi repetida três vezes após todas as correções: score 97/97/97, LCP 2.259/2.258/2.256 s (mediana 2.258 s), CLS 0 e TBT 0/13/17 ms (mediana 13 ms). Contra 2.257 s anterior, +1 ms; não há regressão relevante observada. Isso é laboratório local, não dado de venda, preview ou campo.
+
+O checklist Kiwify existente `docs/CONFERENCIA-COMERCIAL-KIWIFY.md` agora separa os campos a confirmar: nome, preço, disponibilidade, arquivo entregue, licença e checkout/destino. Os preços do cadastro são explicitamente referências locais; todas as caixas aguardam conferência direta pela proprietária. O checklist Cloudflare Pages está em `DEPLOYMENT.md` e pede verificar projeto, branch, comando, output, deploy automático, preview/indexação, headers, redirects, rotas e Lighthouse. Nenhuma configuração externa foi alterada.
+
+### Encerramento comercial
+
+- **Concluído:** correção de texto de produto e setas; build, 118 testes, QA de campanha, axe e varredura de 37 rotas; confirmação local dos 17 produtos e JSON-LD; comparação Lighthouse sem regressão relevante.
+- **Pendente da proprietária:** confirmar os 17 nomes/preços/disponibilidades, arquivos, licenças, checkout/entrega no Kiwify e autorizar publicação. Nenhum checkout, compra ou formulário real foi enviado.
+- **Pendente no preview autorizado:** confirmar SHA, domínio, branch, indexação, CSP/headers, redirects, rotas e três medições Lighthouse remotas. Não foi criado preview nem acessado o painel.
+- **Futuro não bloqueador:** Core Web Vitals de campo e refinamentos de artes sociais previamente deferidos. Sem nova rodada de desenvolvimento estético.
+
+**Fingerprint da candidata local `public/`: SHA-256 `c5ac850138f3e659cfe4a9325729731a9418e94ddda89012d12abbeaccc231e9` (568 arquivos).** É identidade do artefato local, não prova de deployment.
+
+**Parecer: APROVADO COM RESSALVAS.** A apresentação local está pronta para a etapa de conferência comercial e operacional. A recomendação é iniciar publicação somente após o checklist Kiwify e a confirmação do preview/Cloudflare. Sem commit, push, merge ou deploy; aguardando aprovação explícita da proprietária.

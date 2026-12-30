@@ -47,9 +47,9 @@ Sem imagem adicional em `previewImages`:
 
 ## Checklist de aprovacao comercial da proprietaria
 
-Marque cada campo apos conferir a oferta diretamente no painel Kiwify e, para arquivo/licenca, o material de entrega. O estado local e a confirmacao anterior da URL de Minha Vida em Ordem nao substituem estas verificacoes. Nao realizar compra para preencher a tabela.
+Marque cada campo somente apos conferir a oferta no painel Kiwify e, para arquivo/licenca, o material efetivamente entregue. Nenhuma caixa esta marcada; os valores acima sao referencias do cadastro local, nao confirmacao externa. Nao realizar compra para preencher a tabela.
 
-| Produto | Nome | Preco | Disponibilidade | Arquivo entregue | Licenca | Checkout |
+| Produto | Nome confirmado | Preco conferido | Disponibilidade | Arquivo entregue | Licenca confirmada | Checkout confirmado |
 |---|---|---|---|---|---|---|
 | Kit Natal em Aquarela — 10 Cartões Digitais | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
 | Kit Natal Biscoitinhos — 10 Cartões Digitais | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
@@ -69,4 +69,4 @@ Marque cada campo apos conferir a oferta diretamente no painel Kiwify e, para ar
 | Mimo Astral — Seu Universo nas Estrelas | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
 | Mimo Organiza — Minha Vida em Ordem | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
 
-**Aprovacao final da proprietaria:** [ ] nomes e precos conferidos; [ ] disponibilidade das ofertas confirmada; [ ] arquivo e licenca conferidos; [ ] checkout confirmado para cada produto; [ ] autorizacao de lancamento/publicacao.
+**Aprovacao final da proprietaria:** [ ] 17 nomes conferidos; [ ] 17 precos conferidos; [ ] disponibilidade confirmada; [ ] arquivos e licencas verificados; [ ] checkout/destino confirmado para cada produto; [ ] autorizacao de lancamento/publicacao.
